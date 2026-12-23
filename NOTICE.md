@@ -11,4 +11,4 @@ copyright lines and the `cutefish.org` domain references were left as they are (
 
 ## Branding
 
-The Dot logo files in this repository are copies of the logo of the Dot project. They are not covered by the license of this repository: the terms for the name and the logo are in `branding/LICENSE.md` of https://github.com/dot-linux/orbital (you may refer to Dot with them, you may not use them as the mark of another product).
+The Dot logo files in this repository are copies of the logo of the Dot project. They are not covered by the license of this repository: the terms for the name and the logo are in `branding/LICENSE.md` of https://github.com/orbital-os/orbital (you may refer to Dot with them, you may not use them as the mark of another product).
