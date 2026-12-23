@@ -6,10 +6,10 @@
 
 #include "base/i18n.h"
 
-using dot::i18n::format;
-using dot::i18n::tr;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
@@ -69,4 +69,4 @@ void VpnNotifier::vpnFailed(const std::string &name, const std::string &message)
     });
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

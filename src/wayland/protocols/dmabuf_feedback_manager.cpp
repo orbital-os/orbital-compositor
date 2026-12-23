@@ -26,7 +26,7 @@
 #include "render/dmabuf.h"
 #include "wayland/server_util.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 namespace {
 
@@ -523,4 +523,4 @@ void DmaBufFeedbackManager::sendTranche(const DmaBufFeedbackTranche* tranche,
     zwp_linux_dmabuf_feedback_v1_send_tranche_done(resource);
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

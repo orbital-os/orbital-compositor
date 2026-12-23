@@ -28,19 +28,19 @@
 #include "render/presentation.h"
 #include "ui/path.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 class DrmSyncobj;
 class Renderer;
-} // namespace dot::render
+} // namespace orbital::render
 
-namespace dot::scene {
+namespace orbital::scene {
 
 class Node;
 class SurfaceNode;
-} // namespace dot::scene
+} // namespace orbital::scene
 
-namespace dot::compositor {
+namespace orbital::compositor {
 
 class Compositor;
 class SubSurface;
@@ -535,6 +535,6 @@ private:
     std::deque<std::unique_ptr<CommitRequest>> m_heldCommits;
 };
 
-} // namespace dot::compositor
+} // namespace orbital::compositor
 
 #endif // DOT_COMPOSITOR_SURFACE_H_

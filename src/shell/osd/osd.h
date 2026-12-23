@@ -12,11 +12,11 @@
 #include "base/timer.h"
 #include "shell/shell.h"
 
-namespace dot::base::dbus {
+namespace orbital::base::dbus {
 class Object;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class LevelTrack;
 class ShellWindow;
@@ -132,6 +132,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_OSD_OSD_H_

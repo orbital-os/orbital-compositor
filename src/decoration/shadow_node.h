@@ -16,11 +16,11 @@
 #include "ui/path.h"
 #include "wm/window_shadow.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 }
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 class Theme;
 
@@ -117,6 +117,6 @@ private:
     Theme *m_theme = nullptr;
 };
 
-} // namespace dot::decoration
+} // namespace orbital::decoration
 
 #endif // DOT_DECORATION_SHADOW_NODE_H_

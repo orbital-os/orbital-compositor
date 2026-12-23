@@ -9,7 +9,7 @@
 #include "wayland/protocols/wl_seat.h"
 #include "wayland/server_util.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 namespace {
 class TextInputV3 final : public TextInput
 {
@@ -194,4 +194,4 @@ wl_global *createTextInputV3Global(wl_display *display, InputMethodRelay *relay)
                                         });
                             });
 }
-} // namespace dot::wayland
+} // namespace orbital::wayland

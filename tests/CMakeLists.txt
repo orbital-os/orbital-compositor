@@ -246,7 +246,7 @@ dot_add_test(window_visual_test dot-decoration)
 dot_add_test(window_visual_pixel_test dot-decoration dot-render)
 set_tests_properties(window_visual_pixel_test PROPERTIES ENVIRONMENT "LIBGL_ALWAYS_SOFTWARE=1;EGL_PLATFORM=surfaceless")
 add_executable(toolkit-resize-client visuals/toolkit_client.cpp)
-target_link_libraries(toolkit-resize-client PRIVATE Dot::Toolkit)
+target_link_libraries(toolkit-resize-client PRIVATE Orbital::Toolkit)
 # The GTK clients activate portal and gvfs services on the session bus.
 dot_add_test(window_visual_toolkit_test dot-wayland-input dot-wayland-shell
     dot-decoration dot-render PkgConfig::WaylandClient)

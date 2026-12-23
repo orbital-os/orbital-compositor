@@ -16,11 +16,11 @@
 #include "ui/styled_label.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Icon;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class BarContext
 {
@@ -154,6 +154,6 @@ private:
     int m_weight = 400;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_BAR_ITEM_H_

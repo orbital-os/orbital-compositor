@@ -12,11 +12,11 @@
 #include "input/types.h"
 #include "base/geometry.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::input {
+namespace orbital::input {
 
 class Pointer;
 
@@ -56,6 +56,6 @@ protected:
     virtual ~PointerDelegate() = default;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_POINTER_DELEGATE_H_

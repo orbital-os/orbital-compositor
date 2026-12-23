@@ -11,15 +11,15 @@
 #include <string>
 #include <vector>
 
-namespace dot::input {
+namespace orbital::input {
 class InputManager;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class WindowManager;
 }
 
-namespace dot::session {
+namespace orbital::session {
 
 class WindowDebugService
 {
@@ -76,4 +76,4 @@ private:
     bool m_registered = false;
 };
 
-} // namespace dot::session
+} // namespace orbital::session

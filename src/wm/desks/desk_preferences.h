@@ -14,7 +14,7 @@
 
 #include "wm/desks/desks_controller.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class DeskPreferences : public DesksObserver
 {
@@ -40,6 +40,6 @@ private:
     bool m_restoring = false;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_DESKS_DESK_PREFERENCES_H_

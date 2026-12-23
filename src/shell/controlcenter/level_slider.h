@@ -11,11 +11,11 @@
 #include "base/timer.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class DetailChevron;
 class LevelTrack;
@@ -100,6 +100,6 @@ double snapToDevice(double value, double scale);
 double alignedLabelTop(const ui::Label *label, double textBaseline, double scale);
 double alignedLabelHeight(const ui::Label *label, double textBaseline, double scale);
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_CONTROLCENTER_LEVEL_SLIDER_H_

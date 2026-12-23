@@ -47,7 +47,7 @@
 
 struct wl_global;
 
-namespace dot {
+namespace orbital {
 
 namespace backend {
 class DrmBackend;
@@ -345,6 +345,6 @@ private:
 };
 
 } // namespace core
-} // namespace dot
+} // namespace orbital
 
 #endif // DOT_CORE_COMPOSITOR_SHELL_H_

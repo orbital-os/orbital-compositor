@@ -11,7 +11,7 @@
 #include "scene/node.h"
 #include "base/geometry.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 class Scene
 {
@@ -53,6 +53,6 @@ private:
     render::Color m_background;
 };
 
-} // namespace dot::scene
+} // namespace orbital::scene
 
 #endif // DOT_SCENE_SCENE_H_

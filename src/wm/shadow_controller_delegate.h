@@ -11,7 +11,7 @@
 
 #include "wm/shadow_types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -27,6 +27,6 @@ public:
     virtual ShadowElevation elevationForWindow(const Window* window) = 0;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_SHADOW_CONTROLLER_DELEGATE_H_

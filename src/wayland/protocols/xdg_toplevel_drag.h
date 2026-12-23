@@ -9,16 +9,16 @@
 
 #include <cstdint>
 
-namespace dot::wm {
+namespace orbital::wm {
 class WindowManager;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 constexpr uint32_t kXdgToplevelDragManagerVersion = 1;
 
 wl_global *createXdgToplevelDragGlobal(wl_display *display, wm::WindowManager *windowManager);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_XDG_TOPLEVEL_DRAG_H_

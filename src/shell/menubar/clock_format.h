@@ -7,7 +7,7 @@
 
 #include <string>
 
-namespace dot::shell::clock_format {
+namespace orbital::shell::clock_format {
 
 std::string pattern(const std::string &localeName, bool twentyFourHour);
 
@@ -16,6 +16,6 @@ std::string toLocaleFormat(const std::string &icuPattern);
 
 bool showsSeconds(const std::string &format);
 
-} // namespace dot::shell::clock_format
+} // namespace orbital::shell::clock_format
 
 #endif // DOT_SHELL_MENUBAR_CLOCK_FORMAT_H_

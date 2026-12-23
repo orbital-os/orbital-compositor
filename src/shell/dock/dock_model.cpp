@@ -18,9 +18,9 @@
 #include "shell/common/task_windows.h"
 #include "shell/common/text_match.h"
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace pinned_applications {
 
@@ -787,4 +787,4 @@ void DockModel::onActiveChanged(uint64_t window)
     }
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

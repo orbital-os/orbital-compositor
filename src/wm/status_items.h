@@ -17,12 +17,12 @@
 #include "base/signal.h"
 #include "compositor/surface_observer.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class SubSurface;
 class Surface;
-} // namespace dot::compositor
+} // namespace orbital::compositor
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class ShellSurface;
 class StatusItems;
@@ -158,6 +158,6 @@ private:
     base::Subscription m_popupGrabsChanged;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_STATUS_ITEMS_H_

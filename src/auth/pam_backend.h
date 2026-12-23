@@ -12,7 +12,7 @@
 #include <memory>
 #include <vector>
 
-namespace dot::auth {
+namespace orbital::auth {
 class PamBackend : public AuthBackend
 {
 public:
@@ -55,5 +55,5 @@ private:
     size_t m_enrollmentUnanswered = 0;
     bool m_enrollmentFound = false;
 };
-} // namespace dot::auth
+} // namespace orbital::auth
 #endif

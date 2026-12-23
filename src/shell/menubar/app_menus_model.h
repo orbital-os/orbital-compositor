@@ -16,15 +16,15 @@
 #include "base/signal.h"
 #include "base/timer.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Menu;
 }
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class MenuModel;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ApplicationMenu;
 class AppMenuRegistrar;
@@ -112,6 +112,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_APP_MENUS_MODEL_H_

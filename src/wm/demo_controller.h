@@ -14,11 +14,11 @@
 #include "base/timer.h"
 #include "input/event_sink.h"
 
-namespace dot::input {
+namespace orbital::input {
 class InputManager;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -64,6 +64,6 @@ private:
     base::Timer m_scriptTimer;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_DEMO_CONTROLLER_H_

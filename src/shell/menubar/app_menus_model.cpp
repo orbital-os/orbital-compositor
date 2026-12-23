@@ -20,10 +20,10 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using dot::i18n::format;
-using dot::i18n::tr;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 AppMenusModel::AppMenusModel(Shell *shell, AppMenuRegistrar *registrar, PowerActions *power)
     : m_shell(shell)
@@ -349,4 +349,4 @@ void AppMenusModel::trigger(size_t row)
         m_shown->activate(item->id);
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

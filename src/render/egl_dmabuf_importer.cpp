@@ -14,7 +14,7 @@
 #include "core/logging.h"
 #include "base/geometry.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 namespace {
 
@@ -243,4 +243,4 @@ std::shared_ptr<Texture> EglDmaBufImporter::import(const DmaBufAttributes &attri
     return texture;
 }
 
-} // namespace dot::render
+} // namespace orbital::render

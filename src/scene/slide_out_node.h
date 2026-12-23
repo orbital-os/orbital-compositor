@@ -15,7 +15,7 @@
 #include "scene/desk_switch_node.h"
 #include "base/geometry.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 class SlideOutNode : public Node
 {
@@ -48,6 +48,6 @@ private:
     mutable std::vector<Slide> m_slides;
 };
 
-} // namespace dot::scene
+} // namespace orbital::scene
 
 #endif // DOT_SCENE_SLIDE_OUT_NODE_H_

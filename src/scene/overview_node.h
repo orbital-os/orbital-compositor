@@ -20,7 +20,7 @@
 #include "base/geometry.h"
 #include "ui/bitmap.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 class WindowAnimation;
 
@@ -313,6 +313,6 @@ private:
     mutable OverviewChromeCache m_chromeCache;
 };
 
-} // namespace dot::scene
+} // namespace orbital::scene
 
 #endif // DOT_SCENE_OVERVIEW_NODE_H_

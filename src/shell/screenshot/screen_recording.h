@@ -15,11 +15,11 @@
 #include "base/signal.h"
 #include "base/timer.h"
 
-namespace dot::base {
+namespace orbital::base {
 class Process;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // "started" on its output once the first frame is in; "stop" or the end of its
 // input ends it.
@@ -72,6 +72,6 @@ private:
     base::Timer m_killTimer;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SCREENSHOT_SCREEN_RECORDING_H_

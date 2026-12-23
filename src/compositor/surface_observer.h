@@ -10,7 +10,7 @@
 
 #include <functional>
 
-namespace dot::compositor {
+namespace orbital::compositor {
 
 class Surface;
 
@@ -38,6 +38,6 @@ public:
     virtual bool onSurfaceStateApplying(Surface* surface) { return true; }
 };
 
-} // namespace dot::compositor
+} // namespace orbital::compositor
 
 #endif // DOT_COMPOSITOR_SURFACE_OBSERVER_H_

@@ -14,7 +14,7 @@
 
 #include "scene/node.h"
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 class Decoration;
 class Theme;
@@ -51,6 +51,6 @@ private:
     mutable std::vector<Caption> m_captions;
 };
 
-} // namespace dot::decoration
+} // namespace orbital::decoration
 
 #endif // DOT_DECORATION_DECORATION_NODE_H_

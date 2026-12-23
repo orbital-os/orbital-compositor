@@ -13,11 +13,11 @@
 #include "auth/login_sessions.h"
 #include "base/signal.h"
 
-namespace dot::accounts {
+namespace orbital::accounts {
 class UserAccount;
 }
 
-namespace dot::auth {
+namespace orbital::auth {
 
 class AuthBackend;
 
@@ -148,6 +148,6 @@ private:
     std::map<std::string, WatchedAccount> m_accounts;
 };
 
-} // namespace dot::auth
+} // namespace orbital::auth
 
 #endif // DOT_AUTH_AUTH_CONTROLLER_H

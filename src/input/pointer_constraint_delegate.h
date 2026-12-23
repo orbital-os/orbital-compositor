@@ -14,11 +14,11 @@
 #include "base/geometry.h"
 #include "base/region.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::input {
+namespace orbital::input {
 
 class PointerConstraintDelegate
 {
@@ -54,6 +54,6 @@ protected:
     virtual ~PointerConstraintDelegate() = default;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_POINTER_CONSTRAINT_DELEGATE_H_

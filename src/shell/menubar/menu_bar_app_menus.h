@@ -10,7 +10,7 @@
 #include "ui/geometry.h"
 #include "ui/view.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class BarContext;
 class MenuBar;
@@ -31,6 +31,6 @@ public:
     virtual void barChanged() = 0;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_MENU_BAR_APP_MENUS_H_

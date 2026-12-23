@@ -10,7 +10,7 @@
 
 #include <vector>
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -63,6 +63,6 @@ private:
     bool m_updating = false;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_ACTIVATION_H_

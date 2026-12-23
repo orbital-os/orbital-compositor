@@ -14,15 +14,15 @@
 
 #include "input/seat_observer.h"
 
-namespace dot::input {
+namespace orbital::input {
 class Seat;
 }
 
-namespace dot::input {
+namespace orbital::input {
 class Pointer;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 input::Pointer* pointerFromResource(wl_resource* resource);
 
@@ -53,6 +53,6 @@ WaylandSeat* waylandSeatFromResource(wl_resource* resource);
 
 wl_global* createSeatGlobal(wl_display* display, WaylandSeat* data);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_WL_SEAT_H_

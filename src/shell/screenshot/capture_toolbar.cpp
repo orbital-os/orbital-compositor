@@ -29,12 +29,12 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-using dot::i18n::tr;
-using dot::i18n::trc;
-using dot::i18n::trn;
-using dot::i18n::trNoop;
+using orbital::i18n::tr;
+using orbital::i18n::trc;
+using orbital::i18n::trn;
+using orbital::i18n::trNoop;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static constexpr double kRadius = 18;
 static constexpr double kButtonWidth = 40;
@@ -761,4 +761,4 @@ void CaptureTooltip::apply()
     popup->setBackgroundBlur(region, int(std::lround(radius)), glass, bubble.path());
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

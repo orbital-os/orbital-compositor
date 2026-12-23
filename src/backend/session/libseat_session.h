@@ -14,7 +14,7 @@
 
 struct libseat;
 
-namespace dot::backend {
+namespace orbital::backend {
 
 class LibseatSession : public Session
 {
@@ -48,6 +48,6 @@ private:
     std::unordered_map<int, int> m_deviceFds;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_SESSION_LIBSEAT_SESSION_H_

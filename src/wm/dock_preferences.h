@@ -8,7 +8,7 @@
 #include "base/file_watcher.h"
 #include "base/settings.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class DockLayoutManager;
 class WindowManager;
@@ -27,6 +27,6 @@ private:
     base::FileWatch m_watch;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_DOCK_PREFERENCES_H_

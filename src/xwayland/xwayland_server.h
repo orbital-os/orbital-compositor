@@ -16,19 +16,19 @@
 #include "base/timer.h"
 #include "surface_association.h"
 
-namespace dot::base {
+namespace orbital::base {
 class EventLoop;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 class PrivilegedClients;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class WindowManager;
 }
 
-namespace dot::xwayland {
+namespace orbital::xwayland {
 
 class XwaylandKeyboardGrab;
 class XwaylandShell;
@@ -149,4 +149,4 @@ private:
     bool m_ready = false, m_stopping = false, m_xwmReady = false, m_published = false;
 };
 
-} // namespace dot::xwayland
+} // namespace orbital::xwayland

@@ -16,20 +16,20 @@
 
 #include "base/geometry.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Compositor;
 }
 
-namespace dot::input {
+namespace orbital::input {
 class Seat;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class ShellSurface;
 class WindowManager;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class SerialTracker;
 
@@ -92,6 +92,6 @@ ParentlessPopupResult adoptParentlessPopup(wl_resource* popupResource, wm::Shell
                                            const base::Point& anchorOffset,
                                            const std::function<bool(wm::ShellSurface*, const base::Rect&)>& adopt);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_XDG_SHELL_H_

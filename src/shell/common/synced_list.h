@@ -14,7 +14,7 @@
 
 #include "shell/common/list_model.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Reaches a new list through removes, moves and inserts, so views keep the
 // items of rows that stay.
@@ -155,6 +155,6 @@ private:
     std::vector<T> m_rows;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_COMMON_SYNCED_LIST_H_

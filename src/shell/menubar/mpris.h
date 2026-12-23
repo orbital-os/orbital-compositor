@@ -15,7 +15,7 @@
 #include "shell/common/pending_calls.h"
 #include "shell/common/sender_filter.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class MprisPlayer
 {
@@ -118,6 +118,6 @@ private:
     PendingCalls m_calls;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_MPRIS_H_

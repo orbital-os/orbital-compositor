@@ -36,14 +36,14 @@
 struct gbm_bo;
 struct gbm_surface;
 
-namespace dot::render {
+namespace orbital::render {
 
 class EglRenderer;
 class EglRenderTarget;
 class Renderer;
-} // namespace dot::render
+} // namespace orbital::render
 
-namespace dot::backend {
+namespace orbital::backend {
 
 class DrmBackend;
 class DrmCursor;
@@ -404,6 +404,6 @@ private:
     base::WeakPtrFactory<DrmOutput> m_weakFactory {this};
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_DRM_DRM_OUTPUT_H_

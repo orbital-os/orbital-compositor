@@ -13,12 +13,12 @@
 #include "ui/text_field.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Icon;
 class Label;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class LaunchpadSearchField final : public ui::View
 {
@@ -65,6 +65,6 @@ private:
     LaunchpadTween m_glyphTween;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_SEARCH_FIELD_H_

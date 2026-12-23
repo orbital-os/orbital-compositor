@@ -8,7 +8,7 @@
 #include "ui/event.h"
 #include "wayland/protocols/text_input.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ShellWindow;
 
@@ -35,6 +35,6 @@ private:
     ShellWindow *m_window = nullptr;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SHELL_TEXT_INPUT_H_

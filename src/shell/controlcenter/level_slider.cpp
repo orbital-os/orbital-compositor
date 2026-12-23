@@ -15,7 +15,7 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static constexpr std::chrono::milliseconds kSettle {300};
 
@@ -251,4 +251,4 @@ bool TileSlider::scroll(const ui::ScrollEvent &event)
     return true;
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

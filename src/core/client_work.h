@@ -5,7 +5,7 @@
 #ifndef DOT_CORE_CLIENT_WORK_H_
 #define DOT_CORE_CLIENT_WORK_H_
 
-namespace dot::core {
+namespace orbital::core {
 
 // Scene changes made inside the scope are the clients' work, not the compositor's.
 class ClientWorkScope
@@ -23,6 +23,6 @@ private:
     static inline int s_depth = 0;
 };
 
-} // namespace dot::core
+} // namespace orbital::core
 
 #endif // DOT_CORE_CLIENT_WORK_H_

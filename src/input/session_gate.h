@@ -10,15 +10,15 @@
 #ifndef DOT_INPUT_SESSION_GATE_H_
 #define DOT_INPUT_SESSION_GATE_H_
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::input {
+namespace orbital::input {
 
 class EventSink;
 
@@ -40,6 +40,6 @@ public:
     virtual bool allowsActivation() const = 0;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_SESSION_GATE_H_

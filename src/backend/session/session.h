@@ -9,7 +9,7 @@
 
 #include "base/signal.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 class Session
 {
@@ -38,6 +38,6 @@ public:
     base::Signal<bool> activeChanged;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_SESSION_SESSION_H_

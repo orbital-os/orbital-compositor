@@ -9,7 +9,7 @@
 #include <cstdint>
 #include "base/geometry.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 // Premultiplied RGBA8888 in increasing address order, matching the compositor's
 // own texture upload format.
@@ -37,6 +37,6 @@ public:
     virtual void moveCursor(const base::PointF& position) = 0;
 };
 
-} // namespace dot::render
+} // namespace orbital::render
 
 #endif // DOT_RENDER_CURSOR_SINK_H_

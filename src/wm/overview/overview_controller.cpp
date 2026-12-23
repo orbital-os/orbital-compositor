@@ -26,10 +26,10 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-using dot::i18n::format;
-using dot::i18n::tr;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
-namespace dot::wm {
+namespace orbital::wm {
 
 namespace {
 
@@ -1217,4 +1217,4 @@ void OverviewController::onWindowDeskChanged(Window *)
         rebuild(true);
 }
 
-} // namespace dot::wm
+} // namespace orbital::wm

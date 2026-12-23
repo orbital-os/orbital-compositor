@@ -8,7 +8,7 @@
 
 #include "input/pointer_acceleration.h"
 
-using namespace dot::input;
+using namespace orbital::input;
 
 namespace {
 

@@ -15,7 +15,7 @@
 #include "shell/common/task_manager.h"
 #include "shell/notification/notification_settings.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
@@ -433,4 +433,4 @@ void NotificationServer::closeNotification(uint32_t id, CloseReason reason)
         m_object->emitSignal("NotificationClosed", id, uint32_t(reason));
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

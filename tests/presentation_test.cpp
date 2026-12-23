@@ -19,7 +19,7 @@
 #include "scene/surface_node.h"
 #include "shm_test_util.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 class PresentationTest : public testing::Test

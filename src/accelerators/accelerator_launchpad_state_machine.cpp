@@ -11,7 +11,7 @@
 
 #include <xkbcommon/xkbcommon-keysyms.h>
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 namespace {
 
@@ -81,4 +81,4 @@ void AcceleratorLaunchpadStateMachine::onPointerButton(bool pressed)
     }
 }
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators

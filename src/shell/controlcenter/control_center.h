@@ -15,11 +15,11 @@
 #include "shell/shell.h"
 #include "shell/menubar/menu_bar_panels.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Window;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ControlCenterPager;
 class ControlCenterView;
@@ -104,6 +104,6 @@ private:
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_CONTROLCENTER_CONTROL_CENTER_H_

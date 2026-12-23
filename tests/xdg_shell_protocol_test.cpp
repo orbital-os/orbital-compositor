@@ -61,7 +61,7 @@
 #include "wm/window_modality_controller.h"
 #include "wm/window_state.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 

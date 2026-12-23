@@ -18,7 +18,7 @@
 
 struct gbm_bo;
 
-namespace dot::backend {
+namespace orbital::backend {
 
 class DrmDeviceApi;
 
@@ -79,6 +79,6 @@ private:
     uint64_t m_dumbSize = 0;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_DRM_DRM_FRAMEBUFFER_H_

@@ -31,8 +31,8 @@
 #include "scene/surface_node.h"
 #include "shm_test_util.h"
 
-using namespace dot;
-using namespace dot::input;
+using namespace orbital;
+using namespace orbital::input;
 
 namespace {
 

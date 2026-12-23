@@ -14,7 +14,7 @@
 #include "shell/common/file_thread.h"
 #include "shell/menubar/clock_format.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
@@ -201,4 +201,4 @@ void MenuBar::updateTimeFormat()
     timeFormatChanged();
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

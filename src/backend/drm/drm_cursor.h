@@ -24,7 +24,7 @@
 #include "backend/drm/drm_device_api.h"
 #include "render/color_transform.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 class DrmCursor
 {
@@ -86,6 +86,6 @@ private:
     bool m_failed = false;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_DRM_DRM_CURSOR_H_

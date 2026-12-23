@@ -9,11 +9,11 @@
 
 #include <cstdint>
 
-namespace dot::wm {
+namespace orbital::wm {
 class WindowManager;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class PrivilegedClients;
 
@@ -37,6 +37,6 @@ private:
 // `shell` must outlive the global; registering it with the privileged registry hides it from ordinary clients.
 wl_global* createDotShellGlobal(wl_display* display, WaylandDotShell* shell);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_DOT_SHELL_H_

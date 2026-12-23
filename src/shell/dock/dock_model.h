@@ -17,11 +17,11 @@
 #include "shell/common/applications.h"
 #include "shell/common/list_model.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class MenuModel;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ApplicationLauncher;
 class RunningApplications;
@@ -164,6 +164,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_DOCK_DOCK_MODEL_H_

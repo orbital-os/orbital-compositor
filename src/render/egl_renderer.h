@@ -34,7 +34,7 @@
 struct gbm_device;
 struct gbm_surface;
 
-namespace dot::render {
+namespace orbital::render {
 
 // DRM/KMS lives entirely outside it.
 class EglRenderer : public Renderer, public DmaBufDevice
@@ -250,6 +250,6 @@ private:
     uint64_t m_framesAtRelease = 0;
 };
 
-} // namespace dot::render
+} // namespace orbital::render
 
 #endif // DOT_RENDER_EGL_RENDERER_H_

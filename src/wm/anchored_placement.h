@@ -8,12 +8,12 @@
 #include "base/geometry.h"
 #include "compositor/surface.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 // Places as an xdg_positioner with flipping and sliding on both axes places a popup, within `workArea`.
 base::Rect placeAtAnchor(const base::Size &size, const compositor::PlacementAnchor &anchor,
                          const base::Rect &workArea);
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_ANCHORED_PLACEMENT_H_

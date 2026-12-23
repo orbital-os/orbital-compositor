@@ -19,7 +19,7 @@
 #include "base/transform.h"
 #include "ui/geometry_conversions.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 // Coverage history follows cc/trees/damage_tracker at Chromium 7acd40ddefff.
 class DamageTracker
@@ -299,4 +299,4 @@ private:
     mutable std::optional<Cached> m_cached;
 };
 
-} // namespace dot::scene
+} // namespace orbital::scene

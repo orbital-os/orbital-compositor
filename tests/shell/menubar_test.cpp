@@ -31,7 +31,7 @@
 #include "dot/upower/battery_status.h"
 #include "ui/bitmap.h"
 
-using namespace dot;
+using namespace orbital;
 namespace dbus = base::dbus;
 using test::FakeGtkActions;
 using test::FakeGtkMenus;

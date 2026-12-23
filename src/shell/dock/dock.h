@@ -18,7 +18,7 @@
 #include "shell/dock/minimized_windows.h"
 #include "shell/dock/trash_monitor.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Exports org.dot.Dock at /Dock, through which Settings changes the dock's
 // settings.
@@ -57,6 +57,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_DOCK_DOCK_H_

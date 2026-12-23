@@ -13,12 +13,12 @@
 #include "base/timer.h"
 #include "shell/clipboard/clipboard_store.h"
 
-namespace dot::clipboard {
+namespace orbital::clipboard {
 class DataSource;
 class SelectionController;
-} // namespace dot::clipboard
+} // namespace orbital::clipboard
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // A newer selection cancels a read in progress, so a program that writes the
 // clipboard twice in a row leaves one copy.
@@ -65,6 +65,6 @@ private:
     std::string m_ownKey;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_CLIPBOARD_CLIPBOARD_MONITOR_H_

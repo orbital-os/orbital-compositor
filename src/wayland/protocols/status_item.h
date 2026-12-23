@@ -7,14 +7,14 @@
 
 #include <wayland-server-core.h>
 
-namespace dot::wm {
+namespace orbital::wm {
 class StatusItems;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 wl_global *createStatusItemGlobal(wl_display *display, wm::StatusItems *items);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif

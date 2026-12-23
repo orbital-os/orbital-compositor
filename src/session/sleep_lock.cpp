@@ -7,7 +7,7 @@
 #include "session/session_controller.h"
 #include "base/logging.h"
 
-namespace dot::session {
+namespace orbital::session {
 
 namespace {
 
@@ -140,4 +140,4 @@ void SleepLock::updateLockedHint(SessionState state)
         CF_WARNING(logs()) << "Cannot tell logind that the session is"
                            << (locked ? "locked" : "unlocked");
 }
-} // namespace dot::session
+} // namespace orbital::session

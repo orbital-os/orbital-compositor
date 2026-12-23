@@ -18,17 +18,17 @@
 #include "ui/view.h"
 #include "wm/window_observer.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogButton;
 class Label;
 class ThemeIcon;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ShellWindow;
 
@@ -117,6 +117,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_NOTRESPONDING_NOT_RESPONDING_SHEETS_H_

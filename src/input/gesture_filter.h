@@ -9,7 +9,7 @@
 
 #include "input/pointer_gesture_delegate.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 // A gesture claimed at its begin is the compositor's to the end: no client sees any of it.
 class GestureFilter
@@ -22,6 +22,6 @@ public:
     virtual void onGestureEnd(Timestamp timestamp, bool cancelled) = 0;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_GESTURE_FILTER_H_

@@ -21,7 +21,7 @@
 #include "wayland/server_util.h"
 #include "wm/status_items.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 namespace {
 
 // The executable behind a client, which names its application for the places
@@ -191,4 +191,4 @@ wl_global *createStatusItemGlobal(wl_display *display, wm::StatusItems *items)
     return wl_global_create(display, &dot_status_item_manager_v1_interface, 1, items, bind);
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

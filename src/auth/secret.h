@@ -11,7 +11,7 @@
 #include <utility>
 #include <vector>
 
-namespace dot::auth {
+namespace orbital::auth {
 
 inline void wipeString(std::string &secret)
 {
@@ -77,6 +77,6 @@ private:
     std::vector<char> m_data;
 };
 
-} // namespace dot::auth
+} // namespace orbital::auth
 
 #endif // DOT_AUTH_SECRET_H

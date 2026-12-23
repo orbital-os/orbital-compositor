@@ -20,12 +20,12 @@
 #include "base/json.h"
 #include "base/signal.h"
 
-namespace dot::input {
+namespace orbital::input {
 class DBusExport;
 class XkbTracker;
 }
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 class AcceleratorController;
 
@@ -108,6 +108,6 @@ private:
     ConflictErrorState m_conflictState = ConflictErrorState::Standby;
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
 #endif // DOT_ACCELERATORS_ACCELERATOR_SERVICE_H_

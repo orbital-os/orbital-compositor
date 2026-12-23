@@ -11,7 +11,7 @@
 
 struct wl_client;
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class SecurityDelegate
 {
@@ -65,6 +65,6 @@ private:
     const bool m_captureEnabled;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_SECURITY_DELEGATE_H_

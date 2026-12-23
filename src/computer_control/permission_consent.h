@@ -15,7 +15,7 @@
 #include "computer_control/controller.h"
 #include "computer_control/remembered_apps.h"
 
-namespace dot::computer_control {
+namespace orbital::computer_control {
 
 // Any session client can own a bus name first, so the owner's process must show
 // system dialogs, and the prompt goes to the owner's unique name.
@@ -43,6 +43,6 @@ private:
     base::dbus::Connection *m_bus;
 };
 
-} // namespace dot::computer_control
+} // namespace orbital::computer_control
 
 #endif // DOT_COMPUTER_CONTROL_PERMISSION_CONSENT_H_

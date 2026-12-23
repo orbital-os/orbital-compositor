@@ -11,7 +11,7 @@
 #include "scene/node.h"
 #include "ui/bitmap.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 class WallpaperNode final : public Node
 {
@@ -62,6 +62,6 @@ private:
     mutable int m_gradientRows = 0;
 };
 
-} // namespace dot::scene
+} // namespace orbital::scene
 
 #endif // DOT_SCENE_WALLPAPER_NODE_H_

@@ -14,7 +14,7 @@
 #include "wayland/protocols/wl_seat.h"
 #include "wayland/server_util.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 namespace {
 
@@ -111,4 +111,4 @@ wl_global *createRelativePointerManagerGlobal(wl_display *display)
                             bind_relative_pointer_manager);
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

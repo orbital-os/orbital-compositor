@@ -19,7 +19,7 @@
 
 struct wl_display;
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class SerialTracker
 {
@@ -86,6 +86,6 @@ private:
     std::optional<uint32_t> m_keySerial;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_SERIAL_TRACKER_H_

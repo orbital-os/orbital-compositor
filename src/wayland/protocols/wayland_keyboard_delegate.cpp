@@ -19,7 +19,7 @@
 #include "wayland/serial_tracker.h"
 #include "wayland/server_util.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 WaylandKeyboardDelegate::WaylandKeyboardDelegate(wl_resource *keyboardResource,
                                                  SerialTracker *serialTracker,
@@ -169,4 +169,4 @@ void WaylandKeyboardDelegate::onKeyRepeatSettingsChanged(bool enabled,
     wl_client_flush(client());
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

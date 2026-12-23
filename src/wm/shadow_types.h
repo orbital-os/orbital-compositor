@@ -9,7 +9,7 @@
 #ifndef DOT_WM_SHADOW_TYPES_H_
 #define DOT_WM_SHADOW_TYPES_H_
 
-namespace dot::wm {
+namespace orbital::wm {
 
 enum class ShadowElevation {
     None,
@@ -22,6 +22,6 @@ enum class ShadowElevation {
 
 const char *toString(ShadowElevation elevation);
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_SHADOW_TYPES_H_

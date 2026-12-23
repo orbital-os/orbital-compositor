@@ -9,7 +9,7 @@
 #include "shell/wallpaper/bar_backdrop.h"
 #include "ui/geometry.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Wallpaper;
 
@@ -50,6 +50,6 @@ private:
     Style m_style;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_MENU_BAR_BACKDROP_H_

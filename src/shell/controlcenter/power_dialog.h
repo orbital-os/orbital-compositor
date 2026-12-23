@@ -9,7 +9,7 @@
 #include <memory>
 #include <string>
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Shell;
 class ShellWindow;
@@ -56,6 +56,6 @@ private:
     Action m_action = Action::Logout;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_CONTROLCENTER_POWER_DIALOG_H_

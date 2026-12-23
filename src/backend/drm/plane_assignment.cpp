@@ -13,7 +13,7 @@
 
 #include <algorithm>
 
-namespace dot::backend {
+namespace orbital::backend {
 
 namespace {
 
@@ -81,4 +81,4 @@ std::vector<PlaneAssignment> assignPlanes(const std::vector<DrmPlane>& planes, i
     return assignments;
 }
 
-} // namespace dot::backend
+} // namespace orbital::backend

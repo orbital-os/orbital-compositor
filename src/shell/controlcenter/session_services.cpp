@@ -29,7 +29,7 @@
 #include "shell/menubar/menu_bar.h"
 #include "shell/menubar/wireless_status.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 namespace nm = networkmanager;
@@ -502,4 +502,4 @@ std::unique_ptr<ControlCenterServices> createSessionServices(Shell *shell, MenuB
     return std::make_unique<SessionServices>(shell, menuBar, notifications);
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

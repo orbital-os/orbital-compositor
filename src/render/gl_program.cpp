@@ -9,7 +9,7 @@
 #include "core/logging.h"
 #include "render_shaders.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 namespace {
 
@@ -144,4 +144,4 @@ std::string clippedFragment(const char *body, const char *extensions)
             + shaders::clipped_main;
 }
 
-} // namespace dot::render
+} // namespace orbital::render

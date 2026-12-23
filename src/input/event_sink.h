@@ -11,7 +11,7 @@
 #include "input/types.h"
 #include "base/geometry.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class EventSink
 {
@@ -43,6 +43,6 @@ public:
     virtual void onTouchCancel(Timestamp) { }
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_EVENT_SINK_H_

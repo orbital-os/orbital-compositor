@@ -10,7 +10,7 @@
 #include <gtest/gtest.h>
 #include <wayland-server-core.h>
 
-namespace dot::wayland {
+namespace orbital::wayland {
 namespace {
 
 constexpr uint32_t kMaxEventsTracked = 1024;
@@ -120,4 +120,4 @@ TEST_F(SerialTrackerTest, ToStringCoversEveryEventType)
 }
 
 } // namespace
-} // namespace dot::wayland
+} // namespace orbital::wayland

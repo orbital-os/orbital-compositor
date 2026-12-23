@@ -14,10 +14,10 @@ int main(int argc, char** argv)
 {
     setlocale(LC_ALL, "");
     testing::InitGoogleTest(&argc, argv);
-    const dot::test::TemporaryDirectory configHome;
-    dot::setConfigHomeForTesting(configHome.path());
-    const dot::core::MainLoop loop;
+    const orbital::test::TemporaryDirectory configHome;
+    orbital::setConfigHomeForTesting(configHome.path());
+    const orbital::core::MainLoop loop;
     const int result = RUN_ALL_TESTS();
-    dot::setConfigHomeForTesting({});
+    orbital::setConfigHomeForTesting({});
     return result;
 }

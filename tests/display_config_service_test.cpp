@@ -18,8 +18,8 @@
 #include "ipc/display_config_service.h"
 #include "loop_test_util.h"
 
-using namespace dot;
-namespace dbus = dot::base::dbus;
+using namespace orbital;
+namespace dbus = orbital::base::dbus;
 
 namespace {
 

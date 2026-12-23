@@ -19,7 +19,7 @@
 #include "input/seat.h"
 #include "input/session_gate.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 namespace {
 
@@ -260,4 +260,4 @@ void PointerConstraints::onSurfaceDestroying(compositor::Surface *surface)
         activeChanged();
 }
 
-} // namespace dot::input
+} // namespace orbital::input

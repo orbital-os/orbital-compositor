@@ -14,15 +14,15 @@
 
 #include "base/signal.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class MenuModel;
 }
 
-namespace dot::ui {
+namespace orbital::ui {
 class Menu;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class MenuPopup
 {
@@ -59,6 +59,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_MENU_POPUP_H_

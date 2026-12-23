@@ -14,7 +14,7 @@
 #include "backend/drm/drm_mode_fallback_planner.h"
 #include "fake_drm_device.h"
 
-using namespace dot;
+using namespace orbital;
 
 TEST(DrmConfigurationPlanner, BacktracksAcrossAsymmetricCrtcCompatibility)
 {
@@ -75,7 +75,7 @@ TEST(DrmConfigurationPlanner, RejectsSharedOrInsufficientResources)
 
 TEST(DrmCommitCoordinator, TestAndCommitAreAtomicFromPublishedStatesPerspective)
 {
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     backend::DrmCommitCoordinator coordinator(&device);
     backend::AtomicRequest first;
     first.add(1, 2, 3);
@@ -96,7 +96,7 @@ TEST(DrmCommitCoordinator, TestAndCommitAreAtomicFromPublishedStatesPerspective)
 
 TEST(DrmCommitCoordinator, FailedRealCommitDoesNotPublishCandidate)
 {
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     backend::DrmCommitCoordinator coordinator(&device);
     backend::AtomicRequest request;
     request.add(1, 2, 3);
@@ -112,7 +112,7 @@ TEST(DrmCommitCoordinator, FailedRealCommitDoesNotPublishCandidate)
 
 TEST(DrmCommitCoordinator, InvalidationAfterTestKeepsThePreviousRequest)
 {
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     backend::DrmCommitCoordinator coordinator(&device);
     backend::AtomicRequest first;
     first.add(1, 2, 3);
@@ -136,7 +136,7 @@ TEST(DrmCommitCoordinator, InvalidationAfterTestKeepsThePreviousRequest)
 
 TEST(DrmCommitCoordinator, RejectsConflictingPropertiesBeforeTesting)
 {
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     backend::DrmCommitCoordinator coordinator(&device);
     backend::AtomicRequest request;
     request.add(1, 2, 3);
@@ -147,7 +147,7 @@ TEST(DrmCommitCoordinator, RejectsConflictingPropertiesBeforeTesting)
 
 TEST(DrmCommitCoordinator, TestOnlyDoesNotPublishAndStripsPageFlipEventFlag)
 {
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     backend::DrmCommitCoordinator coordinator(&device);
     backend::AtomicRequest request;
     request.add(1, 2, 3);

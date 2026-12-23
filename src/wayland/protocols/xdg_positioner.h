@@ -12,7 +12,7 @@
 
 #include "base/geometry.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class WaylandPositioner
 {
@@ -64,6 +64,6 @@ private:
     base::Point m_offset;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_XDG_POSITIONER_H_

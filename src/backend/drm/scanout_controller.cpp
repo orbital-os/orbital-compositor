@@ -26,7 +26,7 @@
 #include "core/logging.h"
 #include "scene/surface_node.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 namespace {
 
@@ -433,4 +433,4 @@ bool ScanoutController::disable()
     return true;
 }
 
-} // namespace dot::backend
+} // namespace orbital::backend

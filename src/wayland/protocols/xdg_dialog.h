@@ -9,13 +9,13 @@
 
 #include <cstdint>
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 constexpr uint32_t kXdgWmDialogVersion = 1;
 
 // A modal xdg_dialog_v1 makes its toplevel window-modal on its parent.
 wl_global *createXdgDialogGlobal(wl_display *display);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_XDG_DIALOG_H_

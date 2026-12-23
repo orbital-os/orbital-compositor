@@ -17,11 +17,11 @@
 #include "wm/window_frame.h"
 #include "wm/window_observer.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 }
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 class DecorationNode;
 
@@ -127,6 +127,6 @@ private:
     Theme* m_theme = nullptr;
 };
 
-} // namespace dot::decoration
+} // namespace orbital::decoration
 
 #endif // DOT_DECORATION_DECORATION_H_

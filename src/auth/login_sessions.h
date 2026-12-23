@@ -11,7 +11,7 @@
 #include <string_view>
 #include <vector>
 
-namespace dot::auth {
+namespace orbital::auth {
 
 // Read as dot-dm reads wayland-sessions entries, so both agree on what exists.
 struct LoginSession {
@@ -50,6 +50,6 @@ std::map<std::string, std::string> currentLanguageEnvironment();
 // argument holding spaces and three in a row standing for one.
 std::vector<std::string> splitCommand(std::string_view command);
 
-} // namespace dot::auth
+} // namespace orbital::auth
 
 #endif // DOT_AUTH_LOGIN_SESSIONS_H

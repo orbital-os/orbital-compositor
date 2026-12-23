@@ -23,7 +23,7 @@
 #include "scene/node.h"
 #include "base/geometry.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 // Positions are in desk frames: frame k of the strip is fully on screen at position k.
 class DeskSwitchNode : public Node
@@ -168,6 +168,6 @@ private:
     std::function<void()> m_finished;
 };
 
-} // namespace dot::scene
+} // namespace orbital::scene
 
 #endif // DOT_SCENE_DESK_SWITCH_NODE_H_

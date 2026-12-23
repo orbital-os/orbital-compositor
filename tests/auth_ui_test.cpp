@@ -46,7 +46,7 @@
 #include "ui/label.h"
 #include "ui/text_field.h"
 #include "ui/view.h"
-using namespace dot;
+using namespace orbital;
 
 namespace {
 

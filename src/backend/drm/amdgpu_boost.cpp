@@ -7,7 +7,7 @@
 #include <amdgpu_drm.h>
 #include <xf86drm.h>
 
-namespace dot::backend {
+namespace orbital::backend {
 
 namespace {
 
@@ -140,4 +140,4 @@ void AmdgpuBoost::run()
     }
 }
 
-} // namespace dot::backend
+} // namespace orbital::backend

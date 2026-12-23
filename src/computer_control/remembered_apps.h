@@ -14,11 +14,11 @@
 #include "base/settings.h"
 #include "base/signal.h"
 
-namespace dot::input {
+namespace orbital::input {
 class DBusExport;
 }
 
-namespace dot::computer_control {
+namespace orbital::computer_control {
 
 std::optional<int64_t> parentProcess(int64_t pid);
 
@@ -65,6 +65,6 @@ private:
     std::unique_ptr<input::DBusExport> m_object;
 };
 
-} // namespace dot::computer_control
+} // namespace orbital::computer_control
 
 #endif // DOT_COMPUTER_CONTROL_REMEMBERED_APPS_H_

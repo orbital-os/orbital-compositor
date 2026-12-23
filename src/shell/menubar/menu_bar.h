@@ -22,11 +22,11 @@
 #include "shell/menubar/status_notifier_watcher.h"
 #include "shell/menubar/system_tray_model.h"
 
-namespace dot::powerprofiles {
+namespace orbital::powerprofiles {
 class PowerProfiles;
-} // namespace dot::powerprofiles
+} // namespace orbital::powerprofiles
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class TaskManager;
 
@@ -105,6 +105,6 @@ private:
     std::string m_timeFormat;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_MENU_BAR_H_

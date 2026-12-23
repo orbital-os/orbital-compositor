@@ -14,7 +14,7 @@
 #include "accelerators/accelerator.h"
 #include "accelerators/accelerator_map.h"
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 class AcceleratorTarget
 {
@@ -74,6 +74,6 @@ private:
     AcceleratorMap<TargetInfo> m_accelerators;
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
 #endif // DOT_ACCELERATORS_ACCELERATOR_MANAGER_H_

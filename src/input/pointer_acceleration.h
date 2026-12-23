@@ -7,7 +7,7 @@
 
 #include <vector>
 
-namespace dot::input {
+namespace orbital::input {
 
 // Logical pixels per inch of mouse travel at a hand speed in inches per second.
 // `speed` is the settings slider, -1 to 1, with a step per table entry; 0 is the default.
@@ -25,6 +25,6 @@ AccelerationPoints accelerationPoints(int dotsPerInch, double speed);
 // the default starred, "400 *800 1600@125"); libinput's 1000 when absent.
 int mouseDpi(const char *property);
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_POINTER_ACCELERATION_H_

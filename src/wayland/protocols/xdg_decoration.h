@@ -13,12 +13,12 @@
 
 #include <cstdint>
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 constexpr uint32_t kZxdgDecorationManagerVersion = 1;
 
 wl_global* createXdgDecorationGlobal(wl_display* display);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_XDG_DECORATION_H_

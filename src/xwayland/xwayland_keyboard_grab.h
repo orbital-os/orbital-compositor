@@ -6,15 +6,15 @@
 
 #include <wayland-server-core.h>
 
-namespace dot::input {
+namespace orbital::input {
 class Seat;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 class PrivilegedClients;
 }
 
-namespace dot::xwayland {
+namespace orbital::xwayland {
 
 // For Xwayland alone: an X11 client that grabs the keyboard inhibits the compositor's shortcuts while
 // its window has focus.
@@ -33,4 +33,4 @@ private:
     input::Seat* m_seat;
 };
 
-} // namespace dot::xwayland
+} // namespace orbital::xwayland

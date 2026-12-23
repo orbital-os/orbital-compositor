@@ -10,7 +10,7 @@
 #include "base/strings.h"
 #include "core/logging.h"
 
-namespace dot::core {
+namespace orbital::core {
 
 std::optional<CompositorOptions> CompositorOptions::parse(int argc, char **argv)
 {
@@ -137,4 +137,4 @@ std::vector<std::string> captureExecutables(const CompositorOptions &options)
     return executables;
 }
 
-} // namespace dot::core
+} // namespace orbital::core

@@ -20,7 +20,7 @@
 #include "wm/window_frame.h"
 #include "wm/window_manager.h"
 
-namespace dot::session {
+namespace orbital::session {
 
 namespace {
 
@@ -293,4 +293,4 @@ bool WindowDebugService::Key(uint32_t code, bool pressed)
     return true;
 }
 
-} // namespace dot::session
+} // namespace orbital::session

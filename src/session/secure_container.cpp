@@ -20,7 +20,7 @@
 #include <string_view>
 #include <sys/stat.h>
 
-namespace dot::session {
+namespace orbital::session {
 
 namespace {
 
@@ -492,4 +492,4 @@ void SecureContainer::rebuildShield(bool crossfade)
     }
 }
 
-} // namespace dot::session
+} // namespace orbital::session

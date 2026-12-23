@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "shell/shell.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ClipboardHistory;
 class ClipboardPickerView;
@@ -51,6 +51,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_CLIPBOARD_CLIPBOARD_PICKER_H_

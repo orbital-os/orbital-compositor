@@ -12,7 +12,7 @@
 #include "compositor/shm_pool.h"
 #include "core/logging.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 
 Buffer::Buffer() = default;
 
@@ -177,4 +177,4 @@ bool ShmBuffer::endPixelAccess()
     return false;
 }
 
-} // namespace dot::compositor
+} // namespace orbital::compositor

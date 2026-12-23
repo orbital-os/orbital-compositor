@@ -13,15 +13,15 @@
 #include <cstdint>
 #include <memory>
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Compositor;
 }
 
-namespace dot::render {
+namespace orbital::render {
 class DmaBufDevice;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class DmaBufFeedbackManager;
 
@@ -53,6 +53,6 @@ private:
     std::unique_ptr<DmaBufFeedbackManager> m_feedbackManager;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_LINUX_DMABUF_H_

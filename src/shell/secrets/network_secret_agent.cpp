@@ -12,7 +12,7 @@
 #include "dot/networkmanager/variants.h"
 #include "shell/secrets/secret_store.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 using base::dbus::ObjectPath;
 using base::dbus::Variant;
@@ -661,4 +661,4 @@ void NetworkSecretAgent::dismissStalePrompts()
         requestChanged.emit();
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

@@ -12,12 +12,12 @@
 #include "base/signal.h"
 #include "shell/menubar/menu_bar_panels.h"
 
-namespace dot::networkmanager {
+namespace orbital::networkmanager {
 class Client;
 class Handler;
-} // namespace dot::networkmanager
+} // namespace orbital::networkmanager
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class WirelessStatus
 {
@@ -46,6 +46,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_WIRELESS_STATUS_H_

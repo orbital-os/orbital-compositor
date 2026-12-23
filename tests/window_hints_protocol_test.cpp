@@ -20,7 +20,7 @@
 #include "wayland/protocols/wl_compositor.h"
 #include "wayland/server_util.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 
@@ -259,9 +259,9 @@ TEST_F(WindowHintsProtocolTest, PlacementAnchorIsImmediateAndCanBeUnset)
     ASSERT_GE(roundtrip(), 0);
     ASSERT_TRUE(model->placementAnchor());
     EXPECT_EQ(*model->placementAnchor(),
-              (dot::compositor::PlacementAnchor {dot::base::Rect(700, 12, 0, 0),
-                                                      dot::compositor::PlacementEdge::Bottom,
-                                                      dot::compositor::PlacementEdge::Bottom}));
+              (orbital::compositor::PlacementAnchor {orbital::base::Rect(700, 12, 0, 0),
+                                                      orbital::compositor::PlacementEdge::Bottom,
+                                                      orbital::compositor::PlacementEdge::Bottom}));
     dot_window_hints_v1_unset_placement_anchor(hints, surface);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_FALSE(model->placementAnchor());
@@ -283,7 +283,7 @@ TEST_F(WindowHintsProtocolTest, BodyShapeIsImmediateAndCanBeUnset)
     dot_window_hints_v1_set_body_shape(hints, surface, &array);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_FALSE(model->bodyShape().isEmpty());
-    EXPECT_EQ(model->bodyShape().boundingRect(), (dot::ui::RectF {0, 0, 20, 10}));
+    EXPECT_EQ(model->bodyShape().boundingRect(), (orbital::ui::RectF {0, 0, 20, 10}));
     dot_window_hints_v1_unset_body_shape(hints, surface);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_TRUE(model->bodyShape().isEmpty());
@@ -353,7 +353,7 @@ TEST_F(WindowHintsProtocolTest, RestoreSizeIsImmediateAndRejectsNegativeValues)
     EXPECT_TRUE(model->restoreSize().isEmpty());
     dot_window_hints_v1_set_restore_size(hints, surface, 300, 200);
     ASSERT_GE(roundtrip(), 0);
-    EXPECT_EQ(model->restoreSize(), dot::base::Size(300, 200));
+    EXPECT_EQ(model->restoreSize(), orbital::base::Size(300, 200));
     dot_window_hints_v1_set_restore_size(hints, surface, -1, 200);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),

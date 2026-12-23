@@ -15,12 +15,12 @@
 #include "ui/geometry.h"
 #include "ui/image.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Bitmap;
 class Painter;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Wallpaper;
 
@@ -75,6 +75,6 @@ private:
     std::string m_pendingKey;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_WALLPAPER_H_

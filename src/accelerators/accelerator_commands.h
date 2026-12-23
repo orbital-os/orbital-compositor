@@ -10,18 +10,18 @@
 
 #include "accelerators/accelerator_actions.h"
 
-namespace dot::session {
+namespace orbital::session {
 class ScreenSaverService;
 class SessionController;
-} // namespace dot::session
+} // namespace orbital::session
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 class WindowCycleController;
 class WindowManager;
-} // namespace dot::wm
+} // namespace orbital::wm
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 class AcceleratorDelegate;
 
@@ -89,6 +89,6 @@ void keyboardBrightnessDown(const CommandContext &context);
 void keyboardBrightnessUp(const CommandContext &context);
 
 } // namespace commands
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
 #endif // DOT_ACCELERATORS_ACCELERATOR_COMMANDS_H_

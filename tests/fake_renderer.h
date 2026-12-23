@@ -14,7 +14,7 @@
 #include "render/renderer.h"
 #include "base/region.h"
 
-namespace dot::testsupport {
+namespace orbital::testsupport {
 
 class FakeTexture : public render::Texture
 {
@@ -172,6 +172,6 @@ public:
     std::vector<render::ShadowLobe> lastShadowLobes;
 };
 
-} // namespace dot::testsupport
+} // namespace orbital::testsupport
 
 #endif // DOT_TESTS_FAKE_RENDERER_H_

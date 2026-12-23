@@ -14,11 +14,11 @@
 #include "base/geometry.h"
 #include "wm/types.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 class WindowAnimation;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WMEvent;
@@ -73,6 +73,6 @@ private:
     std::vector<WindowStateType> m_restoreHistory;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_WINDOW_STATE_H_

@@ -24,7 +24,7 @@
 #include <optional>
 #include <sys/stat.h>
 
-using namespace dot;
+using namespace orbital;
 namespace dbus = base::dbus;
 using base::json::Value;
 

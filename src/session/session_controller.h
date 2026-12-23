@@ -14,19 +14,19 @@
 #include "session/secure_container.h"
 #include "session/session_state.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::display {
+namespace orbital::display {
 struct AppliedConfiguration;
 }
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::session {
+namespace orbital::session {
 
 class SecureContainer;
 
@@ -98,6 +98,6 @@ private:
     SessionState m_unlockingFrom = SessionState::Locked;
 };
 
-} // namespace dot::session
+} // namespace orbital::session
 
 #endif // DOT_SESSION_SESSION_CONTROLLER_H_

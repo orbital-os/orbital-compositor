@@ -21,7 +21,7 @@
 #include "accelerators/accelerator_history.h"
 #include "base/signal.h"
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 class AcceleratorConfiguration;
 
@@ -97,6 +97,6 @@ private:
     base::Subscription m_configurationUpdates;
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
 #endif // DOT_ACCELERATORS_ACCELERATOR_CONTROLLER_H_

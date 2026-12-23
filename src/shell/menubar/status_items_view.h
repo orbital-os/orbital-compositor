@@ -12,12 +12,12 @@
 #include "shell/menubar/bar_item.h"
 #include "ui/view.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 class StatusItem;
 class StatusItems;
-} // namespace dot::wm
+} // namespace orbital::wm
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class StatusItemSlot;
 
@@ -65,6 +65,6 @@ private:
     wm::StatusItem *m_item;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_STATUS_ITEMS_VIEW_H_

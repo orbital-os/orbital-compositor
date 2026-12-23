@@ -47,7 +47,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 
@@ -223,7 +223,7 @@ protected:
 
 } // namespace
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ScreenCaptureTestAccess
 {
@@ -236,7 +236,7 @@ public:
     static bool expiryPending(const ScreenCapture &capture) { return capture.m_overlayExpiry.isActive(); }
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 TEST_F(ScreenshotTest, CaptureModeCoversTheOutputWithTheToolbarAndASelection)
 {

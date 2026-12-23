@@ -11,11 +11,11 @@
 
 #include "ui/embedded_host.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 class InputMethodRelay;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Shell;
 class ShellDrag;
@@ -58,6 +58,6 @@ private:
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SHELL_HOST_H_

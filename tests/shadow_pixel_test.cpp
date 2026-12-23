@@ -35,8 +35,8 @@
 
 #include "egl_test_util.h"
 
-using namespace dot;
-using namespace dot::decoration;
+using namespace orbital;
+using namespace orbital::decoration;
 
 namespace {
 

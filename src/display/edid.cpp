@@ -7,7 +7,7 @@
 #include "base/hash.h"
 #include "base/strings.h"
 
-namespace dot::display {
+namespace orbital::display {
 
 namespace {
 
@@ -73,4 +73,4 @@ EdidInfo parseEdid(std::string_view edid)
     return info;
 }
 
-} // namespace dot::display
+} // namespace orbital::display

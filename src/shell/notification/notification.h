@@ -12,7 +12,7 @@
 
 #include "base/json.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 struct Notification {
     uint32_t id = 0;
@@ -49,6 +49,6 @@ struct Notification {
     static Notification fromJson(const base::json::Value &value);
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_H_

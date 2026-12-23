@@ -17,7 +17,7 @@
 #include "ui/theme.h"
 #include "wm/window.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
@@ -335,4 +335,4 @@ void Osd::keyboardBrightnessDown()
     stepKeyboardBrightness(-1);
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

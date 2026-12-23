@@ -33,9 +33,9 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace {
 
@@ -737,4 +737,4 @@ void DockWindow::retranslate()
 }
 
 
-} // namespace dot::shell
+} // namespace orbital::shell

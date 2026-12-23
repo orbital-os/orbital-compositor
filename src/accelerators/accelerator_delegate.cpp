@@ -6,7 +6,7 @@
 
 #include "base/dbus.h"
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 namespace {
 
@@ -129,4 +129,4 @@ void DBusAcceleratorDelegate::keyboardBrightnessUp()
     callOsd("keyboardBrightnessUp");
 }
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators

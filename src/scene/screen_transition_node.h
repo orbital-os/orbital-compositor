@@ -21,7 +21,7 @@
 #include "base/geometry.h"
 #include "base/transform.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 class ScreenTransitionNode : public Node
 {
@@ -92,6 +92,6 @@ private:
     mutable int64_t m_animationStarted = -1;
 };
 
-} // namespace dot::scene
+} // namespace orbital::scene
 
 #endif // DOT_SCENE_SCREEN_TRANSITION_NODE_H_

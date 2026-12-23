@@ -15,7 +15,7 @@
 
 #include "backend/drm/drm_plane.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 struct PlaneRequest {
     uint32_t format = 0;
@@ -34,6 +34,6 @@ struct PlaneAssignment {
 std::vector<PlaneAssignment> assignPlanes(const std::vector<DrmPlane>& planes, int crtcIndex,
                                           const std::vector<PlaneRequest>& requests);
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_DRM_PLANE_ASSIGNMENT_H_

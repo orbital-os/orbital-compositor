@@ -15,7 +15,7 @@
 #include "core/preferences.h"
 #include "wm/desks/desk.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 namespace {
 
@@ -72,4 +72,4 @@ void DeskPreferences::save()
     m_settings.sync();
 }
 
-} // namespace dot::wm
+} // namespace orbital::wm

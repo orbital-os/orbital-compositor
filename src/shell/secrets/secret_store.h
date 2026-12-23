@@ -14,7 +14,7 @@
 
 #include "base/dbus.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Items carry connection-uuid, setting-name and setting-key, the attributes other
 // NetworkManager agents use. Callbacks never run once the store is gone.
@@ -64,6 +64,6 @@ private:
     uint64_t m_nextId = 0;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SECRETS_SECRET_STORE_H_

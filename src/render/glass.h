@@ -7,7 +7,7 @@
 
 #include <algorithm>
 
-namespace dot::render {
+namespace orbital::render {
 
 // Lengths are logical pixels and angles degrees; the defaults are the shell
 // panel material.
@@ -95,6 +95,6 @@ inline bool operator!=(const GlassParams &a, const GlassParams &b)
     return !(a == b);
 }
 
-} // namespace dot::render
+} // namespace orbital::render
 
 #endif // DOT_RENDER_GLASS_H_

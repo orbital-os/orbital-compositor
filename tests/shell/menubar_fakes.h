@@ -15,7 +15,7 @@
 
 #include "base/dbus.h"
 
-namespace dot::test {
+namespace orbital::test {
 
 namespace dbus = base::dbus;
 
@@ -219,6 +219,6 @@ public:
 };
 
 
-} // namespace dot::test
+} // namespace orbital::test
 
 #endif // DOT_TESTS_SHELL_MENUBAR_FAKES_H_

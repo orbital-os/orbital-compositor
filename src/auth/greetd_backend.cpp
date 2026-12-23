@@ -14,9 +14,9 @@
 #include <sys/un.h>
 #include <unistd.h>
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
-namespace dot::auth {
+namespace orbital::auth {
 
 namespace {
 
@@ -261,4 +261,4 @@ void GreetdBackend::fail()
     failed(tr("Sign-in failed"));
 }
 
-} // namespace dot::auth
+} // namespace orbital::auth

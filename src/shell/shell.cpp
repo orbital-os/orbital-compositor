@@ -30,7 +30,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Shell::ThemeFollower : public decoration::ThemeObserver
 {
@@ -274,4 +274,4 @@ void Shell::updateOutputs()
     outputsChanged();
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

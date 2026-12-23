@@ -12,7 +12,7 @@
 #include "input/types.h"
 #include "base/geometry.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class Pointer;
 
@@ -39,6 +39,6 @@ protected:
     virtual ~RelativePointerDelegate() = default;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_RELATIVE_POINTER_DELEGATE_H_

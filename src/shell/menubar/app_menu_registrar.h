@@ -15,7 +15,7 @@
 #include "base/signal.h"
 #include "shell/common/pending_calls.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // A registration is the window id with the exporter's unique bus name: Wayland
 // has no shared window id, and toolkits hand out a per-process counter.
@@ -61,6 +61,6 @@ private:
     std::map<std::string, base::dbus::NameWatch> m_watches;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_APP_MENU_REGISTRAR_H_

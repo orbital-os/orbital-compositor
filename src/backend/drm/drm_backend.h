@@ -15,11 +15,11 @@
 
 struct gbm_device;
 
-namespace dot::render {
+namespace orbital::render {
 class EglRenderer;
 }
 
-namespace dot::backend {
+namespace orbital::backend {
 
 class AmdgpuBoost;
 class DrmDevice;
@@ -138,6 +138,6 @@ private:
     std::vector<std::unique_ptr<DrmOutput::FlipEvent>> m_retiredEvents;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_DRM_DRM_BACKEND_H_

@@ -6,7 +6,7 @@
 
 #include "backend/drm/gpu_boost_policy.h"
 
-using dot::backend::GpuBoostPolicy;
+using orbital::backend::GpuBoostPolicy;
 using namespace std::chrono_literals;
 
 TEST(GpuBoostPolicyTest, NothingIsHeldBeforeAFrame)

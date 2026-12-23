@@ -20,7 +20,7 @@
 #include "base/json.h"
 #include "input/dbus_export.h"
 
-namespace dot::computer_control {
+namespace orbital::computer_control {
 namespace {
 
 constexpr auto service = "org.dot.ComputerControl1";
@@ -182,4 +182,4 @@ void RememberedApps::save()
         m_object->emitSignal("changed");
 }
 
-} // namespace dot::computer_control
+} // namespace orbital::computer_control

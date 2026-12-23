@@ -15,12 +15,12 @@
 #include "ui/bitmap.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 class ThemeIcon;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class CountBadge;
 class LaunchpadView;
@@ -114,6 +114,6 @@ private:
     size_t m_childCount = 0;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_CELL_H_

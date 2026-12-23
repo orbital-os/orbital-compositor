@@ -13,7 +13,7 @@
 
 #include "compositor/shm_pool.h"
 
-namespace dot::testsupport {
+namespace orbital::testsupport {
 
 // A memfd of `size` bytes, owned by the caller.
 inline int makeMemfd(size_t size)
@@ -34,6 +34,6 @@ inline std::shared_ptr<compositor::ShmPool> makePool(size_t size)
     return fd < 0 ? nullptr : compositor::ShmPool::create(fd, static_cast<int32_t>(size));
 }
 
-} // namespace dot::testsupport
+} // namespace orbital::testsupport
 
 #endif // DOT_TESTS_SHM_TEST_UTIL_H_

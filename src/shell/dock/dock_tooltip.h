@@ -11,12 +11,12 @@
 #include "base/geometry.h"
 #include "ui/geometry.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 class Window;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class DockWindow;
 class Shell;
@@ -50,6 +50,6 @@ private:
     std::string m_text;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_DOCK_DOCK_TOOLTIP_H_

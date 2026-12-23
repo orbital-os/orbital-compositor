@@ -7,7 +7,7 @@
 
 #include <malloc.h>
 
-namespace dot::core {
+namespace orbital::core {
 
 // Before any thread starts. Keeps glibc from raising its mmap threshold to the
 // largest block freed and from giving each thread an arena that keeps its frees.
@@ -17,6 +17,6 @@ inline void applyMallocPolicy()
     mallopt(M_ARENA_MAX, 4);
 }
 
-} // namespace dot::core
+} // namespace orbital::core
 
 #endif // DOT_CORE_MALLOC_POLICY_H_

@@ -21,7 +21,7 @@
 #include "core/preferences.h"
 #include "shell/common/file_thread.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static bool isBodyName(const std::string &name)
 {
@@ -414,4 +414,4 @@ void ClipboardStore::payload(const std::string &key, std::function<void(Clipboar
     m_jobs.push_back(runOnFileThread([path = bodyPath(key)] { return readBody(path); }, std::move(done)));
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

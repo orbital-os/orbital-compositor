@@ -13,9 +13,9 @@
 #include "base/process.h"
 #include "base/url.h"
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
@@ -202,4 +202,4 @@ void CaptureNotifier::actionInvoked(uint32_t id, const std::string &action)
     }
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

@@ -11,11 +11,11 @@
 #include "render/glass.h"
 #include "ui/geometry.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Painter;
 }
 
-namespace dot::shell::panel {
+namespace orbital::shell::panel {
 
 inline constexpr double kPopupMargin = 6;
 inline constexpr double kPanelRadius = 16;
@@ -48,6 +48,6 @@ double glide(double t);
 std::string artwork(std::string_view name, bool white);
 std::string artwork(std::string_view name);
 
-} // namespace dot::shell::panel
+} // namespace orbital::shell::panel
 
 #endif // DOT_SHELL_CONTROLCENTER_PANEL_STYLE_H_

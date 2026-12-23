@@ -16,7 +16,7 @@
 #include "shell/common/list_model.h"
 #include "shell/common/synced_list.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Applications;
 class ApplicationLauncher;
@@ -159,6 +159,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_MODEL_H_

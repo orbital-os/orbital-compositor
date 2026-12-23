@@ -23,15 +23,15 @@
 #include "input/seat_observer.h"
 #include "input/types.h"
 
-namespace dot::display {
+namespace orbital::display {
 class DisplayManager;
 }
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::input {
+namespace orbital::input {
 
 class EventSink;
 struct RelativeMotion;
@@ -183,6 +183,6 @@ private:
     base::WeakPtrFactory<InputManager> m_weakFactory {this};
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_INPUT_MANAGER_H_

@@ -14,7 +14,7 @@
 #include "base/signal.h"
 #include "shell/launchpad/launchpad_model.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Dock;
 class TaskManager;
@@ -74,6 +74,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_H_

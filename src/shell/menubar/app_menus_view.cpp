@@ -20,7 +20,7 @@
 #include "ui/painter.h"
 #include "ui/window.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class AppMenusView::Entry final : public BarItem
 {
@@ -317,4 +317,4 @@ void AppMenusView::step(int step)
     }
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

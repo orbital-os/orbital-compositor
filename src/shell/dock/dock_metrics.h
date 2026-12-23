@@ -8,7 +8,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace dot::shell {
+namespace orbital::shell {
 
 struct DockMetrics {
     static constexpr int kBaseIconSize = 54;
@@ -91,6 +91,6 @@ struct DrawnDockMetrics {
     }
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_DOCK_DOCK_METRICS_H_

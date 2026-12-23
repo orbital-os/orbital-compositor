@@ -24,7 +24,7 @@
 #include "temporary_directory.h"
 #include "ui/bitmap.h"
 
-using namespace dot;
+using namespace orbital;
 namespace dbus = base::dbus;
 using shell::Notification;
 using shell::NotificationServer;

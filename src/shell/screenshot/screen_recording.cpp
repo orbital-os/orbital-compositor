@@ -17,9 +17,9 @@
 #include "base/strings.h"
 #include "core/main_loop.h"
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Completing the file moves its index to the front, which reads it once more.
 static constexpr std::chrono::milliseconds kFinishTimeout {30000};
@@ -163,4 +163,4 @@ void ScreenRecording::onFinished(int exitCode, bool crashed)
     finished(ok, error);
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

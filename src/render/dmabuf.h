@@ -21,7 +21,7 @@
 #include "render/texture.h"
 #include "base/geometry.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 // linux-dmabuf allows at most four planes per buffer.
 constexpr size_t kMaxDmaBufPlanes = 4;
@@ -63,6 +63,6 @@ public:
     virtual std::shared_ptr<Texture> importDmaBuf(const DmaBufAttributes& attributes) = 0;
 };
 
-} // namespace dot::render
+} // namespace orbital::render
 
 #endif // DOT_RENDER_DMABUF_H_

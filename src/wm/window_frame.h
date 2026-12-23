@@ -13,7 +13,7 @@
 #include "input/types.h"
 #include "wm/types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -72,6 +72,6 @@ public:
     virtual Insets defaultExtents() const = 0;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_WINDOW_FRAME_H_

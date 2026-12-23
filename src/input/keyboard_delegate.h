@@ -14,11 +14,11 @@
 
 #include "input/types.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::input {
+namespace orbital::input {
 
 class KeyboardDelegate
 {
@@ -45,6 +45,6 @@ public:
     virtual void onKeyboardLayoutUpdated(const std::string& keymap) = 0;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_KEYBOARD_DELEGATE_H_

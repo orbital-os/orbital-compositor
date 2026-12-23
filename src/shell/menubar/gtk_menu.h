@@ -22,7 +22,7 @@
 #include "shell/common/pending_calls.h"
 #include "shell/common/sender_filter.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Every menu group is subscribed as soon as it is linked, so the whole tree
 // stays current; untrusted sizes are capped.
@@ -119,6 +119,6 @@ private:
     base::Timer m_preparedTimer;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_GTK_MENU_H_

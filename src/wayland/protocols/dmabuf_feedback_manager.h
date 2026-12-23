@@ -24,16 +24,16 @@
 struct wl_client;
 struct wl_resource;
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Compositor;
 class Surface;
 }
 
-namespace dot::render {
+namespace orbital::render {
 class DmaBufDevice;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class DmaBufFeedback;
 class DmaBufFeedbackTranche;
@@ -113,6 +113,6 @@ private:
     std::map<compositor::Surface*, std::unique_ptr<DmaBufSurfaceFeedback>> m_surfaceFeedbacks;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_DMABUF_FEEDBACK_MANAGER_H_

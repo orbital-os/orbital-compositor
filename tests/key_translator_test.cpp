@@ -9,7 +9,7 @@
 #include "input/key_translator.h"
 #include "input/xkb_tracker.h"
 
-using namespace dot::input;
+using namespace orbital::input;
 
 namespace {
 

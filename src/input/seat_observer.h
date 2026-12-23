@@ -8,11 +8,11 @@
 #ifndef DOT_INPUT_SEAT_OBSERVER_H_
 #define DOT_INPUT_SEAT_OBSERVER_H_
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::input {
+namespace orbital::input {
 
 class SeatObserver
 {
@@ -38,6 +38,6 @@ public:
     virtual void onCapabilitiesChanged() {}
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_SEAT_OBSERVER_H_

@@ -9,7 +9,7 @@
 
 #include "compositor/surface_observer.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class Seat;
 
@@ -58,6 +58,6 @@ private:
     bool m_permitted = true;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_SHORTCUTS_INHIBITION_H_

@@ -8,7 +8,7 @@
 
 #include "wm/placement.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 namespace {
 
@@ -91,4 +91,4 @@ base::Rect placeAtAnchor(const base::Size &size, const compositor::PlacementAnch
     return bounds;
 }
 
-} // namespace dot::wm
+} // namespace orbital::wm

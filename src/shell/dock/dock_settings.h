@@ -11,7 +11,7 @@
 #include "base/thread_pool.h"
 #include "base/timer.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Missing keys are written with their defaults; the defaults stand until
 // isReady().
@@ -100,6 +100,6 @@ private:
     base::Job m_load;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_DOCK_DOCK_SETTINGS_H_

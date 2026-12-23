@@ -12,7 +12,7 @@
 
 #include "base/signal.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 struct WirelessNetwork {
     enum class State {
@@ -160,6 +160,6 @@ public:
 
 std::string volumeIconName(bool hasSink, double volume);
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_CONTROLCENTER_CONTROL_CENTER_SERVICES_H_

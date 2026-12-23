@@ -19,7 +19,7 @@
 #include "input/pointer_gesture_delegate.h"
 #include "input/types.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class PointerDelegate;
 class RelativePointerDelegate;
@@ -130,6 +130,6 @@ private:
     bool m_hasLocation = false;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_POINTER_H_

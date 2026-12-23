@@ -45,7 +45,7 @@
 #include "wayland/protocols/wl_compositor.h"
 #include "wayland/server.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 
@@ -450,7 +450,7 @@ protected:
     template<class Predicate>
     bool waitFor(Predicate predicate, int timeoutMs = 5000)
     {
-        return dot::test::runUntil(predicate, std::chrono::milliseconds(timeoutMs));
+        return orbital::test::runUntil(predicate, std::chrono::milliseconds(timeoutMs));
     }
 
     bool runClient(TestClient& client, TestClient::Body body, uint32_t bindVersion = 4)
@@ -463,7 +463,7 @@ protected:
         return ok && !client.result.failed;
     }
 
-    dot::test::TemporaryDirectory m_runtimeDir;
+    orbital::test::TemporaryDirectory m_runtimeDir;
     std::optional<std::string> m_previousRuntime;
     scene::Scene m_scene;
     FakeDmaBufDevice m_device;

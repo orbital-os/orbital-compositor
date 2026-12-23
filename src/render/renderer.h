@@ -29,7 +29,7 @@
 #include "ui/bitmap.h"
 #include "ui/path.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 struct Color {
     float r = 0.0f;
@@ -437,6 +437,6 @@ private:
     uint64_t m_saved;
 };
 
-} // namespace dot::render
+} // namespace orbital::render
 
 #endif // DOT_RENDER_RENDERER_H_

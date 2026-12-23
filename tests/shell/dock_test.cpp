@@ -17,7 +17,7 @@
 #include "shell_test_util.h"
 #include "temporary_directory.h"
 
-using namespace dot;
+using namespace orbital;
 namespace dbus = base::dbus;
 using shell::DockModel;
 

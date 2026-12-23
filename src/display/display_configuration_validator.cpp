@@ -12,7 +12,7 @@
 
 
 
-namespace dot::display {
+namespace orbital::display {
 
 namespace {
 
@@ -164,4 +164,4 @@ DisplayConfigurationValidator::Result DisplayConfigurationValidator::validateExt
     return result;
 }
 
-} // namespace dot::display
+} // namespace orbital::display

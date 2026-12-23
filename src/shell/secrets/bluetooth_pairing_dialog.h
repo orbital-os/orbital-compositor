@@ -10,12 +10,12 @@
 
 #include "shell/secrets/secret_dialog.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 class TextField;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class PairingAgent
 {
@@ -60,6 +60,6 @@ private:
     ui::Label *m_error = nullptr;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SECRETS_BLUETOOTH_PAIRING_DIALOG_H_

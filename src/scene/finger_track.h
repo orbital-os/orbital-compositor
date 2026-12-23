@@ -8,7 +8,7 @@
 #include <deque>
 #include <optional>
 
-namespace dot::scene::motion {
+namespace orbital::scene::motion {
 
 // Positions are in the caller's unit; velocities are that unit per second.
 class FingerTrack
@@ -55,6 +55,6 @@ private:
     std::deque<Sample> m_samples;
 };
 
-} // namespace dot::scene::motion
+} // namespace orbital::scene::motion
 
 #endif // DOT_SCENE_FINGER_TRACK_H_

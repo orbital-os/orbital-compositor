@@ -27,8 +27,8 @@
 #include "wm/wm_shadow_controller_delegate.h"
 #include "ui/path.h"
 
-using namespace dot;
-using dot::base::roundToInt;
+using namespace orbital;
+using orbital::base::roundToInt;
 using Mode = scene::WindowVisualMode;
 
 namespace {

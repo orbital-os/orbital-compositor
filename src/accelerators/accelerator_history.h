@@ -12,7 +12,7 @@
 
 #include "accelerators/accelerator.h"
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 class AcceleratorHistory
 {
@@ -37,6 +37,6 @@ private:
     std::set<uint32_t> m_currentlyPressedKeys;
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
 #endif // DOT_ACCELERATORS_ACCELERATOR_HISTORY_H_

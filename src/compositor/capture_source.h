@@ -11,11 +11,11 @@
 
 #include "base/signal.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::compositor {
+namespace orbital::compositor {
 
 // The owner keeps the fields current and emits changed() when the buffer
 // constraints move or the source goes away.
@@ -49,4 +49,4 @@ public:
     base::Signal<> changed;
 };
 
-} // namespace dot::compositor
+} // namespace orbital::compositor

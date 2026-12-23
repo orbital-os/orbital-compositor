@@ -13,7 +13,7 @@
 #include "wm/desks/desks_controller.h"
 #include "wm/window_observer.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -74,6 +74,6 @@ private:
     base::Subscription m_frameStarted;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_SHOW_DESKTOP_CONTROLLER_H_

@@ -13,7 +13,7 @@
 #include "clipboard/selection.h"
 #include "input/keyboard_delegate.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class SerialTracker;
 
@@ -52,6 +52,6 @@ private:
 // The rate in Hz that wl_keyboard.repeat_info carries.
 int32_t waylandRepeatRate(bool enabled, std::chrono::milliseconds interval);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_WAYLAND_KEYBOARD_DELEGATE_H_

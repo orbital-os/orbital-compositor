@@ -9,7 +9,7 @@
 
 #include "display/display_configuration_validator.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 

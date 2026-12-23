@@ -18,7 +18,7 @@
 #include "wayland/protocols/surface_blur.h"
 #include "wayland/protocols/wl_compositor.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 

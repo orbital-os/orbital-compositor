@@ -16,11 +16,11 @@
 
 #include "base/geometry.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 // Registered when the wl_surface is created and cleared when the resource dies.
 compositor::Surface* surfaceFromResource(wl_resource* resource);
@@ -80,6 +80,6 @@ base::Point clientToLogical(const base::Point& point, double scale);
 // Logical surface coordinates in a scaled client's units.
 base::PointF logicalToClient(const base::PointF& point, double scale);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_SERVER_UTIL_H_

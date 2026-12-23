@@ -7,17 +7,17 @@
 
 #include <wayland-server-core.h>
 
-namespace dot::wm {
+namespace orbital::wm {
 class WindowManager;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 // With `windows`, managers hear the work areas of its outputs.
 wl_global *createWindowHintsGlobal(wl_display *display, wm::WindowManager *windows = nullptr);
 
 void sendInteractiveResize(wl_resource *surface, bool active);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif

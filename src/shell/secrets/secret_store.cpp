@@ -12,7 +12,7 @@
 #include "base/event_loop.h"
 #include "core/main_loop.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 using namespace std::chrono_literals;
 using base::dbus::ObjectPath;
@@ -348,4 +348,4 @@ void SecretStore::prompt(const std::string &prompt, std::function<void(bool dism
     });
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

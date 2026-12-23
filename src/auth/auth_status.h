@@ -11,17 +11,17 @@
 #include "base/signal.h"
 #include "shell/menubar/bar_item.h"
 
-namespace dot::powerprofiles {
+namespace orbital::powerprofiles {
 class PowerProfiles;
-} // namespace dot::powerprofiles
+} // namespace orbital::powerprofiles
 
-namespace dot::shell {
+namespace orbital::shell {
 class Battery;
 class StatusIcon;
 class WirelessStatus;
-} // namespace dot::shell
+} // namespace orbital::shell
 
-namespace dot::auth {
+namespace orbital::auth {
 
 class AuthStatus final : public ui::View, public shell::BarContext
 {
@@ -60,6 +60,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::auth
+} // namespace orbital::auth
 
 #endif // DOT_AUTH_STATUS_H

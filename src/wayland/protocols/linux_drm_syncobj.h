@@ -12,7 +12,7 @@
 
 #include <cstdint>
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 constexpr uint32_t kLinuxDrmSyncobjVersion = 1;
 
@@ -31,6 +31,6 @@ struct SyncobjCommit {
 
 int syncobjCommitError(const SyncobjCommit& commit);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_LINUX_DRM_SYNCOBJ_H_

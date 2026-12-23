@@ -23,11 +23,11 @@ struct libinput_event;
 struct libinput_device;
 struct udev;
 
-namespace dot::input {
+namespace orbital::input {
 class InputManager;
 }
 
-namespace dot::backend {
+namespace orbital::backend {
 
 class Session;
 class TouchpadContacts;
@@ -96,6 +96,6 @@ private:
     uint32_t m_leds = 0;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_INPUT_LIBINPUT_BACKEND_H_

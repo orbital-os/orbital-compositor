@@ -12,7 +12,7 @@
 #include "base/geometry.h"
 #include "ui/bitmap.h"
 
-namespace dot::test {
+namespace orbital::test {
 
 // Bitmap::pixel() values: 0xAARRGGBB.
 constexpr uint32_t kRed = 0xffff0000;
@@ -55,6 +55,6 @@ inline ui::Bitmap readFramebuffer(const base::Size &size)
     return image;
 }
 
-} // namespace dot::test
+} // namespace orbital::test
 
 #endif // DOT_TESTS_PIXEL_TEST_UTIL_H_

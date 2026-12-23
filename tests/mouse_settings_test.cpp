@@ -11,9 +11,9 @@
 #include "base/settings.h"
 #include "input_test_util.h"
 
-using dot::base::EventLoop;
-using dot::base::Settings;
-using dot::input::MouseSettings;
+using orbital::base::EventLoop;
+using orbital::base::Settings;
+using orbital::input::MouseSettings;
 using input_test::RemoteObject;
 using input_test::TemporaryDirectory;
 
@@ -167,7 +167,7 @@ TEST(MouseSettings, SendsTheChangeSignalsSettingsListensTo)
     RemoteObject proxy(loop, "org.dot.Mouse1", "/org/dot/Mouse1", "org.dot.Mouse1");
     ASSERT_TRUE(proxy.isValid());
     std::vector<std::string> received;
-    dot::base::dbus::MatchRule rule;
+    orbital::base::dbus::MatchRule rule;
     rule.path = "/org/dot/Mouse1";
     rule.interface = "org.dot.Mouse1";
     auto match = proxy.connection()->subscribe(rule, [&received](const auto &message) {

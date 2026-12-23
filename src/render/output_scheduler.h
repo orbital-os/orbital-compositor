@@ -13,7 +13,7 @@
 #include <functional>
 #include <optional>
 
-namespace dot::render {
+namespace orbital::render {
 
 class OutputScheduler
 {
@@ -160,5 +160,5 @@ private:
     unsigned m_failures = 0;
     Stats m_stats;
 };
-} // namespace dot::render
+} // namespace orbital::render
 #endif

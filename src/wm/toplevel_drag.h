@@ -21,11 +21,11 @@
 #include "input/drag.h"
 #include "scene/window_animation.h"
 
-namespace dot::clipboard {
+namespace orbital::clipboard {
 class DataSource;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -91,6 +91,6 @@ private:
     base::Subscription m_windowRemoved;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_TOPLEVEL_DRAG_H_

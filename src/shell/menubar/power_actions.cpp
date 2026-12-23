@@ -8,7 +8,7 @@
 
 #include "base/logging.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
@@ -108,4 +108,4 @@ void PowerActions::lockScreen()
     });
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

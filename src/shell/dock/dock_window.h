@@ -27,22 +27,22 @@
 #include "ui/geometry.h"
 #include "shell/shell.h"
 
-namespace dot::base::dbus {
+namespace orbital::base::dbus {
 class Connection;
 }
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class MenuModel;
 }
 
-namespace dot::ui {
+namespace orbital::ui {
 class DropOffer;
 class Menu;
 struct PointerEvent;
 class View;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Dock;
 class DockIcon;
@@ -270,6 +270,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_DOCK_DOCK_WINDOW_H_

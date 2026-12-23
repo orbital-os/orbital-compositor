@@ -10,7 +10,7 @@
 #include <array>
 #include <utility>
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 namespace {
 
@@ -98,4 +98,4 @@ std::optional<AcceleratorAction> acceleratorActionFromName(std::string_view name
     return std::nullopt;
 }
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators

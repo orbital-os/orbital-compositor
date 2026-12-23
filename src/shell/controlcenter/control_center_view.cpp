@@ -17,9 +17,9 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 ControlCenterView::ControlCenterView(ControlCenterServices &services)
     : m_services(services)
@@ -376,4 +376,4 @@ std::string volumeIconName(bool hasSink, double volume)
     return "audio-volume-high-symbolic";
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

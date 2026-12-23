@@ -13,16 +13,16 @@
 #include "base/signal.h"
 #include "ui/drag.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Buffer;
 class Surface;
 }
 
-namespace dot::input {
+namespace orbital::input {
 class DragOffer;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Shell;
 class ShellWindow;
@@ -70,6 +70,6 @@ private:
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SHELL_DRAG_H_

@@ -12,7 +12,7 @@
 #include "base/dbus_types.h"
 #include "ui/bitmap.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Checked where the message arrives; the pixels are converted on a worker.
 struct ImageHint {
@@ -42,6 +42,6 @@ void prune(const std::string &directory, const std::vector<std::string> &keep);
 
 } // namespace notification_images
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_IMAGES_H_

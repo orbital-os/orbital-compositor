@@ -20,7 +20,7 @@
 
 #include "render/texture.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 
 class ShmBuffer;
 
@@ -86,6 +86,6 @@ private:
     volatile std::sig_atomic_t m_faulted = 0;
 };
 
-} // namespace dot::compositor
+} // namespace orbital::compositor
 
 #endif // DOT_COMPOSITOR_SHM_POOL_H_

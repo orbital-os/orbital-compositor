@@ -19,7 +19,7 @@
 #include "accelerators/accelerator.h"
 #include "accelerators/accelerator_actions.h"
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 struct AcceleratorData {
     bool triggerOnPress;
@@ -232,6 +232,6 @@ inline constexpr std::array kActionsBlockedInOverview = {
         AcceleratorAction::HideOtherApplications,
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
 #endif // DOT_ACCELERATORS_ACCELERATOR_TABLE_H_

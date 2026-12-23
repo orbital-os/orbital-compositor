@@ -43,7 +43,7 @@
 #include <xdg-shell-client-protocol.h>
 #include <xdg-toplevel-drag-v1-client-protocol.h>
 
-namespace dot::testing {
+namespace orbital::testing {
 
 // A global missing here fails AdvertisedGlobalsAreKnown and cannot be fuzzed.
 inline const std::map<std::string, const wl_interface *> &knownInterfaces()
@@ -99,4 +99,4 @@ inline const std::map<std::string, const wl_interface *> &knownInterfaces()
     return interfaces;
 }
 
-} // namespace dot::testing
+} // namespace orbital::testing

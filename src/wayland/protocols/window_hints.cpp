@@ -20,7 +20,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 namespace {
 
 std::vector<wl_resource *> &managers()
@@ -323,4 +323,4 @@ wl_global *createWindowHintsGlobal(wl_display *display, wm::WindowManager *windo
     return global;
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

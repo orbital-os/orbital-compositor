@@ -9,7 +9,7 @@
 #include "base/geometry.h"
 
 
-namespace dot::render {
+namespace orbital::render {
 
 // In increasing address order; wl_shm's ARGB8888 is Bgra8888 here. Alpha is
 // premultiplied.
@@ -52,6 +52,6 @@ inline std::unique_ptr<Texture> labelled(std::unique_ptr<Texture> texture, const
     return texture;
 }
 
-} // namespace dot::render
+} // namespace orbital::render
 
 #endif // DOT_RENDER_TEXTURE_H_

@@ -16,7 +16,7 @@
 #include "render/dmabuf.h"
 #include "render/sync_fence.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 // Importing for scanout must not disturb the renderer's EGLImage import or the
 // plane fds either import holds.
@@ -76,6 +76,6 @@ private:
     std::vector<std::pair<const void*, std::unique_ptr<Import>>> m_imports;
 };
 
-} // namespace dot::render
+} // namespace orbital::render
 
 #endif // DOT_RENDER_SCANOUT_H_

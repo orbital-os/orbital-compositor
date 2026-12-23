@@ -12,7 +12,7 @@
 #include <memory>
 #include <vector>
 
-namespace dot::backend {
+namespace orbital::backend {
 
 // libinput does not hand out a touchpad's contacts, so the kernel's multitouch
 // slots are queried on the fd libinput has open.
@@ -55,6 +55,6 @@ private:
     std::vector<Slot> m_slots;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_INPUT_TOUCHPAD_CONTACTS_H_

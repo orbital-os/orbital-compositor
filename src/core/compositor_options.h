@@ -11,7 +11,7 @@
 
 #include "compositor/output_scale.h"
 
-namespace dot::core {
+namespace orbital::core {
 
 struct CompositorOptions {
     // Empty after reporting a validation failure; exits for --help, --version and unknown options.
@@ -48,6 +48,6 @@ struct CompositorOptions {
 // The screenshot tool and the recorder are not among them: anyone could run them.
 std::vector<std::string> captureExecutables(const CompositorOptions &options);
 
-} // namespace dot::core
+} // namespace orbital::core
 
 #endif // DOT_CORE_COMPOSITOR_OPTIONS_H_

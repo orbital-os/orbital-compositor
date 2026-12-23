@@ -12,7 +12,7 @@
 #include <filesystem>
 #include <system_error>
 
-namespace dot::cursor {
+namespace orbital::cursor {
 Preferences::Preferences(Cursor &cursor)
     : m_cursor(cursor)
     , m_settings(preferencesFile("services"))
@@ -51,4 +51,4 @@ void Preferences::reload()
             m_settings.contains(sizeKey) ? m_settings.intValue(sizeKey, 0) : defaultSize();
     m_cursor.setTheme(theme, size >= INT_MIN && size <= INT_MAX ? int(size) : 0);
 }
-} // namespace dot::cursor
+} // namespace orbital::cursor

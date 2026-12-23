@@ -11,7 +11,7 @@
 #include "shell/shell.h"
 #include "shell/menubar/menu_bar_panels.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class NotificationCentre;
 class NotificationPopups;
@@ -41,6 +41,6 @@ private:
     base::Subscription m_openChanged;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_UI_H_

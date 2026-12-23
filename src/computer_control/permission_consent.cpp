@@ -10,7 +10,7 @@
 #include <climits>
 #include <utility>
 
-namespace dot::computer_control {
+namespace orbital::computer_control {
 
 namespace {
 
@@ -156,4 +156,4 @@ void PermissionConsent::prompt(const std::shared_ptr<Request> &request, const st
             owner);
 }
 
-} // namespace dot::computer_control
+} // namespace orbital::computer_control

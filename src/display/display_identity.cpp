@@ -9,7 +9,7 @@
 
 #include "base/uuid.h"
 
-namespace dot::display {
+namespace orbital::display {
 namespace {
 std::string baseKey(const DisplaySnapshot &display)
 {
@@ -75,4 +75,4 @@ void DisplayIdentity::assign(std::vector<DisplaySnapshot> &displays)
             *it = display;
     }
 }
-} // namespace dot::display
+} // namespace orbital::display

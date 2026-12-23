@@ -16,7 +16,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-namespace dot::auth {
+namespace orbital::auth {
 
 namespace {
 
@@ -361,4 +361,4 @@ void AuthController::setState(State state, const std::string &errorMessage)
     stateChanged();
 }
 
-} // namespace dot::auth
+} // namespace orbital::auth

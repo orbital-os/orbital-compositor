@@ -12,7 +12,7 @@
 
 #include "base/file.h"
 
-namespace dot::test {
+namespace orbital::test {
 
 class TemporaryDirectory : public base::file::TemporaryDirectory
 {
@@ -37,6 +37,6 @@ public:
     }
 };
 
-} // namespace dot::test
+} // namespace orbital::test
 
 #endif // DOT_TESTS_TEMPORARY_DIRECTORY_H

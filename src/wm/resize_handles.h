@@ -9,11 +9,11 @@
 #include "render/rounded_shape.h"
 #include "wm/types.h"
 
-namespace dot::decoration {
+namespace orbital::decoration {
 struct WindowVisualStyle;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -30,6 +30,6 @@ ResizeEdge resizeEdgeFor(const render::RoundedShape& shape, const base::Rect& fr
 ResizeEdge serverResizeEdgeAt(const Window& window, const decoration::WindowVisualStyle& style,
                               const base::PointF& location, bool touch);
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_RESIZE_HANDLES_H_

@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "base/thread_pool.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Applications;
 
@@ -73,6 +73,6 @@ private:
     base::Subscription m_applicationsChanged;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_SETTINGS_H_

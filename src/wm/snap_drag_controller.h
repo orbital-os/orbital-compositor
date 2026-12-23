@@ -15,11 +15,11 @@
 #include "base/timer.h"
 #include "wm/window_snap.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 class SnapPreviewNode;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -65,6 +65,6 @@ private:
     scene::SnapPreviewNode *m_preview = nullptr;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_SNAP_DRAG_CONTROLLER_H_

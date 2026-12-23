@@ -14,7 +14,7 @@
 #include "base/dbus.h"
 #include "base/signal.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class StatusNotifierWatcher
 {
@@ -54,6 +54,6 @@ private:
     std::set<std::string> m_known;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_STATUS_NOTIFIER_WATCHER_H_

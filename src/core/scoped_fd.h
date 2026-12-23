@@ -9,7 +9,7 @@
 
 #include <utility>
 
-namespace dot {
+namespace orbital {
 
 class ScopedFd
 {
@@ -55,6 +55,6 @@ private:
     int m_fd = -1;
 };
 
-} // namespace dot
+} // namespace orbital
 
 #endif // DOT_CORE_SCOPED_FD_H_

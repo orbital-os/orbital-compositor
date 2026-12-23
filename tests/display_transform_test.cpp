@@ -9,7 +9,7 @@
 
 #include "display/display_transform.h"
 
-using namespace dot;
+using namespace orbital;
 
 TEST(DisplayTransform, FractionalScaleUsesRotatedLogicalExtent)
 {

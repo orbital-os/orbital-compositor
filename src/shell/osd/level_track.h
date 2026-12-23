@@ -10,11 +10,11 @@
 
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Animation;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class LevelTrack : public ui::View
 {
@@ -50,6 +50,6 @@ private:
     std::unique_ptr<ui::Animation> m_animation;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_OSD_LEVEL_TRACK_H_

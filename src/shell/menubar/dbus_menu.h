@@ -20,7 +20,7 @@
 #include "shell/common/pending_calls.h"
 #include "shell/common/sender_filter.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Untrusted sizes are capped; an entry keeps the type, toggle-type and
 // children-display it first arrived with.
@@ -71,6 +71,6 @@ private:
     std::unordered_map<int32_t, base::Job> m_iconJobs;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_DBUS_MENU_H_

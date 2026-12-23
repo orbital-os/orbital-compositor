@@ -10,7 +10,7 @@
 #include "base/timer.h"
 #include "shell/common/pending_calls.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class PowerActions
 {
@@ -53,6 +53,6 @@ private:
     base::Timer m_clear;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_POWER_ACTIONS_H_

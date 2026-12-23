@@ -11,10 +11,10 @@
 #include "base/paths.h"
 #include "input_test_util.h"
 
-using dot::base::EventLoop;
-using dot::input::findInputMethodProviders;
-using dot::input::InputMethodSettings;
-using dot::input::parseDesktopExec;
+using orbital::base::EventLoop;
+using orbital::input::findInputMethodProviders;
+using orbital::input::InputMethodSettings;
+using orbital::input::parseDesktopExec;
 using input_test::RemoteObject;
 using input_test::TemporaryDirectory;
 using input_test::writeFile;
@@ -54,7 +54,7 @@ TEST(InputMethodSettings, FindsProvidersWithXdgPrecedence)
     const auto providers = findInputMethodProviders({user.path(), system.path()});
     ASSERT_EQ(2u, providers.size());
     EXPECT_EQ("fcitx.desktop", providers.at(0).id);
-    EXPECT_EQ(dot::base::paths::findExecutable("sh"), providers.at(0).command.front());
+    EXPECT_EQ(orbital::base::paths::findExecutable("sh"), providers.at(0).command.front());
     EXPECT_EQ(Strings({"--flag"}), Strings(providers.at(0).command.begin() + 1,
                                            providers.at(0).command.end()));
     EXPECT_EQ("vendor-ime.desktop", providers.at(1).id);

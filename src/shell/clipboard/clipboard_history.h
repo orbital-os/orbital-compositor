@@ -17,11 +17,11 @@
 #include "shell/clipboard/clipboard_store.h"
 #include "shell/common/list_model.h"
 
-namespace dot::clipboard {
+namespace orbital::clipboard {
 class SelectionController;
-} // namespace dot::clipboard
+} // namespace orbital::clipboard
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ClipboardHistoryModel : public ListModelSignals
 {
@@ -97,6 +97,6 @@ private:
     uint64_t m_selectSerial = 0;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_CLIPBOARD_CLIPBOARD_HISTORY_H_

@@ -6,7 +6,7 @@
 
 #include "shell/wallpaper/wallpaper.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 MenuBarBackdrop::MenuBarBackdrop() = default;
 
@@ -42,4 +42,4 @@ void MenuBarBackdrop::setUnavailable()
     present(false, Style());
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

@@ -11,7 +11,7 @@
 #include "base/geometry.h"
 #include "wm/types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -60,6 +60,6 @@ private:
     bool m_movedOrResized = false;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_WINDOW_RESIZER_H_

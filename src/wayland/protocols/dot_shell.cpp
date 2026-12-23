@@ -21,13 +21,13 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 namespace {
 
-using dot::wm::FocusPolicy;
-using dot::wm::ShellWindowMetadata;
-using dot::wm::WindowRole;
+using orbital::wm::FocusPolicy;
+using orbital::wm::ShellWindowMetadata;
+using orbital::wm::WindowRole;
 
 std::optional<WindowRole> roleFromWayland(uint32_t role)
 {
@@ -324,4 +324,4 @@ wl_global* createDotShellGlobal(wl_display* display, WaylandDotShell* shell)
     return global;
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

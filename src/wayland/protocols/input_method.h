@@ -10,11 +10,11 @@
 #include <string>
 #include <wayland-server-core.h>
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 struct WaylandSeat;
 class InputMethodRelay;
 
@@ -67,4 +67,4 @@ private:
     struct Impl;
     std::unique_ptr<Impl> m_impl;
 };
-} // namespace dot::wayland
+} // namespace orbital::wayland

@@ -12,7 +12,7 @@
 #include "input/dbus_export.h"
 #include "input/types.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 static constexpr auto service = "org.dot.Keyboard1";
 static constexpr auto path = "/org/dot/Keyboard1";
@@ -192,4 +192,4 @@ bool KeyboardSettings::setShortcutConvention(const std::string &name)
     return true;
 }
 
-} // namespace dot::input
+} // namespace orbital::input

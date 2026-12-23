@@ -12,7 +12,7 @@
 #include "ui/theme.h"
 #include "toolkit/compositor_colors.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 LevelTrack::LevelTrack() = default;
 
@@ -107,4 +107,4 @@ void LevelTrack::paint(ui::Painter &painter)
     }
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

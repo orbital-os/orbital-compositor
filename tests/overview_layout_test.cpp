@@ -12,8 +12,8 @@
 #include "base/geometry.h"
 #include "wm/overview/overview_layout.h"
 
-using namespace dot;
-using namespace dot::wm::overview;
+using namespace orbital;
+using namespace orbital::wm::overview;
 
 namespace {
 

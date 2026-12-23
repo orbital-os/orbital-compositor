@@ -12,11 +12,11 @@
 #include "base/dbus.h"
 #include "shell/common/pending_calls.h"
 
-namespace dot::base {
+namespace orbital::base {
 struct DesktopEntry;
-} // namespace dot::base
+} // namespace orbital::base
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Starts applications through org.dot.AppRuntime, or directly when it does
 // not answer.
@@ -50,6 +50,6 @@ private:
     PendingCalls m_calls;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_COMMON_APP_LAUNCHER_H_

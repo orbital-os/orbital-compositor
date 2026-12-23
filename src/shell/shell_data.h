@@ -10,7 +10,7 @@
 
 #include "render/glass.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 std::string shellDataFile(std::string_view name);
 void setShellDataDirectoryForTesting(std::string directory);
@@ -23,6 +23,6 @@ render::GlassParams dotuiGlass();
 // `tint` is premultiplied, from rgba components rounded to 16 bits each.
 render::GlassParams popupGlass(double red, double green, double blue, double alpha);
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SHELL_DATA_H_

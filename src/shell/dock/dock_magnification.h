@@ -5,7 +5,7 @@
 #ifndef DOT_SHELL_DOCK_DOCK_MAGNIFICATION_H_
 #define DOT_SHELL_DOCK_DOCK_MAGNIFICATION_H_
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class DockMagnification
 {
@@ -70,6 +70,6 @@ private:
     double m_lastMs = -1;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_DOCK_DOCK_MAGNIFICATION_H_

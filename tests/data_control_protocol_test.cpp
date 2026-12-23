@@ -320,7 +320,7 @@ TEST(DataControl, ClipboardServicePreservesBytesAfterSourceExitWithExtAndWlr)
     if (!helper || !*helper)
         GTEST_SKIP() << "Set DOT_CLIPBOARD_TEST_HELPER to the standalone clipboard helper";
     for (bool ext : {true, false}) {
-        dot::test::TemporaryDirectory runtime;
+        orbital::test::TemporaryDirectory runtime;
         ASSERT_TRUE(runtime.isValid());
         chmod(runtime.path().c_str(), 0700);
         const char* runtimeVariable = std::getenv("XDG_RUNTIME_DIR");
@@ -352,7 +352,7 @@ TEST(DataControl, ClipboardServicePreservesBytesAfterSourceExitWithExtAndWlr)
             {"text/uri-list", "file:///not-opened\r\n"},
             {"application/x-empty", ""}};
         h.publish(a, bytes);
-        dot::base::Process child;
+        orbital::base::Process child;
         std::vector<std::string> env;
         for (char** entry = environ; *entry; ++entry) {
             const std::string_view variable(*entry);
@@ -395,7 +395,7 @@ TEST(DataControl, ClipboardServiceLeavesPasswordSelectionsWithOwner)
     const char* helper = std::getenv("DOT_CLIPBOARD_TEST_HELPER");
     if (!helper || !*helper)
         GTEST_SKIP() << "Set DOT_CLIPBOARD_TEST_HELPER to the standalone clipboard helper";
-    dot::test::TemporaryDirectory runtime;
+    orbital::test::TemporaryDirectory runtime;
     ASSERT_TRUE(runtime.isValid());
     chmod(runtime.path().c_str(), 0700);
     const char* runtimeVariable = std::getenv("XDG_RUNTIME_DIR");
@@ -414,7 +414,7 @@ TEST(DataControl, ClipboardServiceLeavesPasswordSelectionsWithOwner)
     ASSERT_TRUE(h.server.addSocket("clipboard-secret-test"));
     auto& a = h.addClient();
     auto& b = h.addClient();
-    dot::base::Process child;
+    orbital::base::Process child;
     std::vector<std::string> env;
     for (char** entry = environ; *entry; ++entry) {
         const std::string_view variable(*entry);

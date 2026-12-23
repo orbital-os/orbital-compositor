@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "shell/shell.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Dock;
 class Launchpad;
@@ -50,6 +50,6 @@ private:
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_WINDOW_H_

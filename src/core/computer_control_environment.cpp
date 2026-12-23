@@ -29,7 +29,7 @@
 #include "wm/window_state.h"
 #include "wm/wm_event.h"
 
-namespace dot::core {
+namespace orbital::core {
 
 computer_control::Environment computerControlEnvironment(ComputerControlHosts hosts)
 {
@@ -193,4 +193,4 @@ computer_control::Environment computerControlEnvironment(ComputerControlHosts ho
     return environment;
 }
 
-} // namespace dot::core
+} // namespace orbital::core

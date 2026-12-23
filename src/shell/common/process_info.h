@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <string>
 
-namespace dot::shell {
+namespace orbital::shell {
 
 struct ProcessCommand {
     std::string program;
@@ -22,6 +22,6 @@ ProcessCommand processCommand(int64_t pid);
 // The parent process, or 0.
 int64_t parentProcess(int64_t pid);
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_COMMON_PROCESS_INFO_H_

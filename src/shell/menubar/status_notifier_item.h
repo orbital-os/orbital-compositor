@@ -18,7 +18,7 @@
 #include "shell/common/sender_filter.h"
 #include "ui/bitmap.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class DBusMenu;
 class TaskManager;
@@ -99,6 +99,6 @@ private:
     base::Subscription m_applicationsChanged;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_STATUS_NOTIFIER_ITEM_H_

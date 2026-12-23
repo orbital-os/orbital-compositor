@@ -8,7 +8,7 @@
 
 #include "shell/common/service_owner.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
@@ -101,4 +101,4 @@ void KeyboardBrightness::setValue(int value)
     m_proxy.send("SetBrightness", int32_t(std::clamp(value, 0, m_maximum)));
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

@@ -12,12 +12,12 @@
 
 #include "base/signal.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 class WindowManager;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class WaylandWindowPlacement
 {
@@ -47,6 +47,6 @@ private:
     base::Subscription m_windowMoved;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_WINDOW_PLACEMENT_H_

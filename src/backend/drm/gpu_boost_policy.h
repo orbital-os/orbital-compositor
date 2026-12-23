@@ -8,7 +8,7 @@
 #include <chrono>
 #include <optional>
 
-namespace dot::backend {
+namespace orbital::backend {
 
 // Holds the clock from the second of two compositor frames within kStreakGap
 // until kLinger after the last, never while inactive; client frames do not
@@ -38,6 +38,6 @@ private:
     std::optional<Time> m_holdUntil;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_DRM_GPU_BOOST_POLICY_H_

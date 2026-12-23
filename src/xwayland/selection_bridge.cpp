@@ -19,7 +19,7 @@
 
 #include "clipboard/stored_source.h"
 
-namespace dot::xwayland {
+namespace orbital::xwayland {
 namespace {
 constexpr uint32_t chunkSize = 64 * 1024;
 constexpr size_t transferLimit = 64;
@@ -798,4 +798,4 @@ bool SelectionBridge::event(xcb_generic_event_t *generic)
     return false;
 }
 
-} // namespace dot::xwayland
+} // namespace orbital::xwayland

@@ -39,8 +39,8 @@
 #include "wayland/server.h"
 #include "wm/window_manager.h"
 
-using namespace dot;
-using dot::testing::knownInterfaces;
+using namespace orbital;
+using orbital::testing::knownInterfaces;
 
 namespace {
 
@@ -95,12 +95,12 @@ protected:
         ASSERT_TRUE(m_home.isValid());
         for (const char *variable : {"XDG_DATA_HOME", "XDG_RUNTIME_DIR"})
             setenv(variable, m_home.path().c_str(), 1);
-        dot::setConfigHomeForTesting(m_home.path());
+        orbital::setConfigHomeForTesting(m_home.path());
 
-        m_scene.setSize(dot::base::Size(1280, 800));
-        m_manager.setBounds(dot::base::Size(1280, 800));
-        m_windowManager.setOutputBounds(dot::base::Rect(0, 0, 1280, 800));
-        m_output.pixelSize = dot::base::Size(1280, 800);
+        m_scene.setSize(orbital::base::Size(1280, 800));
+        m_manager.setBounds(orbital::base::Size(1280, 800));
+        m_windowManager.setOutputBounds(orbital::base::Rect(0, 0, 1280, 800));
+        m_output.pixelSize = orbital::base::Size(1280, 800);
         m_output.refreshMilliHz = 60000;
 
         wayland::ProtocolGlobals::Dependencies dependencies;

@@ -22,7 +22,7 @@
 #include "wayland/serial_tracker.h"
 #include "wayland/server_util.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 namespace {
 
 constexpr uint32_t kMainMenuVersion = 1;
@@ -670,4 +670,4 @@ wl_global *createMainMenuGlobal(wl_display *display, WaylandSeat *seat)
                             bindManager);
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

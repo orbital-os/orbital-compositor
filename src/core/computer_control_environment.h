@@ -9,7 +9,7 @@
 
 #include "computer_control/controller.h"
 
-namespace dot {
+namespace orbital {
 
 namespace computer_control {
 class PermissionConsent;
@@ -49,6 +49,6 @@ struct ComputerControlHosts {
 computer_control::Environment computerControlEnvironment(ComputerControlHosts hosts);
 
 } // namespace core
-} // namespace dot
+} // namespace orbital
 
 #endif // DOT_CORE_COMPUTER_CONTROL_ENVIRONMENT_H_

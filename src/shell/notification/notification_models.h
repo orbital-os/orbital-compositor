@@ -17,7 +17,7 @@
 #include "shell/notification/notification.h"
 #include "shell/notification/notification_server.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class NotificationSettings;
 
@@ -98,6 +98,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_MODELS_H_

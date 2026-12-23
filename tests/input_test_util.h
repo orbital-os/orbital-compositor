@@ -48,11 +48,11 @@ private:
 inline bool writeFile(const std::string &path, const std::string &contents)
 {
     std::filesystem::create_directories(std::filesystem::path(path).parent_path());
-    return dot::base::file::writeAtomically(path, contents);
+    return orbital::base::file::writeAtomically(path, contents);
 }
 
 // Runs the loop until `done` holds or the time is up; whether `done` held.
-inline bool runUntil(dot::base::EventLoop &loop, const std::function<bool()> &done,
+inline bool runUntil(orbital::base::EventLoop &loop, const std::function<bool()> &done,
                      std::chrono::milliseconds limit = std::chrono::seconds(5))
 {
     if (done())
@@ -72,11 +72,11 @@ inline bool runUntil(dot::base::EventLoop &loop, const std::function<bool()> &do
 class RemoteObject
 {
 public:
-    RemoteObject(dot::base::EventLoop &loop, std::string service, std::string path,
+    RemoteObject(orbital::base::EventLoop &loop, std::string service, std::string path,
                  std::string interface)
         : m_loop(loop)
-        , m_connection(dot::base::dbus::Connection::open(
-                  dot::base::dbus::Connection::Bus::Session, &loop))
+        , m_connection(orbital::base::dbus::Connection::open(
+                  orbital::base::dbus::Connection::Bus::Session, &loop))
         , m_proxy(m_connection.get(), service, path, std::move(interface))
         , m_introspectable(m_connection.get(), std::move(service), std::move(path),
                            "org.freedesktop.DBus.Introspectable")
@@ -84,10 +84,10 @@ public:
     }
 
     bool isValid() const { return m_connection != nullptr; }
-    dot::base::dbus::Connection *connection() const { return m_connection.get(); }
+    orbital::base::dbus::Connection *connection() const { return m_connection.get(); }
 
     template<typename... Args>
-    dot::base::dbus::Reply call(const std::string &method, const Args &...args)
+    orbital::base::dbus::Reply call(const std::string &method, const Args &...args)
     {
         return wait([&](auto done) { return m_proxy.callAsync(method, std::move(done), args...); });
     }
@@ -95,34 +95,34 @@ public:
     template<typename T>
     std::optional<T> property(const std::string &name)
     {
-        const dot::base::dbus::Reply reply =
+        const orbital::base::dbus::Reply reply =
                 wait([&](auto done) { return m_proxy.getPropertyAsync(name, std::move(done)); });
-        const auto value = reply.value<dot::base::dbus::Variant>();
+        const auto value = reply.value<orbital::base::dbus::Variant>();
         return value ? value->get<T>() : std::nullopt;
     }
 
     std::string introspect()
     {
-        const dot::base::dbus::Reply reply = wait(
+        const orbital::base::dbus::Reply reply = wait(
                 [&](auto done) { return m_introspectable.callAsync("Introspect", std::move(done)); });
         return reply.value<std::string>().value_or(std::string());
     }
 
 private:
     template<typename Start>
-    dot::base::dbus::Reply wait(Start start)
+    orbital::base::dbus::Reply wait(Start start)
     {
-        std::optional<dot::base::dbus::Reply> result;
-        dot::base::dbus::PendingCall pending =
-                start([&result](const dot::base::dbus::Reply &reply) { result = reply; });
+        std::optional<orbital::base::dbus::Reply> result;
+        orbital::base::dbus::PendingCall pending =
+                start([&result](const orbital::base::dbus::Reply &reply) { result = reply; });
         runUntil(m_loop, [&] { return result.has_value(); });
-        return result.value_or(dot::base::dbus::Reply());
+        return result.value_or(orbital::base::dbus::Reply());
     }
 
-    dot::base::EventLoop &m_loop;
-    std::unique_ptr<dot::base::dbus::Connection> m_connection;
-    dot::base::dbus::Proxy m_proxy;
-    dot::base::dbus::Proxy m_introspectable;
+    orbital::base::EventLoop &m_loop;
+    std::unique_ptr<orbital::base::dbus::Connection> m_connection;
+    orbital::base::dbus::Proxy m_proxy;
+    orbital::base::dbus::Proxy m_introspectable;
 };
 
 } // namespace input_test

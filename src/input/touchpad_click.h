@@ -8,7 +8,7 @@
 #include "base/geometry.h"
 #include "input/types.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 // A finger on a touchpad, in millimetres from the pad's top-left corner.
 struct TouchpadContact {
@@ -22,6 +22,6 @@ struct TouchpadContact {
 bool isTwoFingerClick(const TouchpadContact &first, const TouchpadContact &second,
                       Timestamp pressTime, const base::SizeF &padSize);
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_TOUCHPAD_CLICK_H_

@@ -19,7 +19,7 @@
 #include "render/sync_fence.h"
 #include "render/texture.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 
 class ShmPool;
 
@@ -169,6 +169,6 @@ private:
     render::PixelFormat m_format = render::PixelFormat::Bgrx8888;
 };
 
-} // namespace dot::compositor
+} // namespace orbital::compositor
 
 #endif // DOT_COMPOSITOR_BUFFER_H_

@@ -7,7 +7,7 @@
 #include <string>
 #include <string_view>
 
-namespace dot::display {
+namespace orbital::display {
 
 // Empty when the block is missing, has no EDID header or fails its checksum.
 struct EdidInfo {
@@ -21,4 +21,4 @@ struct EdidInfo {
 
 EdidInfo parseEdid(std::string_view edid);
 
-} // namespace dot::display
+} // namespace orbital::display

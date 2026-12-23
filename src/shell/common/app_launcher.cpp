@@ -9,7 +9,7 @@
 #include "base/desktop_entry.h"
 #include "base/process.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // A runtime that stops answering must not hold a start for the bus's default
 // timeout.
@@ -117,4 +117,4 @@ bool ApplicationLauncher::startDetached(const std::string &program, const std::v
     return base::Process::startDetached(program, arguments, {}, environment) > 0;
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

@@ -10,7 +10,7 @@
 
 #include "backend/drm/drm_device_api.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 // The fd is owned by the session and the GBM device by DrmBackend.
 class DrmDevice final : public DrmDeviceApi
@@ -60,6 +60,6 @@ private:
     bool m_flipTimesMarkRefresh = false;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_DRM_DRM_DEVICE_H_

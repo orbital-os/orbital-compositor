@@ -16,7 +16,7 @@
 #include "base/thread_pool.h"
 #include "base/timer.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Looked into on a worker, since a slow mount must not hold the compositor.
 class TrashMonitor
@@ -72,6 +72,6 @@ private:
     int m_mountFd = -1;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_DOCK_TRASH_MONITOR_H_

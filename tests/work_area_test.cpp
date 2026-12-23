@@ -8,8 +8,8 @@
 #include "wm/stacking.h"
 #include "wm/work_area.h"
 
-using namespace dot;
-using namespace dot::wm;
+using namespace orbital;
+using namespace orbital::wm;
 
 namespace {
 

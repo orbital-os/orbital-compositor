@@ -6,7 +6,7 @@
 
 #include <cassert>
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 void IdleInhibition::acquire()
 {
@@ -28,4 +28,4 @@ void IdleInhibition::setIgnored(bool ignored)
     if (inhibited() != wasInhibited)
         inhibitedChanged();
 }
-} // namespace dot::wayland
+} // namespace orbital::wayland

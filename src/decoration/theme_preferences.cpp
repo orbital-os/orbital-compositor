@@ -8,7 +8,7 @@
 #include "decoration/decoration_theme.h"
 #include <filesystem>
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 ThemePreferences::ThemePreferences(Theme &theme)
     : m_theme(theme)
@@ -118,4 +118,4 @@ void ThemePreferences::setDarkMode(bool dark)
     m_theme.setDarkMode(dark);
 }
 
-} // namespace dot::decoration
+} // namespace orbital::decoration

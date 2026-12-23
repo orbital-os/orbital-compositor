@@ -19,7 +19,7 @@
 #include "scoped_wl.h"
 #include "serial_tracker.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class Server
 {
@@ -122,6 +122,6 @@ private:
     std::string m_socketName;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_SERVER_H_

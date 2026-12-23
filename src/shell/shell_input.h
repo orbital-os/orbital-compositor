@@ -15,17 +15,17 @@
 #include "base/timer.h"
 #include "ui/event.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::input {
+namespace orbital::input {
 class Keyboard;
 class Pointer;
 class Touch;
-} // namespace dot::input
+} // namespace orbital::input
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Shell;
 class ShellWindow;
@@ -81,6 +81,6 @@ private:
     std::chrono::milliseconds m_repeatInterval {40};
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SHELL_INPUT_H_

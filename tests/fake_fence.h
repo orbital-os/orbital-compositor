@@ -12,7 +12,7 @@
 
 #include "render/sync_fence.h"
 
-namespace dot::testsupport {
+namespace orbital::testsupport {
 
 // A pipe read end stands in for a sync_file: poll() sees it unsignalled until something is written.
 class FakeFence
@@ -54,6 +54,6 @@ private:
     int m_fds[2] = {-1, -1};
 };
 
-} // namespace dot::testsupport
+} // namespace orbital::testsupport
 
 #endif // DOT_TESTS_FAKE_FENCE_H_

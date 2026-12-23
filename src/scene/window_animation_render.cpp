@@ -13,7 +13,7 @@
 #include "base/transform.h"
 #include "scene/surface_node.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 namespace {
 
@@ -634,4 +634,4 @@ void WindowAnimation::render(render::Renderer &renderer) const
     }
 }
 
-} // namespace dot::scene
+} // namespace orbital::scene

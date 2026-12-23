@@ -6,12 +6,12 @@
 #include "base/signal.h"
 #include "wm/window_observer.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 class WindowManager;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class DmaBufFeedbackManager;
 
@@ -36,6 +36,6 @@ private:
     base::Subscription m_windowRemoved;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_DMABUF_SCANOUT_POLICY_H_

@@ -31,25 +31,25 @@
 #include "wm/window_modality_controller.h"
 #include "wm/work_area.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Compositor;
 class Surface;
-} // namespace dot::compositor
+} // namespace orbital::compositor
 
-namespace dot::input {
+namespace orbital::input {
 class Seat;
 class SessionGate;
-} // namespace dot::input
+} // namespace orbital::input
 
-namespace dot::display {
+namespace orbital::display {
 class DisplayManager;
 }
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class DesksController;
 class MruWindowTracker;
@@ -440,6 +440,6 @@ private:
     base::WeakPtrFactory<WindowManager> m_weakFactory {this};
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_WINDOW_MANAGER_H_

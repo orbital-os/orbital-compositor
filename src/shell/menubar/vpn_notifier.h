@@ -14,7 +14,7 @@
 #include "base/dbus.h"
 #include "shell/common/pending_calls.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class VpnNotifier
 {
@@ -37,6 +37,6 @@ private:
     std::set<uint32_t> m_shown;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_VPN_NOTIFIER_H_

@@ -16,7 +16,7 @@
 #include "ui/embedded_gpu.h"
 #include "ui/embedded_window.h"
 
-namespace dot::toolkit {
+namespace orbital::toolkit {
 
 namespace {
 
@@ -315,4 +315,4 @@ void PanelTexture::releaseRenderResources()
     }
 }
 
-} // namespace dot::toolkit
+} // namespace orbital::toolkit

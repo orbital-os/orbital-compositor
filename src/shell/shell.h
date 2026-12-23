@@ -14,35 +14,35 @@
 #include "base/signal.h"
 #include "base/timer.h"
 
-namespace dot::base::dbus {
+namespace orbital::base::dbus {
 class Connection;
 }
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Compositor;
 }
 
-namespace dot::decoration {
+namespace orbital::decoration {
 class Theme;
 }
 
-namespace dot::display {
+namespace orbital::display {
 class DisplayManager;
 }
 
-namespace dot::input {
+namespace orbital::input {
 class Seat;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 class InputMethodRelay;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class WindowManager;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ApplicationBadges;
 class ApplicationLauncher;
@@ -171,6 +171,6 @@ private:
     std::vector<std::unique_ptr<Component>> m_components;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SHELL_H_

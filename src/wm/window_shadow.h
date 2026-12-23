@@ -10,7 +10,7 @@
 #include "base/geometry.h"
 #include "wm/shadow_types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -42,6 +42,6 @@ public:
     virtual std::unique_ptr<WindowShadow> createShadow(Window* window) = 0;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_WINDOW_SHADOW_H_

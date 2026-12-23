@@ -7,7 +7,7 @@ add_library(dot-shell-wallpaper STATIC
     src/shell/wallpaper/wallpaper_cache.cpp
     src/shell/wallpaper/wallpaper_cache.h
 )
-target_link_libraries(dot-shell-wallpaper PUBLIC dot-shell Dot::AppearanceClient)
+target_link_libraries(dot-shell-wallpaper PUBLIC dot-shell Orbital::AppearanceClient)
 target_link_libraries(dot-compositor PRIVATE dot-shell-wallpaper)
 
 add_library(dot-shell-osd STATIC
@@ -18,7 +18,7 @@ add_library(dot-shell-osd STATIC
     src/shell/osd/osd_levels.cpp
 )
 target_link_libraries(dot-shell-osd PUBLIC dot-shell dot-shell-menubar
-    Dot::AudioClient)
+    Orbital::AudioClient)
 target_link_libraries(dot-compositor PRIVATE dot-shell-osd)
 
 add_library(dot-shell-dock-view STATIC
@@ -73,7 +73,7 @@ add_library(dot-shell-screenshot STATIC
     src/shell/screenshot/screen_recording.h
 )
 target_link_libraries(dot-shell-screenshot PUBLIC dot-shell dot-shell-common
-    dot-wayland dot-wayland-private-shell Dot::AudioClient)
+    dot-wayland dot-wayland-private-shell Orbital::AudioClient)
 target_link_libraries(dot-compositor PRIVATE dot-shell-screenshot)
 find_package(DotClients REQUIRED COMPONENTS networkmanager bluez)
 add_library(dot-shell-secrets STATIC
@@ -93,7 +93,7 @@ add_library(dot-shell-secrets STATIC
     src/shell/secrets/vpn_secret_fields.h
 )
 target_link_libraries(dot-shell-secrets PUBLIC dot-shell
-    Dot::NetworkManagerClient Dot::BluezClient)
+    Orbital::NetworkManagerClient Orbital::BluezClient)
 target_link_libraries(dot-compositor PRIVATE dot-shell-secrets)
 add_library(dot-shell-notification-view STATIC
     src/shell/notification/notification_card.cpp
@@ -155,8 +155,8 @@ add_library(dot-shell-controlcenter STATIC
     src/shell/menubar/menu_bar_panels.h
 )
 target_link_libraries(dot-shell-controlcenter PUBLIC dot-shell dot-shell-osd
-    dot-shell-menubar dot-shell-notification Dot::NetworkManagerClient
-    Dot::BluezClient Dot::AudioClient)
+    dot-shell-menubar dot-shell-notification Orbital::NetworkManagerClient
+    Orbital::BluezClient Orbital::AudioClient)
 target_link_libraries(dot-compositor PRIVATE dot-shell-controlcenter)
 add_library(dot-shell-bar-items STATIC
     src/shell/menubar/bar_item.cpp
@@ -184,6 +184,6 @@ add_library(dot-shell-menubar-view STATIC
     src/shell/menubar/system_tray_view.h
 )
 target_link_libraries(dot-shell-menubar-view PUBLIC dot-shell dot-shell-bar-items
-    dot-shell-menubar dot-shell-wallpaper Dot::AudioClient)
+    dot-shell-menubar dot-shell-wallpaper Orbital::AudioClient)
 target_link_libraries(dot-compositor PRIVATE dot-shell-menubar-view)
 include(src/shell/menubar/app_menus.cmake)

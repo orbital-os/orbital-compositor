@@ -10,7 +10,7 @@
 
 #include "base/geometry.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 enum class WMEventType {
     // The request may not be granted.
@@ -58,6 +58,6 @@ private:
     base::Rect m_requestedBounds;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_WM_EVENT_H_

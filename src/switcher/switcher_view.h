@@ -21,33 +21,33 @@
 #include "ui/bitmap.h"
 #include "wm/window_cycle_controller.h"
 
-namespace dot::render {
+namespace orbital::render {
 class Renderer;
 class Texture;
-} // namespace dot::render
+} // namespace orbital::render
 
-namespace dot::toolkit {
+namespace orbital::toolkit {
 class PanelTexture;
 }
 
-namespace dot::ui {
+namespace orbital::ui {
 class EmbeddedWindow;
 }
 
-namespace dot::decoration {
+namespace orbital::decoration {
 class ShadowNode;
 class Theme;
-} // namespace dot::decoration
+} // namespace orbital::decoration
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class WindowManager;
 }
 
-namespace dot::switcher {
+namespace orbital::switcher {
 
 class SwitcherContent;
 
@@ -127,6 +127,6 @@ private:
     base::Subscription m_windowAdded;
 };
 
-} // namespace dot::switcher
+} // namespace orbital::switcher
 
 #endif // DOT_SWITCHER_SWITCHER_VIEW_H_

@@ -17,7 +17,7 @@
 
 struct gbm_device;
 
-namespace dot::backend {
+namespace orbital::backend {
 
 struct AtomicProperty {
     uint32_t objectId = 0;
@@ -107,6 +107,6 @@ public:
     virtual void unmapDumbBuffer(void* data, uint64_t size) = 0;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_DRM_DRM_DEVICE_API_H_

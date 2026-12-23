@@ -15,7 +15,7 @@
 #include "ui/geometry.h"
 #include "ui/view.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class CaptureToolbar;
 class ScreenCapture;
@@ -79,6 +79,6 @@ private:
     bool m_glassDark = false;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SCREENSHOT_CAPTURE_OVERLAY_H_

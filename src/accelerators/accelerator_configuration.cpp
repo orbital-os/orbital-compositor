@@ -14,7 +14,7 @@
 #include "core/logging.h"
 #include "core/preferences.h"
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 namespace {
 
@@ -623,4 +623,4 @@ int AcceleratorConfiguration::totalNumberOfModifications() const
     return count;
 }
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators

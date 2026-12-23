@@ -20,7 +20,7 @@
 #include "render/sync_fence.h"
 #include "base/geometry.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 class Node;
 void removeOccludedPresentation(Node& root, const base::Size& logicalSize,
@@ -76,6 +76,6 @@ struct OverlayPlan {
 OverlayPlan proposeOverlays(Node& root, const base::Size& outputSize, size_t maxOverlays,
                             double outputScale = 1);
 
-} // namespace dot::scene
+} // namespace orbital::scene
 
 #endif // DOT_SCENE_OVERLAY_CANDIDATE_H_

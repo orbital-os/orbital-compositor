@@ -13,7 +13,7 @@
 
 #include "accelerators/accelerator.h"
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 // Punctuation shortcuts are defined against the US layout; on other layouts the key
 // at the same physical position triggers them.
@@ -90,6 +90,6 @@ private:
     bool m_usePositionalLookup = false;
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
 #endif // DOT_ACCELERATORS_ACCELERATOR_MAP_H_

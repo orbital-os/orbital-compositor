@@ -7,7 +7,7 @@
 
 #include "wm/types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -31,6 +31,6 @@ enum class StackingLayer {
 StackingLayer layerFor(WindowRole role, PanelBehavior behavior);
 StackingLayer layerFor(const Window *window);
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_STACKING_H_

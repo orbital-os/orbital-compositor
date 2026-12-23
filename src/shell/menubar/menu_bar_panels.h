@@ -10,7 +10,7 @@
 #include "base/geometry.h"
 #include "base/signal.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ShellWindow;
 
@@ -79,6 +79,6 @@ public:
     base::Signal<> changed;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_MENU_BAR_PANELS_H_

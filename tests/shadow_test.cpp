@@ -18,8 +18,8 @@
 #include "ui/path.h"
 #include "wm/shadow_types.h"
 
-using namespace dot;
-using namespace dot::decoration;
+using namespace orbital;
+using namespace orbital::decoration;
 
 namespace {
 

@@ -16,11 +16,11 @@
 #include "shell/common/mime_icons.h"
 #include "shell/common/text_match.h"
 
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trn;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static const base::LogCategory cfClipboard("dot.shell.clipboard");
 
@@ -261,4 +261,4 @@ void ClipboardHistory::clear()
     m_store.clear();
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

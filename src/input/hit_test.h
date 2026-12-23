@@ -11,16 +11,16 @@
 
 #include "base/geometry.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Compositor;
 class Surface;
-} // namespace dot::compositor
+} // namespace orbital::compositor
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::input {
+namespace orbital::input {
 
 class SessionGate;
 
@@ -49,6 +49,6 @@ scene::Node *inputRootFor(compositor::Compositor *compositor, const SessionGate 
 // `location` is in output coordinates. Ignores input regions, so a grab can report points outside the surface.
 base::PointF locationInSurface(const compositor::Surface *surface, const base::PointF &location);
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_HIT_TEST_H_

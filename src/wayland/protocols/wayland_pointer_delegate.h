@@ -15,11 +15,11 @@
 #include "clipboard/selection.h"
 #include "input/pointer_delegate.h"
 
-namespace dot::input {
+namespace orbital::input {
 class Seat;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class SerialTracker;
 
@@ -63,6 +63,6 @@ private:
     base::WeakPtr<clipboard::SelectionController> m_selection;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_WAYLAND_POINTER_DELEGATE_H_

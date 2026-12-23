@@ -21,7 +21,7 @@
 #include "wm/types.h"
 #include "wm/window_observer.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -84,8 +84,8 @@ public:
     void onWindowTransientParentChanged(Window *window, Window *oldParent) override;
 
 private:
-    void onWindowAdded(dot::wm::Window *window);
-    void onWindowRemoved(dot::wm::Window *window);
+    void onWindowAdded(orbital::wm::Window *window);
+    void onWindowRemoved(orbital::wm::Window *window);
     void onPointerMoved(const base::PointF &location);
 
 private:
@@ -137,6 +137,6 @@ private:
     std::vector<base::Subscription> m_managerSignals;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_DOCK_LAYOUT_MANAGER_H_

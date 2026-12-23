@@ -32,5 +32,5 @@ add_library(dot-shell-menubar STATIC
     wireless_status.cpp
     wireless_status.h
 )
-target_link_libraries(dot-shell-menubar PUBLIC dot-shell-common Dot::UPowerClient
-    Dot::PowerProfilesClient Dot::NetworkManagerClient)
+target_link_libraries(dot-shell-menubar PUBLIC dot-shell-common Orbital::UPowerClient
+    Orbital::PowerProfilesClient Orbital::NetworkManagerClient)

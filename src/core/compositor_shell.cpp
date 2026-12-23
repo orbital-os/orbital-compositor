@@ -115,7 +115,7 @@
 #include "xwayland/xwayland_server.h"
 #endif
 
-namespace dot::core {
+namespace orbital::core {
 
 namespace {
 constexpr int kSwitcherPreloadDelayMs = 3000;
@@ -1434,4 +1434,4 @@ void CompositorShell::onKeyboardLayoutUpdated()
     }
 }
 
-} // namespace dot::core
+} // namespace orbital::core

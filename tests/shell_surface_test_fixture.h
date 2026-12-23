@@ -44,8 +44,8 @@
 #include "wm/window_state.h"
 #include "wm/wm_shadow_controller_delegate.h"
 
-using namespace dot;
-using namespace dot::wm;
+using namespace orbital;
+using namespace orbital::wm;
 
 namespace {
 

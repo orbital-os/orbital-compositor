@@ -19,7 +19,7 @@
 #include "shell/notification/notification.h"
 #include "shell/notification/notification_images.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ApplicationLauncher;
 class NotificationSettings;
@@ -111,6 +111,6 @@ private:
     base::Subscription m_settingsReady;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_SERVER_H_

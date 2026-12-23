@@ -11,7 +11,7 @@
 
 #include <string>
 
-namespace dot::auth {
+namespace orbital::auth {
 
 class AuthBackend
 {
@@ -72,6 +72,6 @@ public:
     base::Signal<const std::string &> failed;
 };
 
-} // namespace dot::auth
+} // namespace orbital::auth
 
 #endif // DOT_AUTH_AUTH_BACKEND_H

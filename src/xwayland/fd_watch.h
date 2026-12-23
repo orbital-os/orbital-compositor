@@ -13,7 +13,7 @@
 #include "base/event_loop.h"
 #include "core/main_loop.h"
 
-namespace dot::xwayland {
+namespace orbital::xwayland {
 
 // Created disabled; disabled means not watched at all, since epoll reports a hang-up whatever events
 // are asked for. Destroy it before its descriptor is closed: epoll keeps watching a closed descriptor
@@ -56,6 +56,6 @@ private:
     int m_watch = 0;
 };
 
-} // namespace dot::xwayland
+} // namespace orbital::xwayland
 
 #endif // DOT_XWAYLAND_FD_WATCH_H_

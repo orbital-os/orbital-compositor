@@ -6,7 +6,7 @@
 
 #include <cmath>
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static std::string &dataDirectory()
 {
@@ -75,4 +75,4 @@ render::GlassParams popupGlass(double red, double green, double blue, double alp
     return glass;
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

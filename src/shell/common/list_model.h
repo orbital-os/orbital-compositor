@@ -7,7 +7,7 @@
 
 #include "base/signal.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Each signal follows the change: the model already holds the new rows.
 struct ListModelSignals {
@@ -22,6 +22,6 @@ struct ListModelSignals {
     base::Signal<> modelReset;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_COMMON_LIST_MODEL_H_

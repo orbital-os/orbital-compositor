@@ -15,7 +15,7 @@
 #include "base/timer.h"
 #include "core/main_loop.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 // Holds an amdgpu device at its peak stable pstate: under CPU load the SMU
 // otherwise gives the power budget to the CPU and frames are missed.
@@ -57,6 +57,6 @@ private:
     std::thread m_thread;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_DRM_AMDGPU_BOOST_H_

@@ -17,7 +17,7 @@
 
 #include "backend/drm/drm_device_api.h"
 
-namespace dot::testing {
+namespace orbital::testing {
 
 class FakeDrmDevice final : public backend::DrmDeviceApi
 {
@@ -224,6 +224,6 @@ private:
     uint32_t m_nextHandle = 1;
 };
 
-} // namespace dot::testing
+} // namespace orbital::testing
 
 #endif // DOT_TESTS_FAKE_DRM_DEVICE_H_

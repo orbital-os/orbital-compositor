@@ -9,9 +9,9 @@
 #include <pwd.h>
 #include <unistd.h>
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
-namespace dot::auth {
+namespace orbital::auth {
 
 namespace {
 
@@ -269,4 +269,4 @@ void PamBackend::stopFingerprint()
     if (std::unique_ptr<base::Process> process = std::exchange(m_fingerprint, nullptr))
         process->terminate();
 }
-} // namespace dot::auth
+} // namespace orbital::auth

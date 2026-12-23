@@ -4,7 +4,7 @@
 
 #pragma once
 
-namespace dot::input {
+namespace orbital::input {
 
 // Hidden is internal, never a protocol shape.
 enum class CursorShape {
@@ -45,4 +45,4 @@ enum class CursorShape {
     ZoomOut
 };
 
-} // namespace dot::input
+} // namespace orbital::input

@@ -24,11 +24,11 @@
 #include "input/types.h"
 #include "input/xkb_tracker.h"
 
-namespace dot::input {
+namespace orbital::input {
 class InputManager;
 }
 
-namespace dot::computer_control {
+namespace orbital::computer_control {
 
 // The values are dot_computer_control_v1's.
 enum class RevokeReason : uint32_t {
@@ -247,6 +247,6 @@ private:
     std::map<uint32_t, uint64_t> m_handleWindows;
 };
 
-} // namespace dot::computer_control
+} // namespace orbital::computer_control
 
 #endif // DOT_COMPUTER_CONTROL_CONTROLLER_H_

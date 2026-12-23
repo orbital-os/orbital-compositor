@@ -19,7 +19,7 @@
 #include <gtest/gtest.h>
 #include <optional>
 
-using namespace dot;
+using namespace orbital;
 namespace dbus = base::dbus;
 
 namespace {

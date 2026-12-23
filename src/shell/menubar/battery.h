@@ -14,11 +14,11 @@
 #include "base/signal.h"
 #include "base/thread_pool.h"
 
-namespace dot::upower {
+namespace orbital::upower {
 class BatteryStatus;
-} // namespace dot::upower
+} // namespace orbital::upower
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Battery
 {
@@ -58,6 +58,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_BATTERY_H_

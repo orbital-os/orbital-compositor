@@ -8,12 +8,12 @@
 #include <string>
 #include <string_view>
 
-namespace dot::shell {
+namespace orbital::shell {
 
 bool containsIgnoringCase(std::string_view text, std::string_view needle);
 
 std::string toLower(std::string_view text);
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_COMMON_TEXT_MATCH_H_

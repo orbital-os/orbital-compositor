@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class DesksController;
 class Window;
@@ -65,6 +65,6 @@ private:
     bool m_active = false;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_DESKS_DESK_H_

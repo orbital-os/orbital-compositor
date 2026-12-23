@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::shell {
+namespace orbital::shell {
 
 struct VpnSecretField {
     std::string key;
@@ -23,6 +23,6 @@ std::vector<VpnSecretField> vpnSecretFields(const std::string &serviceType,
                                             const std::vector<std::string> &hints);
 std::string vpnHintMessage(const std::vector<std::string> &hints);
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SECRETS_VPN_SECRET_FIELDS_H_

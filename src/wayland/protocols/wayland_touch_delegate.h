@@ -13,7 +13,7 @@
 #include "clipboard/selection.h"
 #include "input/touch_delegate.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class SerialTracker;
 
@@ -42,6 +42,6 @@ private:
     base::WeakPtr<clipboard::SelectionController> m_selection;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_WAYLAND_TOUCH_DELEGATE_H_

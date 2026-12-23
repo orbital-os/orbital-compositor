@@ -19,7 +19,7 @@ struct pw_core;
 struct pw_loop;
 struct pw_registry;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class TaskManager;
 
@@ -162,6 +162,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_DEVICE_USAGE_H_

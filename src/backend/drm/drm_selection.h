@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::backend {
+namespace orbital::backend {
 
 struct ConnectorInfo {
     uint32_t id = 0;
@@ -57,6 +57,6 @@ double refreshRate(const drmModeModeInfo& mode);
 
 std::string connectorName(uint32_t type, uint32_t typeId);
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_DRM_DRM_SELECTION_H_

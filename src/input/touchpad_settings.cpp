@@ -11,7 +11,7 @@
 #include "core/preferences.h"
 #include "input/dbus_export.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 static constexpr auto service = "org.dot.Touchpad1";
 static constexpr auto path = "/org/dot/Touchpad1";
@@ -214,4 +214,4 @@ void TouchpadSettings::setTwoFingerSecondaryClick(bool enabled)
     save("twoFingerSecondaryClick", enabled);
     notify(twoFingerSecondaryClickChanged, "twoFingerSecondaryClickChanged");
 }
-} // namespace dot::input
+} // namespace orbital::input

@@ -13,7 +13,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 struct WindowPlacementRequests {
     static void destroy(wl_client *, wl_resource *resource)
@@ -104,4 +104,4 @@ void WaylandWindowPlacement::sendPosition(wm::Window *window)
     }
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

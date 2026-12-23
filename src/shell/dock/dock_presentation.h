@@ -12,7 +12,7 @@
 
 #include "ui/frame_client.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class DockPresentation : public ui::FrameClient
 {
@@ -132,6 +132,6 @@ private:
     bool m_placeholderPinned = true;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_DOCK_DOCK_PRESENTATION_H_

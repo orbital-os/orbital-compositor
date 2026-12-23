@@ -11,7 +11,7 @@
 #include <set>
 #include <unordered_set>
 
-namespace dot::display {
+namespace orbital::display {
 
 bool DisplayMode::isValid() const
 {
@@ -60,4 +60,4 @@ bool HardwareSnapshot::isValid() const
     return true;
 }
 
-} // namespace dot::display
+} // namespace orbital::display

@@ -15,13 +15,13 @@
 #include "base/timer.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Animation;
 class ColumnLayout;
 class Window;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::auth {
+namespace orbital::auth {
 
 class AuthController;
 class ChoiceMenu;
@@ -92,6 +92,6 @@ private:
     double m_pickerFrom = 0;
 };
 
-} // namespace dot::auth
+} // namespace orbital::auth
 
 #endif // DOT_AUTH_AUTH_VIEW_H

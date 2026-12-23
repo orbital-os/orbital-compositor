@@ -7,11 +7,11 @@
 
 #include "ui/geometry.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Bitmap;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class BarBackdrop
 {
@@ -47,6 +47,6 @@ public:
     static bool prefersWhite(double luminance);
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_WALLPAPER_BAR_BACKDROP_H_

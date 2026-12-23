@@ -7,7 +7,7 @@
 
 #include "accelerators/accelerator_history.h"
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 AcceleratorHistory::AcceleratorHistory() = default;
 
@@ -31,4 +31,4 @@ void AcceleratorHistory::storeCurrentAccelerator(const Accelerator &accelerator)
     }
 }
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators

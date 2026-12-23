@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::backend {
+namespace orbital::backend {
 
 struct DrmModeCandidate {
     std::string key;
@@ -55,4 +55,4 @@ public:
                                                  Tester tester, int maximumAttempts = 64);
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend

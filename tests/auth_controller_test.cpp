@@ -11,8 +11,8 @@
 
 #include <gtest/gtest.h>
 
-using namespace dot::auth;
-using dot::test::TemporaryDirectory;
+using namespace orbital::auth;
+using orbital::test::TemporaryDirectory;
 
 TEST(AuthControllerTest, LoginStartsTheChosenSession)
 {

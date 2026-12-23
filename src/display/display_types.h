@@ -17,7 +17,7 @@
 #include "base/geometry.h"
 #include "compositor/output_scale.h"
 
-namespace dot::display {
+namespace orbital::display {
 
 class DisplayId
 {
@@ -269,12 +269,12 @@ struct ConfigurationResult {
     std::optional<DisplayConfiguration> selected;
 };
 
-} // namespace dot::display
+} // namespace orbital::display
 
 template<>
-struct std::hash<dot::display::DisplayId>
+struct std::hash<orbital::display::DisplayId>
 {
-    size_t operator()(const dot::display::DisplayId &id) const noexcept
+    size_t operator()(const orbital::display::DisplayId &id) const noexcept
     {
         return std::hash<std::string>()(id.value());
     }

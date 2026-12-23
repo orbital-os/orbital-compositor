@@ -16,7 +16,7 @@
 #include "base/uuid.h"
 #include "display/recommended_scale.h"
 
-namespace dot::display::ipc {
+namespace orbital::display::ipc {
 
 namespace dbus = base::dbus;
 
@@ -297,4 +297,4 @@ std::string DisplayConfigService::reject(DisplayErrorCode code, const std::strin
     return token;
 }
 
-} // namespace dot::display::ipc
+} // namespace orbital::display::ipc

@@ -8,11 +8,11 @@
 #include <functional>
 #include <string>
 
-namespace dot::base {
+namespace orbital::base {
 class EventLoop;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 // A SOCK_STREAM UNIX socket over which the session passes, by SCM_RIGHTS, one end of each
 // socketpair it gives a privileged client; it carries file descriptors and nothing else.
@@ -46,6 +46,6 @@ private:
     std::string m_path;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_SHELL_CONTROL_CHANNEL_H_

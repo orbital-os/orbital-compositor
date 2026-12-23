@@ -9,7 +9,7 @@
 
 #include "base/geometry.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 enum class WindowType {
     Normal,
@@ -168,6 +168,6 @@ const char* toString(WindowStateType type);
 const char* toString(WindowRole role);
 const char* toString(ResizeEdge edge);
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_TYPES_H_

@@ -8,7 +8,7 @@
 #include <string>
 #include <string_view>
 
-namespace dot {
+namespace orbital {
 
 std::string preferencesDirectory();
 
@@ -18,6 +18,6 @@ std::string preferencesFile(std::string_view process);
 // Empty restores the user's.
 void setConfigHomeForTesting(std::string configHome);
 
-} // namespace dot
+} // namespace orbital
 
 #endif // DOT_CORE_PREFERENCES_H_

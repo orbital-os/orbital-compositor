@@ -13,7 +13,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 struct ForeignToplevelList::Client {
     ForeignToplevelList *list = nullptr;
@@ -335,4 +335,4 @@ void ForeignToplevelList::onWindowTitleChanged(wm::Window *window)
     }
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

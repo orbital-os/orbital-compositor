@@ -9,8 +9,8 @@
 #include <tuple>
 #include "display/display_layout.h"
 
-using namespace dot::display;
-namespace base = dot::base;
+using namespace orbital::display;
+namespace base = orbital::base;
 
 class TwoDisplays : public testing::TestWithParam<
     std::tuple<base::Rect, base::Rect, LayoutEdge, int, int, base::Rect, base::Rect>> {};

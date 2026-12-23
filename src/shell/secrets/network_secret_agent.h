@@ -19,12 +19,12 @@
 #include "dot/networkmanager/types.h"
 #include "shell/secrets/vpn_secret_fields.h"
 
-namespace dot::networkmanager {
+namespace orbital::networkmanager {
 class Client;
 class Handler;
-} // namespace dot::networkmanager
+} // namespace orbital::networkmanager
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class SecretStore;
 
@@ -138,6 +138,6 @@ private:
     std::shared_ptr<char> m_alive = std::make_shared<char>();
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SECRETS_NETWORK_SECRET_AGENT_H_

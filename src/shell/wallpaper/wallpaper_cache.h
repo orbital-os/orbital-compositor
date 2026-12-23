@@ -20,7 +20,7 @@
 #include "base/timer.h"
 #include "ui/bitmap.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // One decode per path and device size is shared by every user, the last few stay
 // in memory, and results go to a disk cache for the next session.
@@ -98,6 +98,6 @@ private:
     std::chrono::milliseconds m_expiryDelay = kExpiry;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_WALLPAPER_WALLPAPER_CACHE_H_

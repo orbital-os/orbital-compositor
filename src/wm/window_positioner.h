@@ -14,7 +14,7 @@
 
 #include "base/geometry.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -24,6 +24,6 @@ base::Rect boundsForNewWindow(const Window *window, base::Rect bounds);
 
 } // namespace window_positioner
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_WINDOW_POSITIONER_H_

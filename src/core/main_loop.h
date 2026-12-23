@@ -7,11 +7,11 @@
 
 #include <memory>
 
-namespace dot::base {
+namespace orbital::base {
 class EventLoop;
-} // namespace dot::base
+} // namespace orbital::base
 
-namespace dot::core {
+namespace orbital::core {
 
 // Made before anything that uses it and destroyed after. A second one stands in
 // for the first while it exists.
@@ -34,6 +34,6 @@ private:
 // Null when no MainLoop exists.
 base::EventLoop *mainLoop();
 
-} // namespace dot::core
+} // namespace orbital::core
 
 #endif // DOT_CORE_MAIN_LOOP_H_

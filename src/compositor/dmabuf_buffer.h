@@ -14,7 +14,7 @@
 #include "compositor/buffer.h"
 #include "render/dmabuf.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 
 // Samples the client's storage directly, so wl_buffer.release waits until the
 // buffer is off every surface.
@@ -66,6 +66,6 @@ private:
     render::PixelFormat m_format = render::PixelFormat::Rgba8888;
 };
 
-} // namespace dot::compositor
+} // namespace orbital::compositor
 
 #endif // DOT_COMPOSITOR_DMABUF_BUFFER_H_

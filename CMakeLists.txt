@@ -30,7 +30,7 @@ if(BUILD_TESTING)
 endif()
 
 find_package(PkgConfig REQUIRED)
-find_package(DotToolkit REQUIRED)
+find_package(OrbitalToolkit REQUIRED)
 pkg_check_modules(TitleText REQUIRED IMPORTED_TARGET harfbuzz freetype2 fontconfig icu-uc icu-i18n)
 pkg_check_modules(WaylandServer REQUIRED IMPORTED_TARGET wayland-server>=1.23)
 pkg_check_modules(Libseat REQUIRED IMPORTED_TARGET libseat)
@@ -197,7 +197,7 @@ add_library(dot-core STATIC
     src/core/process_environment.h
 )
 target_include_directories(dot-core PUBLIC src)
-target_link_libraries(dot-core PUBLIC Dot::ToolkitBase)
+target_link_libraries(dot-core PUBLIC Orbital::ToolkitBase)
 set_target_properties(dot-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(dot-display STATIC
@@ -234,7 +234,7 @@ add_library(dot-display STATIC
     src/display/recommended_scale.h
 )
 target_include_directories(dot-display PUBLIC src)
-target_link_libraries(dot-display PUBLIC dot-core Dot::ToolkitBase)
+target_link_libraries(dot-display PUBLIC dot-core Orbital::ToolkitBase)
 set_target_properties(dot-display PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(dot-display-ipc STATIC
@@ -318,7 +318,7 @@ add_library(dot-scene STATIC
     src/render/texture.h
 )
 target_include_directories(dot-scene PUBLIC src)
-target_link_libraries(dot-scene PUBLIC dot-core dot-sync Dot::ToolkitBase Dot::Toolkit)
+target_link_libraries(dot-scene PUBLIC dot-core dot-sync Orbital::ToolkitBase Orbital::Toolkit)
 set_target_properties(dot-scene PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(dot-compositor-core STATIC
@@ -355,12 +355,12 @@ add_library(dot-compositor-core STATIC
 )
 target_include_directories(dot-compositor-core PUBLIC src)
 target_link_libraries(dot-compositor-core PUBLIC dot-wayland dot-scene dot-protocols
-    Dot::Toolkit)
+    Orbital::Toolkit)
 set_target_properties(dot-compositor-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(dot-input-dbus STATIC src/input/dbus_export.cpp src/input/dbus_export.h)
 target_include_directories(dot-input-dbus PUBLIC src)
-target_link_libraries(dot-input-dbus PUBLIC dot-core Dot::ToolkitBase)
+target_link_libraries(dot-input-dbus PUBLIC dot-core Orbital::ToolkitBase)
 
 add_library(dot-mouse-settings STATIC
     src/input/mouse_settings.cpp
@@ -431,7 +431,7 @@ add_library(dot-input STATIC
     src/input/input_manager.h
 )
 target_include_directories(dot-input PUBLIC src)
-target_link_libraries(dot-input PUBLIC dot-display dot-compositor-core Dot::ToolkitBase
+target_link_libraries(dot-input PUBLIC dot-display dot-compositor-core Orbital::ToolkitBase
     PkgConfig::Xkbcommon)
 set_target_properties(dot-input PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
@@ -524,7 +524,7 @@ add_library(dot-wm STATIC
 )
 target_include_directories(dot-wm PUBLIC src)
 target_link_libraries(dot-wm PUBLIC dot-input dot-compositor-core dot-display
-    dot-core Dot::ToolkitBase)
+    dot-core Orbital::ToolkitBase)
 set_target_properties(dot-wm PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(dot-decoration STATIC
@@ -550,7 +550,7 @@ add_library(dot-decoration STATIC
     src/decoration/theme_preferences.h
 )
 target_include_directories(dot-decoration PUBLIC src)
-target_link_libraries(dot-decoration PUBLIC dot-wm dot-scene Dot::Toolkit
+target_link_libraries(dot-decoration PUBLIC dot-wm dot-scene Orbital::Toolkit
     PRIVATE PkgConfig::TitleText)
 set_target_properties(dot-decoration PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
@@ -614,7 +614,7 @@ add_library(dot-session STATIC
     src/session/window_debug_service.h
 )
 target_include_directories(dot-session PUBLIC src)
-target_link_libraries(dot-session PUBLIC dot-compositor-core dot-wm Dot::Toolkit)
+target_link_libraries(dot-session PUBLIC dot-compositor-core dot-wm Orbital::Toolkit)
 set_target_properties(dot-session PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(dot-computer-control STATIC
@@ -626,7 +626,7 @@ add_library(dot-computer-control STATIC
     src/computer_control/remembered_apps.h
 )
 target_include_directories(dot-computer-control PUBLIC src)
-target_link_libraries(dot-computer-control PUBLIC dot-input dot-input-dbus Dot::ToolkitBase)
+target_link_libraries(dot-computer-control PUBLIC dot-input dot-input-dbus Orbital::ToolkitBase)
 set_target_properties(dot-computer-control PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 add_library(dot-accelerators STATIC
@@ -849,7 +849,7 @@ add_library(dot-toolkit-host STATIC
     src/toolkit/toolkit_host.cpp src/toolkit/toolkit_host.h
     src/toolkit/compositor_colors.cpp src/toolkit/compositor_colors.h)
 target_include_directories(dot-toolkit-host PUBLIC src)
-target_link_libraries(dot-toolkit-host PUBLIC Dot::Toolkit dot-render)
+target_link_libraries(dot-toolkit-host PUBLIC Orbital::Toolkit dot-render)
 
 find_library(PAM_LIBRARY pam REQUIRED)
 add_executable(dot-auth-helper src/auth/auth_helper.cpp)
@@ -888,7 +888,7 @@ target_include_directories(dot-auth PUBLIC src)
 # defined further down.
 find_package(DotClients REQUIRED COMPONENTS accounts)
 target_link_libraries(dot-auth PUBLIC dot-session dot-toolkit-host
-    dot-shell-bar-items dot-shell-wallpaper PRIVATE PkgConfig::TitleText Dot::AccountsClient)
+    dot-shell-bar-items dot-shell-wallpaper PRIVATE PkgConfig::TitleText Orbital::AccountsClient)
 target_compile_definitions(dot-auth PRIVATE
     DOT_AUTH_HELPER="${CMAKE_INSTALL_FULL_LIBEXECDIR}/dot-auth-helper")
 
@@ -960,10 +960,10 @@ target_link_libraries(dot-compositor
 
 pkg_check_modules(WaylandCaptureClient REQUIRED IMPORTED_TARGET wayland-client)
 add_executable(dot-screenshot src/tools/screenshot.cpp)
-target_link_libraries(dot-screenshot PRIVATE PkgConfig::WaylandCaptureClient Dot::ToolkitBase)
+target_link_libraries(dot-screenshot PRIVATE PkgConfig::WaylandCaptureClient Orbital::ToolkitBase)
 
 add_executable(dot-displayctl src/tools/displayctl.cpp)
-target_link_libraries(dot-displayctl PRIVATE dot-display-ipc Dot::ToolkitBase)
+target_link_libraries(dot-displayctl PRIVATE dot-display-ipc Orbital::ToolkitBase)
 
 option(DOT_ENABLE_XWAYLAND "Build the native Xwayland frontend" ON)
 if(DOT_ENABLE_XWAYLAND)
@@ -985,7 +985,7 @@ if(DOT_ENABLE_XWAYLAND)
         ${xwayland-keyboard-grab-unstable-v1_SOURCES})
     target_include_directories(dot-xwayland PUBLIC src ${DOT_PROTOCOL_DIR})
     target_link_libraries(dot-xwayland PUBLIC dot-wayland-private-shell dot-cursor PkgConfig::Xcb
-        Threads::Threads Dot::ToolkitBase)
+        Threads::Threads Orbital::ToolkitBase)
     target_link_libraries(dot-compositor PRIVATE dot-xwayland)
     target_compile_definitions(dot-compositor PRIVATE DOT_ENABLE_XWAYLAND)
     install(FILES ${WAYLAND_PROTOCOLS_DATADIR}/staging/xwayland-shell/xwayland-shell-v1.xml
@@ -1009,7 +1009,7 @@ add_library(dot-cursor STATIC src/cursor/theme.cpp src/cursor/cursor.cpp
     src/cursor/output_cursor_router.cpp src/cursor/output_cursor_router.h)
 target_include_directories(dot-cursor PUBLIC src)
 target_sources(dot-cursor PRIVATE src/cursor/preferences.cpp src/cursor/preferences.h)
-target_link_libraries(dot-cursor PUBLIC dot-input dot-display Dot::Toolkit)
+target_link_libraries(dot-cursor PUBLIC dot-input dot-display Orbital::Toolkit)
 target_link_libraries(dot-compositor PRIVATE dot-cursor)
 
 include(src/shell/backends.cmake)

@@ -19,7 +19,7 @@
 #include "wm/window_observer.h"
 #include "wm/window_shadow.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class ShadowControllerDelegate;
 class Window;
@@ -51,8 +51,8 @@ public:
     void onWindowFrameChanged(Window* window) override;
 
 private:
-    void onWindowAdded(dot::wm::Window* window);
-    void onWindowRemoved(dot::wm::Window* window);
+    void onWindowAdded(orbital::wm::Window* window);
+    void onWindowRemoved(orbital::wm::Window* window);
 
 private:
     WindowShadow* createShadowForWindow(Window* window);
@@ -65,6 +65,6 @@ private:
     base::Subscription m_windowRemoved;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_SHADOW_CONTROLLER_H_

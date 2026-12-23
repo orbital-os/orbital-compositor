@@ -18,7 +18,7 @@
 #include "base/region.h"
 #include "base/signal.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class PointerConstraintDelegate;
 class Seat;
@@ -76,6 +76,6 @@ private:
     bool m_capturePermitted = true;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_POINTER_CONSTRAINTS_H_

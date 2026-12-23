@@ -21,10 +21,10 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-using dot::i18n::tr;
-using dot::i18n::trNoop;
+using orbital::i18n::tr;
+using orbital::i18n::trNoop;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 using namespace status_panel;
 
@@ -1103,4 +1103,4 @@ void BatteryPanel::layoutBody(double top)
     }
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

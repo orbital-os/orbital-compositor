@@ -41,7 +41,7 @@
 #include "xwayland_shell.h"
 #include "xwm.h"
 
-namespace dot::xwayland {
+namespace orbital::xwayland {
 
 namespace {
 
@@ -702,4 +702,4 @@ void XwaylandServer::teardown(bool keepSession)
     m_stopping = false;
 }
 
-} // namespace dot::xwayland
+} // namespace orbital::xwayland

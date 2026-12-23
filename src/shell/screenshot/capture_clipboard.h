@@ -10,11 +10,11 @@
 #include "base/thread_pool.h"
 #include "ui/bitmap.h"
 
-namespace dot::clipboard {
+namespace orbital::clipboard {
 class SelectionController;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // The selection is offered at once and encoded on a worker; a reader that asks
 // before that waits for it.
@@ -32,6 +32,6 @@ private:
     base::Job m_encode;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SCREENSHOT_CAPTURE_CLIPBOARD_H_

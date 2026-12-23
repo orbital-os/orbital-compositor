@@ -10,7 +10,7 @@
 #include "shell/shell_window.h"
 #include "toolkit/toolkit_host.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 WindowRenderer::WindowRenderer(compositor::Compositor *compositor)
     : m_compositor(compositor)
@@ -82,4 +82,4 @@ void WindowRenderer::produceContent(render::Renderer &renderer)
     ++m_passCount;
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

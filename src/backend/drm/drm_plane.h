@@ -15,7 +15,7 @@
 
 #include "backend/drm/drm_properties.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 struct DrmPlane {
     uint32_t id = 0;
@@ -38,6 +38,6 @@ struct DrmPlane {
     static std::vector<std::string> requiredProperties();
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_DRM_DRM_PLANE_H_

@@ -16,7 +16,7 @@
 #include "display/display_manager.h"
 #include "display/display_preferences.h"
 
-namespace dot::display {
+namespace orbital::display {
 
 class DisplayConfigurationController
 {
@@ -89,4 +89,4 @@ private:
     uint64_t m_hardwareEpoch = 0;
 };
 
-} // namespace dot::display
+} // namespace orbital::display

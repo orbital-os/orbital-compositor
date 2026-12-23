@@ -4,7 +4,7 @@
 
 #include "wm/types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 const char* toString(WindowStateType type)
 {
@@ -77,4 +77,4 @@ const char* toString(ResizeEdge edge)
     return "unknown";
 }
 
-} // namespace dot::wm
+} // namespace orbital::wm

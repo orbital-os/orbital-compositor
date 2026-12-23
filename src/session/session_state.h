@@ -7,7 +7,7 @@
 #ifndef DOT_SESSION_SESSION_STATE_H_
 #define DOT_SESSION_SESSION_STATE_H_
 
-namespace dot::session {
+namespace orbital::session {
 
 enum class SessionState {
     Active,
@@ -35,6 +35,6 @@ public:
     virtual void onSessionOutputsChanged() { }
 };
 
-} // namespace dot::session
+} // namespace orbital::session
 
 #endif // DOT_SESSION_SESSION_STATE_H_

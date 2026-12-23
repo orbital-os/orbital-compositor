@@ -13,11 +13,11 @@
 #include "ui/geometry.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Tween;
 
@@ -107,6 +107,6 @@ private:
 
 ui::Color pillFill(ui::Color surface, bool hovered, bool pressed);
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_CONTROLS_H_

@@ -13,7 +13,7 @@
 #include "core/preferences.h"
 #include "input/dbus_export.h"
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 namespace {
 
 constexpr auto service = "org.dot.HotCorners1";
@@ -141,4 +141,4 @@ int HotCornerSettings::modifiers(HotCorner corner) const
     return int(m_bindings[indexOf(corner)].modifiers);
 }
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators

@@ -22,7 +22,7 @@
 #include "base/geometry.h"
 #include "ui/bitmap.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 // The parent scene owns the node until its last frame.
 class WindowAnimation : public Node
@@ -293,6 +293,6 @@ private:
     std::vector<TargetAdjustment> m_minimizeAdjustments;
 };
 
-} // namespace dot::scene
+} // namespace orbital::scene
 
 #endif // DOT_SCENE_WINDOW_ANIMATION_H_

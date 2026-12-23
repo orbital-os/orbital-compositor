@@ -15,16 +15,16 @@
 #include "input/event_sink.h"
 #include "input/types.h"
 
-namespace dot::input {
+namespace orbital::input {
 class XkbTracker;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class WindowCycleController;
 class WindowManager;
-} // namespace dot::wm
+} // namespace orbital::wm
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 class AcceleratorController;
 
@@ -84,6 +84,6 @@ private:
     Accelerator m_repeatAccelerator;
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
 #endif // DOT_ACCELERATORS_ACCELERATOR_FILTER_H_

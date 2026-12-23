@@ -12,7 +12,7 @@
 #include <optional>
 #include <unistd.h>
 
-using namespace dot;
+using namespace orbital;
 namespace dbus = base::dbus;
 
 namespace {

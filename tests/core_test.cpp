@@ -18,7 +18,7 @@
 #include "core/preferences.h"
 #include "core/process_environment.h"
 
-namespace dot {
+namespace orbital {
 namespace {
 
 std::optional<core::CompositorOptions> parse(std::vector<std::string> arguments)
@@ -156,4 +156,4 @@ TEST(ProcessEnvironmentTest, ChildrenGetTheCurrentEnvironment)
 }
 
 } // namespace
-} // namespace dot
+} // namespace orbital

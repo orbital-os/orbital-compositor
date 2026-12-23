@@ -10,7 +10,7 @@
 #include "input/seat.h"
 #include "input/session_gate.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 namespace {
 
@@ -108,4 +108,4 @@ void ShortcutsInhibition::onSurfaceDestroying(compositor::Surface *surface)
     }
 }
 
-} // namespace dot::input
+} // namespace orbital::input

@@ -14,7 +14,7 @@
 #include "compositor/surface.h"
 #include "wayland/server_util.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 namespace {
 
@@ -410,4 +410,4 @@ wl_global *createSurfaceBlurGlobal(wl_display *display)
     return wl_global_create(display, &dot_surface_blur_v1_interface, 1, nullptr, bind);
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

@@ -24,11 +24,11 @@
 #include "wm/types.h"
 #include "wm/window_observer.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -354,6 +354,6 @@ private:
     bool m_popupMapped = false;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_SHELL_SURFACE_H_

@@ -8,7 +8,7 @@
 #include "shell/common/file_thread.h"
 #include "shell/common/task_manager.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
@@ -70,4 +70,4 @@ bool Dock::registerService()
     return true;
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

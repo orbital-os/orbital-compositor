@@ -13,7 +13,7 @@
 
 #include <memory>
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 struct WlDisplayDeleter {
     void operator()(wl_display* display) const
@@ -32,6 +32,6 @@ struct WlDisplayDeleter {
 
 using ScopedWlDisplay = std::unique_ptr<wl_display, WlDisplayDeleter>;
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_SCOPED_WL_H_

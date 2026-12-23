@@ -41,24 +41,24 @@ int createSignalFd()
 
 int main(int argc, char *argv[])
 {
-    dot::core::applyMallocPolicy();
+    orbital::core::applyMallocPolicy();
     signal(SIGPIPE, SIG_IGN);
     // Set now, not only once the embedded toolkit sets it for the lock screen.
-    dot::base::Locale::setProcessLocale();
-    dot::i18n::setDomain("dot-compositor");
-    const dot::ScopedFd signalFdOwner(createSignalFd());
+    orbital::base::Locale::setProcessLocale();
+    orbital::i18n::setDomain("dot-compositor");
+    const orbital::ScopedFd signalFdOwner(createSignalFd());
     const int signalFd = signalFdOwner.get();
     // Outlives the shell, whose objects may watch, time or post on it.
-    const dot::core::MainLoop mainLoop;
+    const orbital::core::MainLoop mainLoop;
 
-    const auto options = dot::core::CompositorOptions::parse(argc, argv);
+    const auto options = orbital::core::CompositorOptions::parse(argc, argv);
     if (!options)
         return 1;
     if (!options->logRules.empty())
-        dot::core::setLoggingRules(options->logRules);
-    dot::scene::motion::setDurationScale(options->animationDurationScale);
+        orbital::core::setLoggingRules(options->logRules);
+    orbital::scene::motion::setDurationScale(options->animationDurationScale);
 
-    auto shell = std::make_unique<dot::core::CompositorShell>(*options);
+    auto shell = std::make_unique<orbital::core::CompositorShell>(*options);
     if (!shell->init())
         return 1;
 

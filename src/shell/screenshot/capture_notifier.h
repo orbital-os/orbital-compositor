@@ -16,7 +16,7 @@
 #include "shell/common/pending_calls.h"
 #include "ui/bitmap.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class CaptureNotifier
 {
@@ -54,6 +54,6 @@ private:
     PendingCalls m_calls;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SCREENSHOT_CAPTURE_NOTIFIER_H_

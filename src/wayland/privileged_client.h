@@ -11,7 +11,7 @@
 #include <vector>
 #include <wayland-server-core.h>
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 // Trusted is the wl_client made from the session's socketpair fd, never a client of the public socket.
 // Private globals are filtered from other registries, and their bind handlers must check isTrusted() too.
@@ -68,6 +68,6 @@ private:
     std::map<const wl_global *, std::function<bool(const wl_client *)>> m_restrictedGlobals;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PRIVILEGED_CLIENT_H_

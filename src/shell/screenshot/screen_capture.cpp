@@ -30,10 +30,10 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using dot::i18n::format;
-using dot::i18n::tr;
+using orbital::i18n::format;
+using orbital::i18n::tr;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
@@ -888,4 +888,4 @@ void ScreenCapture::startRecording(const Target &target)
             }));
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

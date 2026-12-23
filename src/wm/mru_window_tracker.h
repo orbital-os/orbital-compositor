@@ -13,7 +13,7 @@
 #include "base/signal.h"
 #include "wm/activation.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -50,6 +50,6 @@ private:
     WindowList m_mruWindows;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_MRU_WINDOW_TRACKER_H_

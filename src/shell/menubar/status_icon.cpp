@@ -12,7 +12,7 @@
 #include "ui/cell_layout.h"
 #include "ui/window.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static double windowScale(const ui::View *view)
 {
@@ -256,4 +256,4 @@ void StopItem::layout()
     m_icon->setGeometry(centred({BarContext::kIconSize, BarContext::kIconSize}));
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

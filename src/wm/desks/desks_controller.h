@@ -20,11 +20,11 @@
 #include "wm/activation.h"
 #include "wm/window_observer.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 class SlideOutNode;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Desk;
 class DeskAnimationBase;
@@ -201,6 +201,6 @@ private:
     std::vector<DesksObserver *> m_observers;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_DESKS_DESKS_CONTROLLER_H_

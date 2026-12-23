@@ -10,11 +10,11 @@
 
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class CountBadge final : public ui::View
 {
@@ -50,6 +50,6 @@ private:
     ui::RectF m_iconRect;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_COMMON_COUNT_BADGE_H_

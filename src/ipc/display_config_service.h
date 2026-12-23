@@ -19,7 +19,7 @@
 #include "display/display_configuration_controller.h"
 #include "ipc/display_dbus_types.h"
 
-namespace dot::display::ipc {
+namespace orbital::display::ipc {
 
 // org.dot.DisplayConfig1 at /org/dot/DisplayConfig1.
 class DisplayConfigService
@@ -64,4 +64,4 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::display::ipc
+} // namespace orbital::display::ipc

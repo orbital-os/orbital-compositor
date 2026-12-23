@@ -7,7 +7,7 @@
 
 #include "base/geometry.h"
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 enum class CaptionButtonType {
     Close,
@@ -39,6 +39,6 @@ private:
     bool m_pressed = false;
 };
 
-} // namespace dot::decoration
+} // namespace orbital::decoration
 
 #endif // DOT_DECORATION_CAPTION_BUTTON_H_

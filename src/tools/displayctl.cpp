@@ -19,9 +19,9 @@
 #include "base/timer.h"
 #include "ipc/display_dbus_types.h"
 
-namespace ipc = dot::display::ipc;
-namespace base = dot::base;
-namespace dbus = dot::base::dbus;
+namespace ipc = orbital::display::ipc;
+namespace base = orbital::base;
+namespace dbus = orbital::base::dbus;
 using base::json::Value;
 
 namespace {

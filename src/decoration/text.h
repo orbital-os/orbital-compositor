@@ -18,7 +18,7 @@
 
 #include "decoration/raster.h"
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 // Owned by the decoration theme on the compositor thread.
 class TextRenderer
@@ -41,6 +41,6 @@ private:
     std::unique_ptr<Impl> m_impl;
 };
 
-} // namespace dot::decoration
+} // namespace orbital::decoration
 
 #endif // DOT_DECORATION_TEXT_H_

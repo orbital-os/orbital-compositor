@@ -12,12 +12,12 @@
 
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogButton;
 class Label;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Shell;
 class ShellWindow;
@@ -78,6 +78,6 @@ private:
     Frame *m_frame = nullptr;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SECRETS_SECRET_DIALOG_H_

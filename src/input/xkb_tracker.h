@@ -17,7 +17,7 @@
 
 #include "input/types.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 // The evdev key that types a keysym, with the modifier keys to hold for it.
 struct KeyStroke {
@@ -94,6 +94,6 @@ private:
     std::string m_layoutName;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_XKB_TRACKER_H_

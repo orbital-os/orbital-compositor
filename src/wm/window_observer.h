@@ -8,7 +8,7 @@
 #include "base/geometry.h"
 #include "wm/types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -51,6 +51,6 @@ public:
     virtual void onWindowDestroying(Window* window) { }
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_WINDOW_OBSERVER_H_

@@ -13,7 +13,7 @@
 #include "base/signal.h"
 #include "ui/bitmap.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 
 struct MenuItem {
     enum class Toggle {
@@ -111,6 +111,6 @@ public:
     base::Signal<int32_t> activationRequested;
 };
 
-} // namespace dot::compositor
+} // namespace orbital::compositor
 
 #endif // DOT_COMPOSITOR_MENU_MODEL_H_

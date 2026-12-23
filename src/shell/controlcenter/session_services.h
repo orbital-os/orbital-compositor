@@ -9,7 +9,7 @@
 
 #include "shell/controlcenter/control_center_services.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class NotificationSettings;
 class Shell;
@@ -19,6 +19,6 @@ class MenuBar;
 std::unique_ptr<ControlCenterServices> createSessionServices(Shell *shell, MenuBar &menuBar,
                                                              NotificationSettings *notifications);
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_CONTROLCENTER_SESSION_SERVICES_H_

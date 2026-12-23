@@ -21,27 +21,27 @@
 #include "shell/shell.h"
 #include "ui/bitmap.h"
 
-namespace dot::base::dbus {
+namespace orbital::base::dbus {
 class Object;
 }
 
-namespace dot::clipboard {
+namespace orbital::clipboard {
 class SelectionController;
 }
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class CaptureSource;
 }
 
-namespace dot::ui {
+namespace orbital::ui {
 class FileChooser;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class CaptureClipboard;
 class CaptureNotifier;
@@ -234,6 +234,6 @@ private:
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SCREENSHOT_SCREEN_CAPTURE_H_

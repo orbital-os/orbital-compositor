@@ -9,23 +9,23 @@
 
 #include "base/logging.h"
 
-namespace dot::core {
+namespace orbital::core {
 
 using LogCategory = base::LogCategory;
 
 // Applies `rules` (base::logging::setRules syntax) to every category.
 void setLoggingRules(std::string_view rules);
 
-} // namespace dot::core
+} // namespace orbital::core
 
-extern const dot::core::LogCategory cfWayland;
-extern const dot::core::LogCategory cfSession;
-extern const dot::core::LogCategory cfDrm;
-extern const dot::core::LogCategory cfRender;
-extern const dot::core::LogCategory cfScene;
-extern const dot::core::LogCategory cfCompositor;
-extern const dot::core::LogCategory cfInput;
-extern const dot::core::LogCategory cfInputTransitions;
-extern const dot::core::LogCategory cfCursorTransitions;
+extern const orbital::core::LogCategory cfWayland;
+extern const orbital::core::LogCategory cfSession;
+extern const orbital::core::LogCategory cfDrm;
+extern const orbital::core::LogCategory cfRender;
+extern const orbital::core::LogCategory cfScene;
+extern const orbital::core::LogCategory cfCompositor;
+extern const orbital::core::LogCategory cfInput;
+extern const orbital::core::LogCategory cfInputTransitions;
+extern const orbital::core::LogCategory cfCursorTransitions;
 
 #endif // DOT_CORE_LOGGING_H_

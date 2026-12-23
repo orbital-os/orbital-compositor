@@ -10,7 +10,7 @@
 
 #include "wm/quit_all.h"
 
-namespace dot::session {
+namespace orbital::session {
 
 namespace {
 
@@ -95,4 +95,4 @@ void ApplicationsService::quitAll(base::dbus::MethodCall &call)
     });
 }
 
-} // namespace dot::session
+} // namespace orbital::session

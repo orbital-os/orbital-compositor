@@ -20,8 +20,8 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using namespace dot;
-using namespace dot::wm;
+using namespace orbital;
+using namespace orbital::wm;
 
 namespace {
 

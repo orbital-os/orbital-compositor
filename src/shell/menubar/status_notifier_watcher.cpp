@@ -10,7 +10,7 @@
 
 #include "base/logging.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
@@ -185,4 +185,4 @@ void StatusNotifierWatcher::serviceUnregistered(const std::string &service)
     m_watches.erase(service);
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

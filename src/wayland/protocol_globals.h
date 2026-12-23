@@ -12,7 +12,7 @@
 
 #include "base/signal.h"
 
-namespace dot {
+namespace orbital {
 
 namespace compositor {
 class Compositor;
@@ -148,6 +148,6 @@ private:
 };
 
 } // namespace wayland
-} // namespace dot
+} // namespace orbital
 
 #endif // DOT_WAYLAND_PROTOCOL_GLOBALS_H_

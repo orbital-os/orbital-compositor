@@ -12,7 +12,7 @@
 
 #include "ui/icon.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Reads icon files on the pool: a bundle's icon may sit on a mounted disk image
 // whose reads can hang.
@@ -33,6 +33,6 @@ private:
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_COMMON_FILE_THEME_ICON_H_

@@ -8,11 +8,11 @@
 #include "base/json.h"
 #include "base/timer.h"
 
-namespace dot::base {
+namespace orbital::base {
 class EventLoop;
 }
 
-namespace dot::auth {
+namespace orbital::auth {
 class GreetdBackend : public AuthBackend
 {
 public:
@@ -59,5 +59,5 @@ private:
     bool m_sessionOpen = false;
     bool m_retry = false;
 };
-} // namespace dot::auth
+} // namespace orbital::auth
 #endif

@@ -16,7 +16,7 @@
 #include "core/main_loop.h"
 #include "loop_test_util.h"
 
-namespace dot::test {
+namespace orbital::test {
 
 class DBusTestClient
 {
@@ -81,6 +81,6 @@ inline void roundTrip(base::dbus::Connection *bus)
     EXPECT_TRUE(runUntil([&done] { return done; }));
 }
 
-} // namespace dot::test
+} // namespace orbital::test
 
 #endif // DOT_TESTS_SHELL_DBUS_TEST_CLIENT_H_

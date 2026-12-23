@@ -9,11 +9,11 @@
 
 #include <wayland-server-core.h>
 
-namespace dot::computer_control {
+namespace orbital::computer_control {
 class Controller;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class WaylandComputerControl
 {
@@ -37,6 +37,6 @@ private:
     wl_global *m_global = nullptr;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_DOT_COMPUTER_CONTROL_H_

@@ -11,7 +11,7 @@
 #include "base/geometry.h"
 #include "wm/types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 enum class SnapType {
     None,
@@ -38,6 +38,6 @@ bool areBoundsValidSnappedBounds(WindowStateType type, const base::Rect &bounds,
 
 const char *toString(SnapType type);
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_WINDOW_SNAP_H_

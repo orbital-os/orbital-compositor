@@ -24,30 +24,30 @@
 #include "wm/window_manager.h"
 #include "wm/window_observer.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Buffer;
 class Surface;
 }
 
-namespace dot::render {
+namespace orbital::render {
 class Renderer;
 }
 
-namespace dot::toolkit {
+namespace orbital::toolkit {
 class PanelTexture;
 }
 
-namespace dot::ui {
+namespace orbital::ui {
 class EmbeddedWindow;
 class View;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::wm {
+namespace orbital::wm {
 class ShellSurface;
 class Window;
-} // namespace dot::wm
+} // namespace orbital::wm
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class PanelBuffer;
 class Shell;
@@ -195,6 +195,6 @@ private:
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SHELL_WINDOW_H_

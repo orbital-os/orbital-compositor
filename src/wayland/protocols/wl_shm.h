@@ -13,12 +13,12 @@
 #include <cstdint>
 #include <memory>
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Buffer;
 class Compositor;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 constexpr uint32_t kWlShmVersion = 1;
 
@@ -34,6 +34,6 @@ void setBufferImplementation(wl_resource* resource, const void* implementation, 
 
 wl_global* createShmGlobal(wl_display* display, compositor::Compositor* compositor);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_PROTOCOLS_WL_SHM_H_

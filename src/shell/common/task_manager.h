@@ -16,7 +16,7 @@
 #include "shell/common/applications.h"
 #include "shell/common/process_info.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class TaskWindows;
 
@@ -102,6 +102,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_COMMON_TASK_MANAGER_H_

@@ -8,7 +8,7 @@
 
 #include "base/logging.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
@@ -45,4 +45,4 @@ bool GtkSettings::registerService()
     return true;
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

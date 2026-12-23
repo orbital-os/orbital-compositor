@@ -10,7 +10,7 @@
 #include "shell/common/task_manager.h"
 #include "shell/dock/dock.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static const base::LogCategory cfLaunchpad("dot.shell.launchpad");
 
@@ -129,4 +129,4 @@ void Launchpad::setDragging(bool dragging)
     m_dragging = dragging;
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

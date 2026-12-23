@@ -8,7 +8,7 @@
 #include "core/preferences.h"
 #include "shell/common/file_thread.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
@@ -82,4 +82,4 @@ bool Notifications::registerServices()
     return true;
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

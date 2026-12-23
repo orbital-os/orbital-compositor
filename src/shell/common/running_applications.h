@@ -14,7 +14,7 @@
 #include "base/signal.h"
 #include "shell/common/applications.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class TaskManager;
 
@@ -71,6 +71,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_COMMON_RUNNING_APPLICATIONS_H_

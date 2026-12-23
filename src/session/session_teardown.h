@@ -17,16 +17,16 @@
 
 #include "session/session_controller.h"
 
-namespace dot::input {
+namespace orbital::input {
 class Seat;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class WindowCycleController;
 class WindowManager;
 }
 
-namespace dot::session {
+namespace orbital::session {
 
 // A grab, a popup grab, a drag and a cursor surface outlive the hit test that
 // granted them, so none may survive into a blocked session.
@@ -59,6 +59,6 @@ private:
     std::function<void()> m_captureAbort;
 };
 
-} // namespace dot::session
+} // namespace orbital::session
 
 #endif // DOT_SESSION_SESSION_TEARDOWN_H_

@@ -15,7 +15,7 @@
 #include "base/dbus.h"
 #include "core/main_loop.h"
 
-namespace dot::test {
+namespace orbital::test {
 
 class FakeLogind
 {
@@ -77,6 +77,6 @@ private:
     bool m_valid = false;
 };
 
-} // namespace dot::test
+} // namespace orbital::test
 
 #endif // DOT_TESTS_FAKE_LOGIND_H

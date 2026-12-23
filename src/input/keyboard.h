@@ -16,7 +16,7 @@
 #include "input/seat_observer.h"
 #include "input/types.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class Seat;
 
@@ -58,6 +58,6 @@ private:
     KeyboardDelegate::PressedKeys m_pressedKeys;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_KEYBOARD_H_

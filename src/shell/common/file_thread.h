@@ -11,7 +11,7 @@
 #include "base/settings.h"
 #include "base/thread_pool.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Runs work in order, so a write never overtakes an earlier one to the same
 // file.
@@ -29,6 +29,6 @@ void waitForFileThread();
 // shell.conf keep each other's keys.
 void writeSettings(const std::string &path, std::function<void(base::Settings &settings)> change);
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_COMMON_FILE_THREAD_H_

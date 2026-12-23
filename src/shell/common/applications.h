@@ -13,12 +13,12 @@
 #include "base/file_watcher.h"
 #include "base/signal.h"
 
-namespace dot::base {
+namespace orbital::base {
 class ApplicationRegistry;
 class Timer;
-} // namespace dot::base
+} // namespace orbital::base
 
-namespace dot::shell {
+namespace orbital::shell {
 
 using DesktopEntryPtr = std::shared_ptr<const base::DesktopEntry>;
 
@@ -67,6 +67,6 @@ private:
     std::unique_ptr<base::Timer> m_iconReloadTimer;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_COMMON_APPLICATIONS_H_

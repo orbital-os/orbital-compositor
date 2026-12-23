@@ -17,14 +17,14 @@
 #include "ui/text_field.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Button;
 class ImageView;
 class Label;
 class ListView;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ClipboardHistory;
 
@@ -112,6 +112,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_CLIPBOARD_CLIPBOARD_PICKER_VIEW_H_

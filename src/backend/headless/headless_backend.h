@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "base/timer.h"
 
-namespace dot {
+namespace orbital {
 
 namespace compositor {
 class Compositor;
@@ -48,6 +48,6 @@ private:
 };
 
 } // namespace backend
-} // namespace dot
+} // namespace orbital
 
 #endif // DOT_BACKEND_HEADLESS_BACKEND_H_

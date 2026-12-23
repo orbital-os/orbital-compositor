@@ -12,11 +12,11 @@
 #include "shell/menubar/bar_item.h"
 #include "shell/menubar/menu_bar_panels.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class RowLayout;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Battery;
 
@@ -95,6 +95,6 @@ private:
     BarIcon *m_icon;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_STATUS_ICON_H_

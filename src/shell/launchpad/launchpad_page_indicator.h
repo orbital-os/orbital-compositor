@@ -11,7 +11,7 @@
 #include "shell/launchpad/launchpad_tween.h"
 #include "ui/view.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class LaunchpadPageIndicator final : public ui::View
 {
@@ -47,6 +47,6 @@ private:
     LaunchpadTween m_colorTween;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_PAGE_INDICATOR_H_

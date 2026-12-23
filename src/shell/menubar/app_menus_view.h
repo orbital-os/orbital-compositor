@@ -14,15 +14,15 @@
 #include "shell/menubar/menu_bar_app_menus.h"
 #include "ui/geometry.h"
 
-namespace dot::accounts {
+namespace orbital::accounts {
 class UserAccount;
 }
 
-namespace dot::ui {
+namespace orbital::ui {
 class Menu;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class BarItem;
 class Shell;
@@ -71,6 +71,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_APP_MENUS_VIEW_H_

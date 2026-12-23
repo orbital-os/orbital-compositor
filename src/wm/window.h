@@ -19,15 +19,15 @@
 #include "wm/types.h"
 #include "wm/window_frame.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class WindowManager;
 class WindowObserver;
@@ -370,6 +370,6 @@ private:
     std::vector<WindowObserver *> m_observers;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_WINDOW_H_

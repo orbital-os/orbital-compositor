@@ -17,7 +17,7 @@
 #include "input/dbus_export.h"
 #include "input/xkb_tracker.h"
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 namespace {
 
@@ -437,4 +437,4 @@ bool AcceleratorService::hasCustomAccelerators()
     return m_configuration->hasCustomAccelerators();
 }
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators

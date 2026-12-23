@@ -32,11 +32,11 @@
 #include "wm/window_observer.h"
 
 
-namespace dot::wm {
+namespace orbital::wm {
 class WindowManager;
 }
 
-namespace dot::xwayland {
+namespace orbital::xwayland {
 
 class SurfaceAssociation;
 class SelectionBridge;
@@ -181,4 +181,4 @@ private:
     base::WeakPtrFactory<Xwm> m_weakFactory {this};
 };
 
-} // namespace dot::xwayland
+} // namespace orbital::xwayland

@@ -16,7 +16,7 @@
 #include "base/signal.h"
 #include "wm/window_snap.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class SnapDragController;
 class Window;
@@ -89,6 +89,6 @@ private:
     WindowStateType m_initialStateType = WindowStateType::Normal;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_TOPLEVEL_EVENT_HANDLER_H_

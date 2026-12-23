@@ -14,7 +14,7 @@
 #include "base/paths.h"
 #include "base/uuid.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace fs = std::filesystem;
 
@@ -133,4 +133,4 @@ void prune(const std::string &directory, const std::vector<std::string> &keep)
 
 } // namespace notification_images
 
-} // namespace dot::shell
+} // namespace orbital::shell

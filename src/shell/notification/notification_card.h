@@ -15,12 +15,12 @@
 #include "ui/label.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class ImageView;
 class ThemeIcon;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ClearButton;
 class Tween;
@@ -129,6 +129,6 @@ private:
 // and character references; other tags are dropped.
 std::vector<ui::Label::Span> styledTextSpans(const std::string &markup, ui::Color linkColor);
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_CARD_H_

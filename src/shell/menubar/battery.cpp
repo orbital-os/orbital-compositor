@@ -9,7 +9,7 @@
 #include "shell/common/file_thread.h"
 #include "shell/common/service_owner.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 Battery::Battery(std::shared_ptr<upower::BatteryStatus> status, std::string path)
     : m_status(std::move(status))
@@ -102,4 +102,4 @@ void Battery::setShowPercentage(bool enabled)
     showPercentageChanged();
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

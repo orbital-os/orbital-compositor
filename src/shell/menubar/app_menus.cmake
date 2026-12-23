@@ -7,5 +7,5 @@ add_library(dot-shell-app-menus STATIC
     src/shell/menubar/app_menus_view.h
 )
 target_link_libraries(dot-shell-app-menus PUBLIC dot-shell dot-shell-menubar
-    dot-shell-menubar-view Dot::AccountsClient)
+    dot-shell-menubar-view Orbital::AccountsClient)
 target_link_libraries(dot-compositor PRIVATE dot-shell-app-menus)

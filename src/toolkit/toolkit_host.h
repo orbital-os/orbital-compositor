@@ -12,17 +12,17 @@
 #include "ui/bitmap.h"
 #include "ui/embedded_gpu.h"
 
-namespace dot::render {
+namespace orbital::render {
 class Renderer;
 class Texture;
-} // namespace dot::render
+} // namespace orbital::render
 
-namespace dot::ui {
+namespace orbital::ui {
 class Application;
 class EmbeddedWindow;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::toolkit {
+namespace orbital::toolkit {
 
 // One per process, created on first use and kept for the process's life.
 ui::Application &application();
@@ -93,6 +93,6 @@ private:
     const render::Renderer *m_cpuRenderer = nullptr;
 };
 
-} // namespace dot::toolkit
+} // namespace orbital::toolkit
 
 #endif // DOT_TOOLKIT_TOOLKIT_HOST_H_

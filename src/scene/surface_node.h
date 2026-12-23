@@ -19,7 +19,7 @@
 #include "base/transform.h"
 #include "ui/path.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 // Unlike TextureNode it owns its texture.
 class SurfaceNode : public Node
@@ -156,6 +156,6 @@ private:
     std::optional<base::Region> m_contentShape;
 };
 
-} // namespace dot::scene
+} // namespace orbital::scene
 
 #endif // DOT_SCENE_SURFACE_NODE_H_

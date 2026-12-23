@@ -46,7 +46,7 @@
 #include "wm/window_visual_controller.h"
 #include "wm/wm_shadow_controller_delegate.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 

@@ -7,7 +7,7 @@
 
 #include <functional>
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 class AcceleratorDelegate
 {
@@ -71,6 +71,6 @@ public:
     void keyboardBrightnessUp() override;
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
 #endif // DOT_ACCELERATORS_ACCELERATOR_DELEGATE_H_

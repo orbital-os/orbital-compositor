@@ -33,13 +33,13 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 namespace {
 
-using dot::wm::ResizeEdge;
-using dot::wm::ShellSurface;
-using dot::wm::WindowStateType;
+using orbital::wm::ResizeEdge;
+using orbital::wm::ShellSurface;
+using orbital::wm::WindowStateType;
 
 void xdg_positioner_destroy(wl_client*, wl_resource* resource)
 {
@@ -1006,4 +1006,4 @@ wl_global* createXdgShellGlobal(wl_display* display, WaylandXdgShell* shell)
                             &bindXdgShell);
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

@@ -9,7 +9,7 @@
 #include "core/preferences.h"
 #include "input/dbus_export.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 static constexpr auto service = "org.dot.Touchscreen1";
 static constexpr auto path = "/org/dot/Touchscreen1";
@@ -78,4 +78,4 @@ void TouchscreenSettings::setDeviceEnabled(const std::string &name, bool enabled
     notify(disabledDevicesChanged, "disabledDevicesChanged");
     notify(settingsChanged, "settingsChanged");
 }
-} // namespace dot::input
+} // namespace orbital::input

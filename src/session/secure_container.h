@@ -16,16 +16,16 @@
 #include "base/signal.h"
 #include "ui/bitmap.h"
 
-namespace dot::render {
+namespace orbital::render {
 class Renderer;
 }
 
-namespace dot::scene {
+namespace orbital::scene {
 class ColorNode;
 class Node;
-} // namespace dot::scene
+} // namespace orbital::scene
 
-namespace dot::session {
+namespace orbital::session {
 
 struct SecureOutput {
     std::string name;
@@ -128,6 +128,6 @@ private:
     mutable std::optional<double> m_start;
 };
 
-} // namespace dot::session
+} // namespace orbital::session
 
 #endif // DOT_SESSION_SECURE_CONTAINER_H_

@@ -9,7 +9,7 @@
 
 #include "ui/color_provider.h"
 
-namespace dot::toolkit {
+namespace orbital::toolkit {
 
 enum class CompositorColor : uint16_t {
     SwitcherName = uint16_t(ui::ColorId::ApplicationFirst),
@@ -40,6 +40,6 @@ void addCompositorColors(ui::ColorMixer &mixer, const ui::Theme &theme);
 // Added before main by every program that names one of the colours.
 [[maybe_unused]] inline const bool compositorColorsAdded = (ui::ColorProvider::addMixer(addCompositorColors), true);
 
-} // namespace dot::toolkit
+} // namespace orbital::toolkit
 
 #endif // DOT_TOOLKIT_COMPOSITOR_COLORS_H_

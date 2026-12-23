@@ -8,7 +8,7 @@
 #ifndef DOT_WM_TRANSIENT_MANAGER_H_
 #define DOT_WM_TRANSIENT_MANAGER_H_
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -29,6 +29,6 @@ private:
     static bool wouldCreateCycle(const Window *child, const Window *parent);
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_TRANSIENT_MANAGER_H_

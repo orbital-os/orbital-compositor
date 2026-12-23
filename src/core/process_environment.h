@@ -8,10 +8,10 @@
 #include <string>
 #include <vector>
 
-namespace dot {
+namespace orbital {
 
 std::vector<std::string> childEnvironment();
 
-} // namespace dot
+} // namespace orbital
 
 #endif // DOT_CORE_PROCESS_ENVIRONMENT_H_

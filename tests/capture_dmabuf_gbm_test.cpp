@@ -23,7 +23,7 @@
 #include "render/egl_renderer.h"
 #include "base/geometry.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 

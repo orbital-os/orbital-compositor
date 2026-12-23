@@ -9,7 +9,7 @@
 
 #include "base/dbus.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // sd-bus cannot match a well-known sender name, so rules with the same path and
 // interface hear each other's signals.
@@ -39,6 +39,6 @@ private:
     base::dbus::NameWatch m_watch;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_COMMON_SENDER_FILTER_H_

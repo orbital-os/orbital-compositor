@@ -11,7 +11,7 @@
 
 #include "wm/shadow_controller_delegate.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class WmShadowControllerDelegate : public ShadowControllerDelegate
 {
@@ -20,6 +20,6 @@ public:
     ShadowElevation elevationForWindow(const Window* window) override;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_WM_SHADOW_CONTROLLER_DELEGATE_H_

@@ -20,12 +20,12 @@
 #include "ui/image.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Menu;
 class ThemeIcon;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class DBusMenu;
 class MenuPopup;
@@ -137,6 +137,6 @@ private:
     bool m_iconHidden = false;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_SYSTEM_TRAY_VIEW_H_

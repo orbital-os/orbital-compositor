@@ -13,7 +13,7 @@
 #include "ui/animation.h"
 #include "ui/frame_client.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace easing {
 
@@ -216,6 +216,6 @@ private:
     bool m_running = false;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_TWEEN_H_

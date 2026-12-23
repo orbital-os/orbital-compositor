@@ -9,8 +9,8 @@
 #include "base/event_loop.h"
 #include "input_test_util.h"
 
-using dot::base::EventLoop;
-using dot::input::TouchscreenSettings;
+using orbital::base::EventLoop;
+using orbital::input::TouchscreenSettings;
 using input_test::RemoteObject;
 using input_test::TemporaryDirectory;
 using Names = std::vector<std::string>;

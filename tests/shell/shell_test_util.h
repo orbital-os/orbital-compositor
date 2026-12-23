@@ -16,7 +16,7 @@
 #include "shell/common/task_windows.h"
 #include "ui/bitmap.h"
 
-namespace dot::test {
+namespace orbital::test {
 
 class FakeApplications : public shell::Applications
 {
@@ -217,6 +217,6 @@ inline std::string fromHex(std::string_view hex)
     return base::strings::fromHex(hex).value_or(std::string());
 }
 
-} // namespace dot::test
+} // namespace orbital::test
 
 #endif // DOT_TESTS_SHELL_SHELL_TEST_UTIL_H_

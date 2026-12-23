@@ -27,7 +27,7 @@
 #include "render/sync_fence.h"
 #include "scene/overlay_candidate.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 struct PlaneContent {
     uint32_t planeId = 0;
@@ -138,6 +138,6 @@ private:
     uint64_t m_importFailures = 0;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
 #endif // DOT_BACKEND_DRM_SCANOUT_CONTROLLER_H_

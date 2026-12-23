@@ -11,7 +11,7 @@
 #include <cstdint>
 #include <functional>
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 // Releasing Meta may open the launchpad only when nothing else was pressed or
 // clicked while it was down.
@@ -43,6 +43,6 @@ private:
     std::function<bool()> m_anyKeysPressed;
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
 #endif // DOT_ACCELERATORS_ACCELERATOR_LAUNCHPAD_STATE_MACHINE_H_

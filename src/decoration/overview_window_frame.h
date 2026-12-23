@@ -7,12 +7,12 @@
 
 #include "scene/overview_node.h"
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 class Theme;
 
 scene::OverviewWindowFrame overviewWindowFrame(const Theme *theme);
 
-} // namespace dot::decoration
+} // namespace orbital::decoration
 
 #endif // DOT_DECORATION_OVERVIEW_WINDOW_FRAME_H_

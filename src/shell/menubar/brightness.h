@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "shell/common/pending_calls.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Brightness
 {
@@ -63,6 +63,6 @@ private:
     int m_maximum = 0;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_MENUBAR_BRIGHTNESS_H_

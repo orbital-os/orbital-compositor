@@ -23,7 +23,7 @@
 #include "base/signal.h"
 #include "input/types.h"
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 enum class AcceleratorConfigResult {
     Success,
@@ -139,6 +139,6 @@ private:
     AcceleratorActionMap m_defaultAcceleratorsToId;
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
 #endif // DOT_ACCELERATORS_ACCELERATOR_CONFIGURATION_H_

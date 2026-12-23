@@ -15,7 +15,7 @@
 #include "base/geometry.h"
 #include "input/types.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class Seat;
 class TouchDelegate;
@@ -55,6 +55,6 @@ private:
     bool m_framePending = false;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_TOUCH_H_

@@ -15,12 +15,12 @@
 #include "base/timer.h"
 #include "core/process_environment.h"
 
-namespace dot::base {
+namespace orbital::base {
 class EventLoop;
 class Process;
-} // namespace dot::base
+} // namespace orbital::base
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 // Its connection is the only one allowed to act as the input method.
 class InputMethodLauncher
@@ -78,4 +78,4 @@ private:
     int m_failures = 0;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

@@ -7,7 +7,7 @@
 #include <functional>
 #include <wayland-server-core.h>
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 struct WaylandSeat;
 
@@ -36,4 +36,4 @@ private:
     wl_global* m_wlr;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

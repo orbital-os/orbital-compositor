@@ -19,7 +19,7 @@
 #include "core/preferences.h"
 #include "input/dbus_export.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 static constexpr auto service = "org.dot.InputMethod1";
 static constexpr auto path = "/org/dot/InputMethod1";
@@ -341,4 +341,4 @@ bool InputMethodSettings::setInputMethod(const std::string &id)
     return true;
 }
 
-} // namespace dot::input
+} // namespace orbital::input

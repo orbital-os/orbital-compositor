@@ -12,7 +12,7 @@
 
 #include "input/gesture_filter.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class DesksController;
 class OverviewController;
@@ -67,6 +67,6 @@ private:
     ScrollData m_scroll;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_GESTURES_WM_GESTURE_HANDLER_H_

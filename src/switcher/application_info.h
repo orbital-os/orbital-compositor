@@ -14,7 +14,7 @@
 
 #include "base/lru_cache.h"
 
-namespace dot::switcher {
+namespace orbital::switcher {
 
 inline const std::string kFallbackIcon = "application-x-desktop";
 
@@ -49,6 +49,6 @@ private:
     std::optional<std::unordered_map<std::string, std::string>> m_wmClasses;
 };
 
-} // namespace dot::switcher
+} // namespace orbital::switcher
 
 #endif // DOT_SWITCHER_APPLICATION_INFO_H_

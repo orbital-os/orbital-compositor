@@ -29,7 +29,7 @@
 #include "wayland/protocols/wl_seat.h"
 #include "wayland/server_util.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 namespace {
 void destroy(wl_client *, wl_resource *resource)
 {
@@ -887,4 +887,4 @@ wl_global *InputMethodManager::virtualKeyboardGlobal() const
 {
     return m_impl ? m_impl->keyboardGlobal : nullptr;
 }
-} // namespace dot::wayland
+} // namespace orbital::wayland

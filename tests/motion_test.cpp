@@ -10,7 +10,7 @@
 
 #include "scene/motion.h"
 
-using namespace dot::scene::motion;
+using namespace orbital::scene::motion;
 
 namespace {
 

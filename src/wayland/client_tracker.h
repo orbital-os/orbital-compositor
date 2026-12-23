@@ -13,7 +13,7 @@
 #include <memory>
 #include <unordered_map>
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 // Resources of a wl_client are freed while it is destroyed, so they must not be accessed once that begins.
 class ClientTracker
@@ -52,6 +52,6 @@ private:
     std::unordered_map<wl_client*, std::unique_ptr<ClientListener>> m_clientDestroyedListeners;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif // DOT_WAYLAND_CLIENT_TRACKER_H_

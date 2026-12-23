@@ -15,7 +15,7 @@
 
 #include "base/geometry.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 // libinput timestamps come from CLOCK_MONOTONIC, which is what steady_clock
 // reads on Linux, so the two are directly comparable.
@@ -101,6 +101,6 @@ inline bool fuzzyEqual(const base::PointF &a, const base::PointF &b)
     return equal(a.x(), b.x()) && equal(a.y(), b.y());
 }
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_TYPES_H_

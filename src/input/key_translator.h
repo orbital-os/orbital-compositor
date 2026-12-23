@@ -15,7 +15,7 @@
 
 #include "input/types.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class XkbTracker;
 
@@ -113,6 +113,6 @@ private:
     bool m_secondaryClick = false;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
 #endif // DOT_INPUT_KEY_TRANSLATOR_H_

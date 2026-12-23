@@ -9,7 +9,7 @@
 
 #include "display/mirror_transform.h"
 
-using namespace dot;
+using namespace orbital;
 
 TEST(MirrorTransform, MapsLogicalSourceIntoLetterboxedDestination)
 {

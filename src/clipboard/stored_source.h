@@ -12,7 +12,7 @@
 
 #include "clipboard/selection.h"
 
-namespace dot::clipboard {
+namespace orbital::clipboard {
 
 class StoredSource : public DataSource
 {
@@ -22,4 +22,4 @@ public:
     void send(const std::string &mime, int fd) override;
 };
 
-} // namespace dot::clipboard
+} // namespace orbital::clipboard

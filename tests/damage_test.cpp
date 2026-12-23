@@ -15,7 +15,7 @@
 #include "shm_test_util.h"
 #include "base/region.h"
 
-using namespace dot;
+using namespace orbital;
 
 TEST(Damage, OldNewRemovedAndRestoredCoverage)
 {

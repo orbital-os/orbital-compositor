@@ -12,7 +12,7 @@
 
 #include "base/geometry.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 inline constexpr int kMinimumOnScreenArea = 30;
 
@@ -34,6 +34,6 @@ public:
                          const base::Rect &workArea);
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_PLACEMENT_H_

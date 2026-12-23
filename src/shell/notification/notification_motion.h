@@ -11,7 +11,7 @@
 
 #include "ui/frame_client.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 inline constexpr std::chrono::milliseconds kMotionDuration {380};
 double motionEasing(double progress);
@@ -47,6 +47,6 @@ private:
     uint64_t m_startNs = 0;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_MOTION_H_

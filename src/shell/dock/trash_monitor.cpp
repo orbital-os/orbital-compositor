@@ -21,7 +21,7 @@
 #include "base/paths.h"
 #include "base/strings.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace fs = std::filesystem;
 
@@ -314,4 +314,4 @@ void TrashMonitor::openTrash(base::dbus::Connection *bus)
     callFileManager(bus, "openFiles", &trash);
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

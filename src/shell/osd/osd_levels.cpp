@@ -10,7 +10,7 @@
 #include "shell/osd/osd.h"
 #include "shell/menubar/brightness.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace {
 
@@ -88,4 +88,4 @@ std::unique_ptr<OsdLevels> createSessionOsdLevels(base::dbus::Connection *sessio
     return std::make_unique<SessionOsdLevels>(sessionBus);
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

@@ -15,7 +15,7 @@
 #include "base/geometry.h"
 #include "ui/bitmap.h"
 
-using namespace dot;
+using namespace orbital;
 
 TEST(DamageGbm, RealBufferAgeMatchesCompleteFrames)
 {

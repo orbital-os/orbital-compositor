@@ -11,7 +11,7 @@
 #include "base/signal.h"
 #include "base/thread_pool.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Read on the file thread; the defaults stand until isReady().
 class CaptureSettings
@@ -113,6 +113,6 @@ private:
     base::Job m_load;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_SCREENSHOT_CAPTURE_SETTINGS_H_

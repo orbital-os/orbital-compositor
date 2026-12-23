@@ -16,7 +16,7 @@
 #include <string>
 #include <string_view>
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 enum Modifier : uint32_t {
     NoModifier = 0,
@@ -125,12 +125,12 @@ uint32_t positionalUsKeysym(uint32_t evdevCode, uint32_t layoutKeysym);
 bool isModifierKeysym(uint32_t keysym);
 bool isFunctionKeysym(uint32_t keysym);
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
 namespace std {
 template<>
-struct hash<dot::accelerators::Accelerator> {
-    size_t operator()(const dot::accelerators::Accelerator &accelerator) const
+struct hash<orbital::accelerators::Accelerator> {
+    size_t operator()(const orbital::accelerators::Accelerator &accelerator) const
     {
         return accelerator.hash();
     }

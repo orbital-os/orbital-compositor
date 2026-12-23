@@ -8,7 +8,7 @@
 #ifndef DOT_WM_WINDOW_MODALITY_CONTROLLER_H_
 #define DOT_WM_WINDOW_MODALITY_CONTROLLER_H_
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -35,6 +35,6 @@ private:
     WindowManager *m_manager = nullptr;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_WINDOW_MODALITY_CONTROLLER_H_

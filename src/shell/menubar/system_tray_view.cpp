@@ -19,7 +19,7 @@
 #include "ui/painter.h"
 #include "ui/window.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static constexpr std::chrono::milliseconds kMenuWait {250};
 static constexpr double kMenuGap = 6;
@@ -582,4 +582,4 @@ void TrayItemView::paint(ui::Painter &painter)
     painter.drawImage(m_monochrome && !m_tinted.isNull() ? m_tinted : m_image, rect);
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

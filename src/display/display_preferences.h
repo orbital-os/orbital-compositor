@@ -13,7 +13,7 @@
 
 #include "display/display_types.h"
 
-namespace dot::display {
+namespace orbital::display {
 
 class DisplayPreferences
 {
@@ -32,4 +32,4 @@ private:
     std::string m_path;
 };
 
-} // namespace dot::display
+} // namespace orbital::display

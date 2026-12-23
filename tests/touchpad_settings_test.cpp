@@ -11,9 +11,9 @@
 #include "base/settings.h"
 #include "input_test_util.h"
 
-using dot::base::EventLoop;
-using dot::base::Settings;
-using dot::input::TouchpadSettings;
+using orbital::base::EventLoop;
+using orbital::base::Settings;
+using orbital::input::TouchpadSettings;
 using input_test::RemoteObject;
 using input_test::TemporaryDirectory;
 

@@ -20,7 +20,7 @@
 #include "base/settings.h"
 #include "base/strings.h"
 
-namespace dot::auth {
+namespace orbital::auth {
 
 namespace {
 
@@ -328,4 +328,4 @@ std::map<std::string, std::string> currentLanguageEnvironment()
     return variables;
 }
 
-} // namespace dot::auth
+} // namespace orbital::auth

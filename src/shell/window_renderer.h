@@ -10,7 +10,7 @@
 
 #include "compositor/compositor.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ShellWindow;
 
@@ -42,6 +42,6 @@ private:
     uint64_t m_passCount = 0;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 #endif // DOT_SHELL_WINDOW_RENDERER_H_

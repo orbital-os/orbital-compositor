@@ -15,7 +15,7 @@
 #include "base/timer.h"
 #include "base/weak_ptr.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -66,6 +66,6 @@ private:
     base::WeakPtrFactory<QuitAll> m_weakFactory {this};
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
 #endif // DOT_WM_QUIT_ALL_H_
