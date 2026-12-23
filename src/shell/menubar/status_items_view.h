@@ -21,7 +21,7 @@ namespace orbital::shell {
 
 class StatusItemSlot;
 
-// Items from dot_status_item_v1, in the window manager's order, newest
+// Items from orbital_status_item_v1, in the window manager's order, newest
 // leftmost.
 class StatusItemsView : public ui::View
 {

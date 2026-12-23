@@ -30,7 +30,7 @@ class InputManager;
 
 namespace orbital::computer_control {
 
-// The values are dot_computer_control_v1's.
+// The values are orbital_computer_control_v1's.
 enum class RevokeReason : uint32_t {
     Denied = 0,
     Stopped = 1,
@@ -48,7 +48,7 @@ enum class Rejection : uint32_t {
 };
 
 struct WindowInfo {
-    // The value is dot_computer_control_v1's window_state.
+    // The value is orbital_computer_control_v1's window_state.
     enum Flag : uint32_t {
         Active = 1,
         Minimized = 2,

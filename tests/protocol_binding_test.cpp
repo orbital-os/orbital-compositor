@@ -251,7 +251,7 @@ TEST_F(ProtocolBindingTest, OrdinaryClientsDoNotSeeRestrictedGlobals)
     auto ordinary = connect();
     auto trusted = connect(true);
     for (const char *restricted : {
-                 "dot_shell_v1",
+                 "orbital_shell_v1",
                  "ext_data_control_manager_v1",
                  "zwlr_data_control_manager_v1",
                  "ext_output_image_capture_source_manager_v1",
@@ -318,7 +318,7 @@ TEST_F(ProtocolBindingTest, ACaptureConnectionSeesTheCaptureGlobalsAlone)
         EXPECT_TRUE(recorder->globals.contains(capture)) << capture;
         EXPECT_FALSE(ordinary->globals.contains(capture)) << capture;
     }
-    for (const char *hidden : {"dot_shell_v1", "ext_data_control_manager_v1", "zwlr_data_control_manager_v1"})
+    for (const char *hidden : {"orbital_shell_v1", "ext_data_control_manager_v1", "zwlr_data_control_manager_v1"})
         EXPECT_FALSE(recorder->globals.contains(hidden)) << hidden;
     const auto global = recorder->globals.find(ext_image_copy_capture_manager_v1_interface.name);
     ASSERT_NE(recorder->globals.end(), global);

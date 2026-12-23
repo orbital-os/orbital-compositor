@@ -31,7 +31,7 @@ protected:
     wl_display *client = nullptr;
     wl_registry *registry = nullptr;
     wl_compositor *clientCompositor = nullptr;
-    dot_surface_blur_v1 *blur = nullptr;
+    orbital_surface_blur_v1 *blur = nullptr;
 
     void SetUp() override
     {
@@ -52,9 +52,9 @@ protected:
                     if (std::strcmp(interface, "wl_compositor") == 0)
                         self->clientCompositor = static_cast<wl_compositor *>(
                                 wl_registry_bind(registry, name, &wl_compositor_interface, 4));
-                    else if (std::strcmp(interface, "dot_surface_blur_v1") == 0)
-                        self->blur = static_cast<dot_surface_blur_v1 *>(wl_registry_bind(
-                                registry, name, &dot_surface_blur_v1_interface, 1));
+                    else if (std::strcmp(interface, "orbital_surface_blur_v1") == 0)
+                        self->blur = static_cast<orbital_surface_blur_v1 *>(wl_registry_bind(
+                                registry, name, &orbital_surface_blur_v1_interface, 1));
                 },
                 [](void *, wl_registry *, uint32_t) {}};
         wl_registry_add_listener(registry, &listener, this);
@@ -85,7 +85,7 @@ protected:
     void TearDown() override
     {
         if (blur)
-            dot_surface_blur_v1_destroy(blur);
+            orbital_surface_blur_v1_destroy(blur);
         if (clientCompositor)
             wl_compositor_destroy(clientCompositor);
         if (registry)
@@ -102,7 +102,7 @@ protected:
 TEST_F(SurfaceBlurProtocolTest, SetUnsetAndBindingDestructionFollowSurfaceCommits)
 {
     auto *surface = wl_compositor_create_surface(clientCompositor);
-    dot_surface_blur_v1_set(blur, surface, 3, 4, 120, 80, 100);
+    orbital_surface_blur_v1_set(blur, surface, 3, 4, 120, 80, 100);
     ASSERT_GE(roundtrip(), 0);
     ASSERT_EQ(compositor.surfaces().size(), 1u);
     auto *model = compositor.surfaces().front();
@@ -111,14 +111,14 @@ TEST_F(SurfaceBlurProtocolTest, SetUnsetAndBindingDestructionFollowSurfaceCommit
     ASSERT_GE(roundtrip(), 0);
     EXPECT_EQ(model->backgroundBlurRect(), base::Rect(3, 4, 120, 80));
     EXPECT_EQ(model->backgroundBlurRadius(), 40);
-    dot_surface_blur_v1_unset(blur, surface);
+    orbital_surface_blur_v1_unset(blur, surface);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_FALSE(model->backgroundBlurRect().isEmpty());
     wl_surface_commit(surface);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_TRUE(model->backgroundBlurRect().isEmpty());
-    dot_surface_blur_v1_set(blur, surface, 0, 0, 30, 20, 4);
-    dot_surface_blur_v1_destroy(blur);
+    orbital_surface_blur_v1_set(blur, surface, 0, 0, 30, 20, 4);
+    orbital_surface_blur_v1_destroy(blur);
     blur = nullptr;
     wl_surface_commit(surface);
     ASSERT_GE(roundtrip(), 0);
@@ -157,9 +157,9 @@ TEST_F(SurfaceBlurProtocolTest, ShapeIsPendingStateClippedToTheRectangle)
            {ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO, wl_fixed_from_int(0),
             wl_fixed_from_int(60)});
     append(&path, {ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_CLOSE});
-    dot_surface_blur_v1_set_shape(blur, surface, &path);
+    orbital_surface_blur_v1_set_shape(blur, surface, &path);
     wl_array_release(&path);
-    dot_surface_blur_v1_set(blur, surface, 0, 0, 100, 60, 8);
+    orbital_surface_blur_v1_set(blur, surface, 0, 0, 100, 60, 8);
     ASSERT_GE(roundtrip(), 0);
     auto *model = compositor.surfaces().front();
     EXPECT_TRUE(model->backgroundBlurShape().isEmpty());
@@ -171,12 +171,12 @@ TEST_F(SurfaceBlurProtocolTest, ShapeIsPendingStateClippedToTheRectangle)
     EXPECT_FALSE(shape.contains(ui::PointF {98, 55}));
     EXPECT_LE(shape.boundingRect().bottom(), 60.0001);
 
-    dot_surface_blur_v1_set_glass(blur, surface);
+    orbital_surface_blur_v1_set_glass(blur, surface);
     wl_surface_commit(surface);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_FALSE(model->backgroundBlurShape().isEmpty());
-    dot_surface_blur_v1_unset_glass(blur, surface);
-    dot_surface_blur_v1_unset_shape(blur, surface);
+    orbital_surface_blur_v1_unset_glass(blur, surface);
+    orbital_surface_blur_v1_unset_shape(blur, surface);
     wl_surface_commit(surface);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_TRUE(model->backgroundBlurShape().isEmpty());
@@ -187,13 +187,13 @@ TEST_F(SurfaceBlurProtocolTest, ShapeIsPendingStateClippedToTheRectangle)
 TEST_F(SurfaceBlurProtocolTest, ShapeKeepsItsElementRules)
 {
     auto *surface = wl_compositor_create_surface(clientCompositor);
-    dot_surface_blur_v1_set(blur, surface, 0, 0, 100, 60, 8);
-    dot_surface_blur_v1_set_glass(blur, surface);
+    orbital_surface_blur_v1_set(blur, surface, 0, 0, 100, 60, 8);
+    orbital_surface_blur_v1_set_glass(blur, surface);
     const auto shapeOf = [&](std::initializer_list<int32_t> values) {
         wl_array path;
         wl_array_init(&path);
         append(&path, values);
-        dot_surface_blur_v1_set_shape(blur, surface, &path);
+        orbital_surface_blur_v1_set_shape(blur, surface, &path);
         wl_array_release(&path);
         wl_surface_commit(surface);
         EXPECT_GE(roundtrip(), 0);
@@ -228,10 +228,10 @@ TEST_F(SurfaceBlurProtocolTest, ShapeKeepsItsElementRules)
 TEST_F(SurfaceBlurProtocolTest, SaturationAndRimArePendingMaterialState)
 {
     auto *surface = wl_compositor_create_surface(clientCompositor);
-    dot_surface_blur_v1_set(blur, surface, 0, 0, 100, 60, 8);
-    dot_surface_blur_v1_set_glass_saturation(blur, surface, wl_fixed_from_double(1.5));
-    dot_surface_blur_v1_set_glass_rim(blur, surface, wl_fixed_from_int(3));
-    dot_surface_blur_v1_set_glass(blur, surface);
+    orbital_surface_blur_v1_set(blur, surface, 0, 0, 100, 60, 8);
+    orbital_surface_blur_v1_set_glass_saturation(blur, surface, wl_fixed_from_double(1.5));
+    orbital_surface_blur_v1_set_glass_rim(blur, surface, wl_fixed_from_int(3));
+    orbital_surface_blur_v1_set_glass(blur, surface);
     ASSERT_GE(roundtrip(), 0);
     auto *model = compositor.surfaces().front();
     EXPECT_FALSE(model->glass().enabled);
@@ -247,7 +247,7 @@ TEST_F(SurfaceBlurProtocolTest, SaturationAndRimArePendingMaterialState)
 TEST_F(SurfaceBlurProtocolTest, NegativeRimPostsProtocolError)
 {
     auto *surface = wl_compositor_create_surface(clientCompositor);
-    dot_surface_blur_v1_set_glass_rim(blur, surface, wl_fixed_from_int(-1));
+    orbital_surface_blur_v1_set_glass_rim(blur, surface, wl_fixed_from_int(-1));
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
               ORBITAL_SURFACE_BLUR_V1_ERROR_INVALID_GEOMETRY);
@@ -262,7 +262,7 @@ TEST_F(SurfaceBlurProtocolTest, MalformedShapePostsProtocolError)
     append(&path,
            {ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO, 0, 0,
             ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO, 0});
-    dot_surface_blur_v1_set_shape(blur, surface, &path);
+    orbital_surface_blur_v1_set_shape(blur, surface, &path);
     wl_array_release(&path);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
@@ -273,7 +273,7 @@ TEST_F(SurfaceBlurProtocolTest, MalformedShapePostsProtocolError)
 TEST_F(SurfaceBlurProtocolTest, BlurOverSubsurfacesIsPendingStateApartFromTheBackgroundBlur)
 {
     auto *surface = wl_compositor_create_surface(clientCompositor);
-    dot_surface_blur_v1_set_over_subsurfaces(blur, surface, 10, 20, 200, 60, 50);
+    orbital_surface_blur_v1_set_over_subsurfaces(blur, surface, 10, 20, 200, 60, 50);
     ASSERT_GE(roundtrip(), 0);
     ASSERT_EQ(compositor.surfaces().size(), 1u);
     auto *model = compositor.surfaces().front();
@@ -283,13 +283,13 @@ TEST_F(SurfaceBlurProtocolTest, BlurOverSubsurfacesIsPendingStateApartFromTheBac
     EXPECT_EQ(model->subsurfaceBlurRect(), base::Rect(10, 20, 200, 60));
     EXPECT_EQ(model->subsurfaceBlurRadius(), 30);
     EXPECT_TRUE(model->backgroundBlurRect().isEmpty());
-    dot_surface_blur_v1_set(blur, surface, 0, 0, 30, 20, 4);
-    dot_surface_blur_v1_unset_over_subsurfaces(blur, surface);
+    orbital_surface_blur_v1_set(blur, surface, 0, 0, 30, 20, 4);
+    orbital_surface_blur_v1_unset_over_subsurfaces(blur, surface);
     wl_surface_commit(surface);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_TRUE(model->subsurfaceBlurRect().isEmpty());
     EXPECT_EQ(model->backgroundBlurRect(), base::Rect(0, 0, 30, 20));
-    dot_surface_blur_v1_set_over_subsurfaces(blur, surface, 0, 0, 10, 0, 0);
+    orbital_surface_blur_v1_set_over_subsurfaces(blur, surface, 0, 0, 10, 0, 0);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
               ORBITAL_SURFACE_BLUR_V1_ERROR_INVALID_GEOMETRY);
@@ -316,16 +316,16 @@ TEST_F(SurfaceBlurProtocolTest, BlurOverSubsurfacesTakesAShape)
         add(wl_fixed_from_int(top + 20));
         add(ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_CLOSE);
     }
-    dot_surface_blur_v1_set_over_subsurfaces(blur, surface, 0, 0, 100, 100, 0);
-    dot_surface_blur_v1_set_over_subsurfaces_shape(blur, surface, &path);
+    orbital_surface_blur_v1_set_over_subsurfaces(blur, surface, 0, 0, 100, 100, 0);
+    orbital_surface_blur_v1_set_over_subsurfaces_shape(blur, surface, &path);
     wl_surface_commit(surface);
     ASSERT_GE(roundtrip(), 0);
     ASSERT_EQ(compositor.surfaces().size(), 1u);
     auto *model = compositor.surfaces().front();
     EXPECT_FALSE(model->subsurfaceBlurShape().isEmpty());
     EXPECT_TRUE(model->backgroundBlurShape().isEmpty());
-    dot_surface_blur_v1_unset_over_subsurfaces_shape(blur, surface);
-    dot_surface_blur_v1_set_over_subsurfaces_fill(
+    orbital_surface_blur_v1_unset_over_subsurfaces_shape(blur, surface);
+    orbital_surface_blur_v1_set_over_subsurfaces_fill(
             blur, surface, wl_fixed_from_double(1), wl_fixed_from_double(1), wl_fixed_from_double(1),
             wl_fixed_from_double(0.5), ORBITAL_SURFACE_BLUR_V1_BACKDROP_BLEND_COLOR, wl_fixed_from_double(0.2),
             wl_fixed_from_double(0.4), wl_fixed_from_double(0.6), wl_fixed_from_double(1));
@@ -343,13 +343,13 @@ TEST_F(SurfaceBlurProtocolTest, BlurOverSubsurfacesTakesAShape)
 TEST_F(SurfaceBlurProtocolTest, InvalidGeometryPostsProtocolError)
 {
     auto *surface = wl_compositor_create_surface(clientCompositor);
-    dot_surface_blur_v1_set(blur, surface, 0, 0, -1, 80, 5);
+    orbital_surface_blur_v1_set(blur, surface, 0, 0, -1, 80, 5);
     EXPECT_LT(roundtrip(), 0);
     const wl_interface *interface = nullptr;
     EXPECT_EQ(wl_display_get_protocol_error(client, &interface, nullptr),
               ORBITAL_SURFACE_BLUR_V1_ERROR_INVALID_GEOMETRY);
     ASSERT_TRUE(interface);
-    EXPECT_STREQ(interface->name, "dot_surface_blur_v1");
+    EXPECT_STREQ(interface->name, "orbital_surface_blur_v1");
     wl_proxy_destroy(reinterpret_cast<wl_proxy *>(surface));
 }
 

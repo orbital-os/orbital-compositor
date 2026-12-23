@@ -1226,12 +1226,12 @@ TEST_F(XdgShellProtocolTest, ToplevelsOfOneApplicationCascade)
 TEST_F(XdgShellProtocolTest, AToplevelWithAPlacementAnchorMapsNextToIt)
 {
     run([&](Client &c) {
-        auto *hints = static_cast<dot_window_hints_v1 *>(
-                wl_registry_bind(c.registry, c.globals.at("dot_window_hints_v1").first,
-                                 &dot_window_hints_v1_interface, 1));
+        auto *hints = static_cast<orbital_window_hints_v1 *>(
+                wl_registry_bind(c.registry, c.globals.at("orbital_window_hints_v1").first,
+                                 &orbital_window_hints_v1_interface, 1));
         XdgWindow *window = c.makeToplevel();
         xdg_toplevel_set_app_id(window->toplevel, "org.orbital.test");
-        dot_window_hints_v1_set_placement_anchor(
+        orbital_window_hints_v1_set_placement_anchor(
                 hints, window->surface, 700, 0, 0, 0, ORBITAL_WINDOW_HINTS_V1_PLACEMENT_EDGE_BOTTOM,
                 ORBITAL_WINDOW_HINTS_V1_PLACEMENT_EDGE_BOTTOM);
         wl_surface_commit(window->surface);
@@ -1241,7 +1241,7 @@ TEST_F(XdgShellProtocolTest, AToplevelWithAPlacementAnchorMapsNextToIt)
             ASSERT_EQ(1u, windowManager.windows().size());
             EXPECT_EQ(base::Rect(500, 0, 300, 200), windowManager.windows()[0]->bounds());
         });
-        dot_window_hints_v1_destroy(hints);
+        orbital_window_hints_v1_destroy(hints);
     });
 }
 
@@ -2448,16 +2448,16 @@ struct PlacementEvents {
     base::Point last() const { return positions.empty() ? base::Point(-1, -1) : positions.back().second; }
 };
 
-dot_window_placement_v1 *bindPlacement(Client &c, PlacementEvents *events)
+orbital_window_placement_v1 *bindPlacement(Client &c, PlacementEvents *events)
 {
-    auto *placement = static_cast<dot_window_placement_v1 *>(
-            wl_registry_bind(c.registry, c.globals.at("dot_window_placement_v1").first,
-                             &dot_window_placement_v1_interface, 1));
-    static const dot_window_placement_v1_listener listener = {
-            [](void *data, dot_window_placement_v1 *, wl_surface *surface, int32_t x, int32_t y) {
+    auto *placement = static_cast<orbital_window_placement_v1 *>(
+            wl_registry_bind(c.registry, c.globals.at("orbital_window_placement_v1").first,
+                             &orbital_window_placement_v1_interface, 1));
+    static const orbital_window_placement_v1_listener listener = {
+            [](void *data, orbital_window_placement_v1 *, wl_surface *surface, int32_t x, int32_t y) {
                 static_cast<PlacementEvents *>(data)->positions.push_back({surface, base::Point(x, y)});
             }};
-    dot_window_placement_v1_add_listener(placement, &listener, events);
+    orbital_window_placement_v1_add_listener(placement, &listener, events);
     return placement;
 }
 
@@ -2467,8 +2467,8 @@ TEST_F(XdgShellProtocolTest, OnlyATrustedClientSeesTheWindowPlacementGlobal)
 {
     placementAuthorized = false;
     run([&](Client &c) {
-        EXPECT_FALSE(c.globals.contains("dot_window_placement_v1"));
-        EXPECT_TRUE(c.globals.contains("dot_window_hints_v1"));
+        EXPECT_FALSE(c.globals.contains("orbital_window_placement_v1"));
+        EXPECT_TRUE(c.globals.contains("orbital_window_hints_v1"));
     });
 }
 
@@ -2479,7 +2479,7 @@ TEST_F(XdgShellProtocolTest, AWindowItsClientPlacedMapsThereAndHearsWhereItIs)
         auto *placement = bindPlacement(c, &events);
         XdgWindow *window = c.makeToplevel();
         xdg_toplevel_set_app_id(window->toplevel, "org.orbital.test");
-        dot_window_placement_v1_set_position(placement, window->surface, 40, 60);
+        orbital_window_placement_v1_set_position(placement, window->surface, 40, 60);
         wl_surface_commit(window->surface);
         c.sync();
         c.ackAndAttach(window, base::Size(300, 200));
@@ -2492,7 +2492,7 @@ TEST_F(XdgShellProtocolTest, AWindowItsClientPlacedMapsThereAndHearsWhereItIs)
         EXPECT_EQ(window->surface, events.positions.back().first);
         EXPECT_EQ(base::Point(40, 60), events.last());
 
-        dot_window_placement_v1_set_position(placement, window->surface, 200, 100);
+        orbital_window_placement_v1_set_position(placement, window->surface, 200, 100);
         c.sync();
         c.sync();
         check([&] {
@@ -2505,7 +2505,7 @@ TEST_F(XdgShellProtocolTest, AWindowItsClientPlacedMapsThereAndHearsWhereItIs)
         });
         c.sync();
         EXPECT_EQ(base::Point(120, 80), events.last());
-        dot_window_placement_v1_destroy(placement);
+        orbital_window_placement_v1_destroy(placement);
     });
 }
 
@@ -2516,7 +2516,7 @@ TEST_F(XdgShellProtocolTest, AWindowCannotBePlacedOutOfReach)
         auto *placement = bindPlacement(c, &events);
         XdgWindow *window = c.makeToplevel();
         xdg_toplevel_set_app_id(window->toplevel, "org.orbital.test");
-        dot_window_placement_v1_set_position(placement, window->surface, -5000, -5000);
+        orbital_window_placement_v1_set_position(placement, window->surface, -5000, -5000);
         wl_surface_commit(window->surface);
         c.sync();
         c.ackAndAttach(window, base::Size(300, 200));
@@ -2527,7 +2527,7 @@ TEST_F(XdgShellProtocolTest, AWindowCannotBePlacedOutOfReach)
             EXPECT_GE(bounds.y(), kOutput.y());
             EXPECT_GE(bounds.right(), kOutput.x() + wm::kMinimumOnScreenArea);
         });
-        dot_window_placement_v1_set_position(placement, window->surface, 5000, 5000);
+        orbital_window_placement_v1_set_position(placement, window->surface, 5000, 5000);
         c.sync();
         c.sync();
         check([&] {
@@ -2536,7 +2536,7 @@ TEST_F(XdgShellProtocolTest, AWindowCannotBePlacedOutOfReach)
             EXPECT_LE(bounds.y(), kOutput.bottom() - wm::kMinimumOnScreenArea);
             EXPECT_EQ(bounds.topLeft(), events.last());
         });
-        dot_window_placement_v1_destroy(placement);
+        orbital_window_placement_v1_destroy(placement);
     });
 }
 
@@ -2556,12 +2556,12 @@ TEST_F(XdgShellProtocolTest, AMaximizedWindowStaysWhereItIsWhenPlaced)
         check([&] {
             maximized = windowManager.windows()[0]->bounds();
         });
-        dot_window_placement_v1_set_position(placement, window->surface, 100, 100);
+        orbital_window_placement_v1_set_position(placement, window->surface, 100, 100);
         c.sync();
         check([&] {
             EXPECT_EQ(maximized, windowManager.windows()[0]->bounds());
         });
-        dot_window_placement_v1_destroy(placement);
+        orbital_window_placement_v1_destroy(placement);
     });
 }
 
@@ -2574,17 +2574,17 @@ TEST_F(XdgShellProtocolTest, WindowHintsTellEachOutputsWorkArea)
             uint32_t primary;
         };
         std::vector<WorkArea> areas;
-        auto *hints = static_cast<dot_window_hints_v1 *>(
-                wl_registry_bind(c.registry, c.globals.at("dot_window_hints_v1").first,
-                                 &dot_window_hints_v1_interface, 1));
-        static const dot_window_hints_v1_listener listener = {
-                [](void *, dot_window_hints_v1 *, wl_surface *, uint32_t) {},
-                [](void *data, dot_window_hints_v1 *, const char *output, int32_t x, int32_t y,
+        auto *hints = static_cast<orbital_window_hints_v1 *>(
+                wl_registry_bind(c.registry, c.globals.at("orbital_window_hints_v1").first,
+                                 &orbital_window_hints_v1_interface, 1));
+        static const orbital_window_hints_v1_listener listener = {
+                [](void *, orbital_window_hints_v1 *, wl_surface *, uint32_t) {},
+                [](void *data, orbital_window_hints_v1 *, const char *output, int32_t x, int32_t y,
                    int32_t width, int32_t height, uint32_t primary) {
                     static_cast<std::vector<WorkArea> *>(data)->push_back(
                             {output, base::Rect(x, y, width, height), primary});
                 }};
-        dot_window_hints_v1_add_listener(hints, &listener, &areas);
+        orbital_window_hints_v1_add_listener(hints, &listener, &areas);
         c.sync();
         ASSERT_EQ(1u, areas.size());
         EXPECT_FALSE(areas[0].output.empty());
@@ -2601,18 +2601,18 @@ TEST_F(XdgShellProtocolTest, WindowHintsTellEachOutputsWorkArea)
             windowManager.clearExclusiveZone(this);
         });
         c.sync();
-        dot_window_hints_v1_destroy(hints);
+        orbital_window_hints_v1_destroy(hints);
     });
 }
 
 TEST_F(XdgShellProtocolTest, AClientsOpacityCombinesWithTheWindowManagers)
 {
     run([&](Client &c) {
-        auto *hints = static_cast<dot_window_hints_v1 *>(
-                wl_registry_bind(c.registry, c.globals.at("dot_window_hints_v1").first,
-                                 &dot_window_hints_v1_interface, 1));
+        auto *hints = static_cast<orbital_window_hints_v1 *>(
+                wl_registry_bind(c.registry, c.globals.at("orbital_window_hints_v1").first,
+                                 &orbital_window_hints_v1_interface, 1));
         XdgWindow *window = c.makeToplevel();
-        dot_window_hints_v1_set_opacity(hints, window->surface, wl_fixed_from_double(0.5));
+        orbital_window_hints_v1_set_opacity(hints, window->surface, wl_fixed_from_double(0.5));
         wl_surface_commit(window->surface);
         c.sync();
         c.ackAndAttach(window, base::Size(300, 200));
@@ -2628,11 +2628,11 @@ TEST_F(XdgShellProtocolTest, AClientsOpacityCombinesWithTheWindowManagers)
             windowManager.windows()[0]->setOpacity(1);
             EXPECT_FLOAT_EQ(0.5f, drawn());
         });
-        dot_window_hints_v1_set_opacity(hints, window->surface, wl_fixed_from_double(1));
+        orbital_window_hints_v1_set_opacity(hints, window->surface, wl_fixed_from_double(1));
         c.sync();
         check([&] {
             EXPECT_FLOAT_EQ(1.0f, drawn());
         });
-        dot_window_hints_v1_destroy(hints);
+        orbital_window_hints_v1_destroy(hints);
     });
 }

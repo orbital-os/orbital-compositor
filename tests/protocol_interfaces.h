@@ -72,10 +72,10 @@ inline const std::map<std::string, const wl_interface *> &knownInterfaces()
                      &zxdg_exporter_v2_interface,
                      &zxdg_importer_v2_interface,
                      &xdg_toplevel_drag_manager_v1_interface,
-                     &dot_surface_blur_v1_interface,
-                     &dot_window_hints_v1_interface,
-                     &dot_status_item_manager_v1_interface,
-                     &dot_main_menu_manager_v1_interface,
+                     &orbital_surface_blur_v1_interface,
+                     &orbital_window_hints_v1_interface,
+                     &orbital_status_item_manager_v1_interface,
+                     &orbital_main_menu_manager_v1_interface,
                      &org_kde_kwin_appmenu_manager_interface,
                      &gtk_shell1_interface,
                      &wp_fractional_scale_manager_v1_interface,
@@ -91,7 +91,7 @@ inline const std::map<std::string, const wl_interface *> &knownInterfaces()
                      &ext_foreign_toplevel_image_capture_source_manager_v1_interface,
                      &ext_image_copy_capture_manager_v1_interface,
                      &ext_foreign_toplevel_list_v1_interface,
-                     &dot_shell_v1_interface,
+                     &orbital_shell_v1_interface,
              })
             map.emplace(interface->name, interface);
         return map;

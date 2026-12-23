@@ -387,7 +387,7 @@ void setOverSubsurfacesFill(wl_client *, wl_resource *resource, wl_resource *sur
     getUserDataAs<compositor::Surface>(surfaceResource)->setSubsurfaceBlurFill(fill);
 }
 
-const struct dot_surface_blur_v1_interface implementation = {
+const struct orbital_surface_blur_v1_interface implementation = {
         destroy,          set,          unset,    setGlass,   unsetGlass,         setGlassMaterial,
         setGlassLighting, setGlassTint, setShape, unsetShape, setGlassSaturation, setGlassRim,
         setOverSubsurfaces, unsetOverSubsurfaces, setOverSubsurfacesShape, unsetOverSubsurfacesShape,
@@ -395,7 +395,7 @@ const struct dot_surface_blur_v1_interface implementation = {
 
 void bind(wl_client *client, void *, uint32_t, uint32_t id)
 {
-    auto *resource = wl_resource_create(client, &dot_surface_blur_v1_interface, 1, id);
+    auto *resource = wl_resource_create(client, &orbital_surface_blur_v1_interface, 1, id);
     if (!resource) {
         wl_client_post_no_memory(client);
         return;
@@ -407,7 +407,7 @@ void bind(wl_client *client, void *, uint32_t, uint32_t id)
 
 wl_global *createSurfaceBlurGlobal(wl_display *display)
 {
-    return wl_global_create(display, &dot_surface_blur_v1_interface, 1, nullptr, bind);
+    return wl_global_create(display, &orbital_surface_blur_v1_interface, 1, nullptr, bind);
 }
 
 } // namespace orbital::wayland

@@ -61,7 +61,7 @@ void sendWorkAreas(wl_resource *resource)
         if (!inserted && sent->second == entry)
             continue;
         sent->second = entry;
-        dot_window_hints_v1_send_work_area(resource, area.name.c_str(), area.workArea.x(),
+        orbital_window_hints_v1_send_work_area(resource, area.name.c_str(), area.workArea.x(),
                                                 area.workArea.y(), area.workArea.width(),
                                                 area.workArea.height(), area.primary ? 1 : 0);
     }
@@ -243,7 +243,7 @@ void setLevel(wl_client *, wl_resource *resource, wl_resource *surface, uint32_t
     getUserDataAs<compositor::Surface>(surface)->setLevel(value);
 }
 
-const struct dot_window_hints_v1_interface implementation = {
+const struct orbital_window_hints_v1_interface implementation = {
         destroy, setSkipTaskbar, setAlwaysOnTop, setResizeAnchor,
         setServerResize, setRestoreId, setRestoreSize, setPlacementAnchor,
         unsetPlacementAnchor, setBodyShape, unsetBodyShape, setShadow,
@@ -258,7 +258,7 @@ void unbind(wl_resource *resource)
 
 void bind(wl_client *client, void *data, uint32_t, uint32_t id)
 {
-    auto *resource = wl_resource_create(client, &dot_window_hints_v1_interface, 1, id);
+    auto *resource = wl_resource_create(client, &orbital_window_hints_v1_interface, 1, id);
     if (!resource) {
         wl_client_post_no_memory(client);
         return;
@@ -284,7 +284,7 @@ void sendInteractiveResize(wl_resource *surface, bool active)
     wl_client *client = wl_resource_get_client(surface);
     for (wl_resource *resource : managers()) {
         if (wl_resource_get_client(resource) == client)
-            dot_window_hints_v1_send_interactive_resize(resource, surface, active ? 1 : 0);
+            orbital_window_hints_v1_send_interactive_resize(resource, surface, active ? 1 : 0);
     }
 }
 
@@ -296,14 +296,14 @@ void sendFullscreenReveal(wm::Window *window, int offset, int durationMs)
     wl_client *client = wl_resource_get_client(surface);
     for (wl_resource *resource : managers()) {
         if (wl_resource_get_client(resource) == client)
-            dot_window_hints_v1_send_fullscreen_reveal(resource, surface, offset, uint32_t(durationMs));
+            orbital_window_hints_v1_send_fullscreen_reveal(resource, surface, offset, uint32_t(durationMs));
     }
 }
 
 wl_global *createWindowHintsGlobal(wl_display *display, wm::WindowManager *windows)
 {
     wl_global *global =
-            wl_global_create(display, &dot_window_hints_v1_interface, 1, windows, bind);
+            wl_global_create(display, &orbital_window_hints_v1_interface, 1, windows, bind);
     if (!global || !windows)
         return global;
     auto *watch = new WorkAreaWatch;

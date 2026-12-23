@@ -15,7 +15,7 @@ namespace orbital::shell {
 std::string shellDataFile(std::string_view name);
 void setShellDataDirectoryForTesting(std::string directory);
 
-// Every value goes through wl_fixed, as dot_surface_blur_v1 requests carry
+// Every value goes through wl_fixed, as orbital_surface_blur_v1 requests carry
 // it.
 float glassFixed(double value);
 

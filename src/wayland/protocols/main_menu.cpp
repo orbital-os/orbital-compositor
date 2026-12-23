@@ -219,7 +219,7 @@ public:
         if (id != 0 && it != itemsById().end()) {
             wl_resource *resource = it->second->resource();
             wl_client *client = wl_resource_get_client(resource);
-            dot_menu_item_v1_send_activated(resource, choiceSerial(client));
+            orbital_menu_item_v1_send_activated(resource, choiceSerial(client));
             wl_client_flush(client);
         }
     }
@@ -340,7 +340,7 @@ void MenuObject::willOpen()
 {
     const uint32_t serial = wl_display_next_serial(wl_client_get_display(wl_resource_get_client(m_resource)));
     m_pendingSerials.insert(serial);
-    dot_menu_v1_send_will_open(m_resource, serial);
+    orbital_menu_v1_send_will_open(m_resource, serial);
     wl_client_flush(wl_resource_get_client(m_resource));
 }
 
@@ -355,7 +355,7 @@ bool MenuObject::ready(uint32_t serial)
 
 void MenuObject::closed()
 {
-    dot_menu_v1_send_closed(m_resource);
+    orbital_menu_v1_send_closed(m_resource);
     wl_client_flush(wl_resource_get_client(m_resource));
 }
 
@@ -522,7 +522,7 @@ void itemSetSubmenu(wl_client *, wl_resource *resource, wl_resource *menuResourc
         menu->structureChanged();
 }
 
-const struct dot_menu_item_v1_interface itemImplementation = {
+const struct orbital_menu_item_v1_interface itemImplementation = {
     itemDestroy, itemSetTitle, itemSetEnabled, itemSetHidden, itemSetState, itemSetIconName,
     itemSetKeyEquivalent, itemSetSubmenu,
 };
@@ -580,7 +580,7 @@ void menuReady(wl_client *, wl_resource *resource, uint32_t serial)
         wl_resource_post_error(resource, ORBITAL_MENU_V1_ERROR_INVALID_SERIAL, "serial %u was not sent", serial);
 }
 
-const struct dot_menu_v1_interface menuImplementation = {
+const struct orbital_menu_v1_interface menuImplementation = {
     menuDestroy, menuInsertItem, menuRemoveItem, menuSetRole, menuReady,
 };
 
@@ -589,7 +589,7 @@ void managerDestroy(wl_client *, wl_resource *resource) { wl_resource_destroy(re
 void managerCreateMenu(wl_client *client, wl_resource *manager, uint32_t id)
 {
     wl_resource *resource =
-            wl_resource_create(client, &dot_menu_v1_interface, wl_resource_get_version(manager), id);
+            wl_resource_create(client, &orbital_menu_v1_interface, wl_resource_get_version(manager), id);
     if (!resource) {
         wl_client_post_no_memory(client);
         return;
@@ -600,7 +600,7 @@ void managerCreateMenu(wl_client *client, wl_resource *manager, uint32_t id)
 void managerCreateItem(wl_client *client, wl_resource *manager, uint32_t id, uint32_t kind)
 {
     wl_resource *resource =
-            wl_resource_create(client, &dot_menu_item_v1_interface, wl_resource_get_version(manager), id);
+            wl_resource_create(client, &orbital_menu_item_v1_interface, wl_resource_get_version(manager), id);
     if (!resource) {
         wl_client_post_no_memory(client);
         return;
@@ -646,13 +646,13 @@ void managerSetDockMenu(wl_client *, wl_resource *manager, wl_resource *surfaceR
     surface->setDockMenu(std::move(root));
 }
 
-const struct dot_main_menu_manager_v1_interface managerImplementation = {
+const struct orbital_main_menu_manager_v1_interface managerImplementation = {
     managerDestroy, managerCreateMenu, managerCreateItem, managerSetMainMenu, managerSetDockMenu,
 };
 
 void bindManager(wl_client *client, void *, uint32_t version, uint32_t id)
 {
-    wl_resource *resource = wl_resource_create(client, &dot_main_menu_manager_v1_interface,
+    wl_resource *resource = wl_resource_create(client, &orbital_main_menu_manager_v1_interface,
                                                std::min(version, kMainMenuVersion), id);
     if (!resource) {
         wl_client_post_no_memory(client);
@@ -666,7 +666,7 @@ void bindManager(wl_client *client, void *, uint32_t version, uint32_t id)
 wl_global *createMainMenuGlobal(wl_display *display, WaylandSeat *seat)
 {
     menuSeat() = seat;
-    return wl_global_create(display, &dot_main_menu_manager_v1_interface, kMainMenuVersion, nullptr,
+    return wl_global_create(display, &orbital_main_menu_manager_v1_interface, kMainMenuVersion, nullptr,
                             bindManager);
 }
 

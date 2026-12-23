@@ -51,21 +51,21 @@ public:
         wm::StatusItem::Client client;
         client.configure = [resource](int height, int maxWidth) {
             const uint32_t serial = wl_display_next_serial(wl_client_get_display(wl_resource_get_client(resource)));
-            dot_status_item_v1_send_configure(resource, serial, height, maxWidth);
+            orbital_status_item_v1_send_configure(resource, serial, height, maxWidth);
             wl_client_flush(wl_resource_get_client(resource));
             return serial;
         };
         client.appearance = [resource](bool dark, uint32_t foreground) {
-            dot_status_item_v1_send_appearance(resource,
+            orbital_status_item_v1_send_appearance(resource,
                                                     dark ? ORBITAL_STATUS_ITEM_V1_APPEARANCE_DARK
                                                          : ORBITAL_STATUS_ITEM_V1_APPEARANCE_LIGHT,
                                                     foreground);
         };
         client.highlight = [resource](bool highlighted) {
-            dot_status_item_v1_send_highlight(resource, highlighted ? 1 : 0);
+            orbital_status_item_v1_send_highlight(resource, highlighted ? 1 : 0);
         };
         client.placed = [resource](const base::Rect &rect) {
-            dot_status_item_v1_send_placed(resource, rect.x(), rect.y(), rect.width(), rect.height());
+            orbital_status_item_v1_send_placed(resource, rect.x(), rect.y(), rect.width(), rect.height());
             wl_client_flush(wl_resource_get_client(resource));
         };
         m_surface->addSurfaceObserver(this);
@@ -145,7 +145,7 @@ void itemGetPopup(wl_client *, wl_resource *resource, wl_resource *popup)
     }
 }
 
-const struct dot_status_item_v1_interface itemImplementation = {
+const struct orbital_status_item_v1_interface itemImplementation = {
         itemDestroy, itemAckConfigure, itemSetIdentifier, itemSetHighlight, itemGetPopup};
 
 void managerDestroy(wl_client *, wl_resource *resource)
@@ -161,7 +161,7 @@ void managerGetStatusItem(wl_client *client, wl_resource *resource, uint32_t id,
                                "the surface already has a role");
         return;
     }
-    wl_resource *itemResource = wl_resource_create(client, &dot_status_item_v1_interface, 1, id);
+    wl_resource *itemResource = wl_resource_create(client, &orbital_status_item_v1_interface, 1, id);
     if (!itemResource) {
         wl_client_post_no_memory(client);
         return;
@@ -171,12 +171,12 @@ void managerGetStatusItem(wl_client *client, wl_resource *resource, uint32_t id,
                       std::make_unique<WaylandStatusItem>(itemResource, items, surface, clientExecutable(client)));
 }
 
-const struct dot_status_item_manager_v1_interface managerImplementation = {managerDestroy,
+const struct orbital_status_item_manager_v1_interface managerImplementation = {managerDestroy,
                                                                                   managerGetStatusItem};
 
 void bind(wl_client *client, void *data, uint32_t, uint32_t id)
 {
-    auto *resource = wl_resource_create(client, &dot_status_item_manager_v1_interface, 1, id);
+    auto *resource = wl_resource_create(client, &orbital_status_item_manager_v1_interface, 1, id);
     if (!resource) {
         wl_client_post_no_memory(client);
         return;
@@ -188,7 +188,7 @@ void bind(wl_client *client, void *data, uint32_t, uint32_t id)
 
 wl_global *createStatusItemGlobal(wl_display *display, wm::StatusItems *items)
 {
-    return wl_global_create(display, &dot_status_item_manager_v1_interface, 1, items, bind);
+    return wl_global_create(display, &orbital_status_item_manager_v1_interface, 1, items, bind);
 }
 
 } // namespace orbital::wayland

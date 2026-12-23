@@ -61,7 +61,7 @@ struct XdgWindow {
     wl_surface *surface = nullptr;
     xdg_surface *xdgSurface = nullptr;
     xdg_toplevel *toplevel = nullptr;
-    dot_shell_surface_v1 *shellSurface = nullptr;
+    orbital_shell_surface_v1 *shellSurface = nullptr;
     wl_buffer *buffer = nullptr;
     std::vector<uint32_t> surfaceConfigures;
     std::vector<base::Size> bounds;
@@ -93,7 +93,7 @@ struct Client {
     wl_compositor *compositor = nullptr;
     wl_shm *shm = nullptr;
     xdg_wm_base *wmBase = nullptr;
-    dot_shell_v1 *shell = nullptr;
+    orbital_shell_v1 *shell = nullptr;
     std::map<std::string, std::pair<uint32_t, uint32_t>> globals;
 
     std::vector<std::unique_ptr<XdgWindow>> windows;
@@ -132,7 +132,7 @@ struct Client {
             destroyWindowObjects(window.get());
         windows.clear();
         if (shell)
-            dot_shell_v1_destroy(shell);
+            orbital_shell_v1_destroy(shell);
         xdg_wm_base_destroy(wmBase);
         wl_shm_destroy(shm);
         wl_compositor_destroy(compositor);
@@ -142,11 +142,11 @@ struct Client {
 
     bool bindShell()
     {
-        if (!globals.contains("dot_shell_v1"))
+        if (!globals.contains("orbital_shell_v1"))
             return false;
-        shell = static_cast<dot_shell_v1 *>(wl_registry_bind(
-                registry, globals["dot_shell_v1"].first, &dot_shell_v1_interface,
-                globals["dot_shell_v1"].second));
+        shell = static_cast<orbital_shell_v1 *>(wl_registry_bind(
+                registry, globals["orbital_shell_v1"].first, &orbital_shell_v1_interface,
+                globals["orbital_shell_v1"].second));
         sync();
         return true;
     }
@@ -196,7 +196,7 @@ struct Client {
     void destroyWindowObjects(XdgWindow *window)
     {
         if (window->shellSurface) {
-            dot_shell_surface_v1_destroy(window->shellSurface);
+            orbital_shell_surface_v1_destroy(window->shellSurface);
             window->shellSurface = nullptr;
         }
         if (window->toplevel) {
@@ -437,8 +437,8 @@ protected:
 TEST_F(PrivateShellProtocolTest, TheTrustedClientSeesThePrivateGlobal)
 {
     run([&](Client &c) {
-        EXPECT_TRUE(c.globals.contains("dot_shell_v1"));
-        EXPECT_FALSE(c.globals.contains("dot_window_management_v1"));
+        EXPECT_TRUE(c.globals.contains("orbital_shell_v1"));
+        EXPECT_FALSE(c.globals.contains("orbital_window_management_v1"));
         EXPECT_TRUE(c.globals.contains("wl_compositor"));
         EXPECT_TRUE(c.globals.contains("xdg_wm_base"));
         EXPECT_TRUE(c.globals.contains("wl_seat"));
@@ -448,7 +448,7 @@ TEST_F(PrivateShellProtocolTest, TheTrustedClientSeesThePrivateGlobal)
 TEST_F(PrivateShellProtocolTest, AnOrdinaryClientNeverSeesThePrivateGlobal)
 {
     run({}, [&](Client &c) {
-        EXPECT_FALSE(c.globals.contains("dot_shell_v1"));
+        EXPECT_FALSE(c.globals.contains("orbital_shell_v1"));
         EXPECT_TRUE(c.globals.contains("wl_compositor"));
         EXPECT_TRUE(c.globals.contains("xdg_wm_base"));
     });
@@ -461,13 +461,13 @@ TEST_F(PrivateShellProtocolTest, AnOrdinaryClientCannotBindThePrivateGlobalByNam
 
     run(
             [&](Client &c) {
-                namePromise.set_value(c.globals["dot_shell_v1"]);
+                namePromise.set_value(c.globals["orbital_shell_v1"]);
             },
             [&](Client &c) {
                 ASSERT_EQ(nameFuture.wait_for(std::chrono::seconds(5)), std::future_status::ready);
                 const auto [name, version] = nameFuture.get();
-                auto *shell = static_cast<dot_shell_v1 *>(
-                        wl_registry_bind(c.registry, name, &dot_shell_v1_interface, version));
+                auto *shell = static_cast<orbital_shell_v1 *>(
+                        wl_registry_bind(c.registry, name, &orbital_shell_v1_interface, version));
                 // libwayland reports wl_display.error rather than a per-interface code, so any protocol error passes.
                 EXPECT_NE(0, c.roundtrip());
                 EXPECT_EQ(EPROTO, wl_display_get_error(c.display));
@@ -481,8 +481,8 @@ namespace {
 XdgWindow *makeDesktop(Client &c)
 {
     XdgWindow *desktop = c.makeToplevel("Desktop", "orbital-filemanager");
-    desktop->shellSurface = dot_shell_v1_get_shell_surface(c.shell, desktop->surface);
-    dot_shell_surface_v1_set_role(desktop->shellSurface, ORBITAL_SHELL_SURFACE_V1_ROLE_DESKTOP);
+    desktop->shellSurface = orbital_shell_v1_get_shell_surface(c.shell, desktop->surface);
+    orbital_shell_surface_v1_set_role(desktop->shellSurface, ORBITAL_SHELL_SURFACE_V1_ROLE_DESKTOP);
     return desktop;
 }
 
@@ -521,8 +521,8 @@ TEST_F(PrivateShellProtocolTest, AnUnknownRoleIsAnError)
     run([&](Client &c) {
         ASSERT_TRUE(c.bindShell());
         XdgWindow *window = c.makeToplevel("Panel", "orbital-filemanager");
-        window->shellSurface = dot_shell_v1_get_shell_surface(c.shell, window->surface);
-        dot_shell_surface_v1_set_role(window->shellSurface, 1);
+        window->shellSurface = orbital_shell_v1_get_shell_surface(c.shell, window->surface);
+        orbital_shell_surface_v1_set_role(window->shellSurface, 1);
         EXPECT_EQ(uint32_t(ORBITAL_SHELL_SURFACE_V1_ERROR_INVALID_ROLE), c.syncExpectingError());
         // Nothing more can be sent on the broken connection.
         for (auto &w : c.windows) {
@@ -546,7 +546,7 @@ TEST_F(PrivateShellProtocolTest, AnUnknownOutputIsAnError)
     run([&](Client &c) {
         ASSERT_TRUE(c.bindShell());
         XdgWindow *desktop = makeDesktop(c);
-        dot_shell_surface_v1_set_output(desktop->shellSurface, "nowhere");
+        orbital_shell_surface_v1_set_output(desktop->shellSurface, "nowhere");
         EXPECT_EQ(uint32_t(ORBITAL_SHELL_SURFACE_V1_ERROR_INVALID_OUTPUT), c.syncExpectingError());
         for (wl_proxy *proxy : {reinterpret_cast<wl_proxy *>(desktop->shellSurface),
                                 reinterpret_cast<wl_proxy *>(desktop->toplevel),
@@ -585,7 +585,7 @@ TEST_F(PrivateShellProtocolTest, DestroyingTheShellSurfaceLeavesTheMappedDesktop
         c.map(desktop, kOutput.size());
         check([&] { ASSERT_NE(nullptr, windowWithRole(wm::WindowRole::Desktop)); });
 
-        dot_shell_surface_v1_destroy(desktop->shellSurface);
+        orbital_shell_surface_v1_destroy(desktop->shellSurface);
         desktop->shellSurface = nullptr;
         c.sync();
 
@@ -602,7 +602,7 @@ TEST_F(PrivateShellProtocolTest, TheDesktopTakesTheKeyboardThroughActivate)
     run([&](Client &c) {
         ASSERT_TRUE(c.bindShell());
         XdgWindow *desktop = makeDesktop(c);
-        dot_shell_surface_v1_set_focus_policy(desktop->shellSurface,
+        orbital_shell_surface_v1_set_focus_policy(desktop->shellSurface,
                                                    ORBITAL_SHELL_SURFACE_V1_FOCUS_POLICY_NORMAL);
         c.map(desktop, kOutput.size());
 
@@ -613,7 +613,7 @@ TEST_F(PrivateShellProtocolTest, TheDesktopTakesTheKeyboardThroughActivate)
             EXPECT_FALSE(window->isActive());
         });
 
-        dot_shell_surface_v1_activate(desktop->shellSurface);
+        orbital_shell_surface_v1_activate(desktop->shellSurface);
         c.sync();
         check([&] {
             wm::Window *window = windowWithRole(wm::WindowRole::Desktop);
@@ -628,17 +628,17 @@ TEST_F(PrivateShellProtocolTest, ADesktopHearsItsWorkArea)
 {
     run([&](Client &c) {
         ASSERT_TRUE(c.bindShell());
-        static const dot_shell_surface_v1_listener listener = {
-            [](void *data, dot_shell_surface_v1 *, int32_t x, int32_t y, int32_t width,
+        static const orbital_shell_surface_v1_listener listener = {
+            [](void *data, orbital_shell_surface_v1 *, int32_t x, int32_t y, int32_t width,
                int32_t height) {
                 static_cast<std::vector<base::Rect> *>(data)->push_back(base::Rect(x, y, width, height));
             },
         };
         std::vector<base::Rect> areas;
         XdgWindow *desktop = c.makeToplevel("Desktop", "orbital-filemanager");
-        desktop->shellSurface = dot_shell_v1_get_shell_surface(c.shell, desktop->surface);
-        dot_shell_surface_v1_add_listener(desktop->shellSurface, &listener, &areas);
-        dot_shell_surface_v1_set_role(desktop->shellSurface, ORBITAL_SHELL_SURFACE_V1_ROLE_DESKTOP);
+        desktop->shellSurface = orbital_shell_v1_get_shell_surface(c.shell, desktop->surface);
+        orbital_shell_surface_v1_add_listener(desktop->shellSurface, &listener, &areas);
+        orbital_shell_surface_v1_set_role(desktop->shellSurface, ORBITAL_SHELL_SURFACE_V1_ROLE_DESKTOP);
         c.sync();
         ASSERT_EQ(1u, areas.size());
         EXPECT_EQ(base::Rect(0, 0, 800, 600), areas.back());
@@ -697,18 +697,18 @@ TEST_F(PrivateShellProtocolTest, ADesktopOnANamedOutputHearsTheShellsReservation
 
     run([&](Client &c) {
         ASSERT_TRUE(c.bindShell());
-        static const dot_shell_surface_v1_listener listener = {
-            [](void *data, dot_shell_surface_v1 *, int32_t x, int32_t y, int32_t width,
+        static const orbital_shell_surface_v1_listener listener = {
+            [](void *data, orbital_shell_surface_v1 *, int32_t x, int32_t y, int32_t width,
                int32_t height) {
                 static_cast<std::vector<base::Rect> *>(data)->push_back(base::Rect(x, y, width, height));
             },
         };
         std::vector<base::Rect> areas;
         XdgWindow *desktop = c.makeToplevel("Desktop", "orbital-filemanager");
-        desktop->shellSurface = dot_shell_v1_get_shell_surface(c.shell, desktop->surface);
-        dot_shell_surface_v1_add_listener(desktop->shellSurface, &listener, &areas);
-        dot_shell_surface_v1_set_role(desktop->shellSurface, ORBITAL_SHELL_SURFACE_V1_ROLE_DESKTOP);
-        dot_shell_surface_v1_set_output(desktop->shellSurface, "Dot-a");
+        desktop->shellSurface = orbital_shell_v1_get_shell_surface(c.shell, desktop->surface);
+        orbital_shell_surface_v1_add_listener(desktop->shellSurface, &listener, &areas);
+        orbital_shell_surface_v1_set_role(desktop->shellSurface, ORBITAL_SHELL_SURFACE_V1_ROLE_DESKTOP);
+        orbital_shell_surface_v1_set_output(desktop->shellSurface, "Dot-a");
         c.sync();
         ASSERT_FALSE(areas.empty());
         EXPECT_EQ(base::Rect(0, 32, 800, 568), areas.front());
