@@ -294,8 +294,10 @@ CompositorShell::CompositorShell(const CompositorOptions &options)
     , m_sleepLock(&m_sessionController)
     , m_compositorInstanceId(base::Uuid::generate().toString())
 {
-    // The live medium is mounted there; its user was logged in without typing a password.
-    m_authUi.setPasswordRequired(!std::filesystem::exists("/run/live/medium"));
+    // A live system's user was logged in without typing a password: Debian's live-boot
+    // mounts the medium on /run/live/medium, Arch's archiso keeps its mounts in /run/archiso.
+    m_authUi.setPasswordRequired(!std::filesystem::exists("/run/live/medium")
+                                 && !std::filesystem::exists("/run/archiso"));
 
     // Before any output is up, so the preselected account's wallpaper is decoded first.
     if (m_options.login && !auth::lastLoginUser().empty())
