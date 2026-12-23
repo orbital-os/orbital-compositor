@@ -18,7 +18,7 @@ struct DesktopEntry;
 
 namespace orbital::shell {
 
-// Starts applications through org.dot.AppRuntime, or directly when it does
+// Starts applications through org.orbital.AppRuntime, or directly when it does
 // not answer.
 class ApplicationLauncher
 {

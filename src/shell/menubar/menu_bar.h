@@ -30,7 +30,7 @@ namespace orbital::shell {
 
 class TaskManager;
 
-// Exports org.dot.MenuBar at /MenuBar.
+// Exports org.orbital.MenuBar at /MenuBar.
 class MenuBar
 {
 public:

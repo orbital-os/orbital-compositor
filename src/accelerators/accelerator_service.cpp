@@ -21,8 +21,8 @@ namespace orbital::accelerators {
 
 namespace {
 
-constexpr auto kService = "org.dot.Shortcuts1";
-constexpr auto kPath = "/org/dot/Shortcuts1";
+constexpr auto kService = "org.orbital.Shortcuts1";
+constexpr auto kPath = "/org/orbital/Shortcuts1";
 
 constexpr size_t kMaxAcceleratorsAllowed = 5;
 

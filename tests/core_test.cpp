@@ -40,7 +40,7 @@ TEST(CompositorOptionsTest, Defaults)
     EXPECT_EQ(options->headlessOutputs, 1);
     EXPECT_EQ(options->readyFd, -1);
     EXPECT_EQ(options->scale.numerator(), 120u);
-    EXPECT_EQ(options->displayConfigService, "org.dot.DisplayConfig");
+    EXPECT_EQ(options->displayConfigService, "org.orbital.DisplayConfig");
     EXPECT_TRUE(options->clipboardClients.empty());
     EXPECT_TRUE(options->logRules.empty());
 }

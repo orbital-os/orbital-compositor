@@ -20,7 +20,7 @@ class ApplicationLauncher;
 class Applications;
 class TaskManager;
 
-// Exports org.dot.Notification at /Notification, which Settings and the
+// Exports org.orbital.Notification at /Notification, which Settings and the
 // session call.
 class Notifications
 {
@@ -42,7 +42,7 @@ public:
     Notifications(const Notifications &) = delete;
     Notifications &operator=(const Notifications &) = delete;
 
-    // org.freedesktop.Notifications, then org.dot.Notification.
+    // org.freedesktop.Notifications, then org.orbital.Notification.
     bool registerServices();
 
     NotificationSettings &settings() { return m_settings; }

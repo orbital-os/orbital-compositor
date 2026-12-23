@@ -30,9 +30,9 @@ Preferences::Preferences(Cursor &cursor)
         if (base::dbus::Connection *bus = base::dbus::Connection::session(loop)) {
             for (const char *signal : {"cursorThemeChanged", "cursorSizeChanged"}) {
                 base::dbus::MatchRule rule;
-                rule.sender = "org.dot.Services";
-                rule.path = "/org/dot/Services/Appearance";
-                rule.interface = "org.dot.Services.Appearance";
+                rule.sender = "org.orbital.Services";
+                rule.path = "/org/orbital/Services/Appearance";
+                rule.interface = "org.orbital.Services.Appearance";
                 rule.member = signal;
                 m_appearanceSignals.push_back(
                         bus->subscribe(rule, [this](const base::dbus::Message &) { reload(); }));

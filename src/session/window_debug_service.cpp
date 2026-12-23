@@ -29,8 +29,8 @@ const base::LogCategory &logs()
     return base::LogCategory::defaultCategory();
 }
 
-const std::string serviceName = "org.dot.WindowDebug1";
-const std::string objectPath = "/org/dot/WindowDebug1";
+const std::string serviceName = "org.orbital.WindowDebug1";
+const std::string objectPath = "/org/orbital/WindowDebug1";
 
 using base::json::Value;
 

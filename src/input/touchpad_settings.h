@@ -14,7 +14,7 @@ namespace orbital::input {
 
 class DBusExport;
 
-// Exported as org.dot.Touchpad1.
+// Exported as org.orbital.Touchpad1.
 class TouchpadSettings
 {
 public:

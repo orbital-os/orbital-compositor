@@ -97,7 +97,7 @@ class FakeAppRuntime
 {
 public:
     explicit FakeAppRuntime(dbus::Connection *bus)
-        : object(bus, "/AppRuntime", "org.dot.AppRuntime")
+        : object(bus, "/AppRuntime", "org.orbital.AppRuntime")
     {
         object.addMethod("launchApplication", [this](const std::string &id, const std::vector<std::string> &files,
                                                      const std::string &) {
@@ -105,7 +105,7 @@ public:
             return uint32_t(1);
         });
         EXPECT_TRUE(object.publish());
-        EXPECT_TRUE(bus->requestName("org.dot.AppRuntime"));
+        EXPECT_TRUE(bus->requestName("org.orbital.AppRuntime"));
     }
 
     dbus::Object object;
@@ -157,7 +157,7 @@ TEST_F(NotificationServiceTest, ShowsANotificationAsTheSendersApplication)
     EXPECT_EQ(shown.service, client.connection->uniqueName());
 
     const dbus::Reply applications =
-            client.call("org.dot.Notification", "/Notification", "org.dot.Notification", "applications");
+            client.call("org.orbital.Notification", "/Notification", "org.orbital.Notification", "applications");
     const auto list = applications.value<std::vector<dbus::VariantMap>>();
     ASSERT_TRUE(list.has_value());
     ASSERT_EQ(list->size(), 1u);
@@ -327,7 +327,7 @@ TEST_F(NotificationServiceTest, FollowsTheApplicationModesAndDoNotDisturb)
     EXPECT_EQ(notifications->history().count(), 0);
     EXPECT_TRUE(client.call(kService, kPath, kService, "CloseNotification", uint32_t(1)).isError());
 
-    EXPECT_FALSE(client.call("org.dot.Notification", "/Notification", "org.dot.Notification",
+    EXPECT_FALSE(client.call("org.orbital.Notification", "/Notification", "org.orbital.Notification",
                              "setApplicationMode", std::string("org.example.Chat"), int32_t(1))
                          .isError());
     notify("Quiet");
@@ -339,12 +339,12 @@ TEST_F(NotificationServiceTest, FollowsTheApplicationModesAndDoNotDisturb)
     base::Settings saved(directory.filePath("shell.conf"));
     EXPECT_EQ(saved.intValue("Notifications/Applications/org.example.Chat/Mode"), 1);
 
-    client.listen("org.dot.Notification");
-    client.call("org.dot.Notification", "/Notification", "org.dot.Notification", "setDoNotDisturb", true);
+    client.listen("org.orbital.Notification");
+    client.call("org.orbital.Notification", "/Notification", "org.orbital.Notification", "setDoNotDisturb", true);
     EXPECT_TRUE(test::runUntil([&] { return !client.signalsSeen.empty(); }));
     EXPECT_EQ(client.signalsSeen.front().member(), "doNotDisturbChanged");
-    const dbus::Reply property = client.getProperty("org.dot.Notification", "/Notification",
-                                                    "org.dot.Notification", "doNotDisturb");
+    const dbus::Reply property = client.getProperty("org.orbital.Notification", "/Notification",
+                                                    "org.orbital.Notification", "doNotDisturb");
     EXPECT_EQ(property.value<dbus::Variant>().value_or(dbus::Variant()).value<bool>(), true);
     notify("Mail", 0, {}, {}, "Mail");
     settle();

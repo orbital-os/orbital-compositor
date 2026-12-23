@@ -13,8 +13,8 @@
 
 namespace orbital::input {
 
-static constexpr auto service = "org.dot.Mouse1";
-static constexpr auto path = "/org/dot/Mouse1";
+static constexpr auto service = "org.orbital.Mouse1";
+static constexpr auto path = "/org/orbital/Mouse1";
 static constexpr auto group = "Mouse/";
 
 MouseSettings::MouseSettings(const std::string &settingsFile)

@@ -40,7 +40,7 @@ Notifications::Notifications(dbus::Connection *bus, Applications &applications, 
 Notifications::~Notifications()
 {
     if (m_object && m_bus)
-        m_bus->releaseName("org.dot.Notification");
+        m_bus->releaseName("org.orbital.Notification");
     waitForFileThread();
 }
 
@@ -51,7 +51,7 @@ bool Notifications::registerServices()
     if (m_object)
         return true;
 
-    auto object = std::make_unique<dbus::Object>(m_bus, "/Notification", "org.dot.Notification");
+    auto object = std::make_unique<dbus::Object>(m_bus, "/Notification", "org.orbital.Notification");
     object->addMethod("setDoNotDisturb", [this](bool enabled) { m_settings.setDoNotDisturb(enabled); },
                       dbus::ArgumentNames{{"enabled"}, {}});
     object->addMethod("applications", [this] {
@@ -74,8 +74,8 @@ bool Notifications::registerServices()
         CF_WARNING(cfNotificationService) << "Cannot export /Notification";
         return false;
     }
-    if (!m_bus->requestName("org.dot.Notification", dbus::Connection::DoNotQueue)) {
-        CF_WARNING(cfNotificationService) << "Cannot own org.dot.Notification";
+    if (!m_bus->requestName("org.orbital.Notification", dbus::Connection::DoNotQueue)) {
+        CF_WARNING(cfNotificationService) << "Cannot own org.orbital.Notification";
         return false;
     }
     m_object = std::move(object);

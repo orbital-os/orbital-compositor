@@ -20,9 +20,9 @@ namespace orbital::display::ipc {
 
 namespace dbus = base::dbus;
 
-static constexpr const char* kPath = "/org/dot/DisplayConfig1";
-static constexpr const char* kInterface = "org.dot.DisplayConfig1";
-static constexpr const char* kUnauthorized = "org.dot.DisplayConfig1.Error.Unauthorized";
+static constexpr const char* kPath = "/org/orbital/DisplayConfig1";
+static constexpr const char* kInterface = "org.orbital.DisplayConfig1";
+static constexpr const char* kUnauthorized = "org.orbital.DisplayConfig1.Error.Unauthorized";
 
 DisplayConfigService::DisplayConfigService(DisplayManager* manager,
                                            DisplayConfigurationController* controller,

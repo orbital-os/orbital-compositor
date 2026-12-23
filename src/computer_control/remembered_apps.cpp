@@ -23,8 +23,8 @@
 namespace orbital::computer_control {
 namespace {
 
-constexpr auto service = "org.dot.ComputerControl1";
-constexpr auto path = "/org/dot/ComputerControl1";
+constexpr auto service = "org.orbital.ComputerControl1";
+constexpr auto path = "/org/orbital/ComputerControl1";
 constexpr auto key = "ComputerControl/AllowedApps";
 
 // Programs that run what they are handed, matched on the executable's name

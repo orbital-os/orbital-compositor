@@ -190,7 +190,7 @@ void PipeWireCapture::connectToDaemon()
     if (m_context) {
         m_core = pw_context_connect(m_context,
                                     pw_properties_new(PW_KEY_APP_NAME, "Dot Privacy", PW_KEY_APP_ID,
-                                                      "org.dot.Privacy", nullptr),
+                                                      "org.orbital.Privacy", nullptr),
                                     0);
     }
     if (!m_core) {

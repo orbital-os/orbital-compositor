@@ -56,7 +56,7 @@ public:
 
 std::unique_ptr<OsdLevels> createSessionOsdLevels(base::dbus::Connection *sessionBus);
 
-// Serves org.dot.Osd at /Osd, which the compositor's media keys call.
+// Serves org.orbital.Osd at /Osd, which the compositor's media keys call.
 class Osd : public Component
 {
 public:

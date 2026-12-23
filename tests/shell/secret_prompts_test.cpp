@@ -525,7 +525,7 @@ TEST(WirelessPasswordTest, ValidKeysAndWhatCanBeTyped)
 TEST_F(SecretPromptsTest, RegistersAsTheSessionsAgent)
 {
     start();
-    EXPECT_EQ("org.dot.network", networkManager->agentIdentifier);
+    EXPECT_EQ("org.orbital.network", networkManager->agentIdentifier);
     EXPECT_EQ(1u, networkManager->last("RegisterWithCapabilities")->argument<uint32_t>(1).value_or(0));
 
     networkManager->stop();
@@ -537,7 +537,7 @@ TEST_F(SecretPromptsTest, RegistersAsTheSessionsAgent)
     const std::string xml = other.introspect(systemBus->uniqueName(), kAgentPath);
     EXPECT_NE(std::string::npos, xml.find("<method name=\"GetSecrets\">")) << xml;
     EXPECT_NE(std::string::npos, xml.find("name=\"settingName\"")) << xml;
-    const std::string prompt = other.introspect("org.dot.SecretAgent", "/SecretAgent");
+    const std::string prompt = other.introspect("org.orbital.SecretAgent", "/SecretAgent");
     EXPECT_NE(std::string::npos, prompt.find("<method name=\"ConnectWireless\">")) << prompt;
     EXPECT_NE(std::string::npos, prompt.find("name=\"accessPointPath\"")) << prompt;
 }
@@ -700,7 +700,7 @@ TEST_F(SecretPromptsTest, AsksBeforeANetworkIsAddedAndAnotherNetworkTakesOver)
     start();
     test::DBusTestClient controlCentre;
     EXPECT_FALSE(controlCentre
-                         .call("org.dot.SecretAgent", "/SecretAgent", "org.dot.SecretAgent", "ConnectWireless",
+                         .call("org.orbital.SecretAgent", "/SecretAgent", "org.orbital.SecretAgent", "ConnectWireless",
                                kDevice, kAccessPoint, std::string("Old router"), true)
                          .isError());
     ASSERT_TRUE(agent->pending());

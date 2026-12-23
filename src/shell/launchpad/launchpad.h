@@ -19,7 +19,7 @@ namespace orbital::shell {
 class Dock;
 class TaskManager;
 
-// Exports org.dot.Launchpad at /Launchpad.
+// Exports org.orbital.Launchpad at /Launchpad.
 class Launchpad
 {
 public:

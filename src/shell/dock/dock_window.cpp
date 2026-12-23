@@ -199,7 +199,7 @@ void DockWindow::callLaunchpad(base::dbus::Connection *bus, const char *method)
 {
     if (!bus)
         return;
-    bus->send(bus->newMethodCall("org.dot.Launchpad", "/Launchpad", "org.dot.Launchpad",
+    bus->send(bus->newMethodCall("org.orbital.Launchpad", "/Launchpad", "org.orbital.Launchpad",
                                  method));
 }
 

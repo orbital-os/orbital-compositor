@@ -13,8 +13,8 @@ namespace orbital::decoration {
 ThemePreferences::ThemePreferences(Theme &theme)
     : m_theme(theme)
     , m_settings(preferencesFile("services"))
-    , m_appearance(base::dbus::Connection::session(core::mainLoop()), "org.dot.Services",
-                   "/org/dot/Services/Appearance", "org.dot.Services.Appearance")
+    , m_appearance(base::dbus::Connection::session(core::mainLoop()), "org.orbital.Services",
+                   "/org/orbital/Services/Appearance", "org.orbital.Services.Appearance")
 {
     std::error_code error;
     std::filesystem::create_directories(std::filesystem::path(m_settings.path()).parent_path(),

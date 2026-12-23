@@ -16,8 +16,8 @@
 namespace orbital::accelerators {
 namespace {
 
-constexpr auto service = "org.dot.HotCorners1";
-constexpr auto path = "/org/dot/HotCorners1";
+constexpr auto service = "org.orbital.HotCorners1";
+constexpr auto path = "/org/orbital/HotCorners1";
 
 // The D-Bus names, also the stem of the preference keys.
 constexpr std::array<std::pair<HotCorner, const char *>, 4> kCorners = {{

@@ -46,9 +46,9 @@ MenuBar::MenuBar(dbus::Connection *sessionBus, dbus::Connection *systemBus, Task
 
     if (m_bus) {
         dbus::MatchRule rule;
-        rule.sender = "org.dot.Services";
-        rule.path = "/org/dot/Services/Language";
-        rule.interface = "org.dot.Services.Language";
+        rule.sender = "org.orbital.Services";
+        rule.path = "/org/orbital/Services/Language";
+        rule.interface = "org.orbital.Services.Language";
         rule.member = "languageChanged";
         m_languageChanged = m_bus->subscribe(rule, [this](const dbus::Message &) { reloadLanguage(); });
     }
@@ -78,7 +78,7 @@ MenuBar::MenuBar(dbus::Connection *sessionBus, dbus::Connection *systemBus, Task
 MenuBar::~MenuBar()
 {
     if (m_object && m_bus)
-        m_bus->releaseName("org.dot.MenuBar");
+        m_bus->releaseName("org.orbital.MenuBar");
 }
 
 bool MenuBar::registerServices()
@@ -86,7 +86,7 @@ bool MenuBar::registerServices()
     if (!m_object) {
         if (!m_bus)
             return false;
-        auto object = std::make_unique<dbus::Object>(m_bus, "/MenuBar", "org.dot.MenuBar");
+        auto object = std::make_unique<dbus::Object>(m_bus, "/MenuBar", "org.orbital.MenuBar");
         object->addMethod("setBatteryPercentage", [this](bool enabled) { m_battery->setShowPercentage(enabled); },
                           dbus::ArgumentNames{{"batteryPercentage"}, {}});
         object->addMethod(
@@ -119,8 +119,8 @@ bool MenuBar::registerServices()
         object->addMethod("requestLogout", [this] { m_powerActions.request(PowerActions::Logout); });
         object->addMethod("requestReboot", [this] { m_powerActions.request(PowerActions::Reboot); });
         object->addMethod("requestShutdown", [this] { m_powerActions.request(PowerActions::Shutdown); });
-        if (!object->publish() || !m_bus->requestName("org.dot.MenuBar", dbus::Connection::DoNotQueue)) {
-            CF_WARNING(cfMenuBar) << "Cannot own org.dot.MenuBar";
+        if (!object->publish() || !m_bus->requestName("org.orbital.MenuBar", dbus::Connection::DoNotQueue)) {
+            CF_WARNING(cfMenuBar) << "Cannot own org.orbital.MenuBar";
             return false;
         }
         m_object = std::move(object);

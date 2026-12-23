@@ -19,8 +19,8 @@ const base::LogCategory &logs()
     return base::LogCategory::defaultCategory();
 }
 
-const std::string serviceName = "org.dot.Applications1";
-const std::string objectPath = "/org/dot/Applications1";
+const std::string serviceName = "org.orbital.Applications1";
+const std::string objectPath = "/org/orbital/Applications1";
 
 std::string outcomeName(wm::QuitAll::Outcome outcome)
 {

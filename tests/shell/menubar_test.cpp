@@ -779,14 +779,14 @@ TEST(BatteryTest, ShowsOnceTheServiceComesUp)
     EXPECT_FALSE(battery.isAvailable());
 
     test::DBusTestClient services;
-    dbus::Object object(services.connection.get(), "/org/dot/Services/Battery",
-                        "org.dot.Services.Battery");
+    dbus::Object object(services.connection.get(), "/org/orbital/Services/Battery",
+                        "org.orbital.Services.Battery");
     object.addProperty("chargePercent", [] { return int32_t(70); });
     object.addProperty("chargeState", [] { return int32_t(1); });
     ASSERT_TRUE(object.publish());
     int changes = 0;
     auto subscription = battery.changed.connect([&] { ++changes; });
-    ASSERT_TRUE(services.connection->requestName("org.dot.Services"));
+    ASSERT_TRUE(services.connection->requestName("org.orbital.Services"));
     EXPECT_TRUE(test::runUntil([&] { return battery.isAvailable(); }));
     EXPECT_EQ(70, battery.chargePercent());
     EXPECT_GT(changes, 0);
@@ -805,11 +805,11 @@ TEST(MenuBarTest, ServesOrgDotMenuBar)
 
     directory.write("services.conf", "[Language]\nlanguage=en_US\n\n[Region]\nregion=US\n");
     test::DBusTestClient services;
-    dbus::Object language(services.connection.get(), "/org/dot/Services/Language",
-                          "org.dot.Services.Language");
+    dbus::Object language(services.connection.get(), "/org/orbital/Services/Language",
+                          "org.orbital.Services.Language");
     language.addSignal("languageChanged", "");
     ASSERT_TRUE(language.publish());
-    ASSERT_TRUE(services.connection->requestName("org.dot.Services"));
+    ASSERT_TRUE(services.connection->requestName("org.orbital.Services"));
     language.emitSignal("languageChanged");
     ASSERT_TRUE(test::runUntil([&] { return !menuBar.twentyFourTime(); }));
     EXPECT_EQ(menuBar.timeFormat().find('H'), std::string::npos);
@@ -820,21 +820,21 @@ TEST(MenuBarTest, ServesOrgDotMenuBar)
                                                      "Modules");
     EXPECT_EQ(modules.value<dbus::Variant>().value_or(dbus::Variant()).value<std::string>(), "appmenu-gtk-module");
 
-    settings.call("org.dot.MenuBar", "/MenuBar", "org.dot.MenuBar", "setBatteryPercentage", true);
+    settings.call("org.orbital.MenuBar", "/MenuBar", "org.orbital.MenuBar", "setBatteryPercentage", true);
     EXPECT_TRUE(menuBar.battery().showPercentage());
     EXPECT_TRUE(menuBar.isControlShown(shell::MenuBar::Control::Battery));
-    settings.call("org.dot.MenuBar", "/MenuBar", "org.dot.MenuBar", "setControlShown",
+    settings.call("org.orbital.MenuBar", "/MenuBar", "org.orbital.MenuBar", "setControlShown",
                   std::string("battery"), false);
     EXPECT_FALSE(menuBar.isControlShown(shell::MenuBar::Control::Battery));
     EXPECT_TRUE(menuBar.isControlShown(shell::MenuBar::Control::WiFi));
     EXPECT_FALSE(menuBar.isControlShown(shell::MenuBar::Control::Bluetooth));
-    settings.call("org.dot.MenuBar", "/MenuBar", "org.dot.MenuBar", "setControlShown",
+    settings.call("org.orbital.MenuBar", "/MenuBar", "org.orbital.MenuBar", "setControlShown",
                   std::string("bluetooth"), true);
     EXPECT_TRUE(menuBar.isControlShown(shell::MenuBar::Control::Bluetooth));
 
     bool requested = false;
     auto subscription = menuBar.powerActions().requested.connect([&] { requested = true; });
-    settings.call("org.dot.MenuBar", "/MenuBar", "org.dot.MenuBar", "requestReboot");
+    settings.call("org.orbital.MenuBar", "/MenuBar", "org.orbital.MenuBar", "requestReboot");
     EXPECT_TRUE(requested);
     EXPECT_EQ(menuBar.powerActions().pending(), shell::PowerActions::Reboot);
     menuBar.powerActions().cancel();
@@ -848,7 +848,7 @@ TEST(MenuBarTest, ServesOrgDotMenuBar)
     EXPECT_FALSE(saved.contains("MenuBar/ShowWiFi"));
     EXPECT_TRUE(saved.boolValue("MenuBar/ShowBluetooth", false));
 
-    const std::string xml = settings.introspect("org.dot.MenuBar", "/MenuBar");
+    const std::string xml = settings.introspect("org.orbital.MenuBar", "/MenuBar");
     EXPECT_NE(xml.find("name=\"batteryPercentage\""), std::string::npos);
 }
 
@@ -899,12 +899,12 @@ TEST(MenuBarTest, PlaybackShortcutsControlCurrentPlayerAndNoPlayerIsHarmless)
     shell::MenuBar bar(sessionBus(), nullptr, nullptr, directory.filePath("shell.conf"));
     ASSERT_TRUE(bar.registerServices());
     test::DBusTestClient caller;
-    caller.call("org.dot.MenuBar", "/MenuBar", "org.dot.MenuBar", "mediaPlayPause");
+    caller.call("org.orbital.MenuBar", "/MenuBar", "org.orbital.MenuBar", "mediaPlayPause");
     test::DBusTestClient app;
     FakePlayer music(app.connection.get(), "shortcut_test");
     ASSERT_TRUE(test::runUntil([&] { return bar.mpris().current() && bar.mpris().current()->isReady(); }));
     for (const char *method : {"mediaPlayPause", "mediaPause", "mediaPrevious", "mediaNext", "mediaStop"})
-        caller.call("org.dot.MenuBar", "/MenuBar", "org.dot.MenuBar", method);
+        caller.call("org.orbital.MenuBar", "/MenuBar", "org.orbital.MenuBar", method);
     ASSERT_TRUE(test::runUntil([&] { return music.calls.size() == 5; }));
     EXPECT_EQ((std::vector<std::string>{"PlayPause", "Pause", "Previous", "Next", "Stop"}), music.calls);
 }

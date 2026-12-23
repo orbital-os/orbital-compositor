@@ -189,7 +189,7 @@ bool ScreenCapture::registerService()
     dbus::Connection *bus = m_shell->bus();
     if (!bus)
         return false;
-    auto object = std::make_unique<dbus::Object>(bus, "/Screenshot", "org.dot.Screenshot");
+    auto object = std::make_unique<dbus::Object>(bus, "/Screenshot", "org.orbital.Screenshot");
     object->addProperty("recording", [this] { return isRecording(); });
     object->addMethod("takeScreenshot", [this](bool toClipboard) { takeScreenshot(toClipboard); },
                       dbus::ArgumentNames {{"toClipboard"}, {}});
@@ -209,15 +209,15 @@ bool ScreenCapture::registerService()
                 captureOutput(output, cursor,
                               [call](std::optional<std::string> png, const std::string &error) mutable {
                                   if (!png) {
-                                      call.replyError("org.dot.Screenshot.Error.Failed", error);
+                                      call.replyError("org.orbital.Screenshot.Error.Failed", error);
                                       return;
                                   }
                                   call.reply(std::vector<uint8_t>(png->begin(), png->end()));
                               });
             },
             dbus::ArgumentNames {{"output", "cursor"}, {"png"}});
-    if (!object->publish() || !bus->requestName("org.dot.Screenshot", dbus::Connection::DoNotQueue)) {
-        CF_WARNING(cfScreenshot) << "Cannot own org.dot.Screenshot";
+    if (!object->publish() || !bus->requestName("org.orbital.Screenshot", dbus::Connection::DoNotQueue)) {
+        CF_WARNING(cfScreenshot) << "Cannot own org.orbital.Screenshot";
         return false;
     }
     m_service = std::move(object);

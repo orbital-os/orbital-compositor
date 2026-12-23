@@ -18,14 +18,14 @@ namespace orbital::shell {
 
 class TaskManager;
 
-// Each owns org.dot.Application.<id> on the session bus while it runs;
-// /org/dot/Application holds its AppId and ShowsInDock.
+// Each owns org.orbital.Application.<id> on the session bus while it runs;
+// /org/orbital/Application holds its AppId and ShowsInDock.
 class RunningApplications
 {
 public:
-    static constexpr const char *kNamePrefix = "org.dot.Application.";
-    static constexpr const char *kPath = "/org/dot/Application";
-    static constexpr const char *kInterface = "org.dot.Application";
+    static constexpr const char *kNamePrefix = "org.orbital.Application.";
+    static constexpr const char *kPath = "/org/orbital/Application";
+    static constexpr const char *kInterface = "org.orbital.Application";
 
     // `bus` may be null; `tasks` must outlive this.
     RunningApplications(base::dbus::Connection *bus, TaskManager &tasks);

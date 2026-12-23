@@ -20,7 +20,7 @@
 
 namespace orbital::shell {
 
-// Exports org.dot.Dock at /Dock, through which Settings changes the dock's
+// Exports org.orbital.Dock at /Dock, through which Settings changes the dock's
 // settings.
 class Dock
 {

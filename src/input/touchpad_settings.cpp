@@ -13,8 +13,8 @@
 
 namespace orbital::input {
 
-static constexpr auto service = "org.dot.Touchpad1";
-static constexpr auto path = "/org/dot/Touchpad1";
+static constexpr auto service = "org.orbital.Touchpad1";
+static constexpr auto path = "/org/orbital/Touchpad1";
 static constexpr auto group = "Touchpad/";
 
 TouchpadSettings::TouchpadSettings(const std::string &settingsFile)

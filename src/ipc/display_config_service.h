@@ -21,7 +21,7 @@
 
 namespace orbital::display::ipc {
 
-// org.dot.DisplayConfig1 at /org/dot/DisplayConfig1.
+// org.orbital.DisplayConfig1 at /org/orbital/DisplayConfig1.
 class DisplayConfigService
 {
 public:

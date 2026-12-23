@@ -16,7 +16,7 @@ namespace orbital::shell {
 static constexpr std::chrono::seconds kRuntimeTimeout(5);
 
 ApplicationLauncher::ApplicationLauncher(base::dbus::Connection *bus, TokenSource createToken)
-    : m_runtime(bus, "org.dot.AppRuntime", "/AppRuntime", "org.dot.AppRuntime")
+    : m_runtime(bus, "org.orbital.AppRuntime", "/AppRuntime", "org.orbital.AppRuntime")
     , m_createToken(std::move(createToken))
 {
     m_runtime.setTimeout(kRuntimeTimeout);
@@ -106,7 +106,7 @@ void ApplicationLauncher::openInFileManager(const std::string &path)
     if (!bus)
         return;
     base::dbus::Message message =
-            bus->newMethodCall("org.dot.FileManager", "/FileManager", "org.dot.FileManager", "openFiles");
+            bus->newMethodCall("org.orbital.FileManager", "/FileManager", "org.orbital.FileManager", "openFiles");
     message.append(std::vector<std::string>{path});
     bus->send(message);
 }

@@ -886,12 +886,12 @@ TEST_F(XdgShellProtocolTest, TitleAndAppIdReachTheWindow)
     run([&](Client &c) {
         XdgWindow *window = c.makeMappedToplevel(base::Size(300, 200));
         xdg_toplevel_set_title(window->toplevel, "Notes");
-        xdg_toplevel_set_app_id(window->toplevel, "org.dot.Notes");
+        xdg_toplevel_set_app_id(window->toplevel, "org.orbital.Notes");
         c.sync();
 
         check([&] {
             EXPECT_EQ("Notes", onlyWindow()->title());
-            EXPECT_EQ("org.dot.Notes", onlyWindow()->applicationId());
+            EXPECT_EQ("org.orbital.Notes", onlyWindow()->applicationId());
         });
     });
 }
@@ -1209,7 +1209,7 @@ TEST_F(XdgShellProtocolTest, ToplevelsOfOneApplicationCascade)
     run([&](Client &c) {
         for (int i = 0; i < 2; ++i) {
             XdgWindow *window = c.makeToplevel();
-            xdg_toplevel_set_app_id(window->toplevel, "org.dot.test");
+            xdg_toplevel_set_app_id(window->toplevel, "org.orbital.test");
             wl_surface_commit(window->surface);
             c.sync();
             c.ackAndAttach(window, base::Size(300, 200));
@@ -1230,7 +1230,7 @@ TEST_F(XdgShellProtocolTest, AToplevelWithAPlacementAnchorMapsNextToIt)
                 wl_registry_bind(c.registry, c.globals.at("dot_window_hints_v1").first,
                                  &dot_window_hints_v1_interface, 1));
         XdgWindow *window = c.makeToplevel();
-        xdg_toplevel_set_app_id(window->toplevel, "org.dot.test");
+        xdg_toplevel_set_app_id(window->toplevel, "org.orbital.test");
         dot_window_hints_v1_set_placement_anchor(
                 hints, window->surface, 700, 0, 0, 0, DOT_WINDOW_HINTS_V1_PLACEMENT_EDGE_BOTTOM,
                 DOT_WINDOW_HINTS_V1_PLACEMENT_EDGE_BOTTOM);
@@ -1249,7 +1249,7 @@ TEST_F(XdgShellProtocolTest, ANewToplevelIsConfiguredNormalAfterAMaximizedOne)
 {
     run([&](Client &c) {
         XdgWindow *first = c.makeToplevel();
-        xdg_toplevel_set_app_id(first->toplevel, "org.dot.test");
+        xdg_toplevel_set_app_id(first->toplevel, "org.orbital.test");
         wl_surface_commit(first->surface);
         c.sync();
         c.ackAndAttach(first, base::Size(300, 200));
@@ -1257,7 +1257,7 @@ TEST_F(XdgShellProtocolTest, ANewToplevelIsConfiguredNormalAfterAMaximizedOne)
         c.sync();
 
         XdgWindow *second = c.makeToplevel();
-        xdg_toplevel_set_app_id(second->toplevel, "org.dot.test");
+        xdg_toplevel_set_app_id(second->toplevel, "org.orbital.test");
         wl_surface_commit(second->surface);
         c.sync();
         ASSERT_FALSE(second->toplevelConfigures.empty());
@@ -2114,7 +2114,7 @@ std::string requestActivationToken(Client &client, xdg_activation_v1 *activation
         xdg_activation_token_v1_set_serial(request, serial, client.seat);
     if (surface)
         xdg_activation_token_v1_set_surface(request, surface);
-    xdg_activation_token_v1_set_app_id(request, "org.dot.ActivationTest");
+    xdg_activation_token_v1_set_app_id(request, "org.orbital.ActivationTest");
     xdg_activation_token_v1_commit(request);
     client.sync();
     xdg_activation_token_v1_destroy(request);
@@ -2478,7 +2478,7 @@ TEST_F(XdgShellProtocolTest, AWindowItsClientPlacedMapsThereAndHearsWhereItIs)
         PlacementEvents events;
         auto *placement = bindPlacement(c, &events);
         XdgWindow *window = c.makeToplevel();
-        xdg_toplevel_set_app_id(window->toplevel, "org.dot.test");
+        xdg_toplevel_set_app_id(window->toplevel, "org.orbital.test");
         dot_window_placement_v1_set_position(placement, window->surface, 40, 60);
         wl_surface_commit(window->surface);
         c.sync();
@@ -2515,7 +2515,7 @@ TEST_F(XdgShellProtocolTest, AWindowCannotBePlacedOutOfReach)
         PlacementEvents events;
         auto *placement = bindPlacement(c, &events);
         XdgWindow *window = c.makeToplevel();
-        xdg_toplevel_set_app_id(window->toplevel, "org.dot.test");
+        xdg_toplevel_set_app_id(window->toplevel, "org.orbital.test");
         dot_window_placement_v1_set_position(placement, window->surface, -5000, -5000);
         wl_surface_commit(window->surface);
         c.sync();
@@ -2546,7 +2546,7 @@ TEST_F(XdgShellProtocolTest, AMaximizedWindowStaysWhereItIsWhenPlaced)
         PlacementEvents events;
         auto *placement = bindPlacement(c, &events);
         XdgWindow *window = c.makeToplevel();
-        xdg_toplevel_set_app_id(window->toplevel, "org.dot.test");
+        xdg_toplevel_set_app_id(window->toplevel, "org.orbital.test");
         wl_surface_commit(window->surface);
         c.sync();
         c.ackAndAttach(window, base::Size(300, 200));

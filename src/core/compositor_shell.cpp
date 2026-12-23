@@ -132,8 +132,8 @@ void callAppRuntime(const std::string &method, int64_t pid)
     base::dbus::Connection *bus = base::dbus::Connection::session(mainLoop());
     if (!bus)
         return;
-    base::dbus::Message message = bus->newMethodCall("org.dot.AppRuntime", "/AppRuntime",
-                                                     "org.dot.AppRuntime", method);
+    base::dbus::Message message = bus->newMethodCall("org.orbital.AppRuntime", "/AppRuntime",
+                                                     "org.orbital.AppRuntime", method);
     message.append(uint32_t(pid));
     bus->send(message);
 }

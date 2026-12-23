@@ -43,7 +43,7 @@ void Battery::followService(base::dbus::Connection *sessionBus,
     m_make = std::move(make);
     if (!m_make)
         return;
-    m_owner = followServiceOwner(sessionBus, "org.dot.Services", [this] {
+    m_owner = followServiceOwner(sessionBus, "org.orbital.Services", [this] {
         m_status = m_make();
         subscribe();
         changed();

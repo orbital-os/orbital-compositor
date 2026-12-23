@@ -498,7 +498,7 @@ int main(int argc, char** argv)
     client.toplevel = xdg_surface_get_toplevel(client.xdgSurface);
     xdg_toplevel_add_listener(client.toplevel, &toplevelListener, &client);
     xdg_toplevel_set_title(client.toplevel, "Dot xdg demo");
-    xdg_toplevel_set_app_id(client.toplevel, "org.dot.XdgDemo");
+    xdg_toplevel_set_app_id(client.toplevel, "org.orbital.XdgDemo");
     xdg_toplevel_set_min_size(client.toplevel, 200, 150);
     // The first commit carries no buffer: it asks for the initial configure.
     wl_surface_commit(client.surface);

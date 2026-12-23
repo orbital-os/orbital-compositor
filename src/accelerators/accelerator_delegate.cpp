@@ -20,12 +20,12 @@ void call(const char *service, const char *path, const char *method, const Args 
 template<typename... Args>
 void callScreenshot(const char *method, const Args &...arguments)
 {
-    call("org.dot.Screenshot", "/Screenshot", method, arguments...);
+    call("org.orbital.Screenshot", "/Screenshot", method, arguments...);
 }
 
 void callOsd(const char *method)
 {
-    call("org.dot.Osd", "/Osd", method);
+    call("org.orbital.Osd", "/Osd", method);
 }
 
 } // namespace
@@ -36,7 +36,7 @@ void DBusAcceleratorDelegate::toggleAppList()
         launchpadToggle();
         return;
     }
-    call("org.dot.Launchpad", "/Launchpad", "toggle");
+    call("org.orbital.Launchpad", "/Launchpad", "toggle");
 }
 
 void DBusAcceleratorDelegate::takeScreenshot(bool toClipboard)
@@ -61,32 +61,32 @@ void DBusAcceleratorDelegate::stopScreenRecording()
 
 void DBusAcceleratorDelegate::toggleClipboardHistory()
 {
-    call("org.dot.ClipboardHistory", "/ClipboardHistory", "toggle");
+    call("org.orbital.ClipboardHistory", "/ClipboardHistory", "toggle");
 }
 
 void DBusAcceleratorDelegate::mediaPlayPause()
 {
-    call("org.dot.MenuBar", "/MenuBar", "mediaPlayPause");
+    call("org.orbital.MenuBar", "/MenuBar", "mediaPlayPause");
 }
 
 void DBusAcceleratorDelegate::mediaPause()
 {
-    call("org.dot.MenuBar", "/MenuBar", "mediaPause");
+    call("org.orbital.MenuBar", "/MenuBar", "mediaPause");
 }
 
 void DBusAcceleratorDelegate::mediaPrevious()
 {
-    call("org.dot.MenuBar", "/MenuBar", "mediaPrevious");
+    call("org.orbital.MenuBar", "/MenuBar", "mediaPrevious");
 }
 
 void DBusAcceleratorDelegate::mediaNext()
 {
-    call("org.dot.MenuBar", "/MenuBar", "mediaNext");
+    call("org.orbital.MenuBar", "/MenuBar", "mediaNext");
 }
 
 void DBusAcceleratorDelegate::mediaStop()
 {
-    call("org.dot.MenuBar", "/MenuBar", "mediaStop");
+    call("org.orbital.MenuBar", "/MenuBar", "mediaStop");
 }
 
 void DBusAcceleratorDelegate::volumeDown()

@@ -36,9 +36,9 @@ namespace nm = networkmanager;
 
 static const base::LogCategory cfControlCenter("dot.shell.controlcenter");
 
-static const char kPrivacyService[] = "org.dot.Privacy";
-static const char kPrivacyPath[] = "/org/dot/Privacy";
-static const char kPrivacyInterface[] = "org.dot.Privacy";
+static const char kPrivacyService[] = "org.orbital.Privacy";
+static const char kPrivacyPath[] = "/org/orbital/Privacy";
+static const char kPrivacyInterface[] = "org.orbital.Privacy";
 // Read directly so that showing the switches starts no root process.
 static const char kPrivacyState[] = "/var/lib/dot-privacy/";
 
@@ -62,8 +62,8 @@ public:
         , m_bluetooth(bluez::Manager::shared())
         , m_pairedDevices(std::make_unique<bluez::DevicesModel>(m_bluetooth))
         , m_audio(std::make_unique<audio::AudioModel>(audio::AudioObject::Sink, audio::Backend::shared()))
-        , m_appearance(shell->bus(), "org.dot.Services", "/org/dot/Services/Appearance",
-                       "org.dot.Services.Appearance")
+        , m_appearance(shell->bus(), "org.orbital.Services", "/org/orbital/Services/Appearance",
+                       "org.orbital.Services.Appearance")
         , m_privacy(dbus::Connection::system(), kPrivacyService, kPrivacyPath, kPrivacyInterface)
     {
         const auto notify = [this] { scheduleChanged(); };

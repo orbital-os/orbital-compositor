@@ -77,7 +77,7 @@ Osd::~Osd()
 {
     m_subscriptions.clear();
     if (m_service && m_shell->bus())
-        m_shell->bus()->releaseName("org.dot.Osd");
+        m_shell->bus()->releaseName("org.orbital.Osd");
     m_service.reset();
     m_window.reset();
 }
@@ -89,7 +89,7 @@ bool Osd::registerService()
     dbus::Connection *bus = m_shell->bus();
     if (!bus)
         return false;
-    auto object = std::make_unique<dbus::Object>(bus, "/Osd", "org.dot.Osd");
+    auto object = std::make_unique<dbus::Object>(bus, "/Osd", "org.orbital.Osd");
     object->addMethod("volumeDown", [this] { volumeDown(); });
     object->addMethod("volumeUp", [this] { volumeUp(); });
     object->addMethod("toggleMute", [this] { toggleMute(); });
@@ -98,8 +98,8 @@ bool Osd::registerService()
     object->addMethod("brightnessUp", [this] { brightnessUp(); });
     object->addMethod("keyboardBrightnessDown", [this] { keyboardBrightnessDown(); });
     object->addMethod("keyboardBrightnessUp", [this] { keyboardBrightnessUp(); });
-    if (!object->publish() || !bus->requestName("org.dot.Osd", dbus::Connection::DoNotQueue)) {
-        CF_WARNING(cfOsd) << "Cannot own org.dot.Osd";
+    if (!object->publish() || !bus->requestName("org.orbital.Osd", dbus::Connection::DoNotQueue)) {
+        CF_WARNING(cfOsd) << "Cannot own org.orbital.Osd";
         return false;
     }
     m_service = std::move(object);

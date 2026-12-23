@@ -45,9 +45,9 @@ public:
         m_fontFamily = settings.stringValue("Appearance/Font", "");
         m_fontPointSize = settings.doubleValue("Appearance/FontSize", 9);
         if (bus) {
-            m_appearance = base::dbus::Proxy(bus, "org.dot.Services",
-                                             "/org/dot/Services/Appearance",
-                                             "org.dot.Services.Appearance");
+            m_appearance = base::dbus::Proxy(bus, "org.orbital.Services",
+                                             "/org/orbital/Services/Appearance",
+                                             "org.orbital.Services.Appearance");
             // The service writes services.conf before it signals.
             m_iconThemeChanged = m_appearance.onSignal(
                     "iconThemeChanged", [this](const base::dbus::Message &) { reloadIconTheme(); });

@@ -14,26 +14,26 @@ class AcceleratorDelegate
 public:
     virtual ~AcceleratorDelegate() = default;
 
-    // org.dot.Launchpad.toggle.
+    // org.orbital.Launchpad.toggle.
     virtual void toggleAppList() = 0;
 
-    // org.dot.Screenshot.
+    // org.orbital.Screenshot.
     virtual void takeScreenshot(bool toClipboard) = 0;
     virtual void takePartialScreenshot(bool toClipboard) = 0;
     virtual void startCaptureMode() = 0;
     virtual void stopScreenRecording() = 0;
 
-    // org.dot.ClipboardHistory.toggle.
+    // org.orbital.ClipboardHistory.toggle.
     virtual void toggleClipboardHistory() = 0;
 
-    // org.dot.MenuBar: control the current MPRIS player.
+    // org.orbital.MenuBar: control the current MPRIS player.
     virtual void mediaPlayPause() = 0;
     virtual void mediaPause() = 0;
     virtual void mediaPrevious() = 0;
     virtual void mediaNext() = 0;
     virtual void mediaStop() = 0;
 
-    // org.dot.Osd: changes the level and shows it.
+    // org.orbital.Osd: changes the level and shows it.
     virtual void volumeDown() = 0;
     virtual void volumeUp() = 0;
     virtual void toggleMute() = 0;

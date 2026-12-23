@@ -304,10 +304,10 @@ TEST_F(LaunchpadTest, HandsABundleNothingRunsToTheFileManager)
 {
     test::DBusTestClient fileManagerClient;
     std::vector<std::vector<std::string>> opened;
-    dbus::Object fileManager(fileManagerClient.connection.get(), "/FileManager", "org.dot.FileManager");
+    dbus::Object fileManager(fileManagerClient.connection.get(), "/FileManager", "org.orbital.FileManager");
     fileManager.addMethod("openFiles", [&opened](const std::vector<std::string> &paths) { opened.push_back(paths); });
     ASSERT_TRUE(fileManager.publish());
-    ASSERT_TRUE(fileManagerClient.connection->requestName("org.dot.FileManager"));
+    ASSERT_TRUE(fileManagerClient.connection->requestName("org.orbital.FileManager"));
 
     const std::string bundle = "/Applications/Editor.app";
     applications.addUnhandledBundle(bundle, "Editor");
@@ -334,7 +334,7 @@ TEST_F(LaunchpadTest, ShowsHidesAndRemembersOpenedApplications)
     launchpad->hideWindow = [&] { --shown; };
 
     test::DBusTestClient session;
-    session.call("org.dot.Launchpad", "/Launchpad", "org.dot.Launchpad", "toggle");
+    session.call("org.orbital.Launchpad", "/Launchpad", "org.orbital.Launchpad", "toggle");
     EXPECT_TRUE(launchpad->isShown());
     EXPECT_EQ(shown, 1);
     launchpad->setDragging(true);

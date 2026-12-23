@@ -16,7 +16,7 @@ namespace orbital::input {
 
 class DBusExport;
 
-// Exported as org.dot.Touchscreen1.
+// Exported as org.orbital.Touchscreen1.
 class TouchscreenSettings
 {
 public:

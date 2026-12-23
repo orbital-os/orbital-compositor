@@ -21,8 +21,8 @@
 
 namespace orbital::input {
 
-static constexpr auto service = "org.dot.InputMethod1";
-static constexpr auto path = "/org/dot/InputMethod1";
+static constexpr auto service = "org.orbital.InputMethod1";
+static constexpr auto path = "/org/orbital/InputMethod1";
 static constexpr auto selectionKey = "InputMethod/inputMethod";
 
 static bool isSpace(char c)

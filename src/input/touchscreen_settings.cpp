@@ -11,8 +11,8 @@
 
 namespace orbital::input {
 
-static constexpr auto service = "org.dot.Touchscreen1";
-static constexpr auto path = "/org/dot/Touchscreen1";
+static constexpr auto service = "org.orbital.Touchscreen1";
+static constexpr auto path = "/org/orbital/Touchscreen1";
 static constexpr auto disabledDevicesKey = "Touchscreen/disabledDevices";
 
 TouchscreenSettings::TouchscreenSettings(const std::string &settingsFile)

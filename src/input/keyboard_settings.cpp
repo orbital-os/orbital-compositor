@@ -14,8 +14,8 @@
 
 namespace orbital::input {
 
-static constexpr auto service = "org.dot.Keyboard1";
-static constexpr auto path = "/org/dot/Keyboard1";
+static constexpr auto service = "org.orbital.Keyboard1";
+static constexpr auto path = "/org/orbital/Keyboard1";
 static constexpr auto group = "Keyboard/";
 
 static constexpr auto pcConvention = "pc";
