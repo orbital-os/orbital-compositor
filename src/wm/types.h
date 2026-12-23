@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WM_TYPES_H_
-#define DOT_WM_TYPES_H_
+#ifndef ORBITAL_WM_TYPES_H_
+#define ORBITAL_WM_TYPES_H_
 
 #include <cstdint>
 
@@ -170,4 +170,4 @@ const char* toString(ResizeEdge edge);
 
 } // namespace orbital::wm
 
-#endif // DOT_WM_TYPES_H_
+#endif // ORBITAL_WM_TYPES_H_

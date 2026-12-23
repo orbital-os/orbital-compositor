@@ -8,8 +8,8 @@
 //               (CreateMergedGpuFenceFromFDs)
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_RENDER_SYNC_FENCE_H_
-#define DOT_RENDER_SYNC_FENCE_H_
+#ifndef ORBITAL_RENDER_SYNC_FENCE_H_
+#define ORBITAL_RENDER_SYNC_FENCE_H_
 
 #include <cstdint>
 #include <optional>
@@ -64,4 +64,4 @@ private:
 
 } // namespace orbital::render
 
-#endif // DOT_RENDER_SYNC_FENCE_H_
+#endif // ORBITAL_RENDER_SYNC_FENCE_H_

@@ -6,8 +6,8 @@
 //           chromium/src/components/exo/keyboard_modifiers.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_INPUT_TYPES_H_
-#define DOT_INPUT_TYPES_H_
+#ifndef ORBITAL_INPUT_TYPES_H_
+#define ORBITAL_INPUT_TYPES_H_
 
 #include <chrono>
 #include <cstdint>
@@ -103,4 +103,4 @@ inline bool fuzzyEqual(const base::PointF &a, const base::PointF &b)
 
 } // namespace orbital::input
 
-#endif // DOT_INPUT_TYPES_H_
+#endif // ORBITAL_INPUT_TYPES_H_

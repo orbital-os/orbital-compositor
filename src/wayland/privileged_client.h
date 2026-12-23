@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WAYLAND_PRIVILEGED_CLIENT_H_
-#define DOT_WAYLAND_PRIVILEGED_CLIENT_H_
+#ifndef ORBITAL_WAYLAND_PRIVILEGED_CLIENT_H_
+#define ORBITAL_WAYLAND_PRIVILEGED_CLIENT_H_
 
 #include <functional>
 #include <map>
@@ -70,4 +70,4 @@ private:
 
 } // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PRIVILEGED_CLIENT_H_
+#endif // ORBITAL_WAYLAND_PRIVILEGED_CLIENT_H_

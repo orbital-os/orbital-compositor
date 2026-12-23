@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_BACKEND_DRM_DRM_SELECTION_H_
-#define DOT_BACKEND_DRM_DRM_SELECTION_H_
+#ifndef ORBITAL_BACKEND_DRM_DRM_SELECTION_H_
+#define ORBITAL_BACKEND_DRM_DRM_SELECTION_H_
 
 #include <xf86drmMode.h>
 
@@ -59,4 +59,4 @@ std::string connectorName(uint32_t type, uint32_t typeId);
 
 } // namespace orbital::backend
 
-#endif // DOT_BACKEND_DRM_DRM_SELECTION_H_
+#endif // ORBITAL_BACKEND_DRM_DRM_SELECTION_H_

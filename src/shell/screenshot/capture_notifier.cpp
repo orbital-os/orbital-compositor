@@ -140,7 +140,7 @@ void CaptureNotifier::notify(const std::string &summary, const std::string &body
         return;
     dbus::VariantMap hints;
     hints["urgency"] = dbus::Variant(uint8_t(1));
-    hints["desktop-entry"] = dbus::Variant(std::string("dot-screenshot"));
+    hints["desktop-entry"] = dbus::Variant(std::string("orbital-screenshot"));
     if (!image.empty())
         hints["image-path"] = dbus::Variant(image);
     if (!thumbnail.isNull()) {

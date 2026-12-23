@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_DELEGATE_H_
-#define DOT_ACCELERATORS_ACCELERATOR_DELEGATE_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_DELEGATE_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_DELEGATE_H_
 
 #include <functional>
 
@@ -73,4 +73,4 @@ public:
 
 } // namespace orbital::accelerators
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_DELEGATE_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_DELEGATE_H_

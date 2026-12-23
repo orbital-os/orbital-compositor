@@ -12,7 +12,7 @@
 #include <memory>
 #include <string>
 
-#include <dot-status-item-v1-server-protocol.h>
+#include <orbital-status-item-v1-server-protocol.h>
 
 #include "base/strings.h"
 #include "compositor/surface.h"
@@ -57,8 +57,8 @@ public:
         };
         client.appearance = [resource](bool dark, uint32_t foreground) {
             dot_status_item_v1_send_appearance(resource,
-                                                    dark ? DOT_STATUS_ITEM_V1_APPEARANCE_DARK
-                                                         : DOT_STATUS_ITEM_V1_APPEARANCE_LIGHT,
+                                                    dark ? ORBITAL_STATUS_ITEM_V1_APPEARANCE_DARK
+                                                         : ORBITAL_STATUS_ITEM_V1_APPEARANCE_LIGHT,
                                                     foreground);
         };
         client.highlight = [resource](bool highlighted) {
@@ -90,7 +90,7 @@ public:
     std::function<void()> onSurfaceCommitRequested(compositor::Surface *surface) override
     {
         if (!m_item->isConfigured() && surface->lastCommitAttachedBuffer()) {
-            wl_resource_post_error(m_resource, DOT_STATUS_ITEM_V1_ERROR_UNCONFIGURED_BUFFER,
+            wl_resource_post_error(m_resource, ORBITAL_STATUS_ITEM_V1_ERROR_UNCONFIGURED_BUFFER,
                                    "a buffer was committed before the first configure was acknowledged");
         }
         return {};
@@ -110,7 +110,7 @@ void itemDestroy(wl_client *, wl_resource *resource)
 void itemAckConfigure(wl_client *, wl_resource *resource, uint32_t serial)
 {
     if (!getUserDataAs<WaylandStatusItem>(resource)->item()->acknowledgeConfigure(serial)) {
-        wl_resource_post_error(resource, DOT_STATUS_ITEM_V1_ERROR_INVALID_SERIAL,
+        wl_resource_post_error(resource, ORBITAL_STATUS_ITEM_V1_ERROR_INVALID_SERIAL,
                                "the serial was never sent, or was already acknowledged");
     }
 }
@@ -123,7 +123,7 @@ void itemSetIdentifier(wl_client *, wl_resource *resource, const char *identifie
 void itemSetHighlight(wl_client *, wl_resource *resource, uint32_t highlighted)
 {
     if (highlighted > 1) {
-        wl_resource_post_error(resource, DOT_STATUS_ITEM_V1_ERROR_INVALID_VALUE,
+        wl_resource_post_error(resource, ORBITAL_STATUS_ITEM_V1_ERROR_INVALID_VALUE,
                                "highlighted must be zero or one");
         return;
     }
@@ -140,7 +140,7 @@ void itemGetPopup(wl_client *, wl_resource *resource, wl_resource *popup)
                 return item->adoptPopup(shellSurface, bounds);
             });
     if (result == ParentlessPopupResult::HasParent) {
-        wl_resource_post_error(resource, DOT_STATUS_ITEM_V1_ERROR_INVALID_POPUP,
+        wl_resource_post_error(resource, ORBITAL_STATUS_ITEM_V1_ERROR_INVALID_POPUP,
                                "the popup already has a parent");
     }
 }
@@ -157,7 +157,7 @@ void managerGetStatusItem(wl_client *client, wl_resource *resource, uint32_t id,
 {
     auto *surface = getUserDataAs<compositor::Surface>(surfaceResource);
     if (surface->hasRole()) {
-        wl_resource_post_error(resource, DOT_STATUS_ITEM_MANAGER_V1_ERROR_ROLE,
+        wl_resource_post_error(resource, ORBITAL_STATUS_ITEM_MANAGER_V1_ERROR_ROLE,
                                "the surface already has a role");
         return;
     }

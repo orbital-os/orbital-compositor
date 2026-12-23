@@ -141,7 +141,7 @@ ScreenCapture::ScreenCapture(Shell *shell, ScreenCaptureServices services)
             m_service->emitPropertiesChanged({"recording"});
         notifyChanged();
     }));
-    m_recording->onStarted = [this](int64_t pid) { m_shell->tasks().claimProcess(pid, "dot-screenshot"); };
+    m_recording->onStarted = [this](int64_t pid) { m_shell->tasks().claimProcess(pid, "orbital-screenshot"); };
     m_recording->onStopped = [this](int64_t pid) { m_shell->tasks().releaseProcess(pid); };
 
     TaskWindows &windows = m_shell->taskWindows();

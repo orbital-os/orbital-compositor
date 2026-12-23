@@ -1,4 +1,4 @@
-add_library(dot-shell-menubar STATIC
+add_library(orbital-shell-menubar STATIC
     app_menu_registrar.cpp
     app_menu_registrar.h
     application_menu.cpp
@@ -32,5 +32,5 @@ add_library(dot-shell-menubar STATIC
     wireless_status.cpp
     wireless_status.h
 )
-target_link_libraries(dot-shell-menubar PUBLIC dot-shell-common Orbital::UPowerClient
+target_link_libraries(orbital-shell-menubar PUBLIC orbital-shell-common Orbital::UPowerClient
     Orbital::PowerProfilesClient Orbital::NetworkManagerClient)

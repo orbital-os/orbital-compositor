@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_TESTS_INPUT_TEST_UTIL_H_
-#define DOT_TESTS_INPUT_TEST_UTIL_H_
+#ifndef ORBITAL_TESTS_INPUT_TEST_UTIL_H_
+#define ORBITAL_TESTS_INPUT_TEST_UTIL_H_
 
 #include <chrono>
 #include <cstdlib>
@@ -24,7 +24,7 @@ class TemporaryDirectory
 public:
     TemporaryDirectory()
     {
-        char directory[] = "/tmp/dot-compositor-test-XXXXXX";
+        char directory[] = "/tmp/orbital-compositor-test-XXXXXX";
         if (mkdtemp(directory))
             m_path = directory;
     }
@@ -127,4 +127,4 @@ private:
 
 } // namespace input_test
 
-#endif // DOT_TESTS_INPUT_TEST_UTIL_H_
+#endif // ORBITAL_TESTS_INPUT_TEST_UTIL_H_

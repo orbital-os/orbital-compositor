@@ -7,8 +7,8 @@
 //           chromium/src/ash/wm/desks/desks_animations.cc (PerformHitTheWallAnimation)
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_SCENE_DESK_SWITCH_NODE_H_
-#define DOT_SCENE_DESK_SWITCH_NODE_H_
+#ifndef ORBITAL_SCENE_DESK_SWITCH_NODE_H_
+#define ORBITAL_SCENE_DESK_SWITCH_NODE_H_
 
 #include <functional>
 #include <map>
@@ -170,4 +170,4 @@ private:
 
 } // namespace orbital::scene
 
-#endif // DOT_SCENE_DESK_SWITCH_NODE_H_
+#endif // ORBITAL_SCENE_DESK_SWITCH_NODE_H_

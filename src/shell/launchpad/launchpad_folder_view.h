@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_LAUNCHPAD_LAUNCHPAD_FOLDER_VIEW_H_
-#define DOT_SHELL_LAUNCHPAD_LAUNCHPAD_FOLDER_VIEW_H_
+#ifndef ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_FOLDER_VIEW_H_
+#define ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_FOLDER_VIEW_H_
 
 #include <chrono>
 #include <map>
@@ -166,4 +166,4 @@ private:
 
 } // namespace orbital::shell
 
-#endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_FOLDER_VIEW_H_
+#endif // ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_FOLDER_VIEW_H_

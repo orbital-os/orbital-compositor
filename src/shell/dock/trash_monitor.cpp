@@ -43,7 +43,7 @@ static bool holdsNoTrash(const std::string &mountPoint, const std::string &type)
             "proc",        "sysfs",           "devtmpfs",           "devpts",   "cgroup",      "cgroup2",
             "debugfs",     "tracefs",         "securityfs",         "bpf",      "pstore",      "autofs",
             "mqueue",      "hugetlbfs",       "configfs",           "fusectl",  "efivarfs",    "nsfs",
-            "binfmt_misc", "rpc_pipefs",      "fuse.portal",        "fuse.gvfsd-fuse",         "fuse.dot-mountd",
+            "binfmt_misc", "rpc_pipefs",      "fuse.portal",        "fuse.gvfsd-fuse",         "fuse.orbital-mountd",
             "tmpfs",       "ramfs",
             "nfs",         "nfs4",            "cifs",               "smb3",     "smbfs",       "ncpfs",
             "afs",         "ceph",            "9p",                 "glusterfs", "coda",       "davfs",

@@ -6,8 +6,8 @@
 //           (WaylandXdgToplevelDecoration and the manager request table)
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_XDG_DECORATION_H_
-#define DOT_WAYLAND_PROTOCOLS_XDG_DECORATION_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_XDG_DECORATION_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_XDG_DECORATION_H_
 
 #include <wayland-server-core.h>
 
@@ -21,4 +21,4 @@ wl_global* createXdgDecorationGlobal(wl_display* display);
 
 } // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_XDG_DECORATION_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_XDG_DECORATION_H_

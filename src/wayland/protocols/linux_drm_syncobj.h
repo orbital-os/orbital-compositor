@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/buffer.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_LINUX_DRM_SYNCOBJ_H_
-#define DOT_WAYLAND_PROTOCOLS_LINUX_DRM_SYNCOBJ_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_LINUX_DRM_SYNCOBJ_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_LINUX_DRM_SYNCOBJ_H_
 
 #include <wayland-server-core.h>
 
@@ -33,4 +33,4 @@ int syncobjCommitError(const SyncobjCommit& commit);
 
 } // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_LINUX_DRM_SYNCOBJ_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_LINUX_DRM_SYNCOBJ_H_

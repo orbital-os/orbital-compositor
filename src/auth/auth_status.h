@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_AUTH_STATUS_H
-#define DOT_AUTH_STATUS_H
+#ifndef ORBITAL_AUTH_STATUS_H
+#define ORBITAL_AUTH_STATUS_H
 
 #include <memory>
 #include <vector>
@@ -62,4 +62,4 @@ private:
 
 } // namespace orbital::auth
 
-#endif // DOT_AUTH_STATUS_H
+#endif // ORBITAL_AUTH_STATUS_H

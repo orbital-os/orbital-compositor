@@ -18,7 +18,7 @@
 #include <vector>
 #include <wayland-client.h>
 #include <wayland-server-core.h>
-#include <dot-status-item-v1-client-protocol.h>
+#include <orbital-status-item-v1-client-protocol.h>
 #include <xdg-shell-client-protocol.h>
 
 #include "compositor/compositor.h"
@@ -461,7 +461,7 @@ TEST_F(StatusItemProtocolTest, AnItemIsConfiguredOnceThereIsABarAndPlacedOnceItD
         EXPECT_EQ(kBarHeight, item->configures.back().height);
         EXPECT_EQ(300, item->configures.back().maxWidth);
         ASSERT_EQ(1u, item->appearances.size());
-        EXPECT_EQ(uint32_t(DOT_STATUS_ITEM_V1_APPEARANCE_DARK), item->appearances.back().first);
+        EXPECT_EQ(uint32_t(ORBITAL_STATUS_ITEM_V1_APPEARANCE_DARK), item->appearances.back().first);
         EXPECT_EQ(0xffffffffu, item->appearances.back().second);
         ASSERT_EQ(1u, item->highlights.size());
         EXPECT_EQ(0u, item->highlights.back());
@@ -488,7 +488,7 @@ TEST_F(StatusItemProtocolTest, AnItemIsConfiguredOnceThereIsABarAndPlacedOnceItD
             items()->setLimits(28, 300);
         });
         c.sync();
-        EXPECT_EQ(uint32_t(DOT_STATUS_ITEM_V1_APPEARANCE_LIGHT), item->appearances.back().first);
+        EXPECT_EQ(uint32_t(ORBITAL_STATUS_ITEM_V1_APPEARANCE_LIGHT), item->appearances.back().first);
         EXPECT_EQ(0xd9000000u, item->appearances.back().second);
         EXPECT_EQ(28, item->configures.back().height);
     });
@@ -520,7 +520,7 @@ TEST_F(StatusItemProtocolTest, ABufferBeforeTheFirstConfigureIsAProtocolError)
         wl_surface_attach(item->surface, item->buffer, 0, 0);
         wl_surface_commit(item->surface);
         const wl_interface *interface = nullptr;
-        EXPECT_EQ(uint32_t(DOT_STATUS_ITEM_V1_ERROR_UNCONFIGURED_BUFFER), c.syncExpectingError(&interface));
+        EXPECT_EQ(uint32_t(ORBITAL_STATUS_ITEM_V1_ERROR_UNCONFIGURED_BUFFER), c.syncExpectingError(&interface));
         EXPECT_EQ(&dot_status_item_v1_interface, interface);
     });
 }
@@ -533,7 +533,7 @@ TEST_F(StatusItemProtocolTest, ASurfaceWithARoleCannotBecomeAnItem)
         xdg_toplevel *toplevel = xdg_surface_get_toplevel(xdgSurface);
         dot_status_item_v1 *item = dot_status_item_manager_v1_get_status_item(c.items, surface);
         const wl_interface *interface = nullptr;
-        EXPECT_EQ(uint32_t(DOT_STATUS_ITEM_MANAGER_V1_ERROR_ROLE), c.syncExpectingError(&interface));
+        EXPECT_EQ(uint32_t(ORBITAL_STATUS_ITEM_MANAGER_V1_ERROR_ROLE), c.syncExpectingError(&interface));
         EXPECT_EQ(&dot_status_item_manager_v1_interface, interface);
         dot_status_item_v1_destroy(item);
         xdg_toplevel_destroy(toplevel);
@@ -643,7 +643,7 @@ TEST_F(StatusItemProtocolTest, AParentedPopupCannotBeHungFromAnItem)
         ASSERT_EQ(1u, popup->configures.size());
         dot_status_item_v1_get_popup(item->item, popup->popup);
         const wl_interface *interface = nullptr;
-        EXPECT_EQ(uint32_t(DOT_STATUS_ITEM_V1_ERROR_INVALID_POPUP), c.syncExpectingError(&interface));
+        EXPECT_EQ(uint32_t(ORBITAL_STATUS_ITEM_V1_ERROR_INVALID_POPUP), c.syncExpectingError(&interface));
         EXPECT_EQ(&dot_status_item_v1_interface, interface);
     });
 }
@@ -675,7 +675,7 @@ TEST_F(StatusItemProtocolTest, AskingForTheHighlightShowsIt)
         EXPECT_EQ(1u, item->highlights.back());
         check([&] { EXPECT_TRUE(items()->items().front()->isHighlighted()); });
         dot_status_item_v1_set_highlight(item->item, 2);
-        EXPECT_EQ(uint32_t(DOT_STATUS_ITEM_V1_ERROR_INVALID_VALUE), c.syncExpectingError());
+        EXPECT_EQ(uint32_t(ORBITAL_STATUS_ITEM_V1_ERROR_INVALID_VALUE), c.syncExpectingError());
     });
 }
 

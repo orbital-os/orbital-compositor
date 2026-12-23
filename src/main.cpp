@@ -45,7 +45,7 @@ int main(int argc, char *argv[])
     signal(SIGPIPE, SIG_IGN);
     // Set now, not only once the embedded toolkit sets it for the lock screen.
     orbital::base::Locale::setProcessLocale();
-    orbital::i18n::setDomain("dot-compositor");
+    orbital::i18n::setDomain("orbital-compositor");
     const orbital::ScopedFd signalFdOwner(createSignalFd());
     const int signalFd = signalFdOwner.get();
     // Outlives the shell, whose objects may watch, time or post on it.
@@ -76,7 +76,7 @@ int main(int argc, char *argv[])
         CF_WARNING(cfWayland) << "Failed to create signalfd; Ctrl-C will not shut down cleanly";
     }
 
-    CF_INFO(cfWayland) << "dot-compositor started, WAYLAND_DISPLAY=" + shell->socketName();
+    CF_INFO(cfWayland) << "orbital-compositor started, WAYLAND_DISPLAY=" + shell->socketName();
 
     if (!shell->notifyReady())
         return 1;

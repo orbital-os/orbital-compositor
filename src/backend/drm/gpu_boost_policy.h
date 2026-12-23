@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_BACKEND_DRM_GPU_BOOST_POLICY_H_
-#define DOT_BACKEND_DRM_GPU_BOOST_POLICY_H_
+#ifndef ORBITAL_BACKEND_DRM_GPU_BOOST_POLICY_H_
+#define ORBITAL_BACKEND_DRM_GPU_BOOST_POLICY_H_
 
 #include <chrono>
 #include <optional>
@@ -40,4 +40,4 @@ private:
 
 } // namespace orbital::backend
 
-#endif // DOT_BACKEND_DRM_GPU_BOOST_POLICY_H_
+#endif // ORBITAL_BACKEND_DRM_GPU_BOOST_POLICY_H_

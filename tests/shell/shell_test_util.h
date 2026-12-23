@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_TESTS_SHELL_SHELL_TEST_UTIL_H_
-#define DOT_TESTS_SHELL_SHELL_TEST_UTIL_H_
+#ifndef ORBITAL_TESTS_SHELL_SHELL_TEST_UTIL_H_
+#define ORBITAL_TESTS_SHELL_SHELL_TEST_UTIL_H_
 
 #include <algorithm>
 #include <map>
@@ -128,7 +128,7 @@ private:
     {
         m_applications.clear();
         for (const auto &entry : m_entries) {
-            if (entry->shouldShow({"Dot"}) || (entry->bundle && entry->exec.empty() && !entry->noDisplay))
+            if (entry->shouldShow({"Orbital"}) || (entry->bundle && entry->exec.empty() && !entry->noDisplay))
                 m_applications.push_back(entry);
         }
         std::sort(m_applications.begin(), m_applications.end(),
@@ -219,4 +219,4 @@ inline std::string fromHex(std::string_view hex)
 
 } // namespace orbital::test
 
-#endif // DOT_TESTS_SHELL_SHELL_TEST_UTIL_H_
+#endif // ORBITAL_TESTS_SHELL_SHELL_TEST_UTIL_H_

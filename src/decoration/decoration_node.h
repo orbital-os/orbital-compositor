@@ -4,8 +4,8 @@
 
 // WindowVisualNode owns the shared body clip and final exterior outline.
 
-#ifndef DOT_DECORATION_DECORATION_NODE_H_
-#define DOT_DECORATION_DECORATION_NODE_H_
+#ifndef ORBITAL_DECORATION_DECORATION_NODE_H_
+#define ORBITAL_DECORATION_DECORATION_NODE_H_
 
 #include <memory>
 #include <vector>
@@ -53,4 +53,4 @@ private:
 
 } // namespace orbital::decoration
 
-#endif // DOT_DECORATION_DECORATION_NODE_H_
+#endif // ORBITAL_DECORATION_DECORATION_NODE_H_

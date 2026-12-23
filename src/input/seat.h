@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/seat.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_INPUT_SEAT_H_
-#define DOT_INPUT_SEAT_H_
+#ifndef ORBITAL_INPUT_SEAT_H_
+#define ORBITAL_INPUT_SEAT_H_
 
 #include <functional>
 #include <map>
@@ -328,4 +328,4 @@ private:
 
 } // namespace orbital::input
 
-#endif // DOT_INPUT_SEAT_H_
+#endif // ORBITAL_INPUT_SEAT_H_

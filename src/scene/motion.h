@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SCENE_MOTION_H_
-#define DOT_SCENE_MOTION_H_
+#ifndef ORBITAL_SCENE_MOTION_H_
+#define ORBITAL_SCENE_MOTION_H_
 
 namespace orbital::scene::motion {
 
@@ -90,4 +90,4 @@ Spring settlingSpring(double time, double from, double target, double velocity, 
 
 } // namespace orbital::scene::motion
 
-#endif // DOT_SCENE_MOTION_H_
+#endif // ORBITAL_SCENE_MOTION_H_

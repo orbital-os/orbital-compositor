@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/shared_memory.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_COMPOSITOR_SHM_POOL_H_
-#define DOT_COMPOSITOR_SHM_POOL_H_
+#ifndef ORBITAL_COMPOSITOR_SHM_POOL_H_
+#define ORBITAL_COMPOSITOR_SHM_POOL_H_
 
 #include "base/geometry.h"
 
@@ -88,4 +88,4 @@ private:
 
 } // namespace orbital::compositor
 
-#endif // DOT_COMPOSITOR_SHM_POOL_H_
+#endif // ORBITAL_COMPOSITOR_SHM_POOL_H_

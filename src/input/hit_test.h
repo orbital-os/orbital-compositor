@@ -6,8 +6,8 @@
 //           (GetTargetSurfaceForLocatedEvent)
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_INPUT_HIT_TEST_H_
-#define DOT_INPUT_HIT_TEST_H_
+#ifndef ORBITAL_INPUT_HIT_TEST_H_
+#define ORBITAL_INPUT_HIT_TEST_H_
 
 #include "base/geometry.h"
 
@@ -51,4 +51,4 @@ base::PointF locationInSurface(const compositor::Surface *surface, const base::P
 
 } // namespace orbital::input
 
-#endif // DOT_INPUT_HIT_TEST_H_
+#endif // ORBITAL_INPUT_HIT_TEST_H_

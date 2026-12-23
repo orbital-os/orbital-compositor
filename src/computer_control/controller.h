@@ -5,8 +5,8 @@
 // The pause follows remoting/host/remote_input_filter.cc at Chromium revision
 // 8abbac30b9cf2fe976422c58c000c94685648b65.
 
-#ifndef DOT_COMPUTER_CONTROL_CONTROLLER_H_
-#define DOT_COMPUTER_CONTROL_CONTROLLER_H_
+#ifndef ORBITAL_COMPUTER_CONTROL_CONTROLLER_H_
+#define ORBITAL_COMPUTER_CONTROL_CONTROLLER_H_
 
 #include <chrono>
 #include <cstdint>
@@ -249,4 +249,4 @@ private:
 
 } // namespace orbital::computer_control
 
-#endif // DOT_COMPUTER_CONTROL_CONTROLLER_H_
+#endif // ORBITAL_COMPUTER_CONTROL_CONTROLLER_H_

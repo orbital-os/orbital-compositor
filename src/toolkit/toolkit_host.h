@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_TOOLKIT_TOOLKIT_HOST_H_
-#define DOT_TOOLKIT_TOOLKIT_HOST_H_
+#ifndef ORBITAL_TOOLKIT_TOOLKIT_HOST_H_
+#define ORBITAL_TOOLKIT_TOOLKIT_HOST_H_
 
 #include <cstdint>
 #include <memory>
@@ -95,4 +95,4 @@ private:
 
 } // namespace orbital::toolkit
 
-#endif // DOT_TOOLKIT_TOOLKIT_HOST_H_
+#endif // ORBITAL_TOOLKIT_TOOLKIT_HOST_H_

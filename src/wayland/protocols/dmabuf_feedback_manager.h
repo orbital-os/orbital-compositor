@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/wayland/wayland_dmabuf_feedback_manager.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_DMABUF_FEEDBACK_MANAGER_H_
-#define DOT_WAYLAND_PROTOCOLS_DMABUF_FEEDBACK_MANAGER_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_DMABUF_FEEDBACK_MANAGER_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_DMABUF_FEEDBACK_MANAGER_H_
 
 #include <sys/types.h>
 
@@ -115,4 +115,4 @@ private:
 
 } // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_DMABUF_FEEDBACK_MANAGER_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_DMABUF_FEEDBACK_MANAGER_H_

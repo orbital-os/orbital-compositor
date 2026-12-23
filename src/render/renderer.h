@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_RENDER_RENDERER_H_
-#define DOT_RENDER_RENDERER_H_
+#ifndef ORBITAL_RENDER_RENDERER_H_
+#define ORBITAL_RENDER_RENDERER_H_
 
 #include <algorithm>
 #include <cmath>
@@ -439,4 +439,4 @@ private:
 
 } // namespace orbital::render
 
-#endif // DOT_RENDER_RENDERER_H_
+#endif // ORBITAL_RENDER_RENDERER_H_

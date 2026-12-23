@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_COMPOSITOR_MENU_MODEL_H_
-#define DOT_COMPOSITOR_MENU_MODEL_H_
+#ifndef ORBITAL_COMPOSITOR_MENU_MODEL_H_
+#define ORBITAL_COMPOSITOR_MENU_MODEL_H_
 
 #include <cstdint>
 #include <memory>
@@ -113,4 +113,4 @@ public:
 
 } // namespace orbital::compositor
 
-#endif // DOT_COMPOSITOR_MENU_MODEL_H_
+#endif // ORBITAL_COMPOSITOR_MENU_MODEL_H_

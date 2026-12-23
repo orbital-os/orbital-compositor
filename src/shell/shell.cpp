@@ -215,7 +215,7 @@ void Shell::openSettings(const std::vector<std::string> &arguments)
 {
     const std::string token = m_environment.createActivationToken ? m_environment.createActivationToken()
                                                                   : std::string();
-    ApplicationLauncher::startDetached("dot-settings", arguments,
+    ApplicationLauncher::startDetached("orbital-settings", arguments,
                                        token.empty() ? std::vector<std::string>()
                                                      : std::vector<std::string> {"XDG_ACTIVATION_TOKEN=" + token});
 }

@@ -40,7 +40,7 @@ static const char kPrivacyService[] = "org.orbital.Privacy";
 static const char kPrivacyPath[] = "/org/orbital/Privacy";
 static const char kPrivacyInterface[] = "org.orbital.Privacy";
 // Read directly so that showing the switches starts no root process.
-static const char kPrivacyState[] = "/var/lib/dot-privacy/";
+static const char kPrivacyState[] = "/var/lib/orbital-privacy/";
 
 struct PendingJoin {
     std::string accessPoint;

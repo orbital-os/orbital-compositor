@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/wayland/zwp_linux_dmabuf.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_LINUX_DMABUF_H_
-#define DOT_WAYLAND_PROTOCOLS_LINUX_DMABUF_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_LINUX_DMABUF_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_LINUX_DMABUF_H_
 
 #include <wayland-server-core.h>
 
@@ -55,4 +55,4 @@ private:
 
 } // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_LINUX_DMABUF_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_LINUX_DMABUF_H_

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_COMMON_COUNT_BADGE_H_
-#define DOT_SHELL_COMMON_COUNT_BADGE_H_
+#ifndef ORBITAL_SHELL_COMMON_COUNT_BADGE_H_
+#define ORBITAL_SHELL_COMMON_COUNT_BADGE_H_
 
 #include <cstdint>
 #include <string>
@@ -52,4 +52,4 @@ private:
 
 } // namespace orbital::shell
 
-#endif // DOT_SHELL_COMMON_COUNT_BADGE_H_
+#endif // ORBITAL_SHELL_COMMON_COUNT_BADGE_H_

@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/pointer_delegate.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_INPUT_POINTER_DELEGATE_H_
-#define DOT_INPUT_POINTER_DELEGATE_H_
+#ifndef ORBITAL_INPUT_POINTER_DELEGATE_H_
+#define ORBITAL_INPUT_POINTER_DELEGATE_H_
 
 
 #include "input/types.h"
@@ -58,4 +58,4 @@ protected:
 
 } // namespace orbital::input
 
-#endif // DOT_INPUT_POINTER_DELEGATE_H_
+#endif // ORBITAL_INPUT_POINTER_DELEGATE_H_

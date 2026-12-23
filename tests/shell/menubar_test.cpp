@@ -884,7 +884,7 @@ TEST(VpnNotifierTest, TellsAFailedVpnAndOpensItsPage)
     EXPECT_EQ((std::vector<std::string>{"network-vpn", "VPN connection failed",
                                         "\u201COffice\u201D could not connect. The VPN service stopped.", "default"}),
               shown);
-    EXPECT_EQ("dot-settings", entry);
+    EXPECT_EQ("orbital-settings", entry);
     test::runFor(std::chrono::milliseconds(20));
     notifications.emitSignal("ActionInvoked", uint32_t(3), std::string("default"));
     test::runFor(std::chrono::milliseconds(50));

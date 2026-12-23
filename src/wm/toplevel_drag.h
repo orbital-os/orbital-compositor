@@ -8,8 +8,8 @@
 //
 // A drop on a window of its own process activates that window, which the client cannot do.
 
-#ifndef DOT_WM_TOPLEVEL_DRAG_H_
-#define DOT_WM_TOPLEVEL_DRAG_H_
+#ifndef ORBITAL_WM_TOPLEVEL_DRAG_H_
+#define ORBITAL_WM_TOPLEVEL_DRAG_H_
 
 #include <cstdint>
 #include <memory>
@@ -93,4 +93,4 @@ private:
 
 } // namespace orbital::wm
 
-#endif // DOT_WM_TOPLEVEL_DRAG_H_
+#endif // ORBITAL_WM_TOPLEVEL_DRAG_H_

@@ -416,7 +416,7 @@ struct InputMethodManager::Impl : InputMethodRelay, input::SeatObserver {
         const auto &keymap = m_seat->clientXkbTracker()->keymap();
         // The trailing NUL is part of the advertised size.
         const size_t size = keymap.size() + 1;
-        const int fd = memfd_create("dot-keymap", MFD_CLOEXEC);
+        const int fd = memfd_create("orbital-keymap", MFD_CLOEXEC);
         size_t written = 0;
         while (fd >= 0 && written < size) {
             const ssize_t count = write(fd, keymap.c_str() + written, size - written);

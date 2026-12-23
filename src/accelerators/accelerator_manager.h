@@ -5,8 +5,8 @@
 // Upstream: chromium/src/ui/base/accelerators/accelerator_manager.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_MANAGER_H_
-#define DOT_ACCELERATORS_ACCELERATOR_MANAGER_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_MANAGER_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_MANAGER_H_
 
 #include <list>
 #include <vector>
@@ -76,4 +76,4 @@ private:
 
 } // namespace orbital::accelerators
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_MANAGER_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_MANAGER_H_

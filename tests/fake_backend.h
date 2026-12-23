@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_TESTS_FAKE_BACKEND_H
-#define DOT_TESTS_FAKE_BACKEND_H
+#ifndef ORBITAL_TESTS_FAKE_BACKEND_H
+#define ORBITAL_TESTS_FAKE_BACKEND_H
 
 #include "auth/auth_backend.h"
 
@@ -91,4 +91,4 @@ public:
     std::string lastSession;
 };
 
-#endif // DOT_TESTS_FAKE_BACKEND_H
+#endif // ORBITAL_TESTS_FAKE_BACKEND_H

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_NOTIFICATION_NOTIFICATION_SERVER_H_
-#define DOT_SHELL_NOTIFICATION_NOTIFICATION_SERVER_H_
+#ifndef ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_SERVER_H_
+#define ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_SERVER_H_
 
 #include <deque>
 #include <map>
@@ -39,8 +39,8 @@ public:
 
     // Sent back to a sender's application started for an action, as
     // "<scheme>:<id>?action=<key>", both percent-encoded.
-    static constexpr const char *kRelaunchHint = "x-dot-relaunch-id";
-    static constexpr const char *kRelaunchScheme = "dot-notification";
+    static constexpr const char *kRelaunchHint = "x-orbital-relaunch-id";
+    static constexpr const char *kRelaunchScheme = "orbital-notification";
 
     // `tasks` and `launcher` may be null.
     NotificationServer(base::dbus::Connection *bus, NotificationSettings &settings, Applications &applications,
@@ -113,4 +113,4 @@ private:
 
 } // namespace orbital::shell
 
-#endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_SERVER_H_
+#endif // ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_SERVER_H_

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_COMPUTER_CONTROL_REMEMBERED_APPS_H_
-#define DOT_COMPUTER_CONTROL_REMEMBERED_APPS_H_
+#ifndef ORBITAL_COMPUTER_CONTROL_REMEMBERED_APPS_H_
+#define ORBITAL_COMPUTER_CONTROL_REMEMBERED_APPS_H_
 
 #include <cstdint>
 #include <memory>
@@ -67,4 +67,4 @@ private:
 
 } // namespace orbital::computer_control
 
-#endif // DOT_COMPUTER_CONTROL_REMEMBERED_APPS_H_
+#endif // ORBITAL_COMPUTER_CONTROL_REMEMBERED_APPS_H_

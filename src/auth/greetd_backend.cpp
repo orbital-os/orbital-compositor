@@ -203,12 +203,12 @@ void GreetdBackend::handleResponse(const base::json::Value &response)
         } else if (m_phase == Phase::Authenticating) {
             m_pending.clear();
             m_phase = Phase::Starting;
-            // The command and environment are for greetd; dot-dm starts
+            // The command and environment are for greetd; orbital-dm starts
             // the session its id names and sets the environment itself.
             base::json::Value start = base::json::Value::object(
                     {{"cmd",
                       stringArray(m_session.command.empty()
-                                          ? std::vector<std::string> {"dot-session"}
+                                          ? std::vector<std::string> {"orbital-session"}
                                           : m_session.command)},
                      {"env", stringArray(m_session.environment)}});
             if (!m_session.id.empty())

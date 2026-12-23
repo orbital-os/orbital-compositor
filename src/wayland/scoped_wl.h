@@ -6,8 +6,8 @@
 //           chromium/src/components/exo/wayland/scoped_wl.cc
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_SCOPED_WL_H_
-#define DOT_WAYLAND_SCOPED_WL_H_
+#ifndef ORBITAL_WAYLAND_SCOPED_WL_H_
+#define ORBITAL_WAYLAND_SCOPED_WL_H_
 
 #include <wayland-server-core.h>
 
@@ -34,4 +34,4 @@ using ScopedWlDisplay = std::unique_ptr<wl_display, WlDisplayDeleter>;
 
 } // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_SCOPED_WL_H_
+#endif // ORBITAL_WAYLAND_SCOPED_WL_H_

@@ -22,7 +22,7 @@
 #include <unistd.h>
 #include <vector>
 
-#include <dot-shell-v1-client-protocol.h>
+#include <orbital-shell-v1-client-protocol.h>
 #include <wayland-client.h>
 #include <wayland-server-core.h>
 #include <xdg-shell-client-protocol.h>
@@ -480,9 +480,9 @@ namespace {
 
 XdgWindow *makeDesktop(Client &c)
 {
-    XdgWindow *desktop = c.makeToplevel("Desktop", "dot-filemanager");
+    XdgWindow *desktop = c.makeToplevel("Desktop", "orbital-filemanager");
     desktop->shellSurface = dot_shell_v1_get_shell_surface(c.shell, desktop->surface);
-    dot_shell_surface_v1_set_role(desktop->shellSurface, DOT_SHELL_SURFACE_V1_ROLE_DESKTOP);
+    dot_shell_surface_v1_set_role(desktop->shellSurface, ORBITAL_SHELL_SURFACE_V1_ROLE_DESKTOP);
     return desktop;
 }
 
@@ -520,10 +520,10 @@ TEST_F(PrivateShellProtocolTest, AnUnknownRoleIsAnError)
 {
     run([&](Client &c) {
         ASSERT_TRUE(c.bindShell());
-        XdgWindow *window = c.makeToplevel("Panel", "dot-filemanager");
+        XdgWindow *window = c.makeToplevel("Panel", "orbital-filemanager");
         window->shellSurface = dot_shell_v1_get_shell_surface(c.shell, window->surface);
         dot_shell_surface_v1_set_role(window->shellSurface, 1);
-        EXPECT_EQ(uint32_t(DOT_SHELL_SURFACE_V1_ERROR_INVALID_ROLE), c.syncExpectingError());
+        EXPECT_EQ(uint32_t(ORBITAL_SHELL_SURFACE_V1_ERROR_INVALID_ROLE), c.syncExpectingError());
         // Nothing more can be sent on the broken connection.
         for (auto &w : c.windows) {
             for (wl_proxy *proxy : {reinterpret_cast<wl_proxy *>(w->shellSurface),
@@ -547,7 +547,7 @@ TEST_F(PrivateShellProtocolTest, AnUnknownOutputIsAnError)
         ASSERT_TRUE(c.bindShell());
         XdgWindow *desktop = makeDesktop(c);
         dot_shell_surface_v1_set_output(desktop->shellSurface, "nowhere");
-        EXPECT_EQ(uint32_t(DOT_SHELL_SURFACE_V1_ERROR_INVALID_OUTPUT), c.syncExpectingError());
+        EXPECT_EQ(uint32_t(ORBITAL_SHELL_SURFACE_V1_ERROR_INVALID_OUTPUT), c.syncExpectingError());
         for (wl_proxy *proxy : {reinterpret_cast<wl_proxy *>(desktop->shellSurface),
                                 reinterpret_cast<wl_proxy *>(desktop->toplevel),
                                 reinterpret_cast<wl_proxy *>(desktop->xdgSurface),
@@ -603,7 +603,7 @@ TEST_F(PrivateShellProtocolTest, TheDesktopTakesTheKeyboardThroughActivate)
         ASSERT_TRUE(c.bindShell());
         XdgWindow *desktop = makeDesktop(c);
         dot_shell_surface_v1_set_focus_policy(desktop->shellSurface,
-                                                   DOT_SHELL_SURFACE_V1_FOCUS_POLICY_NORMAL);
+                                                   ORBITAL_SHELL_SURFACE_V1_FOCUS_POLICY_NORMAL);
         c.map(desktop, kOutput.size());
 
         check([&] {
@@ -635,10 +635,10 @@ TEST_F(PrivateShellProtocolTest, ADesktopHearsItsWorkArea)
             },
         };
         std::vector<base::Rect> areas;
-        XdgWindow *desktop = c.makeToplevel("Desktop", "dot-filemanager");
+        XdgWindow *desktop = c.makeToplevel("Desktop", "orbital-filemanager");
         desktop->shellSurface = dot_shell_v1_get_shell_surface(c.shell, desktop->surface);
         dot_shell_surface_v1_add_listener(desktop->shellSurface, &listener, &areas);
-        dot_shell_surface_v1_set_role(desktop->shellSurface, DOT_SHELL_SURFACE_V1_ROLE_DESKTOP);
+        dot_shell_surface_v1_set_role(desktop->shellSurface, ORBITAL_SHELL_SURFACE_V1_ROLE_DESKTOP);
         c.sync();
         ASSERT_EQ(1u, areas.size());
         EXPECT_EQ(base::Rect(0, 0, 800, 600), areas.back());
@@ -704,10 +704,10 @@ TEST_F(PrivateShellProtocolTest, ADesktopOnANamedOutputHearsTheShellsReservation
             },
         };
         std::vector<base::Rect> areas;
-        XdgWindow *desktop = c.makeToplevel("Desktop", "dot-filemanager");
+        XdgWindow *desktop = c.makeToplevel("Desktop", "orbital-filemanager");
         desktop->shellSurface = dot_shell_v1_get_shell_surface(c.shell, desktop->surface);
         dot_shell_surface_v1_add_listener(desktop->shellSurface, &listener, &areas);
-        dot_shell_surface_v1_set_role(desktop->shellSurface, DOT_SHELL_SURFACE_V1_ROLE_DESKTOP);
+        dot_shell_surface_v1_set_role(desktop->shellSurface, ORBITAL_SHELL_SURFACE_V1_ROLE_DESKTOP);
         dot_shell_surface_v1_set_output(desktop->shellSurface, "Dot-a");
         c.sync();
         ASSERT_FALSE(areas.empty());

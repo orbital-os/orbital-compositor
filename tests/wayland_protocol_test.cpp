@@ -151,7 +151,7 @@ private:
 
 int makeMemfd(size_t size)
 {
-    const int fd = memfd_create("dot-protocol-test", MFD_CLOEXEC);
+    const int fd = memfd_create("orbital-protocol-test", MFD_CLOEXEC);
     if (fd < 0 || ftruncate(fd, static_cast<off_t>(size)) != 0) {
         if (fd >= 0)
             close(fd);

@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/wayland/xdg_shell.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_XDG_SHELL_H_
-#define DOT_WAYLAND_PROTOCOLS_XDG_SHELL_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_XDG_SHELL_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_XDG_SHELL_H_
 
 #include <wayland-server-core.h>
 
@@ -94,4 +94,4 @@ ParentlessPopupResult adoptParentlessPopup(wl_resource* popupResource, wm::Shell
 
 } // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_XDG_SHELL_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_XDG_SHELL_H_

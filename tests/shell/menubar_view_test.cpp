@@ -133,7 +133,7 @@ protected:
 
     void SetUp() override
     {
-        shell::setShellDataDirectoryForTesting(DOT_SOURCE_DIR "/data/shell");
+        shell::setShellDataDirectoryForTesting(ORBITAL_SOURCE_DIR "/data/shell");
         scene.setSize(kOutput.size());
         manager.setOutputBounds(kOutput);
         input.setBounds(kOutput.size());

@@ -5,7 +5,7 @@
 #include <atomic>
 #include <chrono>
 #include <cstring>
-#include <dot-surface-blur-v1-client-protocol.h>
+#include <orbital-surface-blur-v1-client-protocol.h>
 #include <gtest/gtest.h>
 #include <sys/socket.h>
 #include <thread>
@@ -144,19 +144,19 @@ TEST_F(SurfaceBlurProtocolTest, ShapeIsPendingStateClippedToTheRectangle)
     wl_array path;
     wl_array_init(&path);
     append(&path,
-           {DOT_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO, wl_fixed_from_int(0),
+           {ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO, wl_fixed_from_int(0),
             wl_fixed_from_int(0)});
     append(&path,
-           {DOT_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO, wl_fixed_from_int(100),
+           {ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO, wl_fixed_from_int(100),
             wl_fixed_from_int(0)});
     append(&path,
-           {DOT_SURFACE_BLUR_V1_PATH_COMMAND_CUBIC_TO, wl_fixed_from_int(100),
+           {ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_CUBIC_TO, wl_fixed_from_int(100),
             wl_fixed_from_int(30), wl_fixed_from_int(80), wl_fixed_from_int(60),
             wl_fixed_from_int(50), wl_fixed_from_int(70)});
     append(&path,
-           {DOT_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO, wl_fixed_from_int(0),
+           {ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO, wl_fixed_from_int(0),
             wl_fixed_from_int(60)});
-    append(&path, {DOT_SURFACE_BLUR_V1_PATH_COMMAND_CLOSE});
+    append(&path, {ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_CLOSE});
     dot_surface_blur_v1_set_shape(blur, surface, &path);
     wl_array_release(&path);
     dot_surface_blur_v1_set(blur, surface, 0, 0, 100, 60, 8);
@@ -200,25 +200,25 @@ TEST_F(SurfaceBlurProtocolTest, ShapeKeepsItsElementRules)
         return compositor.surfaces().front()->backgroundBlurShape();
     };
 
-    ui::Path shape = shapeOf({DOT_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO, wl_fixed_from_int(10),
-                              wl_fixed_from_int(10), DOT_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO,
+    ui::Path shape = shapeOf({ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO, wl_fixed_from_int(10),
+                              wl_fixed_from_int(10), ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO,
                               wl_fixed_from_int(10), wl_fixed_from_int(0)});
     EXPECT_FALSE(shape.isEmpty());
     EXPECT_EQ(shape.controlPointRect(), (ui::RectF {0, 0, 10, 10}));
 
-    shape = shapeOf({DOT_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO, wl_fixed_from_int(90),
-                     wl_fixed_from_int(50), DOT_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO,
+    shape = shapeOf({ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO, wl_fixed_from_int(90),
+                     wl_fixed_from_int(50), ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO,
                      wl_fixed_from_int(5), wl_fixed_from_int(5),
-                     DOT_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO, wl_fixed_from_int(10),
+                     ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO, wl_fixed_from_int(10),
                      wl_fixed_from_int(10)});
     EXPECT_EQ(shape.controlPointRect(), (ui::RectF {5, 5, 5, 5}));
 
-    shape = shapeOf({DOT_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO, wl_fixed_from_int(1),
-                     wl_fixed_from_int(1), DOT_SURFACE_BLUR_V1_PATH_COMMAND_CLOSE});
+    shape = shapeOf({ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO, wl_fixed_from_int(1),
+                     wl_fixed_from_int(1), ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_CLOSE});
     EXPECT_TRUE(shape.isEmpty());
 
-    shape = shapeOf({DOT_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO, wl_fixed_from_int(1),
-                     wl_fixed_from_int(1), DOT_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO,
+    shape = shapeOf({ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO, wl_fixed_from_int(1),
+                     wl_fixed_from_int(1), ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO,
                      wl_fixed_from_int(1), wl_fixed_from_int(1)});
     EXPECT_TRUE(shape.isEmpty());
     wl_surface_destroy(surface);
@@ -250,7 +250,7 @@ TEST_F(SurfaceBlurProtocolTest, NegativeRimPostsProtocolError)
     dot_surface_blur_v1_set_glass_rim(blur, surface, wl_fixed_from_int(-1));
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
-              DOT_SURFACE_BLUR_V1_ERROR_INVALID_GEOMETRY);
+              ORBITAL_SURFACE_BLUR_V1_ERROR_INVALID_GEOMETRY);
     wl_proxy_destroy(reinterpret_cast<wl_proxy *>(surface));
 }
 
@@ -260,13 +260,13 @@ TEST_F(SurfaceBlurProtocolTest, MalformedShapePostsProtocolError)
     wl_array path;
     wl_array_init(&path);
     append(&path,
-           {DOT_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO, 0, 0,
-            DOT_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO, 0});
+           {ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO, 0, 0,
+            ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO, 0});
     dot_surface_blur_v1_set_shape(blur, surface, &path);
     wl_array_release(&path);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
-              DOT_SURFACE_BLUR_V1_ERROR_INVALID_GEOMETRY);
+              ORBITAL_SURFACE_BLUR_V1_ERROR_INVALID_GEOMETRY);
     wl_proxy_destroy(reinterpret_cast<wl_proxy *>(surface));
 }
 
@@ -292,7 +292,7 @@ TEST_F(SurfaceBlurProtocolTest, BlurOverSubsurfacesIsPendingStateApartFromTheBac
     dot_surface_blur_v1_set_over_subsurfaces(blur, surface, 0, 0, 10, 0, 0);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
-              DOT_SURFACE_BLUR_V1_ERROR_INVALID_GEOMETRY);
+              ORBITAL_SURFACE_BLUR_V1_ERROR_INVALID_GEOMETRY);
     wl_proxy_destroy(reinterpret_cast<wl_proxy *>(surface));
 }
 
@@ -305,16 +305,16 @@ TEST_F(SurfaceBlurProtocolTest, BlurOverSubsurfacesTakesAShape)
         *static_cast<int32_t *>(wl_array_add(&path, sizeof(int32_t))) = value;
     };
     for (const int top : {10, 60}) {
-        add(DOT_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO);
+        add(ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_MOVE_TO);
         add(wl_fixed_from_int(0));
         add(wl_fixed_from_int(top));
-        add(DOT_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO);
+        add(ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO);
         add(wl_fixed_from_int(100));
         add(wl_fixed_from_int(top));
-        add(DOT_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO);
+        add(ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_LINE_TO);
         add(wl_fixed_from_int(100));
         add(wl_fixed_from_int(top + 20));
-        add(DOT_SURFACE_BLUR_V1_PATH_COMMAND_CLOSE);
+        add(ORBITAL_SURFACE_BLUR_V1_PATH_COMMAND_CLOSE);
     }
     dot_surface_blur_v1_set_over_subsurfaces(blur, surface, 0, 0, 100, 100, 0);
     dot_surface_blur_v1_set_over_subsurfaces_shape(blur, surface, &path);
@@ -327,7 +327,7 @@ TEST_F(SurfaceBlurProtocolTest, BlurOverSubsurfacesTakesAShape)
     dot_surface_blur_v1_unset_over_subsurfaces_shape(blur, surface);
     dot_surface_blur_v1_set_over_subsurfaces_fill(
             blur, surface, wl_fixed_from_double(1), wl_fixed_from_double(1), wl_fixed_from_double(1),
-            wl_fixed_from_double(0.5), DOT_SURFACE_BLUR_V1_BACKDROP_BLEND_COLOR, wl_fixed_from_double(0.2),
+            wl_fixed_from_double(0.5), ORBITAL_SURFACE_BLUR_V1_BACKDROP_BLEND_COLOR, wl_fixed_from_double(0.2),
             wl_fixed_from_double(0.4), wl_fixed_from_double(0.6), wl_fixed_from_double(1));
     wl_surface_commit(surface);
     ASSERT_GE(roundtrip(), 0);
@@ -347,7 +347,7 @@ TEST_F(SurfaceBlurProtocolTest, InvalidGeometryPostsProtocolError)
     EXPECT_LT(roundtrip(), 0);
     const wl_interface *interface = nullptr;
     EXPECT_EQ(wl_display_get_protocol_error(client, &interface, nullptr),
-              DOT_SURFACE_BLUR_V1_ERROR_INVALID_GEOMETRY);
+              ORBITAL_SURFACE_BLUR_V1_ERROR_INVALID_GEOMETRY);
     ASSERT_TRUE(interface);
     EXPECT_STREQ(interface->name, "dot_surface_blur_v1");
     wl_proxy_destroy(reinterpret_cast<wl_proxy *>(surface));

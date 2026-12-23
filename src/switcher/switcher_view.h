@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SWITCHER_SWITCHER_VIEW_H_
-#define DOT_SWITCHER_SWITCHER_VIEW_H_
+#ifndef ORBITAL_SWITCHER_SWITCHER_VIEW_H_
+#define ORBITAL_SWITCHER_SWITCHER_VIEW_H_
 
 #include <chrono>
 #include <cstdint>
@@ -129,4 +129,4 @@ private:
 
 } // namespace orbital::switcher
 
-#endif // DOT_SWITCHER_SWITCHER_VIEW_H_
+#endif // ORBITAL_SWITCHER_SWITCHER_VIEW_H_

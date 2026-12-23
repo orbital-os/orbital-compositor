@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WM_OVERVIEW_OVERVIEW_CONTROLLER_H_
-#define DOT_WM_OVERVIEW_OVERVIEW_CONTROLLER_H_
+#ifndef ORBITAL_WM_OVERVIEW_OVERVIEW_CONTROLLER_H_
+#define ORBITAL_WM_OVERVIEW_OVERVIEW_CONTROLLER_H_
 
 #include <optional>
 #include <set>
@@ -214,4 +214,4 @@ private:
 
 } // namespace orbital::wm
 
-#endif // DOT_WM_OVERVIEW_OVERVIEW_CONTROLLER_H_
+#endif // ORBITAL_WM_OVERVIEW_OVERVIEW_CONTROLLER_H_

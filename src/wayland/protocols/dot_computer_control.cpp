@@ -15,7 +15,7 @@
 #include <unistd.h>
 #include <utility>
 
-#include <dot-computer-control-v1-server-protocol.h>
+#include <orbital-computer-control-v1-server-protocol.h>
 #include <wayland-server-protocol.h>
 
 #include "computer_control/controller.h"
@@ -76,12 +76,12 @@ Control *controlOf(wl_resource *resource)
 // Returns the state as a press, or nothing after posting the error.
 std::optional<bool> pressed(wl_resource *resource, uint32_t state)
 {
-    if (state > DOT_COMPUTER_CONTROL_V1_STATE_PRESSED) {
-        wl_resource_post_error(resource, DOT_COMPUTER_CONTROL_V1_ERROR_INVALID_STATE,
+    if (state > ORBITAL_COMPUTER_CONTROL_V1_STATE_PRESSED) {
+        wl_resource_post_error(resource, ORBITAL_COMPUTER_CONTROL_V1_ERROR_INVALID_STATE,
                                "state must be released or pressed");
         return std::nullopt;
     }
-    return state == DOT_COMPUTER_CONTROL_V1_STATE_PRESSED;
+    return state == ORBITAL_COMPUTER_CONTROL_V1_STATE_PRESSED;
 }
 
 // Only a regular file is read at once, so the client cannot keep the
@@ -94,7 +94,7 @@ std::optional<std::string> readClipboard(wl_resource *resource, int fd)
     struct stat info {};
     if (fstat(fd, &info) < 0 || !S_ISREG(info.st_mode) || info.st_size > kClipboardLimit) {
         close(fd);
-        wl_resource_post_error(resource, DOT_COMPUTER_CONTROL_V1_ERROR_INVALID_CLIPBOARD,
+        wl_resource_post_error(resource, ORBITAL_COMPUTER_CONTROL_V1_ERROR_INVALID_CLIPBOARD,
                                "the fd must be a regular file of at most 16 MiB");
         return std::nullopt;
     }

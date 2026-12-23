@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_CORE_COMPOSITOR_SHELL_H_
-#define DOT_CORE_COMPOSITOR_SHELL_H_
+#ifndef ORBITAL_CORE_COMPOSITOR_SHELL_H_
+#define ORBITAL_CORE_COMPOSITOR_SHELL_H_
 
 #include <memory>
 #include <string>
@@ -347,4 +347,4 @@ private:
 } // namespace core
 } // namespace orbital
 
-#endif // DOT_CORE_COMPOSITOR_SHELL_H_
+#endif // ORBITAL_CORE_COMPOSITOR_SHELL_H_

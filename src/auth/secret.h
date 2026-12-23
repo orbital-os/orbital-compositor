@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_AUTH_SECRET_H
-#define DOT_AUTH_SECRET_H
+#ifndef ORBITAL_AUTH_SECRET_H
+#define ORBITAL_AUTH_SECRET_H
 
 #include <cstring>
 #include <string>
@@ -79,4 +79,4 @@ private:
 
 } // namespace orbital::auth
 
-#endif // DOT_AUTH_SECRET_H
+#endif // ORBITAL_AUTH_SECRET_H

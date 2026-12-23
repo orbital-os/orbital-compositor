@@ -4,7 +4,7 @@
 
 #include "wayland/protocols/dot_shell.h"
 
-#include <dot-shell-v1-server-protocol.h>
+#include <orbital-shell-v1-server-protocol.h>
 
 #include <algorithm>
 #include <memory>
@@ -32,7 +32,7 @@ using orbital::wm::WindowRole;
 std::optional<WindowRole> roleFromWayland(uint32_t role)
 {
     switch (role) {
-    case DOT_SHELL_SURFACE_V1_ROLE_DESKTOP:
+    case ORBITAL_SHELL_SURFACE_V1_ROLE_DESKTOP:
         return WindowRole::Desktop;
     default:
         return std::nullopt;
@@ -196,7 +196,7 @@ void shellSurfaceSetRole(wl_client*, wl_resource* resource, uint32_t role)
 {
     const std::optional<WindowRole> parsed = roleFromWayland(role);
     if (!parsed) {
-        wl_resource_post_error(resource, DOT_SHELL_SURFACE_V1_ERROR_INVALID_ROLE,
+        wl_resource_post_error(resource, ORBITAL_SHELL_SURFACE_V1_ERROR_INVALID_ROLE,
                                "unknown role %u", role);
         return;
     }
@@ -207,14 +207,14 @@ void shellSurfaceSetFocusPolicy(wl_client*, wl_resource* resource, uint32_t poli
 {
     FocusPolicy parsed = FocusPolicy::Normal;
     switch (policy) {
-    case DOT_SHELL_SURFACE_V1_FOCUS_POLICY_NORMAL:
+    case ORBITAL_SHELL_SURFACE_V1_FOCUS_POLICY_NORMAL:
         parsed = FocusPolicy::Normal;
         break;
-    case DOT_SHELL_SURFACE_V1_FOCUS_POLICY_NO_FOCUS:
+    case ORBITAL_SHELL_SURFACE_V1_FOCUS_POLICY_NO_FOCUS:
         parsed = FocusPolicy::NoFocus;
         break;
     default:
-        wl_resource_post_error(resource, DOT_SHELL_SURFACE_V1_ERROR_INVALID_FOCUS_POLICY,
+        wl_resource_post_error(resource, ORBITAL_SHELL_SURFACE_V1_ERROR_INVALID_FOCUS_POLICY,
                                "unknown focus policy %u", policy);
         return;
     }
@@ -230,7 +230,7 @@ void shellSurfaceSetOutput(wl_client*, wl_resource* resource, const char* name)
 {
     auto* surface = getUserDataAs<DotShellSurface>(resource);
     if (!surface->setOutput(base::strings::sanitizedUtf8(name))) {
-        wl_resource_post_error(resource, DOT_SHELL_SURFACE_V1_ERROR_INVALID_OUTPUT,
+        wl_resource_post_error(resource, ORBITAL_SHELL_SURFACE_V1_ERROR_INVALID_OUTPUT,
                                "unknown logical output %s", name);
     }
 }
@@ -254,12 +254,12 @@ void shellGetShellSurface(wl_client* client, wl_resource* resource, uint32_t id,
     auto* shell = getUserDataAs<WaylandDotShell>(resource);
     compositor::Surface* surface = surfaceFromResource(surfaceResource);
     if (!surface) {
-        wl_resource_post_error(resource, DOT_SHELL_V1_ERROR_ROLE,
+        wl_resource_post_error(resource, ORBITAL_SHELL_V1_ERROR_ROLE,
                                "the surface is already gone");
         return;
     }
     if (shell->windowManager()->shellMetadata(surface)) {
-        wl_resource_post_error(resource, DOT_SHELL_V1_ERROR_ROLE,
+        wl_resource_post_error(resource, ORBITAL_SHELL_V1_ERROR_ROLE,
                                "the surface already has a dot_shell_surface_v1");
         return;
     }

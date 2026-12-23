@@ -78,7 +78,7 @@ Buffer createBuffer(Client* client, int width, int height)
     const int stride = width * 4;
     buffer.bytes = static_cast<size_t>(stride) * height;
 
-    const int fd = memfd_create("dot-decoration-demo", MFD_CLOEXEC);
+    const int fd = memfd_create("orbital-decoration-demo", MFD_CLOEXEC);
     if (fd < 0 || ftruncate(fd, static_cast<off_t>(buffer.bytes)) != 0) {
         if (fd >= 0)
             close(fd);

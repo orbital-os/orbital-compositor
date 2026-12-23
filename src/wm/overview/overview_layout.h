@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WM_OVERVIEW_OVERVIEW_LAYOUT_H_
-#define DOT_WM_OVERVIEW_OVERVIEW_LAYOUT_H_
+#ifndef ORBITAL_WM_OVERVIEW_OVERVIEW_LAYOUT_H_
+#define ORBITAL_WM_OVERVIEW_OVERVIEW_LAYOUT_H_
 
 #include "base/geometry.h"
 
@@ -18,4 +18,4 @@ std::vector<base::RectF> spreadLayout(const std::vector<base::Rect> &windows, co
 
 } // namespace orbital::wm::overview
 
-#endif // DOT_WM_OVERVIEW_OVERVIEW_LAYOUT_H_
+#endif // ORBITAL_WM_OVERVIEW_OVERVIEW_LAYOUT_H_

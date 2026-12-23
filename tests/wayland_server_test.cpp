@@ -119,8 +119,8 @@ TEST_F(WaylandServerTest, AddSocketAutoPicksAName)
 
 TEST_F(WaylandServerTest, AddSocketHonoursAnExplicitName)
 {
-    ASSERT_TRUE(m_server->addSocket("dot-test-0"));
-    EXPECT_EQ("dot-test-0", m_server->socketName());
+    ASSERT_TRUE(m_server->addSocket("orbital-test-0"));
+    EXPECT_EQ("orbital-test-0", m_server->socketName());
 }
 
 TEST_F(WaylandServerTest, EventLoopFdIsExposedOnlyWithADisplay)

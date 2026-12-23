@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_TESTS_SHELL_MENUBAR_FAKES_H_
-#define DOT_TESTS_SHELL_MENUBAR_FAKES_H_
+#ifndef ORBITAL_TESTS_SHELL_MENUBAR_FAKES_H_
+#define ORBITAL_TESTS_SHELL_MENUBAR_FAKES_H_
 
 #include <algorithm>
 #include <map>
@@ -221,4 +221,4 @@ public:
 
 } // namespace orbital::test
 
-#endif // DOT_TESTS_SHELL_MENUBAR_FAKES_H_
+#endif // ORBITAL_TESTS_SHELL_MENUBAR_FAKES_H_

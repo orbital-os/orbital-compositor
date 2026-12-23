@@ -6,8 +6,8 @@
 // Upstream: chromium/src/ui/wm/core/shadow_types.{h,cc}
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WM_SHADOW_TYPES_H_
-#define DOT_WM_SHADOW_TYPES_H_
+#ifndef ORBITAL_WM_SHADOW_TYPES_H_
+#define ORBITAL_WM_SHADOW_TYPES_H_
 
 namespace orbital::wm {
 
@@ -24,4 +24,4 @@ const char *toString(ShadowElevation elevation);
 
 } // namespace orbital::wm
 
-#endif // DOT_WM_SHADOW_TYPES_H_
+#endif // ORBITAL_WM_SHADOW_TYPES_H_

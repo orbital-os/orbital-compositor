@@ -73,7 +73,7 @@ ScopedFd createFormatTable(const std::vector<DmaBufFeedbackFormat>& table)
     if (size == 0)
         return ScopedFd();
 
-    ScopedFd fd(memfd_create("dot-dmabuf-format-table",
+    ScopedFd fd(memfd_create("orbital-dmabuf-format-table",
                              MFD_CLOEXEC | MFD_ALLOW_SEALING));
     if (!fd.isValid()) {
         CF_WARNING(cfWayland) << "memfd_create failed for the dmabuf format table";

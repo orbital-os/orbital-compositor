@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_COMMON_MIME_ICONS_H_
-#define DOT_SHELL_COMMON_MIME_ICONS_H_
+#ifndef ORBITAL_SHELL_COMMON_MIME_ICONS_H_
+#define ORBITAL_SHELL_COMMON_MIME_ICONS_H_
 
 #include <string>
 
@@ -14,4 +14,4 @@ std::string mimeIconNameForFile(const std::string &path);
 
 } // namespace orbital::shell
 
-#endif // DOT_SHELL_COMMON_MIME_ICONS_H_
+#endif // ORBITAL_SHELL_COMMON_MIME_ICONS_H_

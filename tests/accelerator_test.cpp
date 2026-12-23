@@ -1135,7 +1135,7 @@ TEST_F(AcceleratorTest, SendPasteTypesTheApplicationsPasteShortcut)
     keyboardDelegate->keys.clear();
     wm::Window *terminal = manager.createWindow(
             makeSurface({300, 200}),
-            {.requestedSize = {300, 200}, .applicationId = "dot-terminal"});
+            {.requestedSize = {300, 200}, .applicationId = "orbital-terminal"});
     manager.activation()->activate(terminal);
     manager.sendPaste();
     const std::vector<std::pair<uint32_t, bool>> terminalPaste = {

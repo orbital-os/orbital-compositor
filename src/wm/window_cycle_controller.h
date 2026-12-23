@@ -8,8 +8,8 @@
 //
 // Adapted for Dot: one entry per application, not per window.
 
-#ifndef DOT_WM_WINDOW_CYCLE_CONTROLLER_H_
-#define DOT_WM_WINDOW_CYCLE_CONTROLLER_H_
+#ifndef ORBITAL_WM_WINDOW_CYCLE_CONTROLLER_H_
+#define ORBITAL_WM_WINDOW_CYCLE_CONTROLLER_H_
 
 #include <cstdint>
 #include <optional>
@@ -106,4 +106,4 @@ private:
 
 } // namespace orbital::wm
 
-#endif // DOT_WM_WINDOW_CYCLE_CONTROLLER_H_
+#endif // ORBITAL_WM_WINDOW_CYCLE_CONTROLLER_H_

@@ -103,7 +103,7 @@ uint32_t defaultCode(ModifierKind kind)
 bool isTerminal(std::string_view applicationId)
 {
     static const std::set<std::string, std::less<>> terminals = {
-            "dot-terminal",
+            "orbital-terminal",
             "alacritty",
             "kitty",
             "foot",

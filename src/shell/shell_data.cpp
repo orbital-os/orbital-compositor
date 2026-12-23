@@ -10,7 +10,7 @@ namespace orbital::shell {
 
 static std::string &dataDirectory()
 {
-    static std::string directory = DOT_SHELL_DATA_DIR;
+    static std::string directory = ORBITAL_SHELL_DATA_DIR;
     return directory;
 }
 

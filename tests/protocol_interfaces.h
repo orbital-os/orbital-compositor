@@ -11,11 +11,11 @@
 
 #include <appmenu-client-protocol.h>
 #include <cursor-shape-v1-client-protocol.h>
-#include <dot-main-menu-v1-client-protocol.h>
-#include <dot-shell-v1-client-protocol.h>
-#include <dot-status-item-v1-client-protocol.h>
-#include <dot-surface-blur-v1-client-protocol.h>
-#include <dot-window-hints-v1-client-protocol.h>
+#include <orbital-main-menu-v1-client-protocol.h>
+#include <orbital-shell-v1-client-protocol.h>
+#include <orbital-status-item-v1-client-protocol.h>
+#include <orbital-surface-blur-v1-client-protocol.h>
+#include <orbital-window-hints-v1-client-protocol.h>
 #include <ext-image-capture-source-v1-client-protocol.h>
 #include <ext-data-control-v1-client-protocol.h>
 #include <ext-foreign-toplevel-list-v1-client-protocol.h>

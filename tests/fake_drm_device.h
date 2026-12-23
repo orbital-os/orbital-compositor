@@ -5,8 +5,8 @@
 // Upstream: chromium/src/ui/ozone/platform/drm/gpu/fake_drm_device.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_TESTS_FAKE_DRM_DEVICE_H_
-#define DOT_TESTS_FAKE_DRM_DEVICE_H_
+#ifndef ORBITAL_TESTS_FAKE_DRM_DEVICE_H_
+#define ORBITAL_TESTS_FAKE_DRM_DEVICE_H_
 
 #include <algorithm>
 #include <cstdlib>
@@ -226,4 +226,4 @@ private:
 
 } // namespace orbital::testing
 
-#endif // DOT_TESTS_FAKE_DRM_DEVICE_H_
+#endif // ORBITAL_TESTS_FAKE_DRM_DEVICE_H_

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_TESTS_SHELL_DBUS_TEST_CLIENT_H_
-#define DOT_TESTS_SHELL_DBUS_TEST_CLIENT_H_
+#ifndef ORBITAL_TESTS_SHELL_DBUS_TEST_CLIENT_H_
+#define ORBITAL_TESTS_SHELL_DBUS_TEST_CLIENT_H_
 
 #include <memory>
 #include <optional>
@@ -83,4 +83,4 @@ inline void roundTrip(base::dbus::Connection *bus)
 
 } // namespace orbital::test
 
-#endif // DOT_TESTS_SHELL_DBUS_TEST_CLIENT_H_
+#endif // ORBITAL_TESTS_SHELL_DBUS_TEST_CLIENT_H_

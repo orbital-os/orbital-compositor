@@ -18,7 +18,7 @@
 #include <vector>
 #include <wayland-client.h>
 #include <wayland-server-core.h>
-#include <dot-main-menu-v1-client-protocol.h>
+#include <orbital-main-menu-v1-client-protocol.h>
 #include <xdg-shell-client-protocol.h>
 
 #include "compositor/compositor.h"
@@ -129,7 +129,7 @@ struct Client {
         return menu;
     }
 
-    Item *makeItem(const char *title, uint32_t kind = DOT_MENU_ITEM_V1_KIND_NORMAL)
+    Item *makeItem(const char *title, uint32_t kind = ORBITAL_MENU_ITEM_V1_KIND_NORMAL)
     {
         madeItems.push_back(std::make_unique<Item>());
         Item *item = madeItems.back().get();
@@ -263,16 +263,16 @@ TEST_F(MainMenuProtocolTest, AWindowsMainMenuIsItsSurfacesModel)
         Item *application = c.append(main, "Archiver");
         Item *file = c.append(main, "File_Edit");
         Menu *applicationMenu = c.makeMenu();
-        dot_menu_v1_set_role(applicationMenu->menu, DOT_MENU_V1_ROLE_APPLICATION);
+        dot_menu_v1_set_role(applicationMenu->menu, ORBITAL_MENU_V1_ROLE_APPLICATION);
         c.append(applicationMenu, "About");
         Item *quit = c.append(applicationMenu, "Quit");
         dot_menu_item_v1_set_key_equivalent(quit->item, "q",
-            DOT_MENU_ITEM_V1_MODIFIER_CONTROL | DOT_MENU_ITEM_V1_MODIFIER_SHIFT);
+            ORBITAL_MENU_ITEM_V1_MODIFIER_CONTROL | ORBITAL_MENU_ITEM_V1_MODIFIER_SHIFT);
         dot_menu_item_v1_set_submenu(application->item, applicationMenu->menu);
         Menu *fileMenu = c.makeMenu();
         Item *open = c.append(fileMenu, "Open");
         dot_menu_item_v1_set_enabled(open->item, 0);
-        dot_menu_item_v1_set_state(open->item, DOT_MENU_ITEM_V1_STATE_ON);
+        dot_menu_item_v1_set_state(open->item, ORBITAL_MENU_ITEM_V1_STATE_ON);
         dot_menu_item_v1_set_submenu(file->item, fileMenu->menu);
         dot_main_menu_manager_v1_set_main_menu(c.menus, c.surface, main->menu);
         c.sync();
@@ -378,7 +378,7 @@ TEST_F(MainMenuProtocolTest, AnItemIsInOneMenuAtATime)
         Menu *second = c.makeMenu();
         Item *item = c.append(first, "Item");
         dot_menu_v1_insert_item(second->menu, item->item, 0);
-        EXPECT_EQ(uint32_t(DOT_MENU_V1_ERROR_ITEM_IN_USE), c.syncExpectingError());
+        EXPECT_EQ(uint32_t(ORBITAL_MENU_V1_ERROR_ITEM_IN_USE), c.syncExpectingError());
     });
 }
 
@@ -388,7 +388,7 @@ TEST_F(MainMenuProtocolTest, AMenuCanNotOpenFromAnItemInsideIt)
         Menu *menu = c.makeMenu();
         Item *item = c.append(menu, "Item");
         dot_menu_item_v1_set_submenu(item->item, menu->menu);
-        EXPECT_EQ(uint32_t(DOT_MENU_ITEM_V1_ERROR_SUBMENU_IN_USE), c.syncExpectingError());
+        EXPECT_EQ(uint32_t(ORBITAL_MENU_ITEM_V1_ERROR_SUBMENU_IN_USE), c.syncExpectingError());
     });
 }
 
@@ -398,7 +398,7 @@ TEST_F(MainMenuProtocolTest, OnlyAToplevelHasAMainMenu)
         wl_surface *plain = wl_compositor_create_surface(c.compositor);
         Menu *menu = c.makeMenu();
         dot_main_menu_manager_v1_set_main_menu(c.menus, plain, menu->menu);
-        EXPECT_EQ(uint32_t(DOT_MAIN_MENU_MANAGER_V1_ERROR_INVALID_SURFACE), c.syncExpectingError());
+        EXPECT_EQ(uint32_t(ORBITAL_MAIN_MENU_MANAGER_V1_ERROR_INVALID_SURFACE), c.syncExpectingError());
         wl_surface_destroy(plain);
     });
 }
@@ -408,7 +408,7 @@ TEST_F(MainMenuProtocolTest, AnUnansweredSerialIsAnError)
     run([&](Client &c) {
         Menu *menu = c.makeMenu();
         dot_menu_v1_ready(menu->menu, 42);
-        EXPECT_EQ(uint32_t(DOT_MENU_V1_ERROR_INVALID_SERIAL), c.syncExpectingError());
+        EXPECT_EQ(uint32_t(ORBITAL_MENU_V1_ERROR_INVALID_SERIAL), c.syncExpectingError());
     });
 }
 

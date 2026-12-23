@@ -197,10 +197,10 @@ TEST_F(DockTest, KeepsAPinnedBundleWhileItIsGone)
 
 TEST_F(DockTest, StartsFromTheDefaultPinsWithoutAList)
 {
-    applications.addSimple("dot-terminal", "Terminal");
+    applications.addSimple("orbital-terminal", "Terminal");
     applications.scan();
     start();
-    EXPECT_EQ(ids(), (std::vector<std::string>{DockModel::kLaunchpadId, "dot-terminal"}));
+    EXPECT_EQ(ids(), (std::vector<std::string>{DockModel::kLaunchpadId, "orbital-terminal"}));
     shell::waitForFileThread();
     EXPECT_FALSE(base::Settings(directory.filePath("shell.conf")).contains("Dock/Pinned"));
 }

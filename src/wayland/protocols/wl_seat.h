@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/wayland/wl_seat.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_WL_SEAT_H_
-#define DOT_WAYLAND_PROTOCOLS_WL_SEAT_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_WL_SEAT_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_WL_SEAT_H_
 
 #include <cstdint>
 #include <vector>
@@ -55,4 +55,4 @@ wl_global* createSeatGlobal(wl_display* display, WaylandSeat* data);
 
 } // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_WL_SEAT_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_WL_SEAT_H_

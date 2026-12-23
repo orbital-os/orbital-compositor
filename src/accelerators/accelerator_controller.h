@@ -5,8 +5,8 @@
 // Upstream: chromium/src/ash/accelerators/accelerator_controller_impl.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_CONTROLLER_H_
-#define DOT_ACCELERATORS_ACCELERATOR_CONTROLLER_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_CONTROLLER_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_CONTROLLER_H_
 
 #include <functional>
 #include <memory>
@@ -99,4 +99,4 @@ private:
 
 } // namespace orbital::accelerators
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_CONTROLLER_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_CONTROLLER_H_

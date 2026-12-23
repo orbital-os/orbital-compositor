@@ -7,8 +7,8 @@
 //           chromium/src/components/exo/xdg_shell_surface.{h,cc}
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WM_SHELL_SURFACE_H_
-#define DOT_WM_SHELL_SURFACE_H_
+#ifndef ORBITAL_WM_SHELL_SURFACE_H_
+#define ORBITAL_WM_SHELL_SURFACE_H_
 
 #include <cstdint>
 #include <deque>
@@ -356,4 +356,4 @@ private:
 
 } // namespace orbital::wm
 
-#endif // DOT_WM_SHELL_SURFACE_H_
+#endif // ORBITAL_WM_SHELL_SURFACE_H_

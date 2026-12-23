@@ -167,7 +167,7 @@ ClipboardStore::~ClipboardStore()
 
 std::string ClipboardStore::defaultDirectory()
 {
-    // An older history in ~/.config/dot/clipboard-history is left alone.
+    // An older history in ~/.config/orbital/clipboard-history is left alone.
     return base::paths::dataHome() + "/dot/clipboard-history";
 }
 

@@ -109,7 +109,7 @@ bool XwaylandServer::start(const Options& options)
     m_readinessFile = options.readinessFile;
     const char* runtime = getenv("XDG_RUNTIME_DIR");
     std::string pattern = std::string(runtime && *runtime ? runtime : "/tmp")
-            + "/dot-xwayland-XXXXXX";
+            + "/orbital-xwayland-XXXXXX";
     if (!mkdtemp(pattern.data())) {
         fail("cannot create private runtime directory");
         return false;

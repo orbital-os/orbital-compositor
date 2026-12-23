@@ -52,7 +52,7 @@ void VpnNotifier::vpnFailed(const std::string &name, const std::string &message)
         return;
     dbus::VariantMap hints;
     hints["urgency"] = dbus::Variant(uint8_t(1));
-    hints["desktop-entry"] = dbus::Variant(std::string("dot-settings"));
+    hints["desktop-entry"] = dbus::Variant(std::string("orbital-settings"));
     // TRANSLATORS: {reason} is a sentence of its own, such as "The VPN service stopped."
     const std::string body = format(tr("“{name}” could not connect. {reason}"), {{"name", name}, {"reason", message}});
     m_calls.track([&](std::function<void()> finished) {

@@ -5,8 +5,8 @@
 // Upstream: chromium/src/ui/base/accelerators/accelerator_map.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_MAP_H_
-#define DOT_ACCELERATORS_ACCELERATOR_MAP_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_MAP_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_MAP_H_
 
 #include <unordered_map>
 #include <utility>
@@ -92,4 +92,4 @@ private:
 
 } // namespace orbital::accelerators
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_MAP_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_MAP_H_

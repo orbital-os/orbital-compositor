@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_TOOLKIT_COMPOSITOR_COLORS_H_
-#define DOT_TOOLKIT_COMPOSITOR_COLORS_H_
+#ifndef ORBITAL_TOOLKIT_COMPOSITOR_COLORS_H_
+#define ORBITAL_TOOLKIT_COMPOSITOR_COLORS_H_
 
 #include <cstdint>
 
@@ -42,4 +42,4 @@ void addCompositorColors(ui::ColorMixer &mixer, const ui::Theme &theme);
 
 } // namespace orbital::toolkit
 
-#endif // DOT_TOOLKIT_COMPOSITOR_COLORS_H_
+#endif // ORBITAL_TOOLKIT_COMPOSITOR_COLORS_H_

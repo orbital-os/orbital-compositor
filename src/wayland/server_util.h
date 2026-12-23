@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/wayland/server_util.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_SERVER_UTIL_H_
-#define DOT_WAYLAND_SERVER_UTIL_H_
+#ifndef ORBITAL_WAYLAND_SERVER_UTIL_H_
+#define ORBITAL_WAYLAND_SERVER_UTIL_H_
 
 #include <wayland-server-core.h>
 
@@ -82,4 +82,4 @@ base::PointF logicalToClient(const base::PointF& point, double scale);
 
 } // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_SERVER_UTIL_H_
+#endif // ORBITAL_WAYLAND_SERVER_UTIL_H_

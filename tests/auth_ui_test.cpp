@@ -130,7 +130,7 @@ std::vector<std::string> translationsOf(const std::string &msgid)
 {
     std::vector<std::string> translations;
     const std::string key = "msgid \"" + msgid + "\"\nmsgstr \"";
-    for (const auto &entry : std::filesystem::directory_iterator(DOT_PO_DIR)) {
+    for (const auto &entry : std::filesystem::directory_iterator(ORBITAL_PO_DIR)) {
         if (entry.path().extension() != ".po")
             continue;
         std::ifstream file(entry.path());
@@ -645,7 +645,7 @@ TEST(AuthUiTest, ChoiceMenuClosesOnAPressElsewhere)
     FakeBackend backend;
     auth::AuthUi ui(&controller, nullptr, &backend);
     ui.refresh();
-    ui.controller()->setSessions({{"dot-wayland", "Dot", {}, {}},
+    ui.controller()->setSessions({{"orbital-wayland", "Dot", {}, {}},
                                   {"plasma", "Plasma", {}, {}}});
     ui.window()->updateLayout();
     ui::View *screen = ui.window()->contentView();

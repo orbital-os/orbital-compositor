@@ -5,8 +5,8 @@
 // Upstream: chromium/src/ui/ozone/platform/drm/gpu/hardware_display_plane.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_BACKEND_DRM_DRM_PLANE_H_
-#define DOT_BACKEND_DRM_DRM_PLANE_H_
+#ifndef ORBITAL_BACKEND_DRM_DRM_PLANE_H_
+#define ORBITAL_BACKEND_DRM_DRM_PLANE_H_
 
 #include <cstdint>
 #include <map>
@@ -40,4 +40,4 @@ struct DrmPlane {
 
 } // namespace orbital::backend
 
-#endif // DOT_BACKEND_DRM_DRM_PLANE_H_
+#endif // ORBITAL_BACKEND_DRM_DRM_PLANE_H_

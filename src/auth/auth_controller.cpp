@@ -198,7 +198,7 @@ void AuthController::selectSessionFor(const std::string &userName)
         return;
     const std::string remembered = userName.empty() ? std::string() : lastLoginSession(userName);
     int index = -1;
-    for (const std::string &id : {remembered, std::string("dot-wayland")}) {
+    for (const std::string &id : {remembered, std::string("orbital-wayland")}) {
         for (int i = 0; index < 0 && !id.empty() && i < int(m_sessions.size()); ++i) {
             if (m_sessions[size_t(i)].id == id)
                 index = i;

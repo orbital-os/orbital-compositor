@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_AUTH_AUTH_VIEW_H
-#define DOT_AUTH_AUTH_VIEW_H
+#ifndef ORBITAL_AUTH_AUTH_VIEW_H
+#define ORBITAL_AUTH_AUTH_VIEW_H
 
 #include <ctime>
 #include <memory>
@@ -94,4 +94,4 @@ private:
 
 } // namespace orbital::auth
 
-#endif // DOT_AUTH_AUTH_VIEW_H
+#endif // ORBITAL_AUTH_AUTH_VIEW_H

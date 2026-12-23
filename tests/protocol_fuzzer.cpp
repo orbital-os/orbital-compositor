@@ -474,7 +474,7 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
     return 0;
 }
 
-#ifndef DOT_LIBFUZZER
+#ifndef ORBITAL_LIBFUZZER
 // `protocol_fuzzer [files...]` replays inputs; `--random N SEED` runs N random ones; no arguments run 400 from a fixed seed.
 int main(int argc, char **argv)
 {

@@ -1,4 +1,4 @@
-add_library(dot-shell-notification STATIC
+add_library(orbital-shell-notification STATIC
     notification.cpp
     notification.h
     notification_images.cpp
@@ -12,4 +12,4 @@ add_library(dot-shell-notification STATIC
     notifications.cpp
     notifications.h
 )
-target_link_libraries(dot-shell-notification PUBLIC dot-shell-common)
+target_link_libraries(orbital-shell-notification PUBLIC orbital-shell-common)

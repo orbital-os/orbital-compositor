@@ -173,7 +173,7 @@ TEST_F(NotificationServiceTest, StartsASenderThatQuitForAnAction)
     start();
 
     auto sender = std::make_unique<test::DBusTestClient>();
-    const dbus::VariantMap hints{{"x-dot-relaunch-id", dbus::Variant(std::string("a b"))}};
+    const dbus::VariantMap hints{{"x-orbital-relaunch-id", dbus::Variant(std::string("a b"))}};
     const std::vector<std::string> actions{"default", "", "show", "Show"};
     const uint32_t id = sender->call(kService, kPath, kService, "Notify", std::string("chat"), uint32_t(0),
                                      std::string(), std::string("Done"), std::string(), actions, hints, int32_t(-1))
@@ -194,7 +194,7 @@ TEST_F(NotificationServiceTest, StartsASenderThatQuitForAnAction)
     ASSERT_TRUE(test::runUntil([&] { return !runtime.launched.empty(); }));
     EXPECT_EQ(runtime.launched.front().first, "org.example.Chat");
     EXPECT_EQ(runtime.launched.front().second,
-              std::vector<std::string>{"dot-notification:a%20b?action=show"});
+              std::vector<std::string>{"orbital-notification:a%20b?action=show"});
 
     // A sender that gave no id to come back with is not started.
     client.connection.reset();

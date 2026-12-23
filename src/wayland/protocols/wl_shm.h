@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/wayland/wl_shm.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_WL_SHM_H_
-#define DOT_WAYLAND_PROTOCOLS_WL_SHM_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_WL_SHM_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_WL_SHM_H_
 
 #include <wayland-server-core.h>
 
@@ -36,4 +36,4 @@ wl_global* createShmGlobal(wl_display* display, compositor::Compositor* composit
 
 } // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_WL_SHM_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_WL_SHM_H_

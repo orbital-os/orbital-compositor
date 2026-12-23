@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WAYLAND_WINDOW_HINTS_H
-#define DOT_WAYLAND_WINDOW_HINTS_H
+#ifndef ORBITAL_WAYLAND_WINDOW_HINTS_H
+#define ORBITAL_WAYLAND_WINDOW_HINTS_H
 
 #include <wayland-server-core.h>
 

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_TESTS_PIXEL_TEST_UTIL_H_
-#define DOT_TESTS_PIXEL_TEST_UTIL_H_
+#ifndef ORBITAL_TESTS_PIXEL_TEST_UTIL_H_
+#define ORBITAL_TESTS_PIXEL_TEST_UTIL_H_
 
 #include <GLES3/gl3.h>
 
@@ -57,4 +57,4 @@ inline ui::Bitmap readFramebuffer(const base::Size &size)
 
 } // namespace orbital::test
 
-#endif // DOT_TESTS_PIXEL_TEST_UTIL_H_
+#endif // ORBITAL_TESTS_PIXEL_TEST_UTIL_H_

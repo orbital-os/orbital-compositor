@@ -11,7 +11,7 @@
 #include <unordered_map>
 #include <vector>
 
-#include <dot-main-menu-v1-server-protocol.h>
+#include <orbital-main-menu-v1-server-protocol.h>
 
 #include "compositor/menu_model.h"
 #include "compositor/surface.h"
@@ -432,7 +432,7 @@ void itemSetTitle(wl_client *, wl_resource *resource, const char *title)
 void itemSetEnabled(wl_client *, wl_resource *resource, uint32_t enabled)
 {
     if (enabled > 1) {
-        wl_resource_post_error(resource, DOT_MENU_ITEM_V1_ERROR_INVALID_VALUE, "enabled is 0 or 1");
+        wl_resource_post_error(resource, ORBITAL_MENU_ITEM_V1_ERROR_INVALID_VALUE, "enabled is 0 or 1");
         return;
     }
     ItemObject *item = getUserDataAs<ItemObject>(resource);
@@ -443,7 +443,7 @@ void itemSetEnabled(wl_client *, wl_resource *resource, uint32_t enabled)
 void itemSetHidden(wl_client *, wl_resource *resource, uint32_t hidden)
 {
     if (hidden > 1) {
-        wl_resource_post_error(resource, DOT_MENU_ITEM_V1_ERROR_INVALID_VALUE, "hidden is 0 or 1");
+        wl_resource_post_error(resource, ORBITAL_MENU_ITEM_V1_ERROR_INVALID_VALUE, "hidden is 0 or 1");
         return;
     }
     ItemObject *item = getUserDataAs<ItemObject>(resource);
@@ -453,15 +453,15 @@ void itemSetHidden(wl_client *, wl_resource *resource, uint32_t hidden)
 
 void itemSetState(wl_client *, wl_resource *resource, uint32_t state)
 {
-    if (state > DOT_MENU_ITEM_V1_STATE_MIXED) {
-        wl_resource_post_error(resource, DOT_MENU_ITEM_V1_ERROR_INVALID_VALUE, "unknown state %u", state);
+    if (state > ORBITAL_MENU_ITEM_V1_STATE_MIXED) {
+        wl_resource_post_error(resource, ORBITAL_MENU_ITEM_V1_ERROR_INVALID_VALUE, "unknown state %u", state);
         return;
     }
     ItemObject *item = getUserDataAs<ItemObject>(resource);
-    item->data().toggle = state == DOT_MENU_ITEM_V1_STATE_OFF ? compositor::MenuItem::Toggle::None
+    item->data().toggle = state == ORBITAL_MENU_ITEM_V1_STATE_OFF ? compositor::MenuItem::Toggle::None
                                                                     : compositor::MenuItem::Toggle::Checkmark;
-    item->data().toggleState = state == DOT_MENU_ITEM_V1_STATE_ON ? 1
-            : state == DOT_MENU_ITEM_V1_STATE_OFF                ? 0
+    item->data().toggleState = state == ORBITAL_MENU_ITEM_V1_STATE_ON ? 1
+            : state == ORBITAL_MENU_ITEM_V1_STATE_OFF                ? 0
                                                                        : -1;
     item->changed();
 }
@@ -478,10 +478,10 @@ void itemSetIconName(wl_client *, wl_resource *resource, const char *name)
 
 void itemSetKeyEquivalent(wl_client *, wl_resource *resource, const char *key, uint32_t modifiers)
 {
-    constexpr uint32_t kKnownModifiers = DOT_MENU_ITEM_V1_MODIFIER_SHIFT | DOT_MENU_ITEM_V1_MODIFIER_CONTROL
-            | DOT_MENU_ITEM_V1_MODIFIER_ALT | DOT_MENU_ITEM_V1_MODIFIER_SUPER;
+    constexpr uint32_t kKnownModifiers = ORBITAL_MENU_ITEM_V1_MODIFIER_SHIFT | ORBITAL_MENU_ITEM_V1_MODIFIER_CONTROL
+            | ORBITAL_MENU_ITEM_V1_MODIFIER_ALT | ORBITAL_MENU_ITEM_V1_MODIFIER_SUPER;
     if (modifiers & ~kKnownModifiers) {
-        wl_resource_post_error(resource, DOT_MENU_ITEM_V1_ERROR_INVALID_VALUE, "unknown modifiers 0x%x",
+        wl_resource_post_error(resource, ORBITAL_MENU_ITEM_V1_ERROR_INVALID_VALUE, "unknown modifiers 0x%x",
                                modifiers);
         return;
     }
@@ -492,13 +492,13 @@ void itemSetKeyEquivalent(wl_client *, wl_resource *resource, const char *key, u
     if (!name.empty() && name.size() <= kMaxTitleBytes) {
         // In the order dbusmenu lists them.
         std::vector<std::string> keys;
-        if (modifiers & DOT_MENU_ITEM_V1_MODIFIER_CONTROL)
+        if (modifiers & ORBITAL_MENU_ITEM_V1_MODIFIER_CONTROL)
             keys.push_back("Control");
-        if (modifiers & DOT_MENU_ITEM_V1_MODIFIER_ALT)
+        if (modifiers & ORBITAL_MENU_ITEM_V1_MODIFIER_ALT)
             keys.push_back("Alt");
-        if (modifiers & DOT_MENU_ITEM_V1_MODIFIER_SHIFT)
+        if (modifiers & ORBITAL_MENU_ITEM_V1_MODIFIER_SHIFT)
             keys.push_back("Shift");
-        if (modifiers & DOT_MENU_ITEM_V1_MODIFIER_SUPER)
+        if (modifiers & ORBITAL_MENU_ITEM_V1_MODIFIER_SUPER)
             keys.push_back("Super");
         keys.push_back(name);
         shortcut.push_back(std::move(keys));
@@ -513,7 +513,7 @@ void itemSetSubmenu(wl_client *, wl_resource *resource, wl_resource *menuResourc
     if (submenu == item->submenu())
         return;
     if (submenu && (submenu->owner() || contains(submenu, item))) {
-        wl_resource_post_error(resource, DOT_MENU_ITEM_V1_ERROR_SUBMENU_IN_USE,
+        wl_resource_post_error(resource, ORBITAL_MENU_ITEM_V1_ERROR_SUBMENU_IN_USE,
                                "the menu is another item's submenu or contains this item");
         return;
     }
@@ -534,18 +534,18 @@ void menuInsertItem(wl_client *, wl_resource *resource, wl_resource *itemResourc
     MenuObject *menu = getUserDataAs<MenuObject>(resource);
     ItemObject *item = getUserDataAs<ItemObject>(itemResource);
     if (item->menu()) {
-        wl_resource_post_error(resource, DOT_MENU_V1_ERROR_ITEM_IN_USE, "the item is in a menu already");
+        wl_resource_post_error(resource, ORBITAL_MENU_V1_ERROR_ITEM_IN_USE, "the item is in a menu already");
         return;
     }
     if (index > menu->items().size()) {
-        wl_resource_post_error(resource, DOT_MENU_V1_ERROR_INVALID_INDEX, "index %u past %zu items", index,
+        wl_resource_post_error(resource, ORBITAL_MENU_V1_ERROR_INVALID_INDEX, "index %u past %zu items", index,
                                menu->items().size());
         return;
     }
     // A menu the item opens, or one under it, can not hold it.
     for (MenuObject *above = menu; above; above = above->owner() ? above->owner()->menu() : nullptr) {
         if (above == item->submenu()) {
-            wl_resource_post_error(resource, DOT_MENU_V1_ERROR_ITEM_IN_USE, "the item opens this menu");
+            wl_resource_post_error(resource, ORBITAL_MENU_V1_ERROR_ITEM_IN_USE, "the item opens this menu");
             return;
         }
     }
@@ -559,7 +559,7 @@ void menuRemoveItem(wl_client *, wl_resource *resource, wl_resource *itemResourc
     MenuObject *menu = getUserDataAs<MenuObject>(resource);
     ItemObject *item = getUserDataAs<ItemObject>(itemResource);
     if (item->menu() != menu) {
-        wl_resource_post_error(resource, DOT_MENU_V1_ERROR_NOT_AN_ITEM, "the item is not in this menu");
+        wl_resource_post_error(resource, ORBITAL_MENU_V1_ERROR_NOT_AN_ITEM, "the item is not in this menu");
         return;
     }
     menu->remove(item);
@@ -567,8 +567,8 @@ void menuRemoveItem(wl_client *, wl_resource *resource, wl_resource *itemResourc
 
 void menuSetRole(wl_client *, wl_resource *resource, uint32_t role)
 {
-    if (role > DOT_MENU_V1_ROLE_SERVICES) {
-        wl_resource_post_error(resource, DOT_MENU_V1_ERROR_INVALID_VALUE, "unknown role %u", role);
+    if (role > ORBITAL_MENU_V1_ROLE_SERVICES) {
+        wl_resource_post_error(resource, ORBITAL_MENU_V1_ERROR_INVALID_VALUE, "unknown role %u", role);
         return;
     }
     getUserDataAs<MenuObject>(resource)->setRole(compositor::MenuItem::Role(role));
@@ -577,7 +577,7 @@ void menuSetRole(wl_client *, wl_resource *resource, uint32_t role)
 void menuReady(wl_client *, wl_resource *resource, uint32_t serial)
 {
     if (!getUserDataAs<MenuObject>(resource)->ready(serial))
-        wl_resource_post_error(resource, DOT_MENU_V1_ERROR_INVALID_SERIAL, "serial %u was not sent", serial);
+        wl_resource_post_error(resource, ORBITAL_MENU_V1_ERROR_INVALID_SERIAL, "serial %u was not sent", serial);
 }
 
 const struct dot_menu_v1_interface menuImplementation = {
@@ -607,16 +607,16 @@ void managerCreateItem(wl_client *client, wl_resource *manager, uint32_t id, uin
     }
     setImplementation(resource, &itemImplementation,
                       std::make_unique<ItemObject>(resource, nextItemId(),
-                                                   kind == DOT_MENU_ITEM_V1_KIND_SEPARATOR));
-    if (kind > DOT_MENU_ITEM_V1_KIND_SEPARATOR)
-        wl_resource_post_error(resource, DOT_MENU_ITEM_V1_ERROR_INVALID_VALUE, "unknown kind %u", kind);
+                                                   kind == ORBITAL_MENU_ITEM_V1_KIND_SEPARATOR));
+    if (kind > ORBITAL_MENU_ITEM_V1_KIND_SEPARATOR)
+        wl_resource_post_error(resource, ORBITAL_MENU_ITEM_V1_ERROR_INVALID_VALUE, "unknown kind %u", kind);
 }
 
 void managerSetMainMenu(wl_client *, wl_resource *manager, wl_resource *surfaceResource, wl_resource *menuResource)
 {
     compositor::Surface *surface = surfaceFromResource(surfaceResource);
     if (!surface || !toplevelShellSurfaceForSurface(surfaceResource)) {
-        wl_resource_post_error(manager, DOT_MAIN_MENU_MANAGER_V1_ERROR_INVALID_SURFACE,
+        wl_resource_post_error(manager, ORBITAL_MAIN_MENU_MANAGER_V1_ERROR_INVALID_SURFACE,
                                "the surface is not a toplevel");
         return;
     }
@@ -633,7 +633,7 @@ void managerSetDockMenu(wl_client *, wl_resource *manager, wl_resource *surfaceR
 {
     compositor::Surface *surface = surfaceFromResource(surfaceResource);
     if (!surface || !toplevelShellSurfaceForSurface(surfaceResource)) {
-        wl_resource_post_error(manager, DOT_MAIN_MENU_MANAGER_V1_ERROR_INVALID_SURFACE,
+        wl_resource_post_error(manager, ORBITAL_MAIN_MENU_MANAGER_V1_ERROR_INVALID_SURFACE,
                                "the surface is not a toplevel");
         return;
     }

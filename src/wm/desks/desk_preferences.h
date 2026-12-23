@@ -5,8 +5,8 @@
 // Upstream: chromium/src/ash/wm/desks/desks_restore_util.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_WM_DESKS_DESK_PREFERENCES_H_
-#define DOT_WM_DESKS_DESK_PREFERENCES_H_
+#ifndef ORBITAL_WM_DESKS_DESK_PREFERENCES_H_
+#define ORBITAL_WM_DESKS_DESK_PREFERENCES_H_
 
 #include <string>
 
@@ -42,4 +42,4 @@ private:
 
 } // namespace orbital::wm
 
-#endif // DOT_WM_DESKS_DESK_PREFERENCES_H_
+#endif // ORBITAL_WM_DESKS_DESK_PREFERENCES_H_

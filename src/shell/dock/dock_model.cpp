@@ -29,8 +29,8 @@ static constexpr const char *kKey = "Dock/Pinned";
 const std::vector<std::string> &defaults()
 {
     static const std::vector<std::string> list = {
-            "dot-filemanager", "dot-terminal",     "chromium",            "dot-settings",
-            "dot-calculator",  "dot-debinstaller", "dot-screenshot", "dot-videoplayer",
+            "orbital-filemanager", "orbital-terminal",     "chromium",            "orbital-settings",
+            "orbital-calculator",  "orbital-debinstaller", "orbital-screenshot", "orbital-videoplayer",
     };
     return list;
 }

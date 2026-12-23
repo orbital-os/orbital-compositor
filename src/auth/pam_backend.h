@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_AUTH_PAM_BACKEND_H
-#define DOT_AUTH_PAM_BACKEND_H
+#ifndef ORBITAL_AUTH_PAM_BACKEND_H
+#define ORBITAL_AUTH_PAM_BACKEND_H
 #include "auth/auth_backend.h"
 #include "base/dbus.h"
 #include "base/process.h"

@@ -9,8 +9,8 @@
 // Adapted for Dot: without a key-ack extension, every accelerator here is
 // handled before the focused window sees it.
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_TABLE_H_
-#define DOT_ACCELERATORS_ACCELERATOR_TABLE_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_TABLE_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_TABLE_H_
 
 #include <array>
 
@@ -234,4 +234,4 @@ inline constexpr std::array kActionsBlockedInOverview = {
 
 } // namespace orbital::accelerators
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_TABLE_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_TABLE_H_

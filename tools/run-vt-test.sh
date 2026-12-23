@@ -3,8 +3,8 @@
 #   tools/run-vt-test.sh [options] -- <client> [client args...]
 #
 # Options:
-#   --socket NAME          Wayland socket name (default: dot-vt-test)
-#   --compositor PATH      compositor binary (default: build/dot-compositor)
+#   --socket NAME          Wayland socket name (default: orbital-vt-test)
+#   --compositor PATH      compositor binary (default: build/orbital-compositor)
 #   --compositor-arg ARG   extra argument for the compositor; repeatable
 #   --drm-device PATH      passed through as --drm-device
 #   --vt N                 force a VT instead of searching for a free one
@@ -21,8 +21,8 @@
 
 set -uo pipefail
 
-SOCKET="dot-vt-test"
-COMPOSITOR="$(dirname "$(readlink -f "$0")")/../build/dot-compositor"
+SOCKET="orbital-vt-test"
+COMPOSITOR="$(dirname "$(readlink -f "$0")")/../build/orbital-compositor"
 DRM_DEVICE=""
 FORCED_VT=""
 COMPOSITOR_ARGS=()
@@ -156,7 +156,7 @@ if [[ -n "$ORIGINAL_VT" && "$VT" == "$ORIGINAL_VT" ]]; then
     die "refusing to use VT $VT: it is the foreground VT"
 fi
 
-WORKDIR="$(mktemp -d /tmp/dot-vt-test.XXXXXX)"
+WORKDIR="$(mktemp -d /tmp/orbital-vt-test.XXXXXX)"
 RUNTIME_DIR="$WORKDIR/runtime"
 COMPOSITOR_LOG="$WORKDIR/compositor.log"
 CLIENT_LOG="$WORKDIR/client.log"

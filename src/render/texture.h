@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_RENDER_TEXTURE_H_
-#define DOT_RENDER_TEXTURE_H_
+#ifndef ORBITAL_RENDER_TEXTURE_H_
+#define ORBITAL_RENDER_TEXTURE_H_
 
 #include <cstdint>
 #include "base/geometry.h"
@@ -54,4 +54,4 @@ inline std::unique_ptr<Texture> labelled(std::unique_ptr<Texture> texture, const
 
 } // namespace orbital::render
 
-#endif // DOT_RENDER_TEXTURE_H_
+#endif // ORBITAL_RENDER_TEXTURE_H_

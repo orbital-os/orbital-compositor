@@ -8,8 +8,8 @@
 // screen a clipboard of its own.
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_SESSION_SESSION_TEARDOWN_H_
-#define DOT_SESSION_SESSION_TEARDOWN_H_
+#ifndef ORBITAL_SESSION_SESSION_TEARDOWN_H_
+#define ORBITAL_SESSION_SESSION_TEARDOWN_H_
 
 #include <functional>
 
@@ -61,4 +61,4 @@ private:
 
 } // namespace orbital::session
 
-#endif // DOT_SESSION_SESSION_TEARDOWN_H_
+#endif // ORBITAL_SESSION_SESSION_TEARDOWN_H_

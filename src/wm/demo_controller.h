@@ -4,8 +4,8 @@
 
 // Development-only WM controls, installed only by explicit demo options.
 
-#ifndef DOT_WM_DEMO_CONTROLLER_H_
-#define DOT_WM_DEMO_CONTROLLER_H_
+#ifndef ORBITAL_WM_DEMO_CONTROLLER_H_
+#define ORBITAL_WM_DEMO_CONTROLLER_H_
 
 #include <functional>
 #include <vector>
@@ -66,4 +66,4 @@ private:
 
 } // namespace orbital::wm
 
-#endif // DOT_WM_DEMO_CONTROLLER_H_
+#endif // ORBITAL_WM_DEMO_CONTROLLER_H_

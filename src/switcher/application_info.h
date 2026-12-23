@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SWITCHER_APPLICATION_INFO_H_
-#define DOT_SWITCHER_APPLICATION_INFO_H_
+#ifndef ORBITAL_SWITCHER_APPLICATION_INFO_H_
+#define ORBITAL_SWITCHER_APPLICATION_INFO_H_
 
 #include <cstdint>
 #include <optional>
@@ -51,4 +51,4 @@ private:
 
 } // namespace orbital::switcher
 
-#endif // DOT_SWITCHER_APPLICATION_INFO_H_
+#endif // ORBITAL_SWITCHER_APPLICATION_INFO_H_

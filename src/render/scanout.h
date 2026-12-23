@@ -6,8 +6,8 @@
 //           (GbmPixmap::framebuffer(), the framebuffer cached on the buffer)
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_RENDER_SCANOUT_H_
-#define DOT_RENDER_SCANOUT_H_
+#ifndef ORBITAL_RENDER_SCANOUT_H_
+#define ORBITAL_RENDER_SCANOUT_H_
 
 #include <memory>
 #include <utility>
@@ -78,4 +78,4 @@ private:
 
 } // namespace orbital::render
 
-#endif // DOT_RENDER_SCANOUT_H_
+#endif // ORBITAL_RENDER_SCANOUT_H_

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_NOTIFICATION_NOTIFICATION_IMAGES_H_
-#define DOT_SHELL_NOTIFICATION_NOTIFICATION_IMAGES_H_
+#ifndef ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_IMAGES_H_
+#define ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_IMAGES_H_
 
 #include <optional>
 #include <string>
@@ -44,4 +44,4 @@ void prune(const std::string &directory, const std::vector<std::string> &keep);
 
 } // namespace orbital::shell
 
-#endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_IMAGES_H_
+#endif // ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_IMAGES_H_

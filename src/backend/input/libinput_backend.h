@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_BACKEND_INPUT_LIBINPUT_BACKEND_H_
-#define DOT_BACKEND_INPUT_LIBINPUT_BACKEND_H_
+#ifndef ORBITAL_BACKEND_INPUT_LIBINPUT_BACKEND_H_
+#define ORBITAL_BACKEND_INPUT_LIBINPUT_BACKEND_H_
 
 #include "input/mouse_settings.h"
 #include "input/seat_observer.h"
@@ -98,4 +98,4 @@ private:
 
 } // namespace orbital::backend
 
-#endif // DOT_BACKEND_INPUT_LIBINPUT_BACKEND_H_
+#endif // ORBITAL_BACKEND_INPUT_LIBINPUT_BACKEND_H_

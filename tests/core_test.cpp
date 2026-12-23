@@ -23,7 +23,7 @@ namespace {
 
 std::optional<core::CompositorOptions> parse(std::vector<std::string> arguments)
 {
-    arguments.insert(arguments.begin(), "dot-compositor");
+    arguments.insert(arguments.begin(), "orbital-compositor");
     std::vector<char *> argv;
     for (std::string &argument : arguments)
         argv.push_back(argument.data());
@@ -66,13 +66,13 @@ TEST(CompositorOptionsTest, OnlyThePortalBackendCapturesByItsPath)
 {
     const auto defaults = parse({});
     ASSERT_TRUE(defaults);
-    EXPECT_EQ(core::captureExecutables(*defaults), (std::vector<std::string> {DOT_PORTAL_BACKEND}));
+    EXPECT_EQ(core::captureExecutables(*defaults), (std::vector<std::string> {ORBITAL_PORTAL_BACKEND}));
     const auto added = parse({"--capture-client", "/a"});
     ASSERT_TRUE(added);
     const std::vector<std::string> executables = core::captureExecutables(*added);
-    EXPECT_EQ(executables, (std::vector<std::string> {DOT_PORTAL_BACKEND, "/a"}));
-    for (const std::string &tool : {std::string(DOT_BINDIR "/dot-screenshot"),
-                                    std::string(DOT_SCREEN_RECORDER)})
+    EXPECT_EQ(executables, (std::vector<std::string> {ORBITAL_PORTAL_BACKEND, "/a"}));
+    for (const std::string &tool : {std::string(ORBITAL_BINDIR "/orbital-screenshot"),
+                                    std::string(ORBITAL_SCREEN_RECORDER)})
         EXPECT_EQ(std::find(executables.begin(), executables.end(), tool), executables.end()) << tool;
 }
 
@@ -132,9 +132,9 @@ TEST(PreferencesTest, TestsWriteUnderTheirOwnConfigHome)
     const std::string scratch = std::filesystem::path(preferencesDirectory()).parent_path();
     EXPECT_NE(scratch, base::paths::configHome());
 
-    setConfigHomeForTesting("/tmp/dot-core-test");
-    EXPECT_EQ(preferencesDirectory(), "/tmp/dot-core-test/dot");
-    EXPECT_EQ(preferencesFile("compositor"), "/tmp/dot-core-test/dot/compositor.conf");
+    setConfigHomeForTesting("/tmp/orbital-core-test");
+    EXPECT_EQ(preferencesDirectory(), "/tmp/orbital-core-test/dot");
+    EXPECT_EQ(preferencesFile("compositor"), "/tmp/orbital-core-test/dot/compositor.conf");
 
     setConfigHomeForTesting({});
     EXPECT_EQ(preferencesFile("shell"), base::paths::configHome() + "/dot/shell.conf");
@@ -143,13 +143,13 @@ TEST(PreferencesTest, TestsWriteUnderTheirOwnConfigHome)
 
 TEST(ProcessEnvironmentTest, ChildrenGetTheCurrentEnvironment)
 {
-    setenv("DOT_CORE_TEST_SET", "outer", 1);
-    unsetenv("DOT_CORE_TEST_UNSET");
+    setenv("ORBITAL_CORE_TEST_SET", "outer", 1);
+    unsetenv("ORBITAL_CORE_TEST_UNSET");
 
     const std::vector<std::string> child = childEnvironment();
-    EXPECT_EQ(std::count(child.begin(), child.end(), "DOT_CORE_TEST_SET=outer"), 1);
+    EXPECT_EQ(std::count(child.begin(), child.end(), "ORBITAL_CORE_TEST_SET=outer"), 1);
     EXPECT_EQ(std::count_if(child.begin(), child.end(), [](const std::string &entry) {
-                  return entry.starts_with("DOT_CORE_TEST_UNSET=");
+                  return entry.starts_with("ORBITAL_CORE_TEST_UNSET=");
               }),
               0);
     EXPECT_GT(child.size(), 1u);

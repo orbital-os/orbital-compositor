@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_AUTH_AUTH_BACKEND_H
-#define DOT_AUTH_AUTH_BACKEND_H
+#ifndef ORBITAL_AUTH_AUTH_BACKEND_H
+#define ORBITAL_AUTH_AUTH_BACKEND_H
 
 #include "auth/login_sessions.h"
 #include "auth/secret.h"
@@ -74,4 +74,4 @@ public:
 
 } // namespace orbital::auth
 
-#endif // DOT_AUTH_AUTH_BACKEND_H
+#endif // ORBITAL_AUTH_AUTH_BACKEND_H

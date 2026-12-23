@@ -265,7 +265,7 @@ TEST(SurfaceAssociation, SerialsDoNotRunOutInALongSession)
 TEST_F(XwaylandTest, MissingExecutable)
 {
     xwayland::XwaylandServer::Options options;
-    options.executable = "/nonexistent/dot-Xwayland";
+    options.executable = "/nonexistent/orbital-Xwayland";
     ASSERT_TRUE(xwayland->start(options));
     ASSERT_TRUE(until([&] {
         return !xwayland->error().empty();
@@ -288,7 +288,7 @@ TEST_F(XwaylandTest, EarlyExit)
 TEST_F(XwaylandTest, MalformedPartialAndTimeout)
 {
     for (const auto *mode : {"partial", "malformed", "timeout"}) {
-        setenv("DOT_XWAYLAND_FAULT", mode, 1);
+        setenv("ORBITAL_XWAYLAND_FAULT", mode, 1);
         xwayland::XwaylandServer::Options options;
         options.executable = XWAYLAND_FAULT_PATH;
         options.timeoutMs = 100;
@@ -299,7 +299,7 @@ TEST_F(XwaylandTest, MalformedPartialAndTimeout)
         EXPECT_FALSE(xwayland->isReady());
         EXPECT_EQ(server->trackedClientCount(), 0);
     }
-    unsetenv("DOT_XWAYLAND_FAULT");
+    unsetenv("ORBITAL_XWAYLAND_FAULT");
 }
 
 TEST_F(XwaylandTest, RealStartupRepeatedAndCrash)
@@ -1764,7 +1764,7 @@ TEST_F(XwaylandTest, ClipboardBothDirectionsAndIncrementalTransfers)
     auto targets = intern(c, "TARGETS");
     auto utf8 = intern(c, "UTF8_STRING");
     auto incr = intern(c, "INCR");
-    auto property = intern(c, "DOT_TEST_SELECTION");
+    auto property = intern(c, "ORBITAL_TEST_SELECTION");
     auto managerAtom = intern(c, "CLIPBOARD_MANAGER");
     auto saveTargets = intern(c, "SAVE_TARGETS");
     const std::string mime = "text/plain;charset=utf-8";
@@ -2672,7 +2672,7 @@ TEST_F(XwaylandTest, RealSoftwareRenderingAndInput)
         output.pixelSize = base::Size(base::roundToInt(800 * scale), base::roundToInt(600 * scale));
         compositor->setOutputScale(output.scale);
         wayland::updateOutputGlobal(outputGlobal, &output);
-        const char *variable = getenv("DOT_TEST_DRM_DEVICE");
+        const char *variable = getenv("ORBITAL_TEST_DRM_DEVICE");
         const std::string devicePath = variable ? variable : "";
         int drmFd = devicePath.empty() ? -1 : open(devicePath.c_str(), O_RDWR | O_CLOEXEC);
         gbm_device *device = drmFd >= 0 ? gbm_create_device(drmFd) : nullptr;
@@ -3024,7 +3024,7 @@ TEST_F(XwaylandTest, WaylandDragDropsOnAnX11Window)
     EXPECT_NE(dropTime, xcb_timestamp_t(XCB_CURRENT_TIME));
     EXPECT_EQ(position.data.data32[3], dropTime);
     xcb_convert_selection(x.c, x.window, x["XdndSelection"], x["text/plain"],
-                          x["DOT_TEST_DROP"], dropTime);
+                          x["ORBITAL_TEST_DROP"], dropTime);
     xcb_flush(x.c);
     ASSERT_TRUE(until([&] {
         native.pump();
@@ -3592,7 +3592,7 @@ protected:
         EXPECT_EQ(window->processId(), client.process.pid());
         EXPECT_FALSE(window->title().empty());
         {
-            const char *variable = getenv("DOT_TEST_DRM_DEVICE");
+            const char *variable = getenv("ORBITAL_TEST_DRM_DEVICE");
             const std::string devicePath = variable ? variable : "";
             int drmFd = devicePath.empty() ? -1 : open(devicePath.c_str(), O_RDWR | O_CLOEXEC);
             gbm_device *device = drmFd >= 0 ? gbm_create_device(drmFd) : nullptr;
@@ -3691,10 +3691,10 @@ TEST_F(XwaylandApplicationTest, GtkX11)
 
 TEST_F(XwaylandApplicationTest, Xterm)
 {
-    const char *xterm = getenv("DOT_XTERM");
+    const char *xterm = getenv("ORBITAL_XTERM");
     const std::string executable = xterm ? xterm : base::paths::findExecutable("xterm");
     if (executable.empty())
-        GTEST_SKIP() << "xterm unavailable; set DOT_XTERM to a test binary";
+        GTEST_SKIP() << "xterm unavailable; set ORBITAL_XTERM to a test binary";
     exercise(executable,
              {"-title", "Dot X11 terminal", "-e", "/bin/sh", "-c",
               "printf 'Dot X11 rendering and input\\n'; exec cat"});

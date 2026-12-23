@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_DECORATION_DECORATION_H_
-#define DOT_DECORATION_DECORATION_H_
+#ifndef ORBITAL_DECORATION_DECORATION_H_
+#define ORBITAL_DECORATION_DECORATION_H_
 
 #include <memory>
 #include <optional>
@@ -129,4 +129,4 @@ private:
 
 } // namespace orbital::decoration
 
-#endif // DOT_DECORATION_DECORATION_H_
+#endif // ORBITAL_DECORATION_DECORATION_H_

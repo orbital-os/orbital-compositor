@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/keyboard_delegate.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_INPUT_KEYBOARD_DELEGATE_H_
-#define DOT_INPUT_KEYBOARD_DELEGATE_H_
+#ifndef ORBITAL_INPUT_KEYBOARD_DELEGATE_H_
+#define ORBITAL_INPUT_KEYBOARD_DELEGATE_H_
 
 #include <chrono>
 #include <map>
@@ -47,4 +47,4 @@ public:
 
 } // namespace orbital::input
 
-#endif // DOT_INPUT_KEYBOARD_DELEGATE_H_
+#endif // ORBITAL_INPUT_KEYBOARD_DELEGATE_H_

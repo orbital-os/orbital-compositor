@@ -51,7 +51,7 @@ std::optional<CompositorOptions> CompositorOptions::parse(int argc, char **argv)
     parser.addOption({"display-config-service",
                       "Session D-Bus name for native display configuration.", "name",
                       "org.orbital.DisplayConfig"});
-#ifdef DOT_ENABLE_XWAYLAND
+#ifdef ORBITAL_ENABLE_XWAYLAND
     parser.addOption({"xwayland", "Enable the X11 frontend (enabled by default)."});
     parser.addOption({"no-xwayland", "Disable the X11 frontend; overrides --xwayland."});
     parser.addOption({"xwayland-shm", "Use Xwayland software buffers for diagnostics."});
@@ -118,7 +118,7 @@ std::optional<CompositorOptions> CompositorOptions::parse(int argc, char **argv)
     options.windowPlacementClients = parser.values("window-placement-client");
     options.inputMethodId = parser.value("input-method");
     options.displayConfigService = parser.value("display-config-service");
-#ifdef DOT_ENABLE_XWAYLAND
+#ifdef ORBITAL_ENABLE_XWAYLAND
     options.xwayland = !parser.isSet("no-xwayland");
     options.xwaylandSoftware = parser.isSet("xwayland-shm");
 #else
@@ -132,7 +132,7 @@ std::optional<CompositorOptions> CompositorOptions::parse(int argc, char **argv)
 
 std::vector<std::string> captureExecutables(const CompositorOptions &options)
 {
-    std::vector<std::string> executables {DOT_PORTAL_BACKEND};
+    std::vector<std::string> executables {ORBITAL_PORTAL_BACKEND};
     executables.insert(executables.end(), options.captureClients.begin(), options.captureClients.end());
     return executables;
 }

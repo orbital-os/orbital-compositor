@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_XWAYLAND_FD_WATCH_H_
-#define DOT_XWAYLAND_FD_WATCH_H_
+#ifndef ORBITAL_XWAYLAND_FD_WATCH_H_
+#define ORBITAL_XWAYLAND_FD_WATCH_H_
 
 #include <cstdint>
 #include <functional>
@@ -58,4 +58,4 @@ private:
 
 } // namespace orbital::xwayland
 
-#endif // DOT_XWAYLAND_FD_WATCH_H_
+#endif // ORBITAL_XWAYLAND_FD_WATCH_H_

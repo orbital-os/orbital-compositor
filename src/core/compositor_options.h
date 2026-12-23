@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_CORE_COMPOSITOR_OPTIONS_H_
-#define DOT_CORE_COMPOSITOR_OPTIONS_H_
+#ifndef ORBITAL_CORE_COMPOSITOR_OPTIONS_H_
+#define ORBITAL_CORE_COMPOSITOR_OPTIONS_H_
 
 #include <optional>
 #include <string>
@@ -50,4 +50,4 @@ std::vector<std::string> captureExecutables(const CompositorOptions &options);
 
 } // namespace orbital::core
 
-#endif // DOT_CORE_COMPOSITOR_OPTIONS_H_
+#endif // ORBITAL_CORE_COMPOSITOR_OPTIONS_H_

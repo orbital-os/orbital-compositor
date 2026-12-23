@@ -111,7 +111,7 @@
 #include "wm/window.h"
 #include "wm/window_cycle_controller.h"
 
-#ifdef DOT_ENABLE_XWAYLAND
+#ifdef ORBITAL_ENABLE_XWAYLAND
 #include "xwayland/xwayland_server.h"
 #endif
 
@@ -617,7 +617,7 @@ bool CompositorShell::init()
         m_windowDebugService = std::make_unique<session::WindowDebugService>(&m_windowManager);
         m_windowDebugService->setInput(&m_inputManager);
         if (!m_options.noDrm)
-            m_windowDebugService->setInputGate("/etc/dot/window-debug-input");
+            m_windowDebugService->setInputGate("/etc/orbital/window-debug-input");
         m_windowDebugService->setOutputStats([this] {
             std::vector<std::string> lines;
             if (m_backend) {
@@ -805,7 +805,7 @@ shell::ScreenCaptureServices CompositorShell::screenCaptureServices(shell::DockW
         services.grabber = shell::createScreenGrabber(m_globals->imageCapture(), m_globals->toplevelList());
     services.selection = m_seat.selection();
     services.settingsPath = preferencesFile("shell");
-    services.recorder = DOT_SCREEN_RECORDER;
+    services.recorder = ORBITAL_SCREEN_RECORDER;
     services.recorderEnvironment = childEnvironment();
     services.recorderConnection = [this] {
         return m_globals ? m_globals->privileged()->createCaptureConnection() : -1;
@@ -830,12 +830,12 @@ bool CompositorShell::initWayland()
         return false;
 
     m_security = std::make_unique<wayland::ExecutableSecurityDelegate>(
-            withExecutables({"/usr/bin/dot-services"}, m_options.clipboardClients),
+            withExecutables({"/usr/bin/orbital-services"}, m_options.clipboardClients),
             captureExecutables(m_options),
-            std::vector<std::string> {"/usr/bin/dot-services",
-                                      "/usr/bin/dot-polkit-agent"},
+            std::vector<std::string> {"/usr/bin/orbital-services",
+                                      "/usr/bin/orbital-polkit-agent"},
             !m_options.noDrm,
-            withExecutables({"/usr/bin/dot-computer-use"}, m_options.computerControlClients),
+            withExecutables({"/usr/bin/orbital-computer-use"}, m_options.computerControlClients),
             withExecutables({"/usr/bin/reef"}, m_options.windowPlacementClients));
 
     wayland::ProtocolGlobals::Dependencies dependencies;
@@ -949,7 +949,7 @@ bool CompositorShell::initWayland()
 
 void CompositorShell::initXwayland()
 {
-#ifdef DOT_ENABLE_XWAYLAND
+#ifdef ORBITAL_ENABLE_XWAYLAND
     m_xwayland = std::make_unique<xwayland::XwaylandServer>(
             m_server->display(), m_globals->privileged(), &m_windowManager);
     // Xwayland starts on demand, so the input method runs without X11 until it does.
@@ -1066,7 +1066,7 @@ void CompositorShell::applyScale()
     m_cursor.setScale(m_outputModel.scale.value());
     if (m_backend && m_backend->renderer())
         m_backend->renderer()->setRasterScale(m_outputModel.scale.value());
-#ifdef DOT_ENABLE_XWAYLAND
+#ifdef ORBITAL_ENABLE_XWAYLAND
     // Before the outputs are re-sent: Xwayland sizes its screen from them.
     if (m_xwayland)
         m_xwayland->setScale(m_outputModel.scale.value());
@@ -1238,7 +1238,7 @@ bool CompositorShell::initDisplay()
                 m_dockLayout.setSessionStarting(false);
         }));
     }
-#ifdef DOT_ENABLE_XWAYLAND
+#ifdef ORBITAL_ENABLE_XWAYLAND
     m_displayRuntime->maximumScaleChanged = [this](double scale) {
         if (m_xwayland)
             m_xwayland->setScale(scale);

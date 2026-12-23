@@ -7,8 +7,8 @@
 //           chromium/src/ui/gfx/font_fallback_linux.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_DECORATION_TEXT_H_
-#define DOT_DECORATION_TEXT_H_
+#ifndef ORBITAL_DECORATION_TEXT_H_
+#define ORBITAL_DECORATION_TEXT_H_
 
 #include <memory>
 #include <string>
@@ -43,4 +43,4 @@ private:
 
 } // namespace orbital::decoration
 
-#endif // DOT_DECORATION_TEXT_H_
+#endif // ORBITAL_DECORATION_TEXT_H_

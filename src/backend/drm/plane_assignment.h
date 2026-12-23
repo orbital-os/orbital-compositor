@@ -7,8 +7,8 @@
 //               (HardwareDisplayPlaneManager::IsCompatible / AssignOverlayPlanes)
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_BACKEND_DRM_PLANE_ASSIGNMENT_H_
-#define DOT_BACKEND_DRM_PLANE_ASSIGNMENT_H_
+#ifndef ORBITAL_BACKEND_DRM_PLANE_ASSIGNMENT_H_
+#define ORBITAL_BACKEND_DRM_PLANE_ASSIGNMENT_H_
 
 #include <cstdint>
 #include <vector>
@@ -36,4 +36,4 @@ std::vector<PlaneAssignment> assignPlanes(const std::vector<DrmPlane>& planes, i
 
 } // namespace orbital::backend
 
-#endif // DOT_BACKEND_DRM_PLANE_ASSIGNMENT_H_
+#endif // ORBITAL_BACKEND_DRM_PLANE_ASSIGNMENT_H_

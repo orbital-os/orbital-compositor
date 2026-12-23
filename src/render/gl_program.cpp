@@ -134,7 +134,7 @@ std::string fragmentPrecisionDefines()
     GLint range[2] = {};
     GLint precision = 0;
     glGetShaderPrecisionFormat(GL_FRAGMENT_SHADER, GL_HIGH_FLOAT, range, &precision);
-    return precision > 0 ? "#define DOT_FRAGMENT_HIGHP 1\n" : "";
+    return precision > 0 ? "#define ORBITAL_FRAGMENT_HIGHP 1\n" : "";
 }
 
 std::string clippedFragment(const char *body, const char *extensions)

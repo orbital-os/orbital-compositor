@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_TESTS_FAKE_LOGIND_H
-#define DOT_TESTS_FAKE_LOGIND_H
+#ifndef ORBITAL_TESTS_FAKE_LOGIND_H
+#define ORBITAL_TESTS_FAKE_LOGIND_H
 
 #include <fcntl.h>
 #include <memory>
@@ -79,4 +79,4 @@ private:
 
 } // namespace orbital::test
 
-#endif // DOT_TESTS_FAKE_LOGIND_H
+#endif // ORBITAL_TESTS_FAKE_LOGIND_H

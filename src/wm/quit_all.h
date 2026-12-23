@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WM_QUIT_ALL_H_
-#define DOT_WM_QUIT_ALL_H_
+#ifndef ORBITAL_WM_QUIT_ALL_H_
+#define ORBITAL_WM_QUIT_ALL_H_
 
 #include <cstdint>
 #include <functional>
@@ -68,4 +68,4 @@ private:
 
 } // namespace orbital::wm
 
-#endif // DOT_WM_QUIT_ALL_H_
+#endif // ORBITAL_WM_QUIT_ALL_H_

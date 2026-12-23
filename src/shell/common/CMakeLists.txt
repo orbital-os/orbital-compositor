@@ -1,4 +1,4 @@
-add_library(dot-shell-common STATIC
+add_library(orbital-shell-common STATIC
     app_launcher.cpp
     app_launcher.h
     application_badges.cpp
@@ -30,5 +30,5 @@ add_library(dot-shell-common STATIC
     wm_task_windows.cpp
     wm_task_windows.h
 )
-target_link_libraries(dot-shell-common PUBLIC dot-core dot-wm Orbital::ToolkitBase
+target_link_libraries(orbital-shell-common PUBLIC orbital-core orbital-wm Orbital::ToolkitBase
     Orbital::Toolkit PkgConfig::TitleText)

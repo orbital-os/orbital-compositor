@@ -8,8 +8,8 @@
 //               overlay_strategy_single_on_top.cc
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_SCENE_OVERLAY_CANDIDATE_H_
-#define DOT_SCENE_OVERLAY_CANDIDATE_H_
+#ifndef ORBITAL_SCENE_OVERLAY_CANDIDATE_H_
+#define ORBITAL_SCENE_OVERLAY_CANDIDATE_H_
 
 #include <memory>
 #include <vector>
@@ -78,4 +78,4 @@ OverlayPlan proposeOverlays(Node& root, const base::Size& outputSize, size_t max
 
 } // namespace orbital::scene
 
-#endif // DOT_SCENE_OVERLAY_CANDIDATE_H_
+#endif // ORBITAL_SCENE_OVERLAY_CANDIDATE_H_

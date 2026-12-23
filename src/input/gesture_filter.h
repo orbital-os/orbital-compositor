@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_INPUT_GESTURE_FILTER_H_
-#define DOT_INPUT_GESTURE_FILTER_H_
+#ifndef ORBITAL_INPUT_GESTURE_FILTER_H_
+#define ORBITAL_INPUT_GESTURE_FILTER_H_
 
 #include <cstdint>
 
@@ -24,4 +24,4 @@ public:
 
 } // namespace orbital::input
 
-#endif // DOT_INPUT_GESTURE_FILTER_H_
+#endif // ORBITAL_INPUT_GESTURE_FILTER_H_

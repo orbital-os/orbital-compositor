@@ -409,7 +409,7 @@ TEST_F(KeyTranslatorTest, DeliveredKeysIncludeTheSentModifiers)
 
 TEST(IsTerminal, KnownTerminalsAreRecognised)
 {
-    EXPECT_TRUE(isTerminal("dot-terminal"));
+    EXPECT_TRUE(isTerminal("orbital-terminal"));
     EXPECT_TRUE(isTerminal("org.gnome.Console"));
     EXPECT_FALSE(isTerminal("google-chrome"));
     EXPECT_FALSE(isTerminal("code"));

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_LAUNCHPAD_LAUNCHPAD_VIEW_H_
-#define DOT_SHELL_LAUNCHPAD_LAUNCHPAD_VIEW_H_
+#ifndef ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_VIEW_H_
+#define ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_VIEW_H_
 
 #include <chrono>
 #include <map>
@@ -38,7 +38,7 @@ class LaunchpadView final : public ui::View, private ui::Scroller::Target
 {
 public:
     // Carries the desktop id as UTF-8.
-    static constexpr const char *kDesktopIdMimeType = "application/x-dot-desktop-id";
+    static constexpr const char *kDesktopIdMimeType = "application/x-orbital-desktop-id";
 
     LaunchpadView(Launchpad &launchpad, LaunchpadWallpaper &wallpaper, ApplicationBadges &badges);
     ~LaunchpadView() override;
@@ -213,4 +213,4 @@ private:
 
 } // namespace orbital::shell
 
-#endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_VIEW_H_
+#endif // ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_VIEW_H_

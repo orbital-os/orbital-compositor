@@ -8,8 +8,8 @@
 //           chromium/src/ui/gfx/animation/tween.cc
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_SCENE_WINDOW_ANIMATION_H_
-#define DOT_SCENE_WINDOW_ANIMATION_H_
+#ifndef ORBITAL_SCENE_WINDOW_ANIMATION_H_
+#define ORBITAL_SCENE_WINDOW_ANIMATION_H_
 
 #include <functional>
 #include <map>
@@ -295,4 +295,4 @@ private:
 
 } // namespace orbital::scene
 
-#endif // DOT_SCENE_WINDOW_ANIMATION_H_
+#endif // ORBITAL_SCENE_WINDOW_ANIMATION_H_

@@ -6,8 +6,8 @@
 // Upstream: chromium/src/ash/shelf/shelf_layout_manager.{h,cc}
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WM_DOCK_LAYOUT_MANAGER_H_
-#define DOT_WM_DOCK_LAYOUT_MANAGER_H_
+#ifndef ORBITAL_WM_DOCK_LAYOUT_MANAGER_H_
+#define ORBITAL_WM_DOCK_LAYOUT_MANAGER_H_
 
 #include <map>
 #include <memory>
@@ -139,4 +139,4 @@ private:
 
 } // namespace orbital::wm
 
-#endif // DOT_WM_DOCK_LAYOUT_MANAGER_H_
+#endif // ORBITAL_WM_DOCK_LAYOUT_MANAGER_H_

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_CORE_MAIN_LOOP_H_
-#define DOT_CORE_MAIN_LOOP_H_
+#ifndef ORBITAL_CORE_MAIN_LOOP_H_
+#define ORBITAL_CORE_MAIN_LOOP_H_
 
 #include <memory>
 
@@ -36,4 +36,4 @@ base::EventLoop *mainLoop();
 
 } // namespace orbital::core
 
-#endif // DOT_CORE_MAIN_LOOP_H_
+#endif // ORBITAL_CORE_MAIN_LOOP_H_

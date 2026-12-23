@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_DOCK_DOCK_MODEL_H_
-#define DOT_SHELL_DOCK_DOCK_MODEL_H_
+#ifndef ORBITAL_SHELL_DOCK_DOCK_MODEL_H_
+#define ORBITAL_SHELL_DOCK_DOCK_MODEL_H_
 
 #include <cstdint>
 #include <functional>
@@ -59,7 +59,7 @@ struct DockItem {
 class DockModel : public ListModelSignals
 {
 public:
-    static constexpr const char *kLaunchpadId = "dot-launchpad";
+    static constexpr const char *kLaunchpadId = "orbital-launchpad";
     static constexpr std::chrono::milliseconds kQuitGrace{3000};
     // An upgrade can remove a desktop file and put it back seconds later.
     static constexpr std::chrono::milliseconds kUninstallGrace{3000};
@@ -166,4 +166,4 @@ private:
 
 } // namespace orbital::shell
 
-#endif // DOT_SHELL_DOCK_DOCK_MODEL_H_
+#endif // ORBITAL_SHELL_DOCK_DOCK_MODEL_H_

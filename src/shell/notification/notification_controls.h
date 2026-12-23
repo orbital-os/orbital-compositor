@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_NOTIFICATION_NOTIFICATION_CONTROLS_H_
-#define DOT_SHELL_NOTIFICATION_NOTIFICATION_CONTROLS_H_
+#ifndef ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_CONTROLS_H_
+#define ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_CONTROLS_H_
 
 #include <functional>
 #include <memory>
@@ -109,4 +109,4 @@ ui::Color pillFill(ui::Color surface, bool hovered, bool pressed);
 
 } // namespace orbital::shell
 
-#endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_CONTROLS_H_
+#endif // ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_CONTROLS_H_

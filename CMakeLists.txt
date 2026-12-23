@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(dot-compositor
+project(orbital-compositor
     VERSION 1.0
     DESCRIPTION "Dot Wayland compositor and window manager"
     LANGUAGES C CXX
@@ -21,12 +21,12 @@ include(CTest)
 # session bus, runtime directory and home, with the account's home out of
 # reach.
 if(BUILD_TESTING)
-    find_program(DOT_PYTHON python3 REQUIRED)
-    find_program(DOT_DBUS_RUN_SESSION dbus-run-session REQUIRED)
-    set(DOT_TEST_RECORD ${CMAKE_BINARY_DIR}/Testing/isolation)
-    set(CMAKE_TEST_LAUNCHER ${DOT_PYTHON} ${PROJECT_SOURCE_DIR}/tests/isolate.py
+    find_program(ORBITAL_PYTHON python3 REQUIRED)
+    find_program(ORBITAL_DBUS_RUN_SESSION dbus-run-session REQUIRED)
+    set(ORBITAL_TEST_RECORD ${CMAKE_BINARY_DIR}/Testing/isolation)
+    set(CMAKE_TEST_LAUNCHER ${ORBITAL_PYTHON} ${PROJECT_SOURCE_DIR}/tests/isolate.py
         --keep ${PROJECT_SOURCE_DIR} --keep ${CMAKE_BINARY_DIR}
-        --record ${DOT_TEST_RECORD}/writes.log -- ${DOT_DBUS_RUN_SESSION} --)
+        --record ${ORBITAL_TEST_RECORD}/writes.log -- ${ORBITAL_DBUS_RUN_SESSION} --)
 endif()
 
 find_package(PkgConfig REQUIRED)
@@ -45,13 +45,13 @@ pkg_check_modules(WaylandProtocols REQUIRED wayland-protocols>=1.39)
 pkg_get_variable(WAYLAND_PROTOCOLS_DATADIR wayland-protocols pkgdatadir)
 pkg_get_variable(WAYLAND_SCANNER wayland-scanner wayland_scanner)
 
-set(DOT_PROTOCOL_DIR ${CMAKE_BINARY_DIR}/wayland-protocols)
-file(MAKE_DIRECTORY ${DOT_PROTOCOL_DIR})
+set(ORBITAL_PROTOCOL_DIR ${CMAKE_BINARY_DIR}/wayland-protocols)
+file(MAKE_DIRECTORY ${ORBITAL_PROTOCOL_DIR})
 
 function(dot_wayland_protocol name xml)
-    set(code ${DOT_PROTOCOL_DIR}/${name}-protocol.c)
-    set(server ${DOT_PROTOCOL_DIR}/${name}-server-protocol.h)
-    set(client ${DOT_PROTOCOL_DIR}/${name}-client-protocol.h)
+    set(code ${ORBITAL_PROTOCOL_DIR}/${name}-protocol.c)
+    set(server ${ORBITAL_PROTOCOL_DIR}/${name}-server-protocol.h)
+    set(client ${ORBITAL_PROTOCOL_DIR}/${name}-client-protocol.h)
     add_custom_command(OUTPUT ${code}
         COMMAND ${WAYLAND_SCANNER} private-code ${xml} ${code}
         DEPENDS ${xml} VERBATIM)
@@ -104,13 +104,13 @@ dot_wayland_protocol(linux-dmabuf-v1
 dot_wayland_protocol(linux-drm-syncobj-v1
     ${WAYLAND_PROTOCOLS_DATADIR}/staging/linux-drm-syncobj/linux-drm-syncobj-v1.xml)
 
-# dot-toolkit/protocols keeps the client-side copy; the two copies must stay
+# orbital-toolkit/protocols keeps the client-side copy; the two copies must stay
 # byte-identical.
-set(DOT_PRIVATE_PROTOCOL_DIR ${CMAKE_CURRENT_SOURCE_DIR}/protocols)
-dot_wayland_protocol(dot-shell-v1
-    ${DOT_PRIVATE_PROTOCOL_DIR}/dot-shell-v1.xml)
-dot_wayland_protocol(dot-computer-control-v1
-    ${DOT_PRIVATE_PROTOCOL_DIR}/dot-computer-control-v1.xml)
+set(ORBITAL_PRIVATE_PROTOCOL_DIR ${CMAKE_CURRENT_SOURCE_DIR}/protocols)
+dot_wayland_protocol(orbital-shell-v1
+    ${ORBITAL_PRIVATE_PROTOCOL_DIR}/orbital-shell-v1.xml)
+dot_wayland_protocol(orbital-computer-control-v1
+    ${ORBITAL_PRIVATE_PROTOCOL_DIR}/orbital-computer-control-v1.xml)
 
 dot_wayland_protocol(cursor-shape-v1
     ${WAYLAND_PROTOCOLS_DATADIR}/staging/cursor-shape/cursor-shape-v1.xml)
@@ -118,16 +118,16 @@ dot_wayland_protocol(cursor-shape-v1
 # Generate its descriptors only; no tablet global or capability is advertised.
 dot_wayland_protocol(tablet-v2
     ${WAYLAND_PROTOCOLS_DATADIR}/unstable/tablet/tablet-unstable-v2.xml)
-dot_wayland_protocol(dot-window-hints-v1
-    ${CMAKE_CURRENT_SOURCE_DIR}/protocols/dot-window-hints-v1.xml)
-dot_wayland_protocol(dot-surface-blur-v1
-    ${CMAKE_CURRENT_SOURCE_DIR}/protocols/dot-surface-blur-v1.xml)
-dot_wayland_protocol(dot-status-item-v1
-    ${DOT_PRIVATE_PROTOCOL_DIR}/dot-status-item-v1.xml)
-dot_wayland_protocol(dot-main-menu-v1
-    ${DOT_PRIVATE_PROTOCOL_DIR}/dot-main-menu-v1.xml)
-dot_wayland_protocol(dot-window-placement-v1
-    ${DOT_PRIVATE_PROTOCOL_DIR}/dot-window-placement-v1.xml)
+dot_wayland_protocol(orbital-window-hints-v1
+    ${CMAKE_CURRENT_SOURCE_DIR}/protocols/orbital-window-hints-v1.xml)
+dot_wayland_protocol(orbital-surface-blur-v1
+    ${CMAKE_CURRENT_SOURCE_DIR}/protocols/orbital-surface-blur-v1.xml)
+dot_wayland_protocol(orbital-status-item-v1
+    ${ORBITAL_PRIVATE_PROTOCOL_DIR}/orbital-status-item-v1.xml)
+dot_wayland_protocol(orbital-main-menu-v1
+    ${ORBITAL_PRIVATE_PROTOCOL_DIR}/orbital-main-menu-v1.xml)
+dot_wayland_protocol(orbital-window-placement-v1
+    ${ORBITAL_PRIVATE_PROTOCOL_DIR}/orbital-window-placement-v1.xml)
 dot_wayland_protocol(ext-data-control-v1
     ${WAYLAND_PROTOCOLS_DATADIR}/staging/ext-data-control/ext-data-control-v1.xml)
 dot_wayland_protocol(wlr-data-control-unstable-v1
@@ -147,10 +147,10 @@ dot_wayland_protocol(text-input-unstable-v1
 dot_wayland_protocol(text-input-unstable-v3
     ${WAYLAND_PROTOCOLS_DATADIR}/unstable/text-input/text-input-unstable-v3.xml)
 dot_wayland_protocol(input-method-unstable-v2
-    ${DOT_PRIVATE_PROTOCOL_DIR}/input-method-unstable-v2.xml)
+    ${ORBITAL_PRIVATE_PROTOCOL_DIR}/input-method-unstable-v2.xml)
 dot_wayland_protocol(virtual-keyboard-unstable-v1
-    ${DOT_PRIVATE_PROTOCOL_DIR}/virtual-keyboard-unstable-v1.xml)
-add_library(dot-protocols STATIC
+    ${ORBITAL_PRIVATE_PROTOCOL_DIR}/virtual-keyboard-unstable-v1.xml)
+add_library(orbital-protocols STATIC
     ${text-input-unstable-v1_SOURCES}
     ${text-input-unstable-v3_SOURCES}
     ${input-method-unstable-v2_SOURCES}
@@ -172,21 +172,21 @@ add_library(dot-protocols STATIC
     ${fractional-scale-v1_SOURCES}
     ${xdg-output-unstable-v1_SOURCES}
     ${ext-data-control-v1_SOURCES} ${wlr-data-control-unstable-v1_SOURCES}
-    ${dot-window-hints-v1_SOURCES} ${dot-surface-blur-v1_SOURCES} ${xdg-shell_SOURCES} ${xdg-decoration_SOURCES}
-    ${dot-status-item-v1_SOURCES}
-    ${dot-main-menu-v1_SOURCES}
-    ${dot-window-placement-v1_SOURCES}
+    ${orbital-window-hints-v1_SOURCES} ${orbital-surface-blur-v1_SOURCES} ${xdg-shell_SOURCES} ${xdg-decoration_SOURCES}
+    ${orbital-status-item-v1_SOURCES}
+    ${orbital-main-menu-v1_SOURCES}
+    ${orbital-window-placement-v1_SOURCES}
     ${xdg-dialog-v1_SOURCES}
     ${xdg-foreign-unstable-v2_SOURCES}
     ${xdg-toplevel-drag-v1_SOURCES}
     ${cursor-shape-v1_SOURCES} ${tablet-v2_SOURCES} ${linux-dmabuf-v1_SOURCES}
-    ${linux-drm-syncobj-v1_SOURCES} ${dot-shell-v1_SOURCES}
-    ${dot-computer-control-v1_SOURCES})
-target_include_directories(dot-protocols PUBLIC ${DOT_PROTOCOL_DIR})
-target_link_libraries(dot-protocols PUBLIC PkgConfig::WaylandServer)
-set_target_properties(dot-protocols PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    ${linux-drm-syncobj-v1_SOURCES} ${orbital-shell-v1_SOURCES}
+    ${orbital-computer-control-v1_SOURCES})
+target_include_directories(orbital-protocols PUBLIC ${ORBITAL_PROTOCOL_DIR})
+target_link_libraries(orbital-protocols PUBLIC PkgConfig::WaylandServer)
+set_target_properties(orbital-protocols PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-core STATIC
+add_library(orbital-core STATIC
     src/core/logging.cpp
     src/core/logging.h
     src/core/main_loop.cpp
@@ -196,11 +196,11 @@ add_library(dot-core STATIC
     src/core/process_environment.cpp
     src/core/process_environment.h
 )
-target_include_directories(dot-core PUBLIC src)
-target_link_libraries(dot-core PUBLIC Orbital::ToolkitBase)
-set_target_properties(dot-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-core PUBLIC src)
+target_link_libraries(orbital-core PUBLIC Orbital::ToolkitBase)
+set_target_properties(orbital-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-display STATIC
+add_library(orbital-display STATIC
     src/display/callback_native_display_delegate.cpp
     src/display/callback_native_display_delegate.h
     src/display/display_configuration_controller.cpp
@@ -233,21 +233,21 @@ add_library(dot-display STATIC
     src/display/recommended_scale.cpp
     src/display/recommended_scale.h
 )
-target_include_directories(dot-display PUBLIC src)
-target_link_libraries(dot-display PUBLIC dot-core Orbital::ToolkitBase)
-set_target_properties(dot-display PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-display PUBLIC src)
+target_link_libraries(orbital-display PUBLIC orbital-core Orbital::ToolkitBase)
+set_target_properties(orbital-display PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-display-ipc STATIC
+add_library(orbital-display-ipc STATIC
     src/ipc/display_config_service.cpp
     src/ipc/display_config_service.h
     src/ipc/display_dbus_types.cpp
     src/ipc/display_dbus_types.h
 )
-target_include_directories(dot-display-ipc PUBLIC src)
-target_link_libraries(dot-display-ipc PUBLIC dot-display)
-set_target_properties(dot-display-ipc PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-display-ipc PUBLIC src)
+target_link_libraries(orbital-display-ipc PUBLIC orbital-display)
+set_target_properties(orbital-display-ipc PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-wayland STATIC
+add_library(orbital-wayland STATIC
     src/wayland/client_tracker.cpp
     src/wayland/client_tracker.h
     src/wayland/scoped_wl.h
@@ -262,21 +262,21 @@ add_library(dot-wayland STATIC
     src/wayland/security_delegate.h
 )
 
-target_include_directories(dot-wayland PUBLIC src)
-target_link_libraries(dot-wayland PUBLIC dot-core PkgConfig::WaylandServer)
-set_target_properties(dot-wayland PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-wayland PUBLIC src)
+target_link_libraries(orbital-wayland PUBLIC orbital-core PkgConfig::WaylandServer)
+set_target_properties(orbital-wayland PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-sync STATIC
+add_library(orbital-sync STATIC
     src/render/sync_fence.cpp
     src/render/sync_fence.h
     src/render/drm_syncobj.cpp
     src/render/drm_syncobj.h
 )
-target_include_directories(dot-sync PUBLIC src)
-target_link_libraries(dot-sync PUBLIC dot-core PkgConfig::Libdrm)
-set_target_properties(dot-sync PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-sync PUBLIC src)
+target_link_libraries(orbital-sync PUBLIC orbital-core PkgConfig::Libdrm)
+set_target_properties(orbital-sync PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-scene STATIC
+add_library(orbital-scene STATIC
     src/scene/window_visual_node.cpp
     src/scene/motion.cpp
     src/scene/motion.h
@@ -317,11 +317,11 @@ add_library(dot-scene STATIC
     src/render/dmabuf.h
     src/render/texture.h
 )
-target_include_directories(dot-scene PUBLIC src)
-target_link_libraries(dot-scene PUBLIC dot-core dot-sync Orbital::ToolkitBase Orbital::Toolkit)
-set_target_properties(dot-scene PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-scene PUBLIC src)
+target_link_libraries(orbital-scene PUBLIC orbital-core orbital-sync Orbital::ToolkitBase Orbital::Toolkit)
+set_target_properties(orbital-scene PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-compositor-core STATIC
+add_library(orbital-compositor-core STATIC
     src/compositor/buffer.cpp
     src/compositor/buffer.h
     src/compositor/dmabuf_buffer.cpp
@@ -353,16 +353,16 @@ add_library(dot-compositor-core STATIC
     src/wayland/protocols/wl_shm.cpp
     src/wayland/protocols/wl_shm.h
 )
-target_include_directories(dot-compositor-core PUBLIC src)
-target_link_libraries(dot-compositor-core PUBLIC dot-wayland dot-scene dot-protocols
+target_include_directories(orbital-compositor-core PUBLIC src)
+target_link_libraries(orbital-compositor-core PUBLIC orbital-wayland orbital-scene orbital-protocols
     Orbital::Toolkit)
-set_target_properties(dot-compositor-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(orbital-compositor-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-input-dbus STATIC src/input/dbus_export.cpp src/input/dbus_export.h)
-target_include_directories(dot-input-dbus PUBLIC src)
-target_link_libraries(dot-input-dbus PUBLIC dot-core Orbital::ToolkitBase)
+add_library(orbital-input-dbus STATIC src/input/dbus_export.cpp src/input/dbus_export.h)
+target_include_directories(orbital-input-dbus PUBLIC src)
+target_link_libraries(orbital-input-dbus PUBLIC orbital-core Orbital::ToolkitBase)
 
-add_library(dot-mouse-settings STATIC
+add_library(orbital-mouse-settings STATIC
     src/input/mouse_settings.cpp
     src/input/mouse_settings.h
     src/input/pointer_acceleration.cpp
@@ -374,24 +374,24 @@ add_library(dot-mouse-settings STATIC
     src/input/touchscreen_settings.cpp
     src/input/touchscreen_settings.h
 )
-target_include_directories(dot-mouse-settings PUBLIC src)
-target_link_libraries(dot-mouse-settings PUBLIC dot-input-dbus)
+target_include_directories(orbital-mouse-settings PUBLIC src)
+target_link_libraries(orbital-mouse-settings PUBLIC orbital-input-dbus)
 
-add_library(dot-keyboard-settings STATIC
+add_library(orbital-keyboard-settings STATIC
     src/input/keyboard_settings.cpp
     src/input/keyboard_settings.h
 )
-target_include_directories(dot-keyboard-settings PUBLIC src)
-target_link_libraries(dot-keyboard-settings PUBLIC dot-input-dbus)
+target_include_directories(orbital-keyboard-settings PUBLIC src)
+target_link_libraries(orbital-keyboard-settings PUBLIC orbital-input-dbus)
 
-add_library(dot-input-method-settings STATIC
+add_library(orbital-input-method-settings STATIC
     src/input/input_method_settings.cpp
     src/input/input_method_settings.h
 )
-target_include_directories(dot-input-method-settings PUBLIC src)
-target_link_libraries(dot-input-method-settings PUBLIC dot-input-dbus)
+target_include_directories(orbital-input-method-settings PUBLIC src)
+target_link_libraries(orbital-input-method-settings PUBLIC orbital-input-dbus)
 
-add_library(dot-input STATIC
+add_library(orbital-input STATIC
     src/clipboard/selection.cpp
     src/clipboard/selection.h
     src/clipboard/stored_source.cpp
@@ -430,12 +430,12 @@ add_library(dot-input STATIC
     src/input/input_manager.cpp
     src/input/input_manager.h
 )
-target_include_directories(dot-input PUBLIC src)
-target_link_libraries(dot-input PUBLIC dot-display dot-compositor-core Orbital::ToolkitBase
+target_include_directories(orbital-input PUBLIC src)
+target_link_libraries(orbital-input PUBLIC orbital-display orbital-compositor-core Orbital::ToolkitBase
     PkgConfig::Xkbcommon)
-set_target_properties(dot-input PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(orbital-input PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-wm STATIC
+add_library(orbital-wm STATIC
     src/wm/types.cpp
     src/wm/types.h
     src/wm/wm_event.cpp
@@ -522,12 +522,12 @@ add_library(dot-wm STATIC
     src/wm/demo_controller.cpp
     src/wm/demo_controller.h
 )
-target_include_directories(dot-wm PUBLIC src)
-target_link_libraries(dot-wm PUBLIC dot-input dot-compositor-core dot-display
-    dot-core Orbital::ToolkitBase)
-set_target_properties(dot-wm PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-wm PUBLIC src)
+target_link_libraries(orbital-wm PUBLIC orbital-input orbital-compositor-core orbital-display
+    orbital-core Orbital::ToolkitBase)
+set_target_properties(orbital-wm PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-decoration STATIC
+add_library(orbital-decoration STATIC
     src/decoration/shadow.cpp
     src/decoration/shadow.h
     src/decoration/shadow_node.cpp
@@ -549,12 +549,12 @@ add_library(dot-decoration STATIC
     src/decoration/theme_preferences.cpp
     src/decoration/theme_preferences.h
 )
-target_include_directories(dot-decoration PUBLIC src)
-target_link_libraries(dot-decoration PUBLIC dot-wm dot-scene Orbital::Toolkit
+target_include_directories(orbital-decoration PUBLIC src)
+target_link_libraries(orbital-decoration PUBLIC orbital-wm orbital-scene Orbital::Toolkit
     PRIVATE PkgConfig::TitleText)
-set_target_properties(dot-decoration PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(orbital-decoration PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-wayland-input STATIC
+add_library(orbital-wayland-input STATIC
     src/wayland/protocols/input_method.cpp
     src/wayland/protocols/input_method.h
     src/wayland/protocols/text_input.h
@@ -590,11 +590,11 @@ add_library(dot-wayland-input STATIC
     src/wayland/protocols/wl_data_device_manager.cpp
     src/wayland/protocols/wl_data_device_manager.h
 )
-target_include_directories(dot-wayland-input PUBLIC src)
-target_link_libraries(dot-wayland-input PUBLIC dot-input dot-wayland)
-set_target_properties(dot-wayland-input PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-wayland-input PUBLIC src)
+target_link_libraries(orbital-wayland-input PUBLIC orbital-input orbital-wayland)
+set_target_properties(orbital-wayland-input PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-session STATIC
+add_library(orbital-session STATIC
     src/session/applications_service.cpp
     src/session/applications_service.h
     src/session/power_button.cpp
@@ -613,11 +613,11 @@ add_library(dot-session STATIC
     src/session/window_debug_service.cpp
     src/session/window_debug_service.h
 )
-target_include_directories(dot-session PUBLIC src)
-target_link_libraries(dot-session PUBLIC dot-compositor-core dot-wm Orbital::Toolkit)
-set_target_properties(dot-session PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-session PUBLIC src)
+target_link_libraries(orbital-session PUBLIC orbital-compositor-core orbital-wm Orbital::Toolkit)
+set_target_properties(orbital-session PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-computer-control STATIC
+add_library(orbital-computer-control STATIC
     src/computer_control/controller.cpp
     src/computer_control/controller.h
     src/computer_control/permission_consent.cpp
@@ -625,11 +625,11 @@ add_library(dot-computer-control STATIC
     src/computer_control/remembered_apps.cpp
     src/computer_control/remembered_apps.h
 )
-target_include_directories(dot-computer-control PUBLIC src)
-target_link_libraries(dot-computer-control PUBLIC dot-input dot-input-dbus Orbital::ToolkitBase)
-set_target_properties(dot-computer-control PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-computer-control PUBLIC src)
+target_link_libraries(orbital-computer-control PUBLIC orbital-input orbital-input-dbus Orbital::ToolkitBase)
+set_target_properties(orbital-computer-control PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-accelerators STATIC
+add_library(orbital-accelerators STATIC
     src/accelerators/accelerator.cpp
     src/accelerators/accelerator.h
     src/accelerators/accelerator_actions.cpp
@@ -661,11 +661,11 @@ add_library(dot-accelerators STATIC
     src/accelerators/menu_shortcut.cpp
     src/accelerators/menu_shortcut.h
 )
-target_include_directories(dot-accelerators PUBLIC src)
-target_link_libraries(dot-accelerators PUBLIC dot-wm dot-session dot-input-dbus PkgConfig::Xkbcommon)
-set_target_properties(dot-accelerators PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-accelerators PUBLIC src)
+target_link_libraries(orbital-accelerators PUBLIC orbital-wm orbital-session orbital-input-dbus PkgConfig::Xkbcommon)
+set_target_properties(orbital-accelerators PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-wayland-shell STATIC
+add_library(orbital-wayland-shell STATIC
     src/wayland/protocols/dmabuf_scanout_policy.cpp
     src/wayland/protocols/dmabuf_scanout_policy.h
     src/wayland/protocols/xdg_activation.cpp
@@ -698,13 +698,13 @@ add_library(dot-wayland-shell STATIC
     src/wayland/protocols/xdg_toplevel_drag.cpp
     src/wayland/protocols/xdg_toplevel_drag.h
 )
-target_include_directories(dot-wayland-shell PUBLIC src)
-target_link_libraries(dot-wayland-shell
-    PUBLIC dot-wm dot-wayland dot-protocols dot-wayland-input
-           dot-wayland-dmabuf)
-set_target_properties(dot-wayland-shell PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-wayland-shell PUBLIC src)
+target_link_libraries(orbital-wayland-shell
+    PUBLIC orbital-wm orbital-wayland orbital-protocols orbital-wayland-input
+           orbital-wayland-dmabuf)
+set_target_properties(orbital-wayland-shell PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-wayland-private-shell STATIC
+add_library(orbital-wayland-private-shell STATIC
     src/wayland/privileged_client.cpp
     src/wayland/privileged_client.h
     src/wayland/shell_control_channel.cpp
@@ -714,12 +714,12 @@ add_library(dot-wayland-private-shell STATIC
     src/wayland/protocols/foreign_toplevel_list.cpp
     src/wayland/protocols/foreign_toplevel_list.h
 )
-target_include_directories(dot-wayland-private-shell PUBLIC src)
-target_link_libraries(dot-wayland-private-shell
-    PUBLIC dot-wm dot-wayland dot-protocols)
-set_target_properties(dot-wayland-private-shell PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-wayland-private-shell PUBLIC src)
+target_link_libraries(orbital-wayland-private-shell
+    PUBLIC orbital-wm orbital-wayland orbital-protocols)
+set_target_properties(orbital-wayland-private-shell PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-wayland-dmabuf STATIC
+add_library(orbital-wayland-dmabuf STATIC
     src/wayland/protocols/dmabuf_feedback_manager.cpp
     src/wayland/protocols/dmabuf_feedback_manager.h
     src/wayland/protocols/linux_dmabuf.cpp
@@ -727,33 +727,33 @@ add_library(dot-wayland-dmabuf STATIC
     src/wayland/protocols/linux_drm_syncobj.cpp
     src/wayland/protocols/linux_drm_syncobj.h
 )
-target_include_directories(dot-wayland-dmabuf PUBLIC src)
-target_link_libraries(dot-wayland-dmabuf
-    PUBLIC dot-compositor-core dot-wayland dot-protocols dot-sync
+target_include_directories(orbital-wayland-dmabuf PUBLIC src)
+target_link_libraries(orbital-wayland-dmabuf
+    PUBLIC orbital-compositor-core orbital-wayland orbital-protocols orbital-sync
     PRIVATE PkgConfig::Libdrm)
-set_property(TARGET dot-wayland-dmabuf PROPERTY POSITION_INDEPENDENT_CODE ON)
+set_property(TARGET orbital-wayland-dmabuf PROPERTY POSITION_INDEPENDENT_CODE ON)
 
-set(DOT_SHADER_NAMES
+set(ORBITAL_SHADER_NAMES
     color_vertex_shader color_fragment_shader
     texture_vertex_shader texture_fragment_shader
     blur_fragment_shader blur_mask_fragment_shader glass_fragment_shader
     external_fragment_shader external_extension
     rounded_clip clipped_precision clipped_main)
-set(DOT_SHADER_FILES)
-foreach(name IN LISTS DOT_SHADER_NAMES)
-    list(APPEND DOT_SHADER_FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/render/shaders/${name}.glsl")
+set(ORBITAL_SHADER_FILES)
+foreach(name IN LISTS ORBITAL_SHADER_NAMES)
+    list(APPEND ORBITAL_SHADER_FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/render/shaders/${name}.glsl")
 endforeach()
-set(DOT_SHADER_HEADER "${CMAKE_CURRENT_BINARY_DIR}/render_shaders.h")
-add_custom_command(OUTPUT "${DOT_SHADER_HEADER}"
+set(ORBITAL_SHADER_HEADER "${CMAKE_CURRENT_BINARY_DIR}/render_shaders.h")
+add_custom_command(OUTPUT "${ORBITAL_SHADER_HEADER}"
     COMMAND ${CMAKE_COMMAND}
-        "-DOUTPUT=${DOT_SHADER_HEADER}"
+        "-DOUTPUT=${ORBITAL_SHADER_HEADER}"
         "-DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}/src/render/shaders"
-        "-DSHADERS=${DOT_SHADER_NAMES}"
+        "-DSHADERS=${ORBITAL_SHADER_NAMES}"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/src/render/shaders/embed.cmake"
-    DEPENDS ${DOT_SHADER_FILES} src/render/shaders/embed.cmake
+    DEPENDS ${ORBITAL_SHADER_FILES} src/render/shaders/embed.cmake
     VERBATIM)
-add_library(dot-render STATIC
-    "${DOT_SHADER_HEADER}"
+add_library(orbital-render STATIC
+    "${ORBITAL_SHADER_HEADER}"
     src/render/egl_renderer.cpp
     src/render/egl_renderer.h
     src/render/egl_context.cpp
@@ -781,14 +781,14 @@ add_library(dot-render STATIC
     src/render/color_transform.h
     src/render/texture.h
 )
-target_include_directories(dot-render PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
-target_link_libraries(dot-render
-    PUBLIC dot-scene PkgConfig::Egl PkgConfig::GlesV2
+target_include_directories(orbital-render PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+target_link_libraries(orbital-render
+    PUBLIC orbital-scene PkgConfig::Egl PkgConfig::GlesV2
     PRIVATE PkgConfig::Gbm PkgConfig::Libdrm
 )
-set_target_properties(dot-render PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(orbital-render PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-backend STATIC
+add_library(orbital-backend STATIC
     src/backend/drm/amdgpu_boost.cpp
     src/backend/drm/amdgpu_boost.h
     src/backend/drm/drm_commit_coordinator.cpp
@@ -832,50 +832,50 @@ add_library(dot-backend STATIC
     src/backend/input/touchpad_contacts.cpp
     src/backend/input/touchpad_contacts.h
 )
-target_link_libraries(dot-backend
-    PUBLIC dot-core dot-render dot-input dot-mouse-settings PkgConfig::Libdrm
+target_link_libraries(orbital-backend
+    PUBLIC orbital-core orbital-render orbital-input orbital-mouse-settings PkgConfig::Libdrm
     PRIVATE PkgConfig::Libseat PkgConfig::Gbm PkgConfig::Libinput PkgConfig::Libudev
 )
-set_target_properties(dot-backend PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(orbital-backend PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-output-scheduler STATIC src/render/output_scheduler.cpp)
-target_include_directories(dot-output-scheduler PUBLIC src)
-target_link_libraries(dot-backend PUBLIC dot-output-scheduler)
+add_library(orbital-output-scheduler STATIC src/render/output_scheduler.cpp)
+target_include_directories(orbital-output-scheduler PUBLIC src)
+target_link_libraries(orbital-backend PUBLIC orbital-output-scheduler)
 
-add_library(dot-display-runtime STATIC src/display/display_runtime.cpp)
-target_link_libraries(dot-display-runtime PUBLIC dot-backend dot-wayland-shell
-    dot-wm dot-display dot-wayland-input dot-cursor)
-add_library(dot-toolkit-host STATIC
+add_library(orbital-display-runtime STATIC src/display/display_runtime.cpp)
+target_link_libraries(orbital-display-runtime PUBLIC orbital-backend orbital-wayland-shell
+    orbital-wm orbital-display orbital-wayland-input orbital-cursor)
+add_library(orbital-toolkit-host STATIC
     src/toolkit/toolkit_host.cpp src/toolkit/toolkit_host.h
     src/toolkit/compositor_colors.cpp src/toolkit/compositor_colors.h)
-target_include_directories(dot-toolkit-host PUBLIC src)
-target_link_libraries(dot-toolkit-host PUBLIC Orbital::Toolkit dot-render)
+target_include_directories(orbital-toolkit-host PUBLIC src)
+target_link_libraries(orbital-toolkit-host PUBLIC Orbital::Toolkit orbital-render)
 
 find_library(PAM_LIBRARY pam REQUIRED)
-add_executable(dot-auth-helper src/auth/auth_helper.cpp)
-target_link_libraries(dot-auth-helper PRIVATE ${PAM_LIBRARY})
-install(TARGETS dot-auth-helper RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
+add_executable(orbital-auth-helper src/auth/auth_helper.cpp)
+target_link_libraries(orbital-auth-helper PRIVATE ${PAM_LIBRARY})
+install(TARGETS orbital-auth-helper RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
 # Fedora/RHEL use authselect's system-auth rather than Debian's common-*.
-set(_dot_pam_default "${CMAKE_CURRENT_SOURCE_DIR}/data/dot-auth")
+set(_dot_pam_default "${CMAKE_CURRENT_SOURCE_DIR}/data/orbital-auth")
 if(EXISTS "/etc/pam.d/system-auth" AND NOT EXISTS "/etc/pam.d/common-auth")
-    set(_dot_pam_default "${CMAKE_CURRENT_SOURCE_DIR}/data/dot-auth-fedora")
+    set(_dot_pam_default "${CMAKE_CURRENT_SOURCE_DIR}/data/orbital-auth-fedora")
 endif()
-set(DOT_PAM_CONFIG "${_dot_pam_default}" CACHE FILEPATH
+set(ORBITAL_PAM_CONFIG "${_dot_pam_default}" CACHE FILEPATH
     "PAM service file for Dot lock-screen authentication")
-install(FILES "${DOT_PAM_CONFIG}"
-        DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/pam.d RENAME dot-auth)
-# The fingerprint half runs beside dot-auth; it carries pam_fprintd alone.
+install(FILES "${ORBITAL_PAM_CONFIG}"
+        DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/pam.d RENAME orbital-auth)
+# The fingerprint half runs beside orbital-auth; it carries pam_fprintd alone.
 set(_dot_pam_fingerprint_default
-    "${CMAKE_CURRENT_SOURCE_DIR}/data/dot-auth-fingerprint")
+    "${CMAKE_CURRENT_SOURCE_DIR}/data/orbital-auth-fingerprint")
 if(EXISTS "/etc/pam.d/system-auth" AND NOT EXISTS "/etc/pam.d/common-auth")
     set(_dot_pam_fingerprint_default
-        "${CMAKE_CURRENT_SOURCE_DIR}/data/dot-auth-fingerprint-fedora")
+        "${CMAKE_CURRENT_SOURCE_DIR}/data/orbital-auth-fingerprint-fedora")
 endif()
-set(DOT_PAM_FINGERPRINT_CONFIG "${_dot_pam_fingerprint_default}" CACHE FILEPATH
+set(ORBITAL_PAM_FINGERPRINT_CONFIG "${_dot_pam_fingerprint_default}" CACHE FILEPATH
     "PAM service file for Dot fingerprint unlock")
-install(FILES "${DOT_PAM_FINGERPRINT_CONFIG}"
-        DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/pam.d RENAME dot-auth-fingerprint)
-add_library(dot-auth STATIC
+install(FILES "${ORBITAL_PAM_FINGERPRINT_CONFIG}"
+        DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/pam.d RENAME orbital-auth-fingerprint)
+add_library(orbital-auth STATIC
     src/auth/auth_status.cpp src/auth/auth_status.h
     src/auth/auth_ui.cpp src/auth/auth_ui.h
     src/auth/auth_view.cpp src/auth/auth_view.h
@@ -883,23 +883,23 @@ add_library(dot-auth STATIC
     src/auth/pam_backend.cpp src/auth/pam_backend.h
     src/auth/greetd_backend.cpp src/auth/greetd_backend.h
     src/auth/login_sessions.cpp src/auth/login_sessions.h)
-target_include_directories(dot-auth PUBLIC src)
+target_include_directories(orbital-auth PUBLIC src)
 # The menu bar's items and backdrop rules come from the shell's libraries,
 # defined further down.
 find_package(DotClients REQUIRED COMPONENTS accounts)
-target_link_libraries(dot-auth PUBLIC dot-session dot-toolkit-host
-    dot-shell-bar-items dot-shell-wallpaper PRIVATE PkgConfig::TitleText Orbital::AccountsClient)
-target_compile_definitions(dot-auth PRIVATE
-    DOT_AUTH_HELPER="${CMAKE_INSTALL_FULL_LIBEXECDIR}/dot-auth-helper")
+target_link_libraries(orbital-auth PUBLIC orbital-session orbital-toolkit-host
+    orbital-shell-bar-items orbital-shell-wallpaper PRIVATE PkgConfig::TitleText Orbital::AccountsClient)
+target_compile_definitions(orbital-auth PRIVATE
+    ORBITAL_AUTH_HELPER="${CMAKE_INSTALL_FULL_LIBEXECDIR}/orbital-auth-helper")
 
-add_library(dot-switcher STATIC
+add_library(orbital-switcher STATIC
     src/switcher/application_info.cpp src/switcher/application_info.h
     src/switcher/switcher_view.cpp src/switcher/switcher_view.h)
-target_include_directories(dot-switcher PUBLIC src)
-target_link_libraries(dot-switcher PUBLIC dot-wm dot-decoration dot-scene
-    dot-toolkit-host)
+target_include_directories(orbital-switcher PUBLIC src)
+target_link_libraries(orbital-switcher PUBLIC orbital-wm orbital-decoration orbital-scene
+    orbital-toolkit-host)
 
-add_library(dot-shell STATIC
+add_library(orbital-shell STATIC
     src/shell/shell.cpp src/shell/shell.h
     src/shell/shell_data.cpp src/shell/shell_data.h
     src/shell/shell_drag.cpp src/shell/shell_drag.h
@@ -908,36 +908,36 @@ add_library(dot-shell STATIC
     src/shell/shell_text_input.cpp src/shell/shell_text_input.h
     src/shell/shell_window.cpp src/shell/shell_window.h
     src/shell/window_renderer.cpp src/shell/window_renderer.h)
-target_include_directories(dot-shell PUBLIC src)
-target_link_libraries(dot-shell PUBLIC dot-wm dot-input dot-display
-    dot-decoration dot-toolkit-host dot-shell-common PRIVATE dot-wayland-shell)
-target_compile_definitions(dot-shell PRIVATE
-    DOT_SHELL_DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/dot-compositor/shell")
-install(DIRECTORY data/shell/ DESTINATION ${CMAKE_INSTALL_DATADIR}/dot-compositor/shell)
+target_include_directories(orbital-shell PUBLIC src)
+target_link_libraries(orbital-shell PUBLIC orbital-wm orbital-input orbital-display
+    orbital-decoration orbital-toolkit-host orbital-shell-common PRIVATE orbital-wayland-shell)
+target_compile_definitions(orbital-shell PRIVATE
+    ORBITAL_SHELL_DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/orbital-compositor/shell")
+install(DIRECTORY data/shell/ DESTINATION ${CMAKE_INSTALL_DATADIR}/orbital-compositor/shell)
 
-add_library(dot-headless STATIC
+add_library(orbital-headless STATIC
     src/backend/headless/headless_backend.cpp
     src/backend/headless/headless_backend.h
 )
-target_include_directories(dot-headless PUBLIC src)
-target_link_libraries(dot-headless PUBLIC dot-compositor-core)
-set_target_properties(dot-headless PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(orbital-headless PUBLIC src)
+target_link_libraries(orbital-headless PUBLIC orbital-compositor-core)
+set_target_properties(orbital-headless PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_library(dot-wayland-globals STATIC
+add_library(orbital-wayland-globals STATIC
     src/wayland/protocol_globals.cpp
     src/wayland/protocol_globals.h
     src/wayland/protocols/dot_computer_control.cpp
     src/wayland/protocols/dot_computer_control.h
 )
-target_include_directories(dot-wayland-globals PUBLIC src)
-target_link_libraries(dot-wayland-globals
-    PUBLIC dot-wayland dot-compositor-core dot-wayland-input
-           dot-wayland-shell dot-wayland-private-shell dot-wm
-           dot-input dot-input-method-settings dot-computer-control
+target_include_directories(orbital-wayland-globals PUBLIC src)
+target_link_libraries(orbital-wayland-globals
+    PUBLIC orbital-wayland orbital-compositor-core orbital-wayland-input
+           orbital-wayland-shell orbital-wayland-private-shell orbital-wm
+           orbital-input orbital-input-method-settings orbital-computer-control
 )
-set_target_properties(dot-wayland-globals PROPERTIES POSITION_INDEPENDENT_CODE ON)
+set_target_properties(orbital-wayland-globals PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-add_executable(dot-compositor
+add_executable(orbital-compositor
     src/main.cpp
     src/core/compositor_options.cpp
     src/core/compositor_options.h
@@ -946,34 +946,34 @@ add_executable(dot-compositor
     src/core/compositor_shell.cpp
     src/core/compositor_shell.h
 )
-target_link_libraries(dot-compositor PRIVATE dot-display-runtime
-    dot-auth dot-switcher dot-shell dot-wayland-globals dot-headless)
-target_compile_definitions(dot-compositor PRIVATE
-    DOT_PORTAL_BACKEND="${CMAKE_INSTALL_FULL_LIBEXECDIR}/xdg-desktop-portal-dot"
-    DOT_SCREEN_RECORDER="${CMAKE_INSTALL_FULL_LIBEXECDIR}/dot-screenrecorder")
-target_link_libraries(dot-compositor
-    PRIVATE dot-wayland dot-compositor-core dot-backend dot-scene
-            dot-input dot-wayland-input dot-wm
-            dot-wayland-shell dot-decoration dot-wayland-dmabuf
-            dot-wayland-private-shell dot-display-ipc dot-input-method-settings
-            dot-keyboard-settings dot-accelerators)
+target_link_libraries(orbital-compositor PRIVATE orbital-display-runtime
+    orbital-auth orbital-switcher orbital-shell orbital-wayland-globals orbital-headless)
+target_compile_definitions(orbital-compositor PRIVATE
+    ORBITAL_PORTAL_BACKEND="${CMAKE_INSTALL_FULL_LIBEXECDIR}/xdg-desktop-portal-orbital"
+    ORBITAL_SCREEN_RECORDER="${CMAKE_INSTALL_FULL_LIBEXECDIR}/orbital-screenrecorder")
+target_link_libraries(orbital-compositor
+    PRIVATE orbital-wayland orbital-compositor-core orbital-backend orbital-scene
+            orbital-input orbital-wayland-input orbital-wm
+            orbital-wayland-shell orbital-decoration orbital-wayland-dmabuf
+            orbital-wayland-private-shell orbital-display-ipc orbital-input-method-settings
+            orbital-keyboard-settings orbital-accelerators)
 
 pkg_check_modules(WaylandCaptureClient REQUIRED IMPORTED_TARGET wayland-client)
-add_executable(dot-screenshot src/tools/screenshot.cpp)
-target_link_libraries(dot-screenshot PRIVATE PkgConfig::WaylandCaptureClient Orbital::ToolkitBase)
+add_executable(orbital-screenshot src/tools/screenshot.cpp)
+target_link_libraries(orbital-screenshot PRIVATE PkgConfig::WaylandCaptureClient Orbital::ToolkitBase)
 
-add_executable(dot-displayctl src/tools/displayctl.cpp)
-target_link_libraries(dot-displayctl PRIVATE dot-display-ipc Orbital::ToolkitBase)
+add_executable(orbital-displayctl src/tools/displayctl.cpp)
+target_link_libraries(orbital-displayctl PRIVATE orbital-display-ipc Orbital::ToolkitBase)
 
-option(DOT_ENABLE_XWAYLAND "Build the native Xwayland frontend" ON)
-if(DOT_ENABLE_XWAYLAND)
+option(ORBITAL_ENABLE_XWAYLAND "Build the native Xwayland frontend" ON)
+if(ORBITAL_ENABLE_XWAYLAND)
     find_package(Threads REQUIRED)
     pkg_check_modules(Xcb REQUIRED IMPORTED_TARGET xcb xcb-composite xcb-xfixes xcb-shape xcb-sync)
     dot_wayland_protocol(xwayland-shell-v1
         ${WAYLAND_PROTOCOLS_DATADIR}/staging/xwayland-shell/xwayland-shell-v1.xml)
     dot_wayland_protocol(xwayland-keyboard-grab-unstable-v1
         ${WAYLAND_PROTOCOLS_DATADIR}/unstable/xwayland-keyboard-grab/xwayland-keyboard-grab-unstable-v1.xml)
-    add_library(dot-xwayland STATIC
+    add_library(orbital-xwayland STATIC
         src/xwayland/surface_association.cpp
         src/xwayland/xwayland_shell.cpp
         src/xwayland/xwayland_keyboard_grab.cpp
@@ -983,34 +983,34 @@ if(DOT_ENABLE_XWAYLAND)
         src/xwayland/dnd_bridge.cpp
         ${xwayland-shell-v1_SOURCES}
         ${xwayland-keyboard-grab-unstable-v1_SOURCES})
-    target_include_directories(dot-xwayland PUBLIC src ${DOT_PROTOCOL_DIR})
-    target_link_libraries(dot-xwayland PUBLIC dot-wayland-private-shell dot-cursor PkgConfig::Xcb
+    target_include_directories(orbital-xwayland PUBLIC src ${ORBITAL_PROTOCOL_DIR})
+    target_link_libraries(orbital-xwayland PUBLIC orbital-wayland-private-shell orbital-cursor PkgConfig::Xcb
         Threads::Threads Orbital::ToolkitBase)
-    target_link_libraries(dot-compositor PRIVATE dot-xwayland)
-    target_compile_definitions(dot-compositor PRIVATE DOT_ENABLE_XWAYLAND)
+    target_link_libraries(orbital-compositor PRIVATE orbital-xwayland)
+    target_compile_definitions(orbital-compositor PRIVATE ORBITAL_ENABLE_XWAYLAND)
     install(FILES ${WAYLAND_PROTOCOLS_DATADIR}/staging/xwayland-shell/xwayland-shell-v1.xml
-        DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/dot-compositor)
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/orbital-compositor)
 endif()
 
-install(TARGETS dot-compositor dot-displayctl dot-screenshot RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS orbital-compositor orbital-displayctl orbital-screenshot RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES
-    ${DOT_PRIVATE_PROTOCOL_DIR}/input-method-unstable-v2.xml
-    ${DOT_PRIVATE_PROTOCOL_DIR}/virtual-keyboard-unstable-v1.xml
-    DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/dot-compositor)
-install(FILES LICENSE LICENSE.chromium LICENSE.sommelier DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/dot-compositor)
+    ${ORBITAL_PRIVATE_PROTOCOL_DIR}/input-method-unstable-v2.xml
+    ${ORBITAL_PRIVATE_PROTOCOL_DIR}/virtual-keyboard-unstable-v1.xml
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/orbital-compositor)
+install(FILES LICENSE LICENSE.chromium LICENSE.sommelier DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/orbital-compositor)
 install(FILES ${DISPLAY_CONFIG_XML} DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/interfaces)
-dot_add_translations(dot-compositor SOURCES src/shell src/auth src/wm/overview
-    DESKTOP_FILES data/dot-screenshot.desktop)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/dot-screenshot.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+dot_add_translations(orbital-compositor SOURCES src/shell src/auth src/wm/overview
+    DESKTOP_FILES data/orbital-screenshot.desktop)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/orbital-screenshot.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
-target_link_libraries(dot-wayland-input PUBLIC dot-protocols)
+target_link_libraries(orbital-wayland-input PUBLIC orbital-protocols)
 
-add_library(dot-cursor STATIC src/cursor/theme.cpp src/cursor/cursor.cpp
+add_library(orbital-cursor STATIC src/cursor/theme.cpp src/cursor/cursor.cpp
     src/cursor/output_cursor_router.cpp src/cursor/output_cursor_router.h)
-target_include_directories(dot-cursor PUBLIC src)
-target_sources(dot-cursor PRIVATE src/cursor/preferences.cpp src/cursor/preferences.h)
-target_link_libraries(dot-cursor PUBLIC dot-input dot-display Orbital::Toolkit)
-target_link_libraries(dot-compositor PRIVATE dot-cursor)
+target_include_directories(orbital-cursor PUBLIC src)
+target_sources(orbital-cursor PRIVATE src/cursor/preferences.cpp src/cursor/preferences.h)
+target_link_libraries(orbital-cursor PUBLIC orbital-input orbital-display Orbital::Toolkit)
+target_link_libraries(orbital-compositor PRIVATE orbital-cursor)
 
 include(src/shell/backends.cmake)
 include(src/shell/components.cmake)

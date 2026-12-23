@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WAYLAND_PROTOCOLS_XDG_DIALOG_H_
-#define DOT_WAYLAND_PROTOCOLS_XDG_DIALOG_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_XDG_DIALOG_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_XDG_DIALOG_H_
 
 #include <wayland-server-core.h>
 
@@ -18,4 +18,4 @@ wl_global *createXdgDialogGlobal(wl_display *display);
 
 } // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_XDG_DIALOG_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_XDG_DIALOG_H_

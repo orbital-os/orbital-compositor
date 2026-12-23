@@ -6,8 +6,8 @@
 //           chromium/src/components/exo/xdg_shell_surface_unittest.cc
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_TESTS_SHELL_SURFACE_TEST_FIXTURE_H_
-#define DOT_TESTS_SHELL_SURFACE_TEST_FIXTURE_H_
+#ifndef ORBITAL_TESTS_SHELL_SURFACE_TEST_FIXTURE_H_
+#define ORBITAL_TESTS_SHELL_SURFACE_TEST_FIXTURE_H_
 
 #include <gtest/gtest.h>
 #include <linux/input-event-codes.h>
@@ -182,4 +182,4 @@ protected:
 
 } // namespace
 
-#endif // DOT_TESTS_SHELL_SURFACE_TEST_FIXTURE_H_
+#endif // ORBITAL_TESTS_SHELL_SURFACE_TEST_FIXTURE_H_

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_AUTH_LOGIN_SESSIONS_H
-#define DOT_AUTH_LOGIN_SESSIONS_H
+#ifndef ORBITAL_AUTH_LOGIN_SESSIONS_H
+#define ORBITAL_AUTH_LOGIN_SESSIONS_H
 
 #include <map>
 #include <optional>
@@ -13,13 +13,13 @@
 
 namespace orbital::auth {
 
-// Read as dot-dm reads wayland-sessions entries, so both agree on what exists.
+// Read as orbital-dm reads wayland-sessions entries, so both agree on what exists.
 struct LoginSession {
     std::string id;
     std::string name;
     std::vector<std::string> command;
     // What pam_systemd and the session need for a daemon that, like greetd,
-    // sets none of it; dot-dm sets its own from the id.
+    // sets none of it; orbital-dm sets its own from the id.
     std::vector<std::string> environment;
 };
 
@@ -32,7 +32,7 @@ void setLoginSessionDirectoriesForTesting(std::vector<std::string> directories);
 // UIDs within login.defs' UID_MIN..UID_MAX that have a login shell, in UID order.
 std::vector<std::string> findLoginUsers();
 
-// Empty under any daemon other than dot-dm.
+// Empty under any daemon other than orbital-dm.
 std::string lastLoginUser();
 std::string lastLoginSession(const std::string &user);
 
@@ -41,7 +41,7 @@ std::string loginBackgroundFile(const std::string &user);
 // Empty restores the installed directory.
 void setLoginBackgroundDirectoryForTesting(std::string directory);
 
-// The user's saved locale variables from dot-dm, or unset when none is stored.
+// The user's saved locale variables from orbital-dm, or unset when none is stored.
 std::optional<std::map<std::string, std::string>> loginLanguageEnvironment(const std::string &user);
 // The current process's locale variables, for restoring the system default.
 std::map<std::string, std::string> currentLanguageEnvironment();
@@ -52,4 +52,4 @@ std::vector<std::string> splitCommand(std::string_view command);
 
 } // namespace orbital::auth
 
-#endif // DOT_AUTH_LOGIN_SESSIONS_H
+#endif // ORBITAL_AUTH_LOGIN_SESSIONS_H

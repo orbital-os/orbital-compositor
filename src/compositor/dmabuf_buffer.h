@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/buffer.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_COMPOSITOR_DMABUF_BUFFER_H_
-#define DOT_COMPOSITOR_DMABUF_BUFFER_H_
+#ifndef ORBITAL_COMPOSITOR_DMABUF_BUFFER_H_
+#define ORBITAL_COMPOSITOR_DMABUF_BUFFER_H_
 
 #include <memory>
 #include <utility>
@@ -68,4 +68,4 @@ private:
 
 } // namespace orbital::compositor
 
-#endif // DOT_COMPOSITOR_DMABUF_BUFFER_H_
+#endif // ORBITAL_COMPOSITOR_DMABUF_BUFFER_H_

@@ -6,7 +6,7 @@
 
 #include <algorithm>
 
-#include <dot-window-placement-v1-server-protocol.h>
+#include <orbital-window-placement-v1-server-protocol.h>
 
 #include "compositor/surface.h"
 #include "wayland/server_util.h"

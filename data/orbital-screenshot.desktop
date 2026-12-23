@@ -8,4 +8,4 @@ Terminal=false
 StartupNotify=false
 Categories=Utility;
 Keywords=screenshot;screen recording;capture;record;
-OnlyShowIn=Dot;
+OnlyShowIn=Orbital;

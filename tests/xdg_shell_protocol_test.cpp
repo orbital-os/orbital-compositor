@@ -25,8 +25,8 @@
 #include <vector>
 #include <wayland-client.h>
 #include <wayland-server-core.h>
-#include <dot-window-hints-v1-client-protocol.h>
-#include <dot-window-placement-v1-client-protocol.h>
+#include <orbital-window-hints-v1-client-protocol.h>
+#include <orbital-window-placement-v1-client-protocol.h>
 #include <xdg-activation-v1-client-protocol.h>
 #include <xdg-dialog-v1-client-protocol.h>
 #include <xdg-shell-client-protocol.h>
@@ -1232,8 +1232,8 @@ TEST_F(XdgShellProtocolTest, AToplevelWithAPlacementAnchorMapsNextToIt)
         XdgWindow *window = c.makeToplevel();
         xdg_toplevel_set_app_id(window->toplevel, "org.orbital.test");
         dot_window_hints_v1_set_placement_anchor(
-                hints, window->surface, 700, 0, 0, 0, DOT_WINDOW_HINTS_V1_PLACEMENT_EDGE_BOTTOM,
-                DOT_WINDOW_HINTS_V1_PLACEMENT_EDGE_BOTTOM);
+                hints, window->surface, 700, 0, 0, 0, ORBITAL_WINDOW_HINTS_V1_PLACEMENT_EDGE_BOTTOM,
+                ORBITAL_WINDOW_HINTS_V1_PLACEMENT_EDGE_BOTTOM);
         wl_surface_commit(window->surface);
         c.sync();
         c.ackAndAttach(window, base::Size(300, 200));

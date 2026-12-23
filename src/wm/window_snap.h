@@ -5,8 +5,8 @@
 // Modelled on chromium/src/ash/wm/workspace/workspace_window_resizer.cc
 // (revision 7acd40ddefff49c9d36144999aafdbb674dbd07a).
 
-#ifndef DOT_WM_WINDOW_SNAP_H_
-#define DOT_WM_WINDOW_SNAP_H_
+#ifndef ORBITAL_WM_WINDOW_SNAP_H_
+#define ORBITAL_WM_WINDOW_SNAP_H_
 
 #include "base/geometry.h"
 #include "wm/types.h"
@@ -40,4 +40,4 @@ const char *toString(SnapType type);
 
 } // namespace orbital::wm
 
-#endif // DOT_WM_WINDOW_SNAP_H_
+#endif // ORBITAL_WM_WINDOW_SNAP_H_

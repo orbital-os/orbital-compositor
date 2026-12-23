@@ -316,9 +316,9 @@ TEST(DataControl, UsedSourceAndLateMimeAreProtocolErrors)
 
 TEST(DataControl, ClipboardServicePreservesBytesAfterSourceExitWithExtAndWlr)
 {
-    const char* helper = std::getenv("DOT_CLIPBOARD_TEST_HELPER");
+    const char* helper = std::getenv("ORBITAL_CLIPBOARD_TEST_HELPER");
     if (!helper || !*helper)
-        GTEST_SKIP() << "Set DOT_CLIPBOARD_TEST_HELPER to the standalone clipboard helper";
+        GTEST_SKIP() << "Set ORBITAL_CLIPBOARD_TEST_HELPER to the standalone clipboard helper";
     for (bool ext : {true, false}) {
         orbital::test::TemporaryDirectory runtime;
         ASSERT_TRUE(runtime.isValid());
@@ -367,7 +367,7 @@ TEST(DataControl, ClipboardServicePreservesBytesAfterSourceExitWithExtAndWlr)
         EXPECT_TRUE(h.until(
             [&] {
                 auto source = h.seat.selection()->source();
-                return source && source->supports("application/x-dot-clipboard");
+                return source && source->supports("application/x-orbital-clipboard");
             },
             10000))
             << child.standardError();
@@ -392,9 +392,9 @@ TEST(DataControl, ClipboardServicePreservesBytesAfterSourceExitWithExtAndWlr)
 
 TEST(DataControl, ClipboardServiceLeavesPasswordSelectionsWithOwner)
 {
-    const char* helper = std::getenv("DOT_CLIPBOARD_TEST_HELPER");
+    const char* helper = std::getenv("ORBITAL_CLIPBOARD_TEST_HELPER");
     if (!helper || !*helper)
-        GTEST_SKIP() << "Set DOT_CLIPBOARD_TEST_HELPER to the standalone clipboard helper";
+        GTEST_SKIP() << "Set ORBITAL_CLIPBOARD_TEST_HELPER to the standalone clipboard helper";
     orbital::test::TemporaryDirectory runtime;
     ASSERT_TRUE(runtime.isValid());
     chmod(runtime.path().c_str(), 0700);
@@ -432,7 +432,7 @@ TEST(DataControl, ClipboardServiceLeavesPasswordSelectionsWithOwner)
     ASSERT_TRUE(h.until(
         [&] {
             auto source = h.seat.selection()->source();
-            return source && source->supports("application/x-dot-clipboard");
+            return source && source->supports("application/x-orbital-clipboard");
         },
         10000))
         << child.standardError();
@@ -447,7 +447,7 @@ TEST(DataControl, ClipboardServiceLeavesPasswordSelectionsWithOwner)
     ASSERT_EQ(secretGeneration, h.seat.selection()->generation());
     auto source = h.seat.selection()->source();
     ASSERT_NE(nullptr, source);
-    EXPECT_FALSE(source->supports("application/x-dot-clipboard"));
+    EXPECT_FALSE(source->supports("application/x-orbital-clipboard"));
     h.focus(b);
     ASSERT_NE(nullptr, b.selection);
     EXPECT_EQ("s3cr3t", h.receive(b, b.selection, "text/plain;charset=utf-8"));

@@ -5,7 +5,7 @@
 #include <atomic>
 #include <chrono>
 #include <cstring>
-#include <dot-window-hints-v1-client-protocol.h>
+#include <orbital-window-hints-v1-client-protocol.h>
 #include <gtest/gtest.h>
 #include <sys/socket.h>
 #include <thread>
@@ -157,7 +157,7 @@ TEST_F(WindowHintsProtocolTest, InvalidAlwaysOnTopIsAProtocolError)
     dot_window_hints_v1_set_always_on_top(hints, surface, 2);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
-              DOT_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
+              ORBITAL_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
     wl_surface_destroy(surface);
 }
 
@@ -167,20 +167,20 @@ TEST_F(WindowHintsProtocolTest, LevelIsImmediateAndTheLaterOfItAndAlwaysOnTopApp
     ASSERT_GE(roundtrip(), 0);
     auto *model = compositor.surfaces().front();
     EXPECT_EQ(model->level(), compositor::WindowLevel::Normal);
-    dot_window_hints_v1_set_level(hints, surface, DOT_WINDOW_HINTS_V1_LEVEL_ABOVE_DOCK);
+    dot_window_hints_v1_set_level(hints, surface, ORBITAL_WINDOW_HINTS_V1_LEVEL_ABOVE_DOCK);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_EQ(model->level(), compositor::WindowLevel::AboveDock);
     EXPECT_TRUE(model->alwaysOnTop());
     dot_window_hints_v1_set_always_on_top(hints, surface, 1);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_EQ(model->level(), compositor::WindowLevel::Floating);
-    dot_window_hints_v1_set_level(hints, surface, DOT_WINDOW_HINTS_V1_LEVEL_NORMAL);
+    dot_window_hints_v1_set_level(hints, surface, ORBITAL_WINDOW_HINTS_V1_LEVEL_NORMAL);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_FALSE(model->alwaysOnTop());
     dot_window_hints_v1_set_level(hints, surface, 3);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
-              DOT_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
+              ORBITAL_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
     wl_surface_destroy(surface);
 }
 
@@ -191,7 +191,7 @@ TEST_F(WindowHintsProtocolTest, ResizeAnchorIsImmediateAndPersistsUntilTheSurfac
     auto *model = compositor.surfaces().front();
     EXPECT_EQ(model->resizeAnchor(), compositor::ResizeAnchor::TopLeft);
     dot_window_hints_v1_set_resize_anchor(hints, surface,
-                                               DOT_WINDOW_HINTS_V1_RESIZE_ANCHOR_CENTER);
+                                               ORBITAL_WINDOW_HINTS_V1_RESIZE_ANCHOR_CENTER);
     ASSERT_GE(roundtrip(), 0);
     EXPECT_EQ(model->resizeAnchor(), compositor::ResizeAnchor::Center);
     dot_window_hints_v1_destroy(hints);
@@ -212,7 +212,7 @@ TEST_F(WindowHintsProtocolTest, UnknownResizeAnchorIsAProtocolError)
     dot_window_hints_v1_set_resize_anchor(hints, surface, 2);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
-              DOT_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
+              ORBITAL_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
     wl_surface_destroy(surface);
 }
 
@@ -228,7 +228,7 @@ TEST_F(WindowHintsProtocolTest, ServerResizeIsImmediateAndRejectsOtherValues)
     dot_window_hints_v1_set_server_resize(hints, surface, 2);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
-              DOT_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
+              ORBITAL_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
     wl_surface_destroy(surface);
 }
 
@@ -254,8 +254,8 @@ TEST_F(WindowHintsProtocolTest, PlacementAnchorIsImmediateAndCanBeUnset)
     auto *model = compositor.surfaces().front();
     EXPECT_FALSE(model->placementAnchor());
     dot_window_hints_v1_set_placement_anchor(hints, surface, 700, 12, 0, 0,
-                                                  DOT_WINDOW_HINTS_V1_PLACEMENT_EDGE_BOTTOM,
-                                                  DOT_WINDOW_HINTS_V1_PLACEMENT_EDGE_BOTTOM);
+                                                  ORBITAL_WINDOW_HINTS_V1_PLACEMENT_EDGE_BOTTOM,
+                                                  ORBITAL_WINDOW_HINTS_V1_PLACEMENT_EDGE_BOTTOM);
     ASSERT_GE(roundtrip(), 0);
     ASSERT_TRUE(model->placementAnchor());
     EXPECT_EQ(*model->placementAnchor(),
@@ -297,7 +297,7 @@ TEST_F(WindowHintsProtocolTest, BodyShapeIsImmediateAndCanBeUnset)
     dot_window_hints_v1_set_body_shape(hints, surface, &array);
     wl_array_release(&array);
     EXPECT_LT(roundtrip(), 0);
-    EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr), DOT_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
+    EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr), ORBITAL_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
     wl_surface_destroy(surface);
 }
 
@@ -316,7 +316,7 @@ TEST_F(WindowHintsProtocolTest, ShadowIsImmediateAndRejectsOtherValues)
     dot_window_hints_v1_set_shadow(hints, surface, 2);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
-              DOT_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
+              ORBITAL_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
     wl_surface_destroy(surface);
 }
 
@@ -325,11 +325,11 @@ TEST_F(WindowHintsProtocolTest, PlacementAnchorRejectsANegativeSize)
     auto *surface = wl_compositor_create_surface(clientCompositor);
     ASSERT_GE(roundtrip(), 0);
     dot_window_hints_v1_set_placement_anchor(hints, surface, 0, 0, -1, 0,
-                                                  DOT_WINDOW_HINTS_V1_PLACEMENT_EDGE_NONE,
-                                                  DOT_WINDOW_HINTS_V1_PLACEMENT_EDGE_NONE);
+                                                  ORBITAL_WINDOW_HINTS_V1_PLACEMENT_EDGE_NONE,
+                                                  ORBITAL_WINDOW_HINTS_V1_PLACEMENT_EDGE_NONE);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
-              DOT_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
+              ORBITAL_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
     wl_surface_destroy(surface);
 }
 
@@ -338,10 +338,10 @@ TEST_F(WindowHintsProtocolTest, PlacementAnchorRejectsAnUnknownEdge)
     auto *surface = wl_compositor_create_surface(clientCompositor);
     ASSERT_GE(roundtrip(), 0);
     dot_window_hints_v1_set_placement_anchor(hints, surface, 0, 0, 0, 0, 9,
-                                                  DOT_WINDOW_HINTS_V1_PLACEMENT_EDGE_NONE);
+                                                  ORBITAL_WINDOW_HINTS_V1_PLACEMENT_EDGE_NONE);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
-              DOT_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
+              ORBITAL_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
     wl_surface_destroy(surface);
 }
 
@@ -357,7 +357,7 @@ TEST_F(WindowHintsProtocolTest, RestoreSizeIsImmediateAndRejectsNegativeValues)
     dot_window_hints_v1_set_restore_size(hints, surface, -1, 200);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
-              DOT_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
+              ORBITAL_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
     wl_surface_destroy(surface);
 }
 
@@ -407,7 +407,7 @@ TEST_F(WindowHintsProtocolTest, OpacityIsImmediateAndBetweenZeroAndOne)
     dot_window_hints_v1_set_opacity(hints, surface, wl_fixed_from_double(1.5));
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
-              DOT_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
+              ORBITAL_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
     EXPECT_EQ(model->opacity(), 0.5f);
     wl_surface_destroy(surface);
 }
@@ -426,7 +426,7 @@ TEST_F(WindowHintsProtocolTest, FullscreenBarsAreImmediateAndRejectOtherValues)
     dot_window_hints_v1_set_fullscreen_bars(hints, surface, 52, 2);
     EXPECT_LT(roundtrip(), 0);
     EXPECT_EQ(wl_display_get_protocol_error(client, nullptr, nullptr),
-              DOT_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
+              ORBITAL_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
     EXPECT_TRUE(model->fullscreenBarsPush());
     wl_surface_destroy(surface);
 }
@@ -447,7 +447,7 @@ TEST_F(WindowHintsProtocolTest, InvalidBooleanIsAProtocolError)
     const wl_interface *interface = nullptr;
     uint32_t id = 0;
     EXPECT_EQ(wl_display_get_protocol_error(client, &interface, &id),
-              DOT_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
+              ORBITAL_WINDOW_HINTS_V1_ERROR_INVALID_VALUE);
     ASSERT_NE(interface, nullptr);
     EXPECT_STREQ(interface->name, "dot_window_hints_v1");
     wl_surface_destroy(surface);

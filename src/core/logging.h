@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_CORE_LOGGING_H_
-#define DOT_CORE_LOGGING_H_
+#ifndef ORBITAL_CORE_LOGGING_H_
+#define ORBITAL_CORE_LOGGING_H_
 
 #include <string_view>
 
@@ -28,4 +28,4 @@ extern const orbital::core::LogCategory cfInput;
 extern const orbital::core::LogCategory cfInputTransitions;
 extern const orbital::core::LogCategory cfCursorTransitions;
 
-#endif // DOT_CORE_LOGGING_H_
+#endif // ORBITAL_CORE_LOGGING_H_

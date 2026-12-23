@@ -109,7 +109,7 @@ protected:
 
     void SetUp() override
     {
-        shell::setShellDataDirectoryForTesting(DOT_SOURCE_DIR "/data/shell");
+        shell::setShellDataDirectoryForTesting(ORBITAL_SOURCE_DIR "/data/shell");
         scene.setSize(kOutput.size());
         manager.setOutputBounds(kOutput);
         input.setBounds(kOutput.size());
@@ -692,7 +692,7 @@ TEST(ScreenshotHelpers, TheRecorderIsToldWhatToRecord)
     shell::ScreenRecording::Target window;
     window.window = 42;
     window.cursor = false;
-    EXPECT_EQ((std::vector<std::string> {"--window", "dot-42", "/tmp/b.mp4"}),
+    EXPECT_EQ((std::vector<std::string> {"--window", "orbital-42", "/tmp/b.mp4"}),
               shell::ScreenRecording::arguments(window, "/tmp/b.mp4"));
 }
 

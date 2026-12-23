@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_NOTIFICATION_NOTIFICATION_CARD_H_
-#define DOT_SHELL_NOTIFICATION_NOTIFICATION_CARD_H_
+#ifndef ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_CARD_H_
+#define ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_CARD_H_
 
 #include <cstdint>
 #include <functional>
@@ -131,4 +131,4 @@ std::vector<ui::Label::Span> styledTextSpans(const std::string &markup, ui::Colo
 
 } // namespace orbital::shell
 
-#endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_CARD_H_
+#endif // ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_CARD_H_

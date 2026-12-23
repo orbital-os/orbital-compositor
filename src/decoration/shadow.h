@@ -7,8 +7,8 @@
 //           chromium/src/ui/compositor_extra/{shadow,decoration_util}.cc
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_DECORATION_SHADOW_H_
-#define DOT_DECORATION_SHADOW_H_
+#ifndef ORBITAL_DECORATION_SHADOW_H_
+#define ORBITAL_DECORATION_SHADOW_H_
 
 #include <array>
 #include <memory>
@@ -80,4 +80,4 @@ void paintStretchedShadow(render::Renderer &renderer, const ShadowGeometry &geom
 
 } // namespace orbital::decoration
 
-#endif // DOT_DECORATION_SHADOW_H_
+#endif // ORBITAL_DECORATION_SHADOW_H_

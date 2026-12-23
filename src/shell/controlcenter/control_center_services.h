@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_CONTROLCENTER_CONTROL_CENTER_SERVICES_H_
-#define DOT_SHELL_CONTROLCENTER_CONTROL_CENTER_SERVICES_H_
+#ifndef ORBITAL_SHELL_CONTROLCENTER_CONTROL_CENTER_SERVICES_H_
+#define ORBITAL_SHELL_CONTROLCENTER_CONTROL_CENTER_SERVICES_H_
 
 #include <cstdint>
 #include <functional>
@@ -162,4 +162,4 @@ std::string volumeIconName(bool hasSink, double volume);
 
 } // namespace orbital::shell
 
-#endif // DOT_SHELL_CONTROLCENTER_CONTROL_CENTER_SERVICES_H_
+#endif // ORBITAL_SHELL_CONTROLCENTER_CONTROL_CENTER_SERVICES_H_

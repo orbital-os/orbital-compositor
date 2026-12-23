@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_AUTH_UI_H
-#define DOT_AUTH_UI_H
+#ifndef ORBITAL_AUTH_UI_H
+#define ORBITAL_AUTH_UI_H
 #include "base/dbus.h"
 #include "base/geometry.h"
 #include "base/signal.h"

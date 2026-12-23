@@ -5,8 +5,8 @@
 // Upstream: chromium/src/ash/public/cpp/accelerator_actions.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_ACTIONS_H_
-#define DOT_ACCELERATORS_ACCELERATOR_ACTIONS_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_ACTIONS_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_ACTIONS_H_
 
 #include <cstdint>
 #include <optional>
@@ -94,4 +94,4 @@ std::vector<AcceleratorAction> allAcceleratorActions();
 
 } // namespace orbital::accelerators
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_ACTIONS_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_ACTIONS_H_

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_SECRETS_VPN_SECRET_FIELDS_H_
-#define DOT_SHELL_SECRETS_VPN_SECRET_FIELDS_H_
+#ifndef ORBITAL_SHELL_SECRETS_VPN_SECRET_FIELDS_H_
+#define ORBITAL_SHELL_SECRETS_VPN_SECRET_FIELDS_H_
 
 #include <map>
 #include <string>
@@ -25,4 +25,4 @@ std::string vpnHintMessage(const std::vector<std::string> &hints);
 
 } // namespace orbital::shell
 
-#endif // DOT_SHELL_SECRETS_VPN_SECRET_FIELDS_H_
+#endif // ORBITAL_SHELL_SECRETS_VPN_SECRET_FIELDS_H_

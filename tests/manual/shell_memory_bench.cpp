@@ -4,7 +4,7 @@
 
 // What the compositor's shell components cost in memory, one step at a time:
 //
-//   dot-shell-memory-bench [--scale S] [--dark] [--wallpaper IMAGE]
+//   orbital-shell-memory-bench [--scale S] [--dark] [--wallpaper IMAGE]
 //                               [--glibc-defaults] [--mmap-threshold BYTES]
 //                               [--arena-max N] [--no-thp] [--cpu-panels]
 //                               [--hold S] [--cycles N] [--idle S,S...]
@@ -111,7 +111,7 @@ std::string kindOf(const std::string &path)
         return "icons";
     if (has("libicu"))
         return "icu";
-    if (has("dot-toolkit"))
+    if (has("orbital-toolkit"))
         return "toolkit";
     if (has("LLVM") || has("gallium") || has("dri") || has("mesa") || has("libz3")
         || has("drm_amdgpu") || has("libelf") || has("libsensors"))
@@ -527,7 +527,7 @@ private:
 // This run's own directory, removed at exit.
 std::filesystem::path scratchDirectory()
 {
-    return std::filesystem::temp_directory_path() / ("dot-shell-memory-bench-" + std::to_string(getpid()));
+    return std::filesystem::temp_directory_path() / ("orbital-shell-memory-bench-" + std::to_string(getpid()));
 }
 
 std::string scratchPath(const std::string &name)

@@ -119,7 +119,7 @@ protected:
     {
         PresentationProtocolTest::SetUp();
         ASSERT_FALSE(HasFatalFailure());
-        const char *devicePath = getenv("DOT_TEST_DRM_DEVICE");
+        const char *devicePath = getenv("ORBITAL_TEST_DRM_DEVICE");
         if (!devicePath || !*devicePath) {
             egl = render::EglRendererTestAccess::create();
         } else {

@@ -5,8 +5,8 @@
 // Upstream: chromium/src/ash/display/extended_mouse_warp_controller.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_INPUT_INPUT_MANAGER_H_
-#define DOT_INPUT_INPUT_MANAGER_H_
+#ifndef ORBITAL_INPUT_INPUT_MANAGER_H_
+#define ORBITAL_INPUT_INPUT_MANAGER_H_
 
 #include <functional>
 #include <map>
@@ -185,4 +185,4 @@ private:
 
 } // namespace orbital::input
 
-#endif // DOT_INPUT_INPUT_MANAGER_H_
+#endif // ORBITAL_INPUT_INPUT_MANAGER_H_

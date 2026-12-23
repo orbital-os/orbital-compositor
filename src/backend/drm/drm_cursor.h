@@ -10,8 +10,8 @@
 // Adapted for Dot: one cursor buffer size from the device maximum instead
 // of the Intel cursor-size table.
 
-#ifndef DOT_BACKEND_DRM_DRM_CURSOR_H_
-#define DOT_BACKEND_DRM_DRM_CURSOR_H_
+#ifndef ORBITAL_BACKEND_DRM_DRM_CURSOR_H_
+#define ORBITAL_BACKEND_DRM_DRM_CURSOR_H_
 
 #include <string>
 
@@ -88,4 +88,4 @@ private:
 
 } // namespace orbital::backend
 
-#endif // DOT_BACKEND_DRM_DRM_CURSOR_H_
+#endif // ORBITAL_BACKEND_DRM_DRM_CURSOR_H_

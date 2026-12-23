@@ -6,8 +6,8 @@
 //           chromium/src/gpu/command_buffer/common/capabilities.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_RENDER_DMABUF_H_
-#define DOT_RENDER_DMABUF_H_
+#ifndef ORBITAL_RENDER_DMABUF_H_
+#define ORBITAL_RENDER_DMABUF_H_
 
 #include <sys/types.h>
 
@@ -65,4 +65,4 @@ public:
 
 } // namespace orbital::render
 
-#endif // DOT_RENDER_DMABUF_H_
+#endif // ORBITAL_RENDER_DMABUF_H_

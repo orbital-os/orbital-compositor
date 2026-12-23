@@ -5,8 +5,8 @@
 // Upstream: chromium/src/ash/accelerators/accelerator_commands.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_COMMANDS_H_
-#define DOT_ACCELERATORS_ACCELERATOR_COMMANDS_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_COMMANDS_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_COMMANDS_H_
 
 #include "accelerators/accelerator_actions.h"
 
@@ -91,4 +91,4 @@ void keyboardBrightnessUp(const CommandContext &context);
 } // namespace commands
 } // namespace orbital::accelerators
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_COMMANDS_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_COMMANDS_H_

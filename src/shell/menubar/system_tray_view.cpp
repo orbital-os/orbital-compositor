@@ -24,7 +24,7 @@ namespace orbital::shell {
 static constexpr std::chrono::milliseconds kMenuWait {250};
 static constexpr double kMenuGap = 6;
 static constexpr double kDragThreshold = 10;
-static constexpr char kTrayItemMimeType[] = "application/x-dot-tray-item";
+static constexpr char kTrayItemMimeType[] = "application/x-orbital-tray-item";
 
 static constexpr int kMonochromeSlack = 8;
 

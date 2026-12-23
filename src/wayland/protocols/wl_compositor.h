@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/wayland/wl_compositor.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_WL_COMPOSITOR_H_
-#define DOT_WAYLAND_PROTOCOLS_WL_COMPOSITOR_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_WL_COMPOSITOR_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_WL_COMPOSITOR_H_
 
 #include <wayland-server-core.h>
 #include <wayland-server-protocol.h>
@@ -26,4 +26,4 @@ wl_global* createCompositorGlobal(wl_display* display, compositor::Compositor* c
 
 } // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_WL_COMPOSITOR_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_WL_COMPOSITOR_H_

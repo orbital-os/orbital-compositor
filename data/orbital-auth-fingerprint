@@ -6,7 +6,7 @@
 # unlocks.
 #
 # Only pam_fprintd is here. Nothing opens a session, sets up an environment or
-# starts a keyring; dot-auth does that for the session itself.
+# starts a keyring; orbital-auth does that for the session itself.
 #
 # The service is installed unconditionally and costs nothing when the module is
 # absent: the helper is only started for it when pam_fprintd.so exists.

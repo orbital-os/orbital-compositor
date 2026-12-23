@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_RENDER_GLASS_H_
-#define DOT_RENDER_GLASS_H_
+#ifndef ORBITAL_RENDER_GLASS_H_
+#define ORBITAL_RENDER_GLASS_H_
 
 #include <algorithm>
 
@@ -97,4 +97,4 @@ inline bool operator!=(const GlassParams &a, const GlassParams &b)
 
 } // namespace orbital::render
 
-#endif // DOT_RENDER_GLASS_H_
+#endif // ORBITAL_RENDER_GLASS_H_

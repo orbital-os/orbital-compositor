@@ -9,8 +9,8 @@
 // Adapted for Dot: a new window cascades from its application's latest one
 // instead of taking its bounds, since the client chose its size before mapping.
 
-#ifndef DOT_WM_WINDOW_POSITIONER_H_
-#define DOT_WM_WINDOW_POSITIONER_H_
+#ifndef ORBITAL_WM_WINDOW_POSITIONER_H_
+#define ORBITAL_WM_WINDOW_POSITIONER_H_
 
 #include "base/geometry.h"
 
@@ -26,4 +26,4 @@ base::Rect boundsForNewWindow(const Window *window, base::Rect bounds);
 
 } // namespace orbital::wm
 
-#endif // DOT_WM_WINDOW_POSITIONER_H_
+#endif // ORBITAL_WM_WINDOW_POSITIONER_H_

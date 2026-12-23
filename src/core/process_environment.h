@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_CORE_PROCESS_ENVIRONMENT_H_
-#define DOT_CORE_PROCESS_ENVIRONMENT_H_
+#ifndef ORBITAL_CORE_PROCESS_ENVIRONMENT_H_
+#define ORBITAL_CORE_PROCESS_ENVIRONMENT_H_
 
 #include <string>
 #include <vector>
@@ -14,4 +14,4 @@ std::vector<std::string> childEnvironment();
 
 } // namespace orbital
 
-#endif // DOT_CORE_PROCESS_ENVIRONMENT_H_
+#endif // ORBITAL_CORE_PROCESS_ENVIRONMENT_H_

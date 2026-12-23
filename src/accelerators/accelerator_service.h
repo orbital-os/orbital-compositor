@@ -6,8 +6,8 @@
 //           accelerator_configuration_provider.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_SERVICE_H_
-#define DOT_ACCELERATORS_ACCELERATOR_SERVICE_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_SERVICE_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_SERVICE_H_
 
 #include <memory>
 #include <optional>
@@ -110,4 +110,4 @@ private:
 
 } // namespace orbital::accelerators
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_SERVICE_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_SERVICE_H_
