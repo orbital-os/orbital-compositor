@@ -1031,8 +1031,17 @@ void CompositorShell::probeCursor()
 
 void CompositorShell::releaseCursor()
 {
-    if (!std::exchange(m_cursorHeld, false))
+    if (!m_cursorHeld)
         return;
+    // Not over the boot splash the startup cover still shows: the cursor comes
+    // with the login screen or the desktop, at the latest a little after the
+    // cover's own timeout.
+    if (m_displayRuntime && m_displayRuntime->isStartupCoverShowing() && m_cursorCoverWaits < 60) {
+        ++m_cursorCoverWaits;
+        m_cursorRelease.start(std::chrono::milliseconds(100));
+        return;
+    }
+    m_cursorHeld = false;
     m_cursorRelease.stop();
     const auto mapping = m_probedCursor ? m_displayManager.mappingFor(m_probedCursor->destination)
                                         : std::nullopt;
