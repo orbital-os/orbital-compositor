@@ -15,6 +15,7 @@
 
 #include <algorithm>
 #include <cerrno>
+#include <cstdlib>
 #include <cstring>
 #include <string_view>
 
@@ -165,6 +166,14 @@ bool DrmDevice::atomicCommit(const AtomicRequest& request, uint32_t flags, void*
 
     const int result = built ? drmModeAtomicCommit(m_fd, atomic, flags, userData) : -EINVAL;
     drmModeAtomicFree(atomic);
+    // Tests and modesets only: a busy page flip is routine and would flood.
+    if (result != 0 && (flags & (DRM_MODE_ATOMIC_TEST_ONLY | DRM_MODE_ATOMIC_ALLOW_MODESET))) {
+        char *path = drmGetDeviceNameFromFd2(m_fd);
+        CF_WARNING(cfDrm).printf("Atomic %s on %s failed: %s",
+                                 flags & DRM_MODE_ATOMIC_TEST_ONLY ? "test" : "commit",
+                                 path ? path : "unknown device", std::strerror(-result));
+        std::free(path);
+    }
     return result == 0;
 }
 

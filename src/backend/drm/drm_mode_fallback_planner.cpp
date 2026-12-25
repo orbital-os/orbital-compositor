@@ -74,12 +74,20 @@ DrmModeFallbackPlanner::choose(const std::vector<DrmFallbackHead> &heads, Tester
         if (!tested.retryable)
             return std::nullopt;
 
+        const auto &failed = tested.failedBaseConnectorKeys;
+        const auto named = [&](const DrmFallbackHead &head) {
+            return std::find(failed.begin(), failed.end(), head.baseConnectorKey) != failed.end();
+        };
+        // An internal panel has no lower mode to try. When the failure names no
+        // external head, as when another GPU rejects the combined state, any
+        // external mode may be what it cannot hold.
+        const bool anyExternalNamed =
+                std::any_of(heads.begin(), heads.end(), [&](const auto &head) {
+                    return !head.internal && named(head);
+                });
         for (size_t i = 0; i < heads.size(); ++i) {
             const auto &head = heads[i];
-            const auto &failed = tested.failedBaseConnectorKeys;
-            const bool affected = failed.empty()
-                    || std::find(failed.begin(), failed.end(), head.baseConnectorKey)
-                            != failed.end();
+            const bool affected = !anyExternalNamed || named(head);
             if (!head.internal && affected && size_t(indexes[i]) + 1 < modes[i].size()) {
                 std::vector<int> next = indexes;
                 ++next[i];

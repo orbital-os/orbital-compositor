@@ -66,6 +66,34 @@ TEST(DrmModeFallbackPlanner, DowngradesOnlyTheFailedMstBranchWithinABound)
     EXPECT_LE(plan->attempts, 4);
 }
 
+TEST(DrmModeFallbackPlanner, DowngradesExternalModeWhenOnlyTheInternalPanelIsNamed)
+{
+    using Mode = backend::DrmModeCandidate;
+    const std::vector<backend::DrmFallbackHead> heads = {
+            {10,
+             "eDP-1",
+             "internal",
+             true,
+             {Mode {"panel", 1920, 1080, 144000, 353800, true}}},
+            {20,
+             "HDMI-A-1",
+             "external",
+             false,
+             {Mode {"100hz", 3440, 1440, 100000, 543600, true},
+              Mode {"50hz", 3440, 1440, 50000, 266570, false}}}};
+    const auto plan = backend::DrmModeFallbackPlanner::choose(
+            heads,
+            [](const std::vector<Mode> &modes) {
+                if (modes.at(1).key == "100hz")
+                    return backend::DrmFallbackTestResult {false, {"internal"}, "rejected"};
+                return backend::DrmFallbackTestResult {true, {}, "tested"};
+            },
+            4);
+    ASSERT_TRUE(plan);
+    EXPECT_EQ(plan->modes.at(1).key, "50hz");
+    EXPECT_EQ(plan->downgradedConnectors, std::vector<std::string> {"HDMI-A-1"});
+}
+
 TEST(DrmConfigurationPlanner, RejectsSharedOrInsufficientResources)
 {
     const std::vector<backend::DrmRouteCandidate> routes = {{10, 0b11, 0}, {20, 0b11, 0}};

@@ -157,6 +157,10 @@ public:
     bool requiresSoftwareBlanking() const;
 
     void setLinearBuffers(bool linear) { m_linearBuffers = linear; }
+    bool copiedScanout() const { return m_copiedScanout; }
+    // A driver can take another GPU's buffer as a framebuffer and still refuse
+    // to scan it out; this copies it instead.
+    void setCopiedScanout(bool copied) { m_copiedScanout = copied; }
     gbm_surface *createSurface(const base::Size &size) const;
 
     struct Configuration {
@@ -380,6 +384,7 @@ private:
     bool m_enabled = false;
     bool m_blanked = false;
     bool m_linearBuffers = false;
+    bool m_copiedScanout = false;
     bool m_transferUnavailable = false;
     int m_transferRoute = -1;
     bool m_retiring = false;

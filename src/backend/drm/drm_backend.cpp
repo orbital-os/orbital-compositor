@@ -618,6 +618,40 @@ bool DrmBackend::initRenderer()
     return true;
 }
 
+bool DrmBackend::resetConfigurationResources()
+{
+    const auto outputs = allOutputs();
+    if (std::any_of(outputs.begin(), outputs.end(),
+                    [](auto *output) { return output->isEnabled(); }))
+        return false;
+    m_linearAttempt = false;
+    for (auto *output : outputs) {
+        output->setCopiedScanout(false);
+        output->setLinearBuffers(false);
+    }
+    std::vector<DrmBackend *> devices {this};
+    for (const auto &device : m_devices)
+        devices.push_back(device.get());
+    bool recreated = false;
+    for (auto *device : devices) {
+        if (!device->m_routeAlternative)
+            continue;
+        device->m_routeAlternative = 0;
+        if (!device->createOutputs()) {
+            invalidateOutputs();
+            return false;
+        }
+        for (const auto &output : device->m_outputs) {
+            if (!output->init(renderer())) {
+                invalidateOutputs();
+                return false;
+            }
+        }
+        recreated = true;
+    }
+    return recreated;
+}
+
 bool DrmBackend::tryNextConfigurationResources()
 {
     const auto outputs = allOutputs();
@@ -625,6 +659,16 @@ bool DrmBackend::tryNextConfigurationResources()
             return output->isEnabled();
         }))
         return false;
+    // Copying first: it leaves every route alone.
+    bool copying = false;
+    for (auto *output : outputs) {
+        if (output->backend()->usesForeignRenderer() && !output->copiedScanout()) {
+            output->setCopiedScanout(true);
+            copying = true;
+        }
+    }
+    if (copying)
+        return true;
     if (!m_linearAttempt) {
         m_linearAttempt = true;
         for (auto *output : outputs)

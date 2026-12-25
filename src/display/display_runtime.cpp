@@ -864,6 +864,8 @@ ConfigurationResult DisplayRuntime::configure(const DisplayConfiguration &config
             if (checked.succeeded) {
                 selected = checked.normalized;
                 ++testRounds;
+                if (backend && backend->resetConfigurationResources())
+                    bindFrames();
                 CF_WARNING(cfCompositor) << "Testing single-output rescue on" << survivor.value();
                 last = exact(selected, NativeDisplayDelegate::ConfigureMode::TestOnly);
                 if (!displayManager.hardware()

@@ -42,6 +42,9 @@ public:
 
     bool createOutputs();
     bool tryNextConfigurationResources();
+    // Undoes the alternatives tried above, so that a failed search does not leave
+    // a working GPU on a route it rejects.
+    bool resetConfigurationResources();
     bool reprobe();
     void retainFlipEvent(std::unique_ptr<DrmOutput::FlipEvent> event);
 

@@ -133,7 +133,8 @@ std::unique_ptr<DrmOutput::CompositedBuffer> DrmOutput::acquireComposited(gbm_su
     if (route == CrossGpuTransfer::Direct) {
         framebuffer = DrmFramebuffer::forBuffer(m_device, bo);
     } else {
-        framebuffer = DrmFramebuffer::importForBuffer(m_device, bo);
+        if (!m_copiedScanout)
+            framebuffer = DrmFramebuffer::importForBuffer(m_device, bo);
         if (!framebuffer) {
             const uint32_t boFormat = gbm_bo_get_format(bo);
             route = chooseCrossGpuTransfer({false, false, false,
