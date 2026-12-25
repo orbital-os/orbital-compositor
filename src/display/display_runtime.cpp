@@ -967,6 +967,16 @@ ConfigurationResult DisplayRuntime::configureExact(const DisplayConfiguration &c
             for (size_t i = 0; i < outputs.size(); ++i)
                 if (outputs[i]->backend()->device() == failedDevice)
                     affected.push_back(DisplayId(outputModels[i]->displayId));
+            std::string names;
+            for (auto *output : outputs)
+                if (output->backend()->device() == failedDevice)
+                    names += ' ' + output->publicName();
+            CF_WARNING(cfCompositor).printf(
+                    "Display %s failed: %s; outputs:%s",
+                    mode == orbital::display::NativeDisplayDelegate::ConfigureMode::TestOnly
+                            ? "test"
+                            : "configuration",
+                    diagnostic.c_str(), names.empty() ? " unknown" : names.c_str());
             if (status == backend::DrmCommitStatus::RollbackFailed)
                 requireNativeRecovery();
             return orbital::display::ConfigurationResult {

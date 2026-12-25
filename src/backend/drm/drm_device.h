@@ -21,6 +21,8 @@ public:
 
     int fd() const override { return m_fd; }
 
+    std::string description() const override { return m_description; }
+
     gbm_device *gbmDevice() const override { return m_gbm; }
 
     bool addFramebuffer(const FramebufferParams &params, uint32_t *framebufferId) override;
@@ -53,6 +55,7 @@ public:
 private:
     int m_fd = -1;
     gbm_device *m_gbm = nullptr;
+    std::string m_description;
     base::Size m_maxCursorSize;
     // Without drmModeSetCursor2 the caller folds the hotspot into the position.
     bool m_hasCursor2 = true;

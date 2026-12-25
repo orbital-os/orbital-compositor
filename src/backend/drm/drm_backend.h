@@ -64,6 +64,7 @@ public:
     gbm_device *gbmDevice() const { return m_renderBackend ? m_renderBackend->gbmDevice() : m_gbm; }
 
     bool usesForeignRenderer() const { return m_renderBackend != nullptr; }
+    const DrmBackend *renderDevice() const { return m_renderBackend ? m_renderBackend : this; }
 
     uint32_t format() const { return m_format; }
 

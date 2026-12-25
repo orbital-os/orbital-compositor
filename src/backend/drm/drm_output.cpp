@@ -112,6 +112,25 @@ DrmOutput::~DrmOutput()
     destroyed();
 }
 
+namespace {
+
+// ORBITAL_DRM_TRANSFER forces the path of outputs on another GPU, for testing.
+DrmTransferOverride transferOverride()
+{
+    static const DrmTransferOverride value = [] {
+        const char *text = std::getenv("ORBITAL_DRM_TRANSFER");
+        const auto parsed = parseDrmTransferOverride(text ? text : "");
+        if (!parsed)
+            CF_WARNING(cfDrm) << "Ignoring unknown ORBITAL_DRM_TRANSFER" << text;
+        else if (*parsed == DrmTransferOverride::GpuCopy)
+            CF_WARNING(cfDrm) << "GPU copy is not implemented; outputs on another GPU stay off";
+        return parsed.value_or(DrmTransferOverride::Auto);
+    }();
+    return value;
+}
+
+} // namespace
+
 std::string DrmOutput::publicName() const
 {
     return m_backend && m_backend->usesForeignRenderer()
@@ -128,18 +147,23 @@ std::unique_ptr<DrmOutput::CompositedBuffer> DrmOutput::acquireComposited(gbm_su
         return nullptr;
     DrmFramebuffer *framebuffer = nullptr;
     const base::Size size(gbm_bo_get_width(bo), gbm_bo_get_height(bo));
-    auto route = chooseCrossGpuTransfer({!m_backend->usesForeignRenderer(), true, false, false,
-                                         int64_t(size.width()) * size.height()});
+    const DrmTransferOverride forced = transferOverride();
+    auto route = chooseCrossGpuTransfer(applyTransferOverride(
+            {!m_backend->usesForeignRenderer(), true, false, false,
+             int64_t(size.width()) * size.height()},
+            forced));
     if (route == CrossGpuTransfer::Direct) {
         framebuffer = DrmFramebuffer::forBuffer(m_device, bo);
     } else {
-        framebuffer = DrmFramebuffer::importForBuffer(m_device, bo);
+        if (route == CrossGpuTransfer::DmaBufImport)
+            framebuffer = DrmFramebuffer::importForBuffer(m_device, bo);
         if (!framebuffer) {
             const uint32_t boFormat = gbm_bo_get_format(bo);
-            route = chooseCrossGpuTransfer({false, false, false,
-                                            boFormat == DRM_FORMAT_XRGB8888
-                                                    || boFormat == DRM_FORMAT_ARGB8888,
-                                            int64_t(size.width()) * size.height()});
+            route = chooseCrossGpuTransfer(applyTransferOverride(
+                    {false, false, false,
+                     boFormat == DRM_FORMAT_XRGB8888 || boFormat == DRM_FORMAT_ARGB8888,
+                     int64_t(size.width()) * size.height()},
+                    forced));
             if (route == CrossGpuTransfer::CpuCopy) {
                 glFinish();
                 uint32_t stride = 0;
@@ -157,12 +181,16 @@ std::unique_ptr<DrmOutput::CompositedBuffer> DrmOutput::acquireComposited(gbm_su
     if (!framebuffer) {
         m_transferUnavailable = m_backend->usesForeignRenderer();
         gbm_surface_release_buffer(surface, bo);
-        CF_WARNING(cfDrm) << "No scanout transfer path for" << publicName()
-                          << size;
+        CF_WARNING(cfDrm) << "No scanout transfer path for" << publicName() << size << "on"
+                          << m_device->description();
         return nullptr;
     }
     if (m_transferRoute != int(route)) {
         m_transferRoute = int(route);
+        const DrmBackend *render = m_backend->renderDevice();
+        CF_INFO(cfDrm) << "Scanout devices for" << publicName() << "render"
+                       << render->devicePath() << render->driverName() << "scanout"
+                       << m_backend->devicePath() << m_backend->driverName();
         CF_INFO(cfDrm) << "Scanout transfer for" << publicName()
                        << (route == CrossGpuTransfer::Direct                 ? "direct"
                                   : route == CrossGpuTransfer::DmaBufImport ? "DMA-BUF import"
@@ -427,8 +455,11 @@ bool DrmOutput::configure(const std::vector<Configuration> &configuration, bool 
             *status = result;
         if (failedDevice)
             *failedDevice = result == DrmCommitStatus::Success ? nullptr : device;
-        if (diagnostic)
+        if (diagnostic) {
             *diagnostic = drmCommitMessage(result) + (detail.empty() ? "" : "; " + detail);
+            if (result != DrmCommitStatus::Success && device)
+                *diagnostic += " [" + device->description() + "]";
+        }
         return result == DrmCommitStatus::Success;
     };
     std::set<std::pair<DrmDeviceApi *, uint32_t>> connectors, crtcs, primaryPlanes;
@@ -1352,8 +1383,10 @@ bool DrmOutput::commit(const std::vector<PlaneContent> &planes, bool modeset, ui
     if (!ok) {
         if (frame)
             m_events.erase(frame);
-        CF_WARNING(cfDrm).printf("Atomic commit failed (%s): %s", modeset ? "modeset" : "flip",
-                                 strerror(errno));
+        const int error = errno;
+        CF_WARNING(cfDrm).printf("Atomic commit failed (%s) for %s, %s: %s (errno %d)",
+                                 modeset ? "modeset" : "flip", publicName().c_str(),
+                                 m_device->description().c_str(), strerror(error), error);
         return false;
     }
 

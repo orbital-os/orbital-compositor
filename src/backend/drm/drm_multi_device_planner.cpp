@@ -64,6 +64,32 @@ CrossGpuTransfer chooseCrossGpuTransfer(const CrossGpuCapabilities &capabilities
     return CrossGpuTransfer::Unavailable;
 }
 
+std::optional<DrmTransferOverride> parseDrmTransferOverride(std::string_view text)
+{
+    if (text.empty())
+        return DrmTransferOverride::Auto;
+    if (text == "import")
+        return DrmTransferOverride::Import;
+    if (text == "gpu-copy")
+        return DrmTransferOverride::GpuCopy;
+    if (text == "cpu-copy")
+        return DrmTransferOverride::CpuCopy;
+    if (text == "off")
+        return DrmTransferOverride::Off;
+    return std::nullopt;
+}
+
+CrossGpuCapabilities applyTransferOverride(CrossGpuCapabilities capabilities,
+                                           DrmTransferOverride forced)
+{
+    if (forced == DrmTransferOverride::Auto)
+        return capabilities;
+    capabilities.dmaBufImport &= forced == DrmTransferOverride::Import;
+    capabilities.gpuCopy &= forced == DrmTransferOverride::GpuCopy;
+    capabilities.cpuMappable &= forced == DrmTransferOverride::CpuCopy;
+    return capabilities;
+}
+
 std::optional<std::vector<DrmTiledMonitor>>
 groupDrmTiles(const std::vector<DrmTileSnapshot> &tiles)
 {

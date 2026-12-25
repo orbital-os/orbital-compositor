@@ -10,6 +10,7 @@
 
 #include "base/geometry.h"
 
+#include <string>
 #include <cstdint>
 #include <vector>
 
@@ -81,6 +82,10 @@ public:
     virtual bool createPropertyBlob(const void* data, size_t size, uint32_t* id) = 0;
     virtual void destroyPropertyBlob(uint32_t id) = 0;
 
+    // Driver and node, for the log.
+    virtual std::string description() const { return "unknown device"; }
+
+    // A failed commit leaves the kernel's reason in errno.
     // `flags` are DRM_MODE_ATOMIC_*; `userData` is the page-flip event token
     // and must be null for a TEST_ONLY commit.
     virtual bool atomicCommit(const AtomicRequest& request, uint32_t flags, void* userData) = 0;

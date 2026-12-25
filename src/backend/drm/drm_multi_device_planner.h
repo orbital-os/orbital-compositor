@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "base/geometry.h"
@@ -59,6 +60,14 @@ struct CrossGpuCapabilities {
 };
 
 CrossGpuTransfer chooseCrossGpuTransfer(const CrossGpuCapabilities& capabilities);
+
+enum class DrmTransferOverride { Auto, Import, GpuCopy, CpuCopy, Off };
+
+// Accepts "", "import", "gpu-copy", "cpu-copy" and "off".
+std::optional<DrmTransferOverride> parseDrmTransferOverride(std::string_view text);
+// Withdraws every path but the forced one; a shared device is never affected.
+CrossGpuCapabilities applyTransferOverride(CrossGpuCapabilities capabilities,
+                                           DrmTransferOverride forced);
 
 struct DrmTileSnapshot {
     uint32_t connectorId = 0;

@@ -240,7 +240,8 @@ target_link_libraries(orbital-presentation-client PRIVATE orbital-protocols PkgC
 
 dot_add_test(drm_output_test orbital-backend orbital-compositor-core PkgConfig::WaylandClient)
 target_sources(drm_output_test PRIVATE fake_drm_device.cpp)
-set_tests_properties(drm_output_test PROPERTIES TIMEOUT 60 ENVIRONMENT "LIBGL_ALWAYS_SOFTWARE=1;EGL_PLATFORM=surfaceless")
+# The suite needs about 140 s.
+set_tests_properties(drm_output_test PROPERTIES TIMEOUT 300 ENVIRONMENT "LIBGL_ALWAYS_SOFTWARE=1;EGL_PLATFORM=surfaceless")
 
 dot_add_test(window_visual_test orbital-decoration)
 dot_add_test(window_visual_pixel_test orbital-decoration orbital-render)

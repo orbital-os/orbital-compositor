@@ -12,6 +12,7 @@
 #include "backend/drm/drm_commit_coordinator.h"
 #include "backend/drm/drm_configuration_planner.h"
 #include "backend/drm/drm_mode_fallback_planner.h"
+#include "backend/drm/drm_multi_device_planner.h"
 #include "fake_drm_device.h"
 
 using namespace orbital;
@@ -64,6 +65,23 @@ TEST(DrmModeFallbackPlanner, DowngradesOnlyTheFailedMstBranchWithinABound)
     EXPECT_EQ(plan->modes.at(2).key, "1440p");
     EXPECT_EQ(plan->downgradedConnectors, std::vector<std::string> {"DP-1-1"});
     EXPECT_LE(plan->attempts, 4);
+}
+
+TEST(DrmTransferOverride, LeavesOnlyTheForcedPath)
+{
+    using namespace backend;
+    const CrossGpuCapabilities all {false, true, true, true, 1920 * 1080};
+    const auto chosen = [&](const char *text) {
+        return chooseCrossGpuTransfer(applyTransferOverride(all, *parseDrmTransferOverride(text)));
+    };
+    EXPECT_EQ(chosen(""), CrossGpuTransfer::DmaBufImport);
+    EXPECT_EQ(chosen("import"), CrossGpuTransfer::DmaBufImport);
+    EXPECT_EQ(chosen("gpu-copy"), CrossGpuTransfer::GpuCopy);
+    EXPECT_EQ(chosen("cpu-copy"), CrossGpuTransfer::CpuCopy);
+    EXPECT_EQ(chosen("off"), CrossGpuTransfer::Unavailable);
+    EXPECT_FALSE(parseDrmTransferOverride("cpu"));
+    EXPECT_EQ(chooseCrossGpuTransfer(applyTransferOverride({true}, DrmTransferOverride::Off)),
+              CrossGpuTransfer::Direct);
 }
 
 TEST(DrmConfigurationPlanner, RejectsSharedOrInsufficientResources)
