@@ -18,6 +18,7 @@
 #include <optional>
 #include <set>
 
+#include "backend/drm/cross_gpu_blitter.h"
 #include "backend/drm/drm_backend.h"
 #include "backend/drm/drm_cursor.h"
 #include "backend/drm/drm_device_api.h"
@@ -79,8 +80,15 @@ DrmOutput::DrmOutput(DrmBackend *backend, Config config)
     m_backend = backend;
     if (!backend->usesForeignRenderer())
         return;
+    setGpuCopy(transferOverride() == DrmTransferOverride::GpuCopy);
+}
+
+void DrmOutput::setGpuCopy(bool gpuCopy)
+{
+    m_gpuCopy = gpuCopy;
+    m_scanoutTrial.reset();
     const auto transfer = transferOverride();
-    if (transfer == DrmTransferOverride::Off || transfer == DrmTransferOverride::GpuCopy)
+    if (transfer == DrmTransferOverride::Off)
         return;
     const auto component = [](const std::string &name) {
         return "_" + base::url::percentEncoded(name);
@@ -89,9 +97,12 @@ DrmOutput::DrmOutput(DrmBackend *backend, Config config)
     std::filesystem::path marker;
     if (!state.empty())
         marker = state / "orbital" / "display-trials"
-                / component(backend->renderDevice()->deviceKey()) / component(backend->deviceKey())
+                / component(m_backend->renderDevice()->deviceKey())
+                / component(m_backend->deviceKey())
                 / component(portPath())
-                / (transfer == DrmTransferOverride::CpuCopy ? "cpu-copy.pending" : "import.pending");
+                / (m_gpuCopy                                      ? "gpu-copy.pending"
+                           : transfer == DrmTransferOverride::CpuCopy ? "cpu-copy.pending"
+                                                                      : "import.pending");
     m_scanoutTrial = std::make_unique<DrmScanoutTrial>(std::move(marker));
 }
 
@@ -128,8 +139,7 @@ DrmOutput::~DrmOutput()
     if (m_renderer)
         m_renderer->releaseTarget(m_target.get());
     m_target.reset();
-    if (m_gbmSurface)
-        gbm_surface_destroy(m_gbmSurface);
+    destroySurface(m_gbmSurface);
     destroyed();
 }
 
@@ -143,8 +153,6 @@ DrmTransferOverride transferOverride()
         const auto parsed = parseDrmTransferOverride(text ? text : "");
         if (!parsed)
             CF_WARNING(cfDrm) << "Ignoring unknown ORBITAL_DRM_TRANSFER" << text;
-        else if (*parsed == DrmTransferOverride::GpuCopy)
-            CF_WARNING(cfDrm) << "GPU copy is not implemented; outputs on another GPU stay off";
         return parsed.value_or(DrmTransferOverride::Auto);
     }();
     return value;
@@ -160,7 +168,24 @@ std::string DrmOutput::publicName() const
             : m_config.name;
 }
 
-std::unique_ptr<DrmOutput::CompositedBuffer> DrmOutput::acquireComposited(gbm_surface *surface)
+bool DrmOutput::mayTryGpuCopy() const
+{
+    return m_backend
+            && shouldTryGpuCopy(transferOverride(), m_backend->usesForeignRenderer(), m_enabled,
+                                m_gpuCopy);
+}
+
+void DrmOutput::destroySurface(gbm_surface *surface)
+{
+    if (!surface)
+        return;
+    if (CrossGpuBlitter *blitter = m_backend ? m_backend->existingBlitter() : nullptr)
+        blitter->retireSourceSurface(surface);
+    gbm_surface_destroy(surface);
+}
+
+std::unique_ptr<DrmOutput::CompositedBuffer>
+DrmOutput::acquireComposited(gbm_surface *surface, const render::SyncFence &drawn, bool useOutFence)
 {
     m_transferUnavailable = false;
     auto *bo = gbm_surface_lock_front_buffer(surface);
@@ -175,12 +200,30 @@ std::unique_ptr<DrmOutput::CompositedBuffer> DrmOutput::acquireComposited(gbm_su
     const bool cpuCopy = forced == DrmTransferOverride::CpuCopy
             && (format == DRM_FORMAT_XRGB8888 || format == DRM_FORMAT_ARGB8888);
     const auto route = chooseCrossGpuTransfer(applyTransferOverride(
-            {!m_backend->usesForeignRenderer(), true, false, cpuCopy,
+            {!m_backend->usesForeignRenderer(), !m_gpuCopy, m_gpuCopy, cpuCopy,
              int64_t(size.width()) * size.height()}, forced));
+    std::shared_ptr<render::SyncFence> acquireFence;
+    std::function<void()> releaseCopy;
     if (route == CrossGpuTransfer::Direct) {
         framebuffer = DrmFramebuffer::forBuffer(m_device, bo);
     } else if (route == CrossGpuTransfer::DmaBufImport) {
         framebuffer = DrmFramebuffer::importForBuffer(m_device, bo);
+    } else if (route == CrossGpuTransfer::GpuCopy) {
+        if (CrossGpuBlitter *blitter = m_backend->crossGpuBlitter()) {
+            // Without a fence the other GPU would read a half-drawn frame.
+            if (!drawn.isValid())
+                glFinish();
+            std::vector<uint64_t> modifiers;
+            const auto formats = primaryPlaneFormats();
+            if (const auto it = formats.find(format); it != formats.end())
+                modifiers = it->second;
+            auto copy = blitter->blit(m_device, surface, bo, size, modifiers, drawn,
+                                      useOutFence && m_scanout
+                                              && m_scanout->primarySupportsInFence());
+            framebuffer = copy.framebuffer;
+            acquireFence = std::move(copy.acquireFence);
+            releaseCopy = std::move(copy.release);
+        }
     } else if (route == CrossGpuTransfer::CpuCopy) {
         glFinish();
         uint32_t stride = 0;
@@ -208,12 +251,16 @@ std::unique_ptr<DrmOutput::CompositedBuffer> DrmOutput::acquireComposited(gbm_su
         CF_INFO(cfDrm) << "Scanout transfer for" << publicName()
                        << (route == CrossGpuTransfer::Direct                 ? "direct"
                                   : route == CrossGpuTransfer::DmaBufImport ? "DMA-BUF import"
+                                  : route == CrossGpuTransfer::GpuCopy      ? "GPU copy"
                                                                             : "bounded CPU copy");
     }
     auto buffer = std::make_unique<CompositedBuffer>();
     buffer->primary = {m_config.planeId,        framebuffer->id(),     framebuffer->format(),
                        framebuffer->modifier(), base::Rect(size), base::Rect(size)};
-    buffer->release = [surface, bo] {
+    buffer->primary.acquireFence = std::move(acquireFence);
+    buffer->release = [surface, bo, releaseCopy = std::move(releaseCopy)] {
+        if (releaseCopy)
+            releaseCopy();
         gbm_surface_release_buffer(surface, bo);
     };
     return buffer;
@@ -552,8 +599,7 @@ bool DrmOutput::configure(const std::vector<Configuration> &configuration, bool 
             if (target)
                 output->m_renderer->releaseTarget(target.get());
             target.reset();
-            if (surface)
-                gbm_surface_destroy(surface);
+            output->destroySurface(surface);
             if (blob)
                 output->m_device->destroyPropertyBlob(blob);
             if (cancelTrial)
@@ -742,8 +788,7 @@ bool DrmOutput::configure(const std::vector<Configuration> &configuration, bool 
             continue;
         output->m_renderer->releaseTarget(output->m_target.get());
         output->m_target.reset();
-        if (output->m_gbmSurface)
-            gbm_surface_destroy(output->m_gbmSurface);
+        output->destroySurface(output->m_gbmSurface);
         output->m_gbmSurface = std::exchange(item->surface, nullptr);
         output->m_target = std::move(item->target);
         output->m_modeBlobId = std::exchange(item->blob, 0);
@@ -773,9 +818,10 @@ bool DrmOutput::fillModesetBuffer(render::EglRenderTarget *target, const base::S
                                   bool copyScanout)
 {
     // The CRTC's current frame carries over into the new mode; a blocked
-    // session stays black.
+    // session stays black. Another GPU's layout may not import here.
     render::DmaBufAttributes current;
-    const bool copy = copyScanout && (!m_secureScanout || m_carryOverWhileSecure)
+    const bool sameGpu = !m_backend || !m_backend->usesForeignRenderer();
+    const bool copy = copyScanout && sameGpu && (!m_secureScanout || m_carryOverWhileSecure)
             && m_device->exportCrtcFramebuffer(m_config.crtcId, &current) && current.size == size;
     if (copy)
         m_renderer->setOutputContext({m_config.name, base::Rect(size), size, 1, 0, 0});
@@ -1193,6 +1239,10 @@ bool DrmOutput::renderAttempt(uint64_t frame, bool modeset, bool allowPromotion,
             drawnMark = m_renderer->markDrawn();
         else
             drawnFence = m_renderer->createReleaseFence();
+        const bool gpuCopy = m_gpuCopy && m_gbmSurface;
+        render::SyncFence copyFence;
+        if (gpuCopy)
+            copyFence = m_renderer->createReleaseFence();
         if (!m_enabled || !m_renderer->endFrame()) {
             clearPromotions();
             return false;
@@ -1201,7 +1251,8 @@ bool DrmOutput::renderAttempt(uint64_t frame, bool modeset, bool allowPromotion,
             m_untintedRepaints = 0;
         else if (m_untintedRepaints > 0)
             --m_untintedRepaints;
-        compositedBuffer = m_acquireBuffer();
+        compositedBuffer = gpuCopy ? acquireComposited(m_gbmSurface, copyFence, !modeset)
+                                   : m_acquireBuffer();
         if (!compositedBuffer) {
             CF_WARNING(cfDrm) << "Failed to obtain a framebuffer for the composited frame";
             clearPromotions();

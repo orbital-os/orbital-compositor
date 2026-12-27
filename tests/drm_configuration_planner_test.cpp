@@ -67,6 +67,17 @@ TEST(DrmModeFallbackPlanner, DowngradesOnlyTheFailedMstBranchWithinABound)
     EXPECT_LE(plan->attempts, 4);
 }
 
+TEST(DrmTransferOverride, GpuCopyFollowsOnlyARejectedAutomaticImport)
+{
+    using O = backend::DrmTransferOverride;
+    EXPECT_TRUE(backend::shouldTryGpuCopy(O::Auto, true, false, false));
+    EXPECT_FALSE(backend::shouldTryGpuCopy(O::Auto, false, false, false));
+    EXPECT_FALSE(backend::shouldTryGpuCopy(O::Auto, true, true, false));
+    EXPECT_FALSE(backend::shouldTryGpuCopy(O::Auto, true, false, true));
+    for (const O forced : {O::Import, O::GpuCopy, O::CpuCopy, O::Off})
+        EXPECT_FALSE(backend::shouldTryGpuCopy(forced, true, false, false));
+}
+
 TEST(DrmTransferOverride, LeavesOnlyTheForcedPath)
 {
     using namespace backend;

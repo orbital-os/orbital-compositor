@@ -23,6 +23,7 @@
 #include "base/strings.h"
 
 #include "backend/drm/amdgpu_boost.h"
+#include "backend/drm/cross_gpu_blitter.h"
 #include "backend/drm/drm_configuration_planner.h"
 #include "backend/drm/drm_device.h"
 #include "backend/drm/drm_framebuffer.h"
@@ -122,6 +123,7 @@ DrmBackend::~DrmBackend()
     m_outputs.clear();
     m_retiringOutputs.clear();
     m_outputsBeforeRetry.clear();
+    m_blitter.reset();
     m_renderer.reset();
     closeDevice();
 }
@@ -283,6 +285,15 @@ std::string DrmBackend::deviceKey() const
 DrmDeviceApi *DrmBackend::device() const
 {
     return m_device.get();
+}
+
+CrossGpuBlitter *DrmBackend::crossGpuBlitter()
+{
+    if (!m_blitter && !m_blitterFailed && m_renderBackend && m_fd >= 0) {
+        m_blitter = CrossGpuBlitter::create(m_fd, m_format);
+        m_blitterFailed = !m_blitter;
+    }
+    return m_blitter.get();
 }
 
 namespace {
@@ -580,6 +591,7 @@ bool DrmBackend::reprobe()
     if (!m_session->isActive())
         return false;
     finishLocalConfigurationRetry(false);
+    m_blitterFailed = false;
     m_routeAlternative = 0;
     if (!m_renderBackend && !refreshDevices())
         return false;
@@ -678,21 +690,43 @@ bool DrmBackend::tryNextConfigurationResources(DrmDeviceApi *failedDevice)
 
 bool DrmBackend::tryNextLocalConfigurationResources()
 {
+    if (m_outputs.empty())
+        return false;
+    const auto remember = [this] {
+        if (!m_linearBeforeRetry.empty())
+            return;
+        m_routeBeforeRetry = m_routeAlternative;
+        for (const auto &output : m_outputs) {
+            m_linearBeforeRetry.push_back(output->usesLinearBuffers());
+            m_gpuCopyBeforeRetry.push_back(output->usesGpuCopy());
+        }
+        m_linearAttempt = std::ranges::all_of(m_linearBeforeRetry, [](bool linear) {
+            return linear;
+        });
+    };
+
+    // Changes no route, so the device's other screens may stay lit.
+    if (std::ranges::any_of(m_outputs, &DrmOutput::mayTryGpuCopy)) {
+        remember();
+        for (const auto &output : m_outputs) {
+            if (!output->mayTryGpuCopy())
+                continue;
+            CF_INFO(cfDrm) << "Trying GPU copy for" << output->publicName();
+            output->setGpuCopy(true);
+        }
+        // Buffers for another GPU are linear already.
+        m_linearAttempt = true;
+        return true;
+    }
+
     // A reprobed output may be disabled in software while its CRTC is still
     // driving a screen. Never rebuild the routes of such a device.
-    if (m_outputs.empty() || std::ranges::any_of(m_outputs, [](const auto &output) {
+    if (std::ranges::any_of(m_outputs, [](const auto &output) {
             return output->isEnabled() || output->hasProbedRoute();
         }))
         return false;
 
-    if (m_linearBeforeRetry.empty()) {
-        m_routeBeforeRetry = m_routeAlternative;
-        for (const auto &output : m_outputs)
-            m_linearBeforeRetry.push_back(output->usesLinearBuffers());
-        m_linearAttempt = std::ranges::all_of(m_linearBeforeRetry, [](bool linear) {
-            return linear;
-        });
-    }
+    remember();
     if (!m_linearAttempt) {
         m_linearAttempt = true;
         for (const auto &output : m_outputs)
@@ -714,11 +748,14 @@ bool DrmBackend::tryNextLocalConfigurationResources()
         --m_routeAlternative;
         return false;
     }
+    for (size_t i = 0; i < m_outputs.size(); ++i) {
+        if (previous[i]->usesGpuCopy())
+            m_outputs[i]->setGpuCopy(true);
+        m_outputs[i]->initForConfiguration(renderer());
+    }
+    m_linearAttempt = std::ranges::all_of(m_outputs, &DrmOutput::usesGpuCopy);
     if (m_outputsBeforeRetry.empty())
         m_outputsBeforeRetry = std::move(previous);
-    for (const auto &output : m_outputs)
-        output->initForConfiguration(renderer());
-    m_linearAttempt = false;
     return true;
 }
 
@@ -732,11 +769,15 @@ bool DrmBackend::finishLocalConfigurationRetry(bool keep)
         if (replaced)
             m_outputs = std::move(m_outputsBeforeRetry);
         m_routeAlternative = m_routeBeforeRetry;
-        for (size_t i = 0; i < m_outputs.size(); ++i)
+        for (size_t i = 0; i < m_outputs.size(); ++i) {
             m_outputs[i]->setLinearBuffers(m_linearBeforeRetry[i]);
+            if (m_outputs[i]->usesGpuCopy() != m_gpuCopyBeforeRetry[i])
+                m_outputs[i]->setGpuCopy(m_gpuCopyBeforeRetry[i]);
+        }
     }
     m_outputsBeforeRetry.clear();
     m_linearBeforeRetry.clear();
+    m_gpuCopyBeforeRetry.clear();
     m_linearAttempt = false;
     return replaced;
 }
@@ -778,7 +819,9 @@ void DrmBackend::retireDevice()
     m_outputs.clear();
     m_retiringOutputs.clear();
     m_outputsBeforeRetry.clear();
+    m_blitter.reset();
     m_linearBeforeRetry.clear();
+    m_gpuCopyBeforeRetry.clear();
     m_retiredEvents.clear();
 }
 

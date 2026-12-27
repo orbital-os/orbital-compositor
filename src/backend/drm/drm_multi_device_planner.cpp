@@ -90,6 +90,11 @@ CrossGpuCapabilities applyTransferOverride(CrossGpuCapabilities capabilities,
     return capabilities;
 }
 
+bool shouldTryGpuCopy(DrmTransferOverride forced, bool foreign, bool enabled, bool alreadyCopies)
+{
+    return forced == DrmTransferOverride::Auto && foreign && !enabled && !alreadyCopies;
+}
+
 std::optional<std::vector<DrmTiledMonitor>>
 groupDrmTiles(const std::vector<DrmTileSnapshot> &tiles)
 {

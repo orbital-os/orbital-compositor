@@ -23,6 +23,7 @@ class EglRenderer;
 namespace orbital::backend {
 
 class AmdgpuBoost;
+class CrossGpuBlitter;
 class DrmDevice;
 class DrmDeviceApi;
 class DrmOutput;
@@ -85,6 +86,10 @@ public:
     // Valid between open() and destruction.
     DrmDeviceApi *device() const;
 
+    // Created on first use. A failure is final until the next reprobe.
+    CrossGpuBlitter *crossGpuBlitter();
+    CrossGpuBlitter *existingBlitter() const { return m_blitter.get(); }
+
     DrmOutput *primaryOutput() const
     {
         const auto outputs = allOutputs();
@@ -123,6 +128,7 @@ private:
     bool m_linearAttempt = false;
     int m_routeBeforeRetry = 0;
     std::vector<bool> m_linearBeforeRetry;
+    std::vector<bool> m_gpuCopyBeforeRetry;
     std::vector<std::unique_ptr<DrmOutput>> m_outputsBeforeRetry;
     std::set<uint32_t> m_quarantinedConnectors;
     std::vector<std::unique_ptr<DrmBackend>> m_devices;
@@ -136,6 +142,8 @@ private:
 
     std::unique_ptr<DrmDevice> m_device;
     std::unique_ptr<AmdgpuBoost> m_boost;
+    std::unique_ptr<CrossGpuBlitter> m_blitter;
+    bool m_blitterFailed = false;
     gbm_device *m_gbm = nullptr;
     uint32_t m_format = 0;
 

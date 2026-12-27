@@ -163,6 +163,10 @@ public:
     void setLinearBuffers(bool linear) { m_linearBuffers = linear; }
     bool usesLinearBuffers() const { return m_linearBuffers; }
     bool hasProbedRoute() const { return m_probedRoute; }
+    // Whether frames for another GPU are copied by it rather than imported.
+    void setGpuCopy(bool gpuCopy);
+    bool usesGpuCopy() const { return m_gpuCopy; }
+    bool mayTryGpuCopy() const;
     gbm_surface *createSurface(const base::Size &size) const;
 
     struct Configuration {
@@ -305,7 +309,11 @@ private:
         SubmittedFrame submitted;
     };
 
-    std::unique_ptr<CompositedBuffer> acquireComposited(gbm_surface *surface);
+    // `drawn` signals once the frame is rendered; invalid waits for it here.
+    std::unique_ptr<CompositedBuffer> acquireComposited(gbm_surface *surface,
+                                                        const render::SyncFence &drawn = {},
+                                                        bool useOutFence = false);
+    void destroySurface(gbm_surface *surface);
     void commitQueued();
     // Returns their tokens for frameDiscarded once the caller's state is
     // consistent.
@@ -391,6 +399,7 @@ private:
     bool m_probedRoute = false;
     bool m_blanked = false;
     bool m_linearBuffers = false;
+    bool m_gpuCopy = false;
     bool m_transferUnavailable = false;
     int m_transferRoute = -1;
     bool m_retiring = false;

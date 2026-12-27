@@ -69,6 +69,10 @@ std::optional<DrmTransferOverride> parseDrmTransferOverride(std::string_view tex
 CrossGpuCapabilities applyTransferOverride(CrossGpuCapabilities capabilities,
                                            DrmTransferOverride forced);
 
+// After a rejected import. A lit output is left alone, and a forced path has
+// no fallback.
+bool shouldTryGpuCopy(DrmTransferOverride forced, bool foreign, bool enabled, bool alreadyCopies);
+
 struct DrmTileSnapshot {
     uint32_t connectorId = 0;
     std::string groupId;
