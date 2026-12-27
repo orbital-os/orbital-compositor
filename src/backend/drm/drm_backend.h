@@ -41,7 +41,8 @@ public:
     bool open(const std::string &devicePath = {});
 
     bool createOutputs();
-    bool tryNextConfigurationResources();
+    bool tryNextConfigurationResources(DrmDeviceApi *failedDevice);
+    bool finishConfigurationRetry(bool keep);
     bool reprobe();
     void retainFlipEvent(std::unique_ptr<DrmOutput::FlipEvent> event);
 
@@ -97,6 +98,8 @@ public:
     void invalidateOutputsLater();
 
 private:
+    bool tryNextLocalConfigurationResources();
+    bool finishLocalConfigurationRetry(bool keep);
     void invalidateOutputs();
     void stopWatching();
     void onDrmEvent();
@@ -112,6 +115,9 @@ private:
     bool m_autoDevices = false;
     int m_routeAlternative = 0;
     bool m_linearAttempt = false;
+    int m_routeBeforeRetry = 0;
+    std::vector<bool> m_linearBeforeRetry;
+    std::vector<std::unique_ptr<DrmOutput>> m_outputsBeforeRetry;
     std::vector<std::unique_ptr<DrmBackend>> m_devices;
     std::vector<std::unique_ptr<DrmBackend>> m_retiredDevices;
 

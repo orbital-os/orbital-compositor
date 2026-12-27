@@ -115,6 +115,7 @@ DrmBackend::~DrmBackend()
     // close would have their planes turned off.
     m_outputs.clear();
     m_retiringOutputs.clear();
+    m_outputsBeforeRetry.clear();
     m_renderer.reset();
     closeDevice();
 }
@@ -562,8 +563,8 @@ bool DrmBackend::reprobe()
 {
     if (!m_session->isActive())
         return false;
+    finishLocalConfigurationRetry(false);
     m_routeAlternative = 0;
-    m_linearAttempt = false;
     if (!m_renderBackend && !refreshDevices())
         return false;
     for (const auto &device : m_devices)
@@ -584,6 +585,34 @@ bool DrmBackend::reprobe()
     // Routes are planned while the old ones are still lit, so a route that
     // survives is never turned off.
     const bool planned = createOutputs();
+    if (planned) {
+        for (auto &next : m_outputs) {
+            const auto match = std::ranges::find_if(m_retiringOutputs, [&](const auto &old) {
+                return old && old->keepScanoutOnReprobe(*next);
+            });
+            if (match != m_retiringOutputs.end())
+                next = std::move(*match);
+        }
+    } else {
+        // A new connector can make a complete assignment impossible. Keep
+        // connected scanouts that still own their CRTC.
+        for (auto &old : m_retiringOutputs) {
+            if (!old->isEnabled() || !connectors.contains(old->connectorId()))
+                continue;
+            auto *connector = drmModeGetConnectorCurrent(m_fd, old->connectorId());
+            if (!connector)
+                continue;
+            const bool connected = connector->connection == DRM_MODE_CONNECTED;
+            drmModeFreeConnector(connector);
+            if (connected && DrmPropertyMap::fromObject(m_fd, old->connectorId(),
+                                                         DRM_MODE_OBJECT_CONNECTOR)
+                                             .value("CRTC_ID") == old->crtcId())
+                m_outputs.push_back(std::move(old));
+        }
+        CF_WARNING(cfDrm) << "Could not assign new output routes on" << m_devicePath
+                          << "; kept" << m_outputs.size() << "active outputs";
+    }
+    std::erase(m_retiringOutputs, nullptr);
     for (const auto &output : m_retiringOutputs) {
         const bool keepRoute =
                 planned && std::any_of(m_outputs.begin(), m_outputs.end(), [&](const auto &next) {
@@ -596,11 +625,11 @@ bool DrmBackend::reprobe()
         }
     }
     m_retiringOutputs.clear();
-    if (!planned)
+    if (!renderer() || (!planned && !m_renderBackend && allOutputs().empty()))
         return false;
     for (const auto &output : m_outputs) {
-        if (!output->init(renderer()))
-            return false;
+        if (!output->isEnabled())
+            output->initForConfiguration(renderer());
     }
     return true;
 }
@@ -618,61 +647,90 @@ bool DrmBackend::initRenderer()
     return true;
 }
 
-bool DrmBackend::tryNextConfigurationResources()
+bool DrmBackend::tryNextConfigurationResources(DrmDeviceApi *failedDevice)
 {
-    const auto outputs = allOutputs();
-    if (outputs.empty() || std::any_of(outputs.begin(), outputs.end(), [](auto *output) {
-            return output->isEnabled();
+    if (!failedDevice)
+        return false;
+    if (device() == failedDevice)
+        return tryNextLocalConfigurationResources();
+    for (const auto &backend : m_devices) {
+        if (backend->device() == failedDevice)
+            return backend->tryNextLocalConfigurationResources();
+    }
+    return false;
+}
+
+bool DrmBackend::tryNextLocalConfigurationResources()
+{
+    // A reprobed output may be disabled in software while its CRTC is still
+    // driving a screen. Never rebuild the routes of such a device.
+    if (m_outputs.empty() || std::ranges::any_of(m_outputs, [](const auto &output) {
+            return output->isEnabled() || output->hasProbedRoute();
         }))
         return false;
+
+    if (m_linearBeforeRetry.empty()) {
+        m_routeBeforeRetry = m_routeAlternative;
+        for (const auto &output : m_outputs)
+            m_linearBeforeRetry.push_back(output->usesLinearBuffers());
+        m_linearAttempt = std::ranges::all_of(m_linearBeforeRetry, [](bool linear) {
+            return linear;
+        });
+    }
     if (!m_linearAttempt) {
         m_linearAttempt = true;
-        for (auto *output : outputs)
+        for (const auto &output : m_outputs)
             output->setLinearBuffers(true);
         return true;
     }
-    std::vector<DrmBackend *> devices {this};
-    for (const auto &device : m_devices)
-        devices.push_back(device.get());
-    for (auto *device : devices) {
-        if (device->m_routeAlternative >= 7)
-            continue;
-        std::vector<std::string> previous;
-        std::vector<DrmOutput *> previousObjects;
-        for (const auto &output : device->m_outputs) {
-            previous.push_back(output->publicName());
-            previousObjects.push_back(output.get());
-        }
-        ++device->m_routeAlternative;
-        if (!device->createOutputs()) {
-            --device->m_routeAlternative;
-            std::vector<DrmOutput *> remaining;
-            for (const auto &output : device->m_outputs)
-                remaining.push_back(output.get());
-            if (remaining != previousObjects) {
-                invalidateOutputs();
-                return false;
-            }
-            continue;
-        }
-        std::vector<std::string> current;
-        for (const auto &output : device->m_outputs) {
-            current.push_back(output->publicName());
-            if (!output->init(renderer())) {
-                invalidateOutputs();
-                return false;
-            }
-        }
-        if (current != previous) {
-            invalidateOutputs();
-            return false;
-        }
-        m_linearAttempt = false;
-        for (auto *output : allOutputs())
-            output->setLinearBuffers(false);
-        return true;
+    if (m_routeAlternative >= 7)
+        return false;
+
+    auto previous = std::move(m_outputs);
+    ++m_routeAlternative;
+    if (!createOutputs() || m_outputs.size() != previous.size()
+        || !std::equal(m_outputs.begin(), m_outputs.end(), previous.begin(),
+                       [](const auto &output, const auto &old) {
+                           return output->connectorId() == old->connectorId()
+                                   && !output->hasProbedRoute();
+                       })) {
+        m_outputs = std::move(previous);
+        --m_routeAlternative;
+        return false;
     }
-    return false;
+    if (m_outputsBeforeRetry.empty())
+        m_outputsBeforeRetry = std::move(previous);
+    for (const auto &output : m_outputs)
+        output->initForConfiguration(renderer());
+    m_linearAttempt = false;
+    return true;
+}
+
+bool DrmBackend::finishLocalConfigurationRetry(bool keep)
+{
+    if (m_linearBeforeRetry.empty())
+        return false;
+
+    const bool replaced = !keep && !m_outputsBeforeRetry.empty();
+    if (!keep) {
+        if (replaced)
+            m_outputs = std::move(m_outputsBeforeRetry);
+        m_routeAlternative = m_routeBeforeRetry;
+        for (size_t i = 0; i < m_outputs.size(); ++i)
+            m_outputs[i]->setLinearBuffers(m_linearBeforeRetry[i]);
+    }
+    m_outputsBeforeRetry.clear();
+    m_linearBeforeRetry.clear();
+    m_linearAttempt = false;
+    return replaced;
+}
+
+bool DrmBackend::finishConfigurationRetry(bool keep)
+{
+    bool replaced = finishLocalConfigurationRetry(keep);
+    for (const auto &backend : m_devices)
+        replaced |= backend->finishLocalConfigurationRetry(keep);
+    return replaced;
 }
 
 std::vector<DrmOutput *> DrmBackend::allOutputs(bool retiring) const
@@ -703,6 +761,8 @@ void DrmBackend::retireDevice()
         m_device->invalidate();
     m_outputs.clear();
     m_retiringOutputs.clear();
+    m_outputsBeforeRetry.clear();
+    m_linearBeforeRetry.clear();
     m_retiredEvents.clear();
 }
 

@@ -161,6 +161,8 @@ struct HardwareSnapshot {
     std::string seatId;
     uint64_t topologyGeneration = 0;
     std::vector<DisplaySnapshot> displays;
+    // Native outputs whose existing scanout survived this reprobe.
+    std::vector<DisplayId> retainedScanouts;
 
     bool isValid() const;
 };

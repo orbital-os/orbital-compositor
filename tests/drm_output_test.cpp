@@ -79,6 +79,16 @@ uint64_t propertyValue(const backend::AtomicRequest &request, uint32_t objectId,
     return 0;
 }
 
+std::unique_ptr<render::EglRenderTarget> createPbuffer(render::EglRenderer &renderer,
+                                                      base::Size size)
+{
+    const EGLint attributes[] = {EGL_WIDTH, size.width(), EGL_HEIGHT, size.height(), EGL_NONE};
+    auto surface = eglCreatePbufferSurface(renderer.eglDisplay(), renderer.eglConfig(), attributes);
+    if (surface == EGL_NO_SURFACE)
+        return nullptr;
+    return std::make_unique<render::EglRenderTarget>(renderer.eglDisplay(), surface, nullptr, size);
+}
+
 class DrmOutputTest : public PresentationProtocolTest
 {
 protected:
@@ -254,11 +264,7 @@ protected:
                 nativeTargets.push_back({target->eglSurface(), std::move(surface)});
             return target;
         }
-        const EGLint attributes[] = {EGL_WIDTH, size.width(), EGL_HEIGHT, size.height(), EGL_NONE};
-        auto surface = eglCreatePbufferSurface(egl->eglDisplay(), egl->eglConfig(), attributes);
-        if (surface == EGL_NO_SURFACE)
-            return nullptr;
-        return std::make_unique<render::EglRenderTarget>(egl->eglDisplay(), surface, nullptr, size);
+        return createPbuffer(*egl, size);
     }
 
     std::unique_ptr<Output::CompositedBuffer> acquireBuffer()
@@ -430,6 +436,58 @@ TEST_F(DrmOutputTest, ConfigurationTestDoesNotChangeModeOrRetireScanout)
     EXPECT_EQ(drm->size(), base::Size(16, 16));
     EXPECT_TRUE(drm->isEnabled());
     EXPECT_EQ(released, previousReleased + 1);
+}
+
+TEST(DrmReprobeTest, RetainsScanoutOnlyWhenTheKernelRouteAndModeMatch)
+{
+    orbital::testing::FakeDrmDevice device;
+    auto renderer = render::EglRendererTestAccess::create();
+    ASSERT_TRUE(renderer);
+    Output::Config probed;
+    probed.name = "eDP-1";
+    probed.connectorId = 3;
+    probed.crtcId = 7;
+    probed.crtcIndex = 0;
+    probed.planeId = 10;
+    probed.mode.hdisplay = probed.mode.vdisplay = 16;
+    probed.mode.htotal = probed.mode.vtotal = 20;
+    probed.mode.clock = 30;
+    probed.modes = {probed.mode};
+    probed.crtcProperties.insert("MODE_ID", 20, 0);
+    probed.crtcProperties.insert("ACTIVE", 21, 0);
+    probed.connectorProperties.insert("CRTC_ID", 22, 0);
+    backend::DrmPlane primary;
+    primary.id = probed.planeId;
+    primary.type = DRM_PLANE_TYPE_PRIMARY;
+    primary.possibleCrtcs = 1;
+    uint32_t property = 1;
+    for (const auto &name : Output::requiredPlaneProperties())
+        primary.properties.insert(name, property++, 0);
+    primary.formats[DRM_FORMAT_XRGB8888] = {DRM_FORMAT_MOD_LINEAR};
+    probed.planes.push_back(primary);
+
+    Output active(&device, probed, [] { return true; }, true);
+    ASSERT_TRUE(active.init(renderer.get(), createPbuffer(*renderer, active.size()), [] {
+        auto buffer = std::make_unique<Output::CompositedBuffer>();
+        buffer->primary.framebufferId = 1000;
+        buffer->primary.format = DRM_FORMAT_XRGB8888;
+        buffer->primary.modifier = DRM_FORMAT_MOD_LINEAR;
+        buffer->primary.sourceRect = {0, 0, 16, 16};
+        return buffer;
+    }));
+    ASSERT_TRUE(active.enable());
+    const auto commits = device.commits.size();
+    Output detached(&device, probed, [] { return true; }, true);
+    EXPECT_FALSE(active.keepScanoutOnReprobe(detached));
+    probed.connectorProperties.insert("CRTC_ID", 22, probed.crtcId);
+    auto unsupported = probed;
+    --unsupported.modes.front().hdisplay;
+    Output wrongMode(&device, unsupported, [] { return true; }, true);
+    EXPECT_FALSE(active.keepScanoutOnReprobe(wrongMode));
+    Output sameRoute(&device, probed, [] { return true; }, true);
+    EXPECT_TRUE(active.keepScanoutOnReprobe(sameRoute));
+    EXPECT_TRUE(active.isEnabled());
+    EXPECT_EQ(device.commits.size(), commits);
 }
 
 TEST_F(DrmOutputTest, ConfigurationFailurePreservesModeAndOldScanout)

@@ -914,6 +914,87 @@ TEST_F(DisplayRuntimeTest, ExhaustedCombinedModesUseOneBoundedSingleOutputRescue
     EXPECT_FALSE(std::filesystem::exists(filePath("display.json")));
 }
 
+TEST_F(DisplayRuntimeTest, RejectingANewOutputKeepsBothWorkingDisplays)
+{
+    const auto original = *manager.hardware();
+    auto next = original;
+    auto external = original.displays.back();
+    external.sessionId = display::DisplayId("rejected-hdmi");
+    external.portKey = "card1/HDMI-A-1";
+    external.persistentKey = "port:card1/HDMI-A-1";
+    external.connectorName = external.baseConnectorKey = "HDMI-A-1";
+    external.devicePath = "card1";
+    external.connectionType = display::DisplayConnectionType::External;
+    next.displays.push_back(external);
+    next.retainedScanouts = {original.displays.front().sessionId, original.displays.back().sessionId};
+    ++next.topologyGeneration;
+    compositor::Output model;
+    model.name = external.connectorName;
+    model.displayId = external.sessionId.value();
+    model.pixelSize = external.currentMode->pixelSize;
+    runtime->setNativeConfigureForTesting([&](const auto &candidate, auto phase) {
+        EXPECT_TRUE(manager.applied());
+        EXPECT_EQ(manager.applied() ? manager.applied()->logicalDisplays.size() : 0, 2);
+        EXPECT_TRUE(candidate.displays[0].enabled);
+        EXPECT_TRUE(candidate.displays[1].enabled);
+        if (phase == display::NativeDisplayDelegate::ConfigureMode::Commit)
+            EXPECT_FALSE(candidate.displays[2].enabled);
+        return candidate.displays[2].enabled
+                ? display::ConfigurationResult {false, false,
+                                                {display::DisplayErrorCode::TestFailed,
+                                                 "HDMI atomic test refused", {external.sessionId}},
+                                                std::nullopt}
+                : display::ConfigurationResult {true, false, {}, std::nullopt};
+    });
+    display::DisplayTopologyCoordinator topology(
+            &manager, delegate.get(), controller.get(),
+            [&] {
+                runtime->replaceOutputs({&first, &second, &model});
+                return std::optional(next);
+            },
+            display::DisplayPreferences(filePath("display.json")));
+    Spy operations(controller->operationFinished);
+    Spy reconciled(topology.reconciled);
+    topology.invalidate();
+    ASSERT_TRUE(reconciled.wait(2000));
+    EXPECT_TRUE(reconciled.first<0>());
+    ASSERT_EQ(operations.size(), 1);
+    EXPECT_TRUE(operations.first<1>().degraded);
+    EXPECT_EQ(operations.first<1>().error.affectedDisplays,
+              std::vector<display::DisplayId> {external.sessionId});
+    EXPECT_FALSE(manager.applied()->physicalDisplays.back().currentMode);
+    EXPECT_EQ(manager.applied()->logicalDisplays.size(), 2);
+}
+
+TEST_F(DisplayRuntimeTest, ExhaustedRecoveryLeavesRetainedScanoutPublished)
+{
+    const auto original = *manager.hardware();
+    auto hardware = original;
+    ++hardware.topologyGeneration;
+    hardware.displays.back().connectionType = display::DisplayConnectionType::External;
+    hardware.retainedScanouts = {original.displays.front().sessionId};
+    int commits = 0;
+    runtime->setNativeConfigureForTesting([&](const auto &, auto phase) {
+        commits += phase == display::NativeDisplayDelegate::ConfigureMode::Commit;
+        return display::ConfigurationResult {false, false,
+                                             {display::DisplayErrorCode::TestFailed,
+                                              "No combination accepted", {}},
+                                             std::nullopt};
+    });
+    display::DisplayTopologyCoordinator topology(
+            &manager, delegate.get(), controller.get(), [&] { return std::optional(hardware); },
+            display::DisplayPreferences(filePath("display.json")));
+    Spy reconciled(topology.reconciled);
+    topology.invalidate();
+    ASSERT_TRUE(reconciled.wait(2000));
+    EXPECT_FALSE(reconciled.first<0>());
+    EXPECT_EQ(commits, 0);
+    ASSERT_TRUE(manager.applied());
+    ASSERT_EQ(manager.applied()->logicalDisplays.size(), 1);
+    EXPECT_EQ(manager.applied()->logicalDisplays.front().id, original.displays.front().sessionId);
+    EXPECT_NE(primaryGlobal, nullptr);
+}
+
 TEST_F(DisplayRuntimeTest, StableDevicePathReadsLegacyCardPortPreferencesWithoutRewriting)
 {
     auto oldHardware = *manager.hardware();

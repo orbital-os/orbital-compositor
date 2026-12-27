@@ -58,6 +58,8 @@ public:
     base::Signal<const std::string &, int64_t> previewChanged;
 
 private:
+    friend class DisplayTopologyCoordinator;
+
     struct Preview {
         std::string token;
         std::string owner;

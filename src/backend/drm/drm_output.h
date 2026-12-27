@@ -118,6 +118,7 @@ public:
     // `keepRoute`: the replacement drives the same connector from the same
     // CRTC, so the route stays lit until its first commit.
     bool retireForReprobe(bool connectorExists, bool keepRoute = false);
+    bool keepScanoutOnReprobe(DrmOutput &probed);
 
     const std::string &name() const { return m_config.name; }
 
@@ -144,6 +145,7 @@ public:
     const std::vector<drmModeModeInfo> &modes() const { return m_config.modes; }
 
     bool init(render::EglRenderer *renderer);
+    void initForConfiguration(render::EglRenderer *renderer);
 
     bool enable();
 
@@ -157,6 +159,8 @@ public:
     bool requiresSoftwareBlanking() const;
 
     void setLinearBuffers(bool linear) { m_linearBuffers = linear; }
+    bool usesLinearBuffers() const { return m_linearBuffers; }
+    bool hasProbedRoute() const { return m_probedRoute; }
     gbm_surface *createSurface(const base::Size &size) const;
 
     struct Configuration {
@@ -278,6 +282,7 @@ public:
     base::Signal<> destroyed;
 
 private:
+    void initScanout();
     struct SubmittedFrame {
         render::PresentationSubmission presentation;
         std::vector<PlaneContent> planes;
@@ -378,6 +383,7 @@ private:
     uint64_t m_directScanoutFrames = 0, m_overlayFrames = 0;
 
     bool m_enabled = false;
+    bool m_probedRoute = false;
     bool m_blanked = false;
     bool m_linearBuffers = false;
     bool m_transferUnavailable = false;

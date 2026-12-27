@@ -26,6 +26,9 @@ public:
 
     static Result validateExtended(const HardwareSnapshot& hardware, uint64_t appliedRevision,
                                    const DisplayConfiguration& requested);
+    static Result withOutputsDisabled(const HardwareSnapshot &hardware, uint64_t revision,
+                                      DisplayConfiguration requested,
+                                      const std::vector<DisplayId> &disabled);
 };
 
 } // namespace orbital::display

@@ -164,4 +164,50 @@ DisplayConfigurationValidator::Result DisplayConfigurationValidator::validateExt
     return result;
 }
 
+DisplayConfigurationValidator::Result DisplayConfigurationValidator::withOutputsDisabled(
+        const HardwareSnapshot &hardware, uint64_t revision, DisplayConfiguration requested,
+        const std::vector<DisplayId> &disabled)
+{
+    const auto inactive = [&](const DisplayId &id) {
+        return std::ranges::find(disabled, id) != disabled.end()
+                || std::ranges::none_of(requested.displays, [&](const auto &request) {
+                       return request.enabled && request.display == id;
+                   });
+    };
+    for (auto &request : requested.displays)
+        if (inactive(request.display))
+            request.enabled = false;
+    std::erase_if(requested.placements, [&](const auto &edge) {
+        return inactive(edge.display) || inactive(edge.parent);
+    });
+    for (auto &group : requested.mirrorGroups)
+        std::erase_if(group, inactive);
+    std::erase_if(requested.mirrorGroups, [](const auto &group) { return group.size() < 2; });
+    const auto layoutSource = [&](const DisplayRequest &request) {
+        return request.enabled && std::ranges::none_of(requested.mirrorGroups, [&](const auto &group) {
+            return std::find(group.begin() + 1, group.end(), request.display) != group.end();
+        });
+    };
+    if (inactive(requested.primary)) {
+        const auto primary = std::ranges::find_if(requested.displays, layoutSource);
+        if (primary != requested.displays.end())
+            requested.primary = primary->display;
+    }
+
+    auto checked = validateExtended(hardware, revision, requested);
+    if (checked.succeeded || checked.error.code != DisplayErrorCode::InvalidLayout)
+        return checked;
+    // Removing a display may disconnect the placement graph. In that case
+    // arrange the remaining logical displays side by side.
+    requested.placements.clear();
+    auto previous = requested.primary;
+    for (const auto &request : requested.displays) {
+        if (!layoutSource(request) || request.display == requested.primary)
+            continue;
+        requested.placements.push_back({request.display, previous, LayoutEdge::Right, 0});
+        previous = request.display;
+    }
+    return validateExtended(hardware, revision, requested);
+}
+
 } // namespace orbital::display

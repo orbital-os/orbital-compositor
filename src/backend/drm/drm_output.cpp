@@ -85,6 +85,7 @@ DrmOutput::DrmOutput(DrmDeviceApi *device, Config config, std::function<bool()> 
     , m_now(std::move(now))
     , m_scheduler(framePeriod(refreshRate()), m_now)
 {
+    m_probedRoute = m_config.connectorProperties.value("CRTC_ID") != 0;
     m_wakeup.setSingleShot(true);
     m_wakeup.onTimeout = [this] { wakeup(); };
     // Nothing restarts this process, so a lost flip event would stall every
@@ -414,6 +415,19 @@ bool DrmOutput::init(render::EglRenderer *renderer, std::unique_ptr<render::EglR
     m_createTarget = std::move(createTarget);
     if (!m_renderer || !m_target || !m_acquireBuffer)
         return false;
+    initScanout();
+    return true;
+}
+
+void DrmOutput::initForConfiguration(render::EglRenderer *renderer)
+{
+    m_renderer = renderer;
+    m_acquireBuffer = [this] { return acquireComposited(m_gbmSurface); };
+    initScanout();
+}
+
+void DrmOutput::initScanout()
+{
     ScanoutController::Config scanoutConfig;
     scanoutConfig.crtcId = m_config.crtcId;
     scanoutConfig.crtcIndex = m_config.crtcIndex;
@@ -432,7 +446,6 @@ bool DrmOutput::init(render::EglRenderer *renderer, std::unique_ptr<render::EglR
     CF_INFO(cfDrm).printf("Render target initialized for %s: %zu overlay planes, hardware cursor %s",
                           m_config.name.c_str(), m_scanout->maxOverlays(),
                           m_cursor ? "available" : "unavailable");
-    return true;
 }
 
 bool DrmOutput::requiresSoftwareBlanking() const
@@ -674,6 +687,7 @@ bool DrmOutput::configure(const std::vector<Configuration> &configuration, bool 
         output->m_bufferFrame = 0;
         output->destroyModeBlob();
         output->m_enabled = item->enabled;
+        output->m_probedRoute = false;
         output->m_blanked = item->blanked;
         if (!item->enabled || item->blanked)
             output->hideCursor();
@@ -804,6 +818,31 @@ bool DrmOutput::enable()
     return true;
 }
 
+bool DrmOutput::keepScanoutOnReprobe(DrmOutput &probed)
+{
+    const auto &next = probed.m_config;
+    if (!m_enabled || m_retiring || connectorId() != next.connectorId
+        || crtcId() != next.crtcId || m_config.crtcIndex != next.crtcIndex
+        || next.connectorProperties.value("CRTC_ID") != crtcId()
+        || m_config.planeId != next.planeId || edid() != next.edid
+        || portPath() != probed.portPath()
+        || !std::ranges::equal(m_config.planes, next.planes, {}, &DrmPlane::id, &DrmPlane::id))
+        return false;
+    // Keep the framebuffer, timers and flip cookies. The new probe may add
+    // modes, but the active timings must still be on the connector's list.
+    if (!std::ranges::any_of(next.modes, [&](const drmModeModeInfo &candidate) {
+            auto current = m_config.mode;
+            auto available = candidate;
+            current.type = available.type = 0;
+            return std::memcmp(&current, &available, sizeof(current)) == 0;
+        }))
+        return false;
+    m_config.modes = std::move(probed.m_config.modes);
+    m_config.physicalSizeMm = next.physicalSizeMm;
+    m_config.subpixel = next.subpixel;
+    return true;
+}
+
 bool DrmOutput::retireForReprobe(bool connectorExists, bool keepRoute)
 {
     m_retiring = true;
@@ -824,7 +863,9 @@ bool DrmOutput::retireForReprobe(bool connectorExists, bool keepRoute)
                                });
         });
     };
-    if (m_scanout && !(keepRoute && connectorExists && !showsClientBuffer())) {
+    if (m_scanout && (m_enabled || m_probedRoute || !m_scanoutFrame.planes.empty()
+                      || !m_pendingFrame.planes.empty())
+        && !(keepRoute && connectorExists && !showsClientBuffer())) {
         auto request = m_scanout->buildRequest({}, true, 0, true);
         if (!connectorExists) {
             std::erase_if(request.properties, [this](const auto &property) {

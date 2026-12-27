@@ -29,6 +29,8 @@
 #include "backend/session/libseat_session.h"
 #include "base/dbus.h"
 #include "base/event_loop.h"
+#include "base/i18n.h"
+#include "base/strings.h"
 #include "compositor/surface.h"
 #include "computer_control/controller.h"
 #include "computer_control/permission_consent.h"
@@ -1300,6 +1302,31 @@ bool CompositorShell::initDisplay()
                         CF_WARNING(cfWayland) << "Display topology recovery failed; waiting for "
                                                 "another hardware event or seat activation";
                 }));
+        if (!m_options.login) {
+            m_backendSubscriptions.push_back(m_displayController->operationFinished.connect(
+                    [](const std::string &, const display::ConfigurationResult &result) {
+                        if (!result.succeeded || !result.degraded || !result.selected || !result.applied)
+                            return;
+                        std::vector<std::string> connectors;
+                        for (const auto &physical : result.applied->physicalDisplays) {
+                            if (!physical.currentMode
+                                && std::ranges::find(result.error.affectedDisplays, physical.sessionId)
+                                        != result.error.affectedDisplays.end())
+                                connectors.push_back(physical.connectorName);
+                        }
+                        if (connectors.empty())
+                            return;
+                        base::dbus::Proxy notifications(
+                                base::dbus::Connection::session(mainLoop()),
+                                "org.freedesktop.Notifications", "/org/freedesktop/Notifications",
+                                "org.freedesktop.Notifications");
+                        notifications.send(
+                                "Notify", std::string("Orbital"), uint32_t(0),
+                                std::string("video-display"), i18n::tr("External display unavailable"),
+                                base::strings::join(connectors, ", "), std::vector<std::string> {},
+                                base::dbus::VariantMap {}, int32_t(-1));
+                    }));
+        }
         m_topologyCoordinator->start();
     } else {
         display::DisplayPreferences preferences;
