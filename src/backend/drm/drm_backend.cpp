@@ -11,7 +11,7 @@
 #include <filesystem>
 #include <gbm.h>
 #include <map>
-#include <set>
+#include <span>
 #include <sys/epoll.h>
 #include <utility>
 #include <vector>
@@ -94,6 +94,12 @@ void DrmBackend::invalidateOutputsLater()
         if (!alive.expired())
             invalidateOutputs();
     });
+}
+
+void DrmBackend::quarantineOutput(uint32_t connector)
+{
+    if (m_quarantinedConnectors.insert(connector).second)
+        invalidateOutputsLater();
 }
 
 void DrmBackend::stopWatching()
@@ -411,6 +417,16 @@ bool DrmBackend::createOutputs()
         }
         connected.push_back(entry);
     }
+
+    std::erase_if(m_quarantinedConnectors, [&](uint32_t id) {
+        const auto connector = std::ranges::find_if(connectors, [id](const auto *item) {
+            return item->connector_id == id;
+        });
+        if (connector != connectors.end())
+            return (*connector)->connection == DRM_MODE_DISCONNECTED;
+        return std::ranges::none_of(std::span(resources->connectors, resources->count_connectors),
+                                    [id](uint32_t reported) { return reported == id; });
+    });
 
     bool ok = false;
     if (connected.empty()) {

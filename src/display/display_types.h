@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <functional>
+#include <map>
 #include <optional>
 #include <string>
 #include <vector>
@@ -163,6 +164,8 @@ struct HardwareSnapshot {
     std::vector<DisplaySnapshot> displays;
     // Native outputs whose existing scanout survived this reprobe.
     std::vector<DisplayId> retainedScanouts;
+    // Outputs the backend must leave off, with the reason for recovery.
+    std::map<DisplayId, std::string> blockedScanouts;
 
     bool isValid() const;
 };
@@ -210,6 +213,7 @@ struct DisplayConfiguration {
     std::vector<std::vector<DisplayId>> mirrorGroups;
     // Internal recovery policy; never accepted from IPC or persisted.
     bool allowModeFallback = false;
+    bool allowHeadlessRecovery = false;
 };
 
 struct LogicalDisplay {
@@ -236,6 +240,7 @@ struct AppliedConfiguration {
     std::vector<DisplaySnapshot> physicalDisplays;
     std::vector<LogicalDisplay> logicalDisplays;
     std::vector<DisplayPlacement> placements;
+    bool headlessRecovery = false;
 };
 
 enum class DisplayErrorCode : uint32_t {

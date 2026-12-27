@@ -106,6 +106,13 @@ DisplayConfigurationValidator::Result DisplayConfigurationValidator::validateExt
                 displayRequest.scale.logicalSize(rotated));
     }
 
+    if (enabled.empty() && requested.allowHeadlessRecovery && !requested.primary.isValid()
+        && requested.placements.empty() && requested.mirrorGroups.empty()) {
+        Result result;
+        result.succeeded = true;
+        result.normalized = requested;
+        return result;
+    }
     if (enabled.empty())
         return failure(DisplayErrorCode::NoEnabledOutput,
                        "At least one display must be enabled");
@@ -192,6 +199,8 @@ DisplayConfigurationValidator::Result DisplayConfigurationValidator::withOutputs
         const auto primary = std::ranges::find_if(requested.displays, layoutSource);
         if (primary != requested.displays.end())
             requested.primary = primary->display;
+        else if (requested.allowHeadlessRecovery)
+            requested.primary = {};
     }
 
     auto checked = validateExtended(hardware, revision, requested);

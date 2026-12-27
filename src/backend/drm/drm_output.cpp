@@ -25,7 +25,9 @@
 #include "backend/drm/drm_multi_device_planner.h"
 #include "backend/drm/drm_selection.h"
 #include "base/auto_reset.h"
+#include "base/paths.h"
 #include "base/strings.h"
+#include "base/url.h"
 #include "backend/session/session.h"
 #include "core/logging.h"
 #include "render/egl_renderer.h"
@@ -37,6 +39,8 @@ namespace {
 
 // Mesa's GBM surfaces hold up to four colour buffers.
 constexpr int kSwapBuffers = 4;
+
+DrmTransferOverride transferOverride();
 
 // A mode without timings has no rate and gets 60 Hz; llround(inf) is undefined.
 render::OutputScheduler::Duration framePeriod(double hz)
@@ -73,6 +77,22 @@ DrmOutput::DrmOutput(DrmBackend *backend, Config config)
               backend->hasMonotonicPresentationClock())
 {
     m_backend = backend;
+    if (!backend->usesForeignRenderer())
+        return;
+    const auto transfer = transferOverride();
+    if (transfer == DrmTransferOverride::Off || transfer == DrmTransferOverride::GpuCopy)
+        return;
+    const auto component = [](const std::string &name) {
+        return "_" + base::url::percentEncoded(name);
+    };
+    const std::filesystem::path state = base::paths::stateHome();
+    std::filesystem::path marker;
+    if (!state.empty())
+        marker = state / "orbital" / "display-trials"
+                / component(backend->renderDevice()->deviceKey()) / component(backend->deviceKey())
+                / component(portPath())
+                / (transfer == DrmTransferOverride::CpuCopy ? "cpu-copy.pending" : "import.pending");
+    m_scanoutTrial = std::make_unique<DrmScanoutTrial>(std::move(marker));
 }
 
 DrmOutput::DrmOutput(DrmDeviceApi *device, Config config, std::function<bool()> sessionActive,
@@ -149,34 +169,27 @@ std::unique_ptr<DrmOutput::CompositedBuffer> DrmOutput::acquireComposited(gbm_su
     DrmFramebuffer *framebuffer = nullptr;
     const base::Size size(gbm_bo_get_width(bo), gbm_bo_get_height(bo));
     const DrmTransferOverride forced = transferOverride();
-    auto route = chooseCrossGpuTransfer(applyTransferOverride(
-            {!m_backend->usesForeignRenderer(), true, false, false,
-             int64_t(size.width()) * size.height()},
-            forced));
+    const auto format = gbm_bo_get_format(bo);
+    // Keep the CPU path opt-in while the Iris abort is under investigation.
+    // In particular, an import refused by KMS must never trigger it by default.
+    const bool cpuCopy = forced == DrmTransferOverride::CpuCopy
+            && (format == DRM_FORMAT_XRGB8888 || format == DRM_FORMAT_ARGB8888);
+    const auto route = chooseCrossGpuTransfer(applyTransferOverride(
+            {!m_backend->usesForeignRenderer(), true, false, cpuCopy,
+             int64_t(size.width()) * size.height()}, forced));
     if (route == CrossGpuTransfer::Direct) {
         framebuffer = DrmFramebuffer::forBuffer(m_device, bo);
-    } else {
-        if (route == CrossGpuTransfer::DmaBufImport)
-            framebuffer = DrmFramebuffer::importForBuffer(m_device, bo);
-        if (!framebuffer) {
-            const uint32_t boFormat = gbm_bo_get_format(bo);
-            route = chooseCrossGpuTransfer(applyTransferOverride(
-                    {false, false, false,
-                     boFormat == DRM_FORMAT_XRGB8888 || boFormat == DRM_FORMAT_ARGB8888,
-                     int64_t(size.width()) * size.height()},
-                    forced));
-            if (route == CrossGpuTransfer::CpuCopy) {
-                glFinish();
-                uint32_t stride = 0;
-                void *mapData = nullptr;
-                auto *pixels =
-                        static_cast<uint8_t *>(gbm_bo_map(bo, 0, 0, size.width(), size.height(),
-                                                          GBM_BO_TRANSFER_READ, &stride, &mapData));
-                if (pixels) {
-                    framebuffer = DrmFramebuffer::copyForBuffer(m_device, bo, pixels, stride);
-                    gbm_bo_unmap(bo, mapData);
-                }
-            }
+    } else if (route == CrossGpuTransfer::DmaBufImport) {
+        framebuffer = DrmFramebuffer::importForBuffer(m_device, bo);
+    } else if (route == CrossGpuTransfer::CpuCopy) {
+        glFinish();
+        uint32_t stride = 0;
+        void *mapData = nullptr;
+        auto *pixels = static_cast<uint8_t *>(gbm_bo_map(
+                bo, 0, 0, size.width(), size.height(), GBM_BO_TRANSFER_READ, &stride, &mapData));
+        if (pixels) {
+            framebuffer = DrmFramebuffer::copyForBuffer(m_device, bo, pixels, stride);
+            gbm_bo_unmap(bo, mapData);
         }
     }
     if (!framebuffer) {
@@ -204,6 +217,20 @@ std::unique_ptr<DrmOutput::CompositedBuffer> DrmOutput::acquireComposited(gbm_su
         gbm_surface_release_buffer(surface, bo);
     };
     return buffer;
+}
+
+std::string DrmOutput::scanoutBlockReason() const
+{
+    if (m_backend && m_backend->outputQuarantined(connectorId()))
+        return "Display driver repeatedly failed to present frames";
+    if (m_scanoutTrial && m_scanoutTrial->blocked()) {
+        CF_WARNING(cfDrm) << "Interrupted scanout trial for" << publicName()
+                          << m_scanoutTrial->marker().string();
+        return "Previous display driver trial was interrupted";
+    }
+    if (m_backend && m_backend->usesForeignRenderer() && !m_scanoutTrial)
+        return "Requested display transfer path is unavailable";
+    return {};
 }
 
 base::Size DrmOutput::size() const
@@ -516,6 +543,7 @@ bool DrmOutput::configure(const std::vector<Configuration> &configuration, bool 
         gbm_surface *surface = nullptr;
         std::unique_ptr<render::EglRenderTarget> target;
         std::unique_ptr<CompositedBuffer> buffer;
+        bool cancelTrial = false;
         uint32_t blob = 0;
 
         ~Prepared()
@@ -528,6 +556,8 @@ bool DrmOutput::configure(const std::vector<Configuration> &configuration, bool 
                 gbm_surface_destroy(surface);
             if (blob)
                 output->m_device->destroyPropertyBlob(blob);
+            if (cancelTrial)
+                output->m_scanoutTrial->cancel();
         }
     };
 
@@ -563,6 +593,19 @@ bool DrmOutput::configure(const std::vector<Configuration> &configuration, bool 
         item->blanked = change.enabled && change.blanked;
         std::vector<PlaneContent> planes;
         if (change.enabled) {
+            const auto blocked = output->scanoutBlockReason();
+            if (!blocked.empty()) {
+                detail = blocked + ": " + output->publicName();
+                return report(DrmCommitStatus::TransferUnavailable);
+            }
+            if (output->m_scanoutTrial) {
+                const auto trial = output->m_scanoutTrial->begin();
+                if (trial == DrmScanoutTrial::Start::Unavailable) {
+                    detail = "Could not arm scanout trial " + output->m_scanoutTrial->marker().string();
+                    return report(DrmCommitStatus::TransferUnavailable);
+                }
+                item->cancelTrial = trial == DrmScanoutTrial::Start::Armed;
+            }
             const base::Size size(change.mode.hdisplay, change.mode.vdisplay);
             if (size.isEmpty() || (!output->m_backend && !output->m_createTarget)
                 || !device->createPropertyBlob(&change.mode, sizeof(change.mode), &item->blob))
@@ -689,6 +732,9 @@ bool DrmOutput::configure(const std::vector<Configuration> &configuration, bool 
         output->m_enabled = item->enabled;
         output->m_probedRoute = false;
         output->m_blanked = item->blanked;
+        item->cancelTrial = false;
+        if (!item->enabled && output->m_scanoutTrial)
+            output->m_scanoutTrial->cancel();
         if (!item->enabled || item->blanked)
             output->hideCursor();
         output->m_scanout->m_activePlanes.clear();
@@ -945,7 +991,10 @@ void DrmOutput::commitQueued()
         return;
     QueuedFrame queued = std::move(*m_queuedFrame);
     m_queuedFrame.reset();
-    if (!m_enabled || m_blanked || !commit(queued.submitted.planes, false, queued.frame)) {
+    const bool canSubmit = m_enabled && !m_blanked && !m_scanoutHealth.suspended();
+    if (!canSubmit || !commit(queued.submitted.planes, false, queued.frame)) {
+        if (canSubmit)
+            scanoutFailed();
         retire(queued.submitted, render::SyncFence());
         std::erase(m_outstanding, queued.frame);
         frameDiscarded(queued.frame);
@@ -968,7 +1017,7 @@ void DrmOutput::clearPromotions()
 
 void DrmOutput::scheduleFrame(Reason reason)
 {
-    if (m_retiring || m_blanked)
+    if (m_retiring || m_blanked || m_scanoutHealth.suspended())
         return;
     if (reason == Reason::Startup || reason == Reason::Resume)
         m_forceFrame = true;
@@ -1037,6 +1086,7 @@ void DrmOutput::wakeup()
                                 << "ms, longer than its refresh period";
             }
         } else {
+            scanoutFailed();
             std::erase(m_outstanding, frame);
             frameDiscarded(frame);
             m_scheduler.failed(frame);
@@ -1233,6 +1283,9 @@ void DrmOutput::onPageFlip(uint64_t frame, uint32_t seconds, uint32_t microsecon
 {
     if (!m_events.erase(frame))
         return; // One unique kernel event per token.
+    m_scanoutHealth.presented();
+    if (m_scanoutTrial && !m_scanoutHealth.suspended())
+        m_scanoutTrial->presented(m_now());
     // virtio-gpu stamps every flip with sequence 0 under a made-up refresh, so
     // such an output is paced at 60 Hz.
     if (!m_unsynced && sequence == 0 && m_lastSequence == 0 && m_completions > 0
@@ -1317,9 +1370,27 @@ void DrmOutput::onFlipTimeout()
     retireEvent(std::move(oldest->second));
     m_events.erase(oldest);
     m_presentations.abandon(frame);
+    scanoutFailed();
     const auto now = std::chrono::duration_cast<std::chrono::milliseconds>(
             m_now().time_since_epoch());
     finishFlip(frame, uint32_t(now.count()), std::nullopt);
+}
+
+void DrmOutput::scanoutFailed()
+{
+    if (!m_enabled || !m_backend || !m_backend->usesForeignRenderer())
+        return;
+    if (m_scanoutTrial)
+        m_scanoutTrial->interrupted();
+    if (!m_scanoutHealth.failed())
+        return;
+
+    m_wakeup.stop();
+    m_scheduler.suspend();
+    CF_WARNING(cfDrm) << "Suspending scanout after repeated failures on" << publicName();
+    // Reconcile through the normal display configuration path after the
+    // current render or flip callback has finished.
+    m_backend->quarantineOutput(connectorId());
 }
 
 void DrmOutput::retireEvent(std::unique_ptr<FlipEvent> event)

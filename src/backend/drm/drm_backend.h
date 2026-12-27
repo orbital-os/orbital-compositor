@@ -10,6 +10,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -43,6 +44,11 @@ public:
     bool createOutputs();
     bool tryNextConfigurationResources(DrmDeviceApi *failedDevice);
     bool finishConfigurationRetry(bool keep);
+    void quarantineOutput(uint32_t connector);
+    bool outputQuarantined(uint32_t connector) const
+    {
+        return m_quarantinedConnectors.contains(connector);
+    }
     bool reprobe();
     void retainFlipEvent(std::unique_ptr<DrmOutput::FlipEvent> event);
 
@@ -118,6 +124,7 @@ private:
     int m_routeBeforeRetry = 0;
     std::vector<bool> m_linearBeforeRetry;
     std::vector<std::unique_ptr<DrmOutput>> m_outputsBeforeRetry;
+    std::set<uint32_t> m_quarantinedConnectors;
     std::vector<std::unique_ptr<DrmBackend>> m_devices;
     std::vector<std::unique_ptr<DrmBackend>> m_retiredDevices;
 

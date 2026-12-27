@@ -1304,15 +1304,45 @@ bool CompositorShell::initDisplay()
                 }));
         if (!m_options.login) {
             m_backendSubscriptions.push_back(m_displayController->operationFinished.connect(
-                    [](const std::string &, const display::ConfigurationResult &result) {
-                        if (!result.succeeded || !result.degraded || !result.selected || !result.applied)
+                    [this, reported = std::map<display::DisplayId, std::string>()](
+                            const std::string &, const display::ConfigurationResult &result) mutable {
+                        const auto &hardware = m_displayManager.hardware();
+                        const auto &applied = m_displayManager.applied();
+                        if (!hardware)
                             return;
+                        std::erase_if(reported, [&](const auto &entry) {
+                            const auto &id = entry.first;
+                            const bool missing = std::ranges::none_of(hardware->displays,
+                                    [&](const auto &physical) { return physical.sessionId == id; });
+                            const bool lit = applied && std::ranges::any_of(applied->physicalDisplays,
+                                    [&](const auto &physical) {
+                                        return physical.sessionId == id && physical.currentMode;
+                                    });
+                            return missing || (lit && !hardware->blockedScanouts.contains(id));
+                        });
+                        if (!result.degraded)
+                            return;
+
                         std::vector<std::string> connectors;
-                        for (const auto &physical : result.applied->physicalDisplays) {
-                            if (!physical.currentMode
-                                && std::ranges::find(result.error.affectedDisplays, physical.sessionId)
-                                        != result.error.affectedDisplays.end())
-                                connectors.push_back(physical.connectorName);
+                        for (const auto &id : result.error.affectedDisplays) {
+                            const auto blocked = hardware->blockedScanouts.find(id);
+                            const auto physical = std::ranges::find(hardware->displays, id,
+                                                                   &display::DisplaySnapshot::sessionId);
+                            const bool disabled = result.selected
+                                    && std::ranges::any_of(result.selected->displays, [&](const auto &item) {
+                                           return item.display == id && !item.enabled;
+                                       });
+                            if (physical == hardware->displays.end()
+                                || (!disabled && blocked == hardware->blockedScanouts.end()))
+                                continue;
+                            const auto reason = blocked == hardware->blockedScanouts.end()
+                                    ? i18n::tr("Display configuration rejected")
+                                    : blocked->second;
+                            if (const auto last = reported.find(id);
+                                last != reported.end() && last->second == reason)
+                                continue;
+                            reported.insert_or_assign(id, reason);
+                            connectors.push_back(physical->connectorName + " (" + reason + ')');
                         }
                         if (connectors.empty())
                             return;
@@ -1323,7 +1353,7 @@ bool CompositorShell::initDisplay()
                         notifications.send(
                                 "Notify", std::string("Orbital"), uint32_t(0),
                                 std::string("video-display"), i18n::tr("External display unavailable"),
-                                base::strings::join(connectors, ", "), std::vector<std::string> {},
+                                base::strings::join(connectors, "\n"), std::vector<std::string> {},
                                 base::dbus::VariantMap {}, int32_t(-1));
                     }));
         }

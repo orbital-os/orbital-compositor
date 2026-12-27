@@ -821,6 +821,8 @@ add_library(orbital-backend STATIC
     src/backend/drm/drm_framebuffer.h
     src/backend/drm/drm_output.cpp
     src/backend/drm/drm_output.h
+    src/backend/drm/drm_scanout_recovery.cpp
+    src/backend/drm/drm_scanout_recovery.h
     src/backend/drm/drm_properties.cpp
     src/backend/drm/drm_properties.h
     src/backend/drm/drm_selection.cpp

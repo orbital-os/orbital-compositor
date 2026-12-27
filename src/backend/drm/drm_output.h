@@ -24,6 +24,7 @@
 #include "core/main_loop.h"
 #include "backend/drm/drm_plane.h"
 #include "backend/drm/drm_properties.h"
+#include "backend/drm/drm_scanout_recovery.h"
 #include "backend/drm/presentation_tracker.h"
 #include "backend/drm/scanout_controller.h"
 #include "render/cursor_sink.h"
@@ -157,6 +158,7 @@ public:
     bool isBlanked() const { return m_blanked; }
 
     bool requiresSoftwareBlanking() const;
+    std::string scanoutBlockReason() const;
 
     void setLinearBuffers(bool linear) { m_linearBuffers = linear; }
     bool usesLinearBuffers() const { return m_linearBuffers; }
@@ -318,6 +320,7 @@ private:
     void finishFlip(uint64_t frame, uint32_t timeMs,
                     std::optional<render::OutputScheduler::Time> presented);
     void onFlipTimeout();
+    void scanoutFailed();
     // The kernel keeps the event's address as its cookie, so it must outlive
     // this output.
     void retireEvent(std::unique_ptr<FlipEvent> event);
@@ -361,6 +364,8 @@ private:
 
     std::unique_ptr<ScanoutController> m_scanout;
     std::unique_ptr<DrmCursor> m_cursor;
+    std::unique_ptr<DrmScanoutTrial> m_scanoutTrial;
+    DrmScanoutHealth m_scanoutHealth;
     // Cleared once the frame is committed, so a later fallback composites them
     // again.
     std::vector<scene::SurfaceNode *> m_promoted;

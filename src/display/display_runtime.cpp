@@ -370,9 +370,13 @@ std::optional<HardwareSnapshot> DisplayRuntime::reprobe()
     }
     auto hardware = discover(backend, models, displayManager.hardware()->compositorInstanceId,
                              displayManager.hardware()->topologyGeneration + 1, identity);
-    for (size_t i = 0; i < outputs.size(); ++i)
+    for (size_t i = 0; i < outputs.size(); ++i) {
+        const auto id = hardware.displays[i].sessionId;
         if (outputs[i]->isEnabled())
-            hardware.retainedScanouts.push_back(hardware.displays[i].sessionId);
+            hardware.retainedScanouts.push_back(id);
+        if (auto reason = outputs[i]->scanoutBlockReason(); !reason.empty())
+            hardware.blockedScanouts.emplace(id, std::move(reason));
+    }
     replaceOutputs(models);
     ownedModels = std::move(replacement);
     // A display that went away takes its power state along, or every later
@@ -747,10 +751,62 @@ ConfigurationResult DisplayRuntime::configure(const DisplayConfiguration &config
                 std::nullopt};
     const auto hardware = *displayManager.hardware();
     const uint64_t revision = displayManager.applied() ? displayManager.applied()->revision : 0;
-    const auto validated =
+    const auto original =
             DisplayConfigurationValidator::validateExtended(hardware, revision, configuration);
-    if (!validated.succeeded)
-        return {false, false, validated.error, std::nullopt};
+    if (!original.succeeded)
+        return {false, false, original.error, std::nullopt};
+
+    auto validated = original;
+    std::vector<DisplayId> blocked;
+    std::vector<std::string> blockedReasons;
+    for (const auto &physical : hardware.displays) {
+        const auto reason = hardware.blockedScanouts.find(physical.sessionId);
+        const auto request = std::ranges::find(original.normalized.displays, physical.sessionId,
+                                               &DisplayRequest::display);
+        if (reason != hardware.blockedScanouts.end()
+            && request != original.normalized.displays.end() && request->enabled) {
+            blocked.push_back(physical.sessionId);
+            blockedReasons.push_back(physical.connectorName + " (" + reason->second + ')');
+        }
+    }
+    if (!blocked.empty()) {
+        auto requested = original.normalized;
+        if (std::ranges::count_if(requested.displays, &DisplayRequest::enabled)
+            == std::ssize(blocked)) {
+            // Prefer the internal panel if a saved layout only requested
+            // unavailable outputs. Use another connected display if needed.
+            const DisplaySnapshot *survivor = nullptr;
+            for (const auto &physical : hardware.displays) {
+                if (hardware.blockedScanouts.contains(physical.sessionId))
+                    continue;
+                if (std::ranges::find(requested.displays, physical.sessionId, &DisplayRequest::display)
+                    == requested.displays.end())
+                    continue;
+                if (!survivor)
+                    survivor = &physical;
+                if (physical.connectionType == DisplayConnectionType::Internal) {
+                    survivor = &physical;
+                    break;
+                }
+            }
+            if (survivor) {
+                const auto request = std::ranges::find(requested.displays, survivor->sessionId,
+                                                       &DisplayRequest::display);
+                request->enabled = true;
+                request->mode = survivor->currentMode.value_or(
+                        survivor->nativeMode.value_or(survivor->modes.front()));
+                requested.primary = request->display;
+            } else {
+                requested.allowHeadlessRecovery = true;
+            }
+        }
+        validated = DisplayConfigurationValidator::withOutputsDisabled(
+                hardware, revision, std::move(requested), blocked);
+        if (!validated.succeeded)
+            return {false, true,
+                    {validated.error.code, base::strings::join(blockedReasons, ", "), blocked},
+                    std::nullopt};
+    }
     std::vector<backend::DrmFallbackHead> heads;
     for (const auto &request : validated.normalized.displays) {
         const auto physical = std::find_if(hardware.displays.begin(), hardware.displays.end(),
@@ -958,22 +1014,31 @@ ConfigurationResult DisplayRuntime::configure(const DisplayConfiguration &config
                           "Hardware invalidated during display recovery", {}};
         last.error.message +=
                 std::format("; recovery exhausted after {} candidate rounds", testRounds);
+        if (!blocked.empty() && last.error.code != DisplayErrorCode::StaleConfiguration) {
+            last.degraded = true;
+            last.error.affectedDisplays = blocked;
+            last.error.message += "; " + base::strings::join(blockedReasons, ", ");
+        }
         return last;
     }
     last.selected = selected;
-    last.degraded = !plan->downgradedConnectors.empty();
+    last.degraded = !plan->downgradedConnectors.empty() || !blocked.empty();
     last.error.code = DisplayErrorCode::None;
     last.error.affectedDisplays.clear();
     for (size_t i = 0; i < selected.displays.size(); ++i)
         if (selected.displays[i].mode.stableKey()
-                    != validated.normalized.displays[i].mode.stableKey()
-            || selected.displays[i].enabled != validated.normalized.displays[i].enabled)
+                    != original.normalized.displays[i].mode.stableKey()
+            || selected.displays[i].enabled != original.normalized.displays[i].enabled)
             last.error.affectedDisplays.push_back(selected.displays[i].display);
-    if (last.degraded)
+    if (last.degraded) {
+        auto affected = blockedReasons;
+        affected.insert(affected.end(), plan->downgradedConnectors.begin(),
+                        plan->downgradedConnectors.end());
         last.error.message = std::format(
                 "Recovery selected a degraded configuration for {} after {} test rounds. {}",
-                base::strings::join(plan->downgradedConnectors, ","), testRounds,
+                base::strings::join(affected, ", "), testRounds,
                 base::strings::join(diagnostics, "; "));
+    }
     return last;
 }
 
@@ -1019,6 +1084,15 @@ ConfigurationResult DisplayRuntime::configureExact(const DisplayConfiguration &c
                 const bool blanked =
                         request.enabled && isPoweredOff(id) && output->requiresSoftwareBlanking();
                 const bool enabled = request.enabled && (!isPoweredOff(id) || blanked);
+                if (enabled) {
+                    const auto reason = output->scanoutBlockReason();
+                    if (!reason.empty()) {
+                        if (failedDevice)
+                            *failedDevice = output->backend()->device();
+                        return {false, false, {DisplayErrorCode::TestFailed, reason, {id}},
+                                std::nullopt};
+                    }
+                }
                 const bool modeChanged = enabled
                         && (output->size() != request.mode.pixelSize
                             || output->mode().clock != selected.clock
@@ -1149,8 +1223,9 @@ ConfigurationResult DisplayRuntime::setPower(const std::vector<DisplayId> &displ
             }
             const bool off = nextState(id) != NativeDisplayDelegate::PowerState::On;
             // Virtual scanouts need a black framebuffer instead of a detached CRTC.
-            const bool blanked = active && off && output->requiresSoftwareBlanking();
-            changes.push_back({output, selected, active && (!off || blanked), blanked});
+            const bool available = output->scanoutBlockReason().empty();
+            const bool blanked = active && available && off && output->requiresSoftwareBlanking();
+            changes.push_back({output, selected, active && available && (!off || blanked), blanked});
         }
         backend::DrmCommitStatus status;
         std::string diagnostic;
@@ -1229,7 +1304,8 @@ void DisplayRuntime::publish()
     const auto &models = outputModels;
     // The empty baseline between a reprobe and its configuration disables no
     // display, so no global is withdrawn.
-    const bool baseline = displayManager.applied()->logicalDisplays.empty();
+    const bool baseline = displayManager.applied()->logicalDisplays.empty()
+            && !displayManager.applied()->headlessRecovery;
     std::vector<orbital::compositor::Compositor::OutputView> views;
     std::vector<base::Rect> topology;
     std::set<std::string> logicalViews;

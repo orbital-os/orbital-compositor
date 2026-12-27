@@ -67,6 +67,7 @@ dot_add_test(drm_properties_test orbital-backend)
 dot_add_test(drm_configuration_planner_test orbital-fake-drm)
 dot_add_test(drm_multi_device_planner_test orbital-backend)
 dot_add_test(drm_hotplug_monitor_test orbital-backend)
+dot_add_test(drm_scanout_recovery_test orbital-backend)
 dot_add_test(gpu_boost_policy_test orbital-backend)
 dot_add_test(libseat_session_test orbital-backend)
 
