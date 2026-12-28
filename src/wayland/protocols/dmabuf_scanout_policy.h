@@ -1,17 +1,17 @@
-#ifndef DOT_WAYLAND_PROTOCOLS_DMABUF_SCANOUT_POLICY_H_
-#define DOT_WAYLAND_PROTOCOLS_DMABUF_SCANOUT_POLICY_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_DMABUF_SCANOUT_POLICY_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_DMABUF_SCANOUT_POLICY_H_
 
 #include <set>
 
 #include "base/signal.h"
 #include "wm/window_observer.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 class WindowManager;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class DmaBufFeedbackManager;
 
@@ -36,6 +36,6 @@ private:
     base::Subscription m_windowRemoved;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_DMABUF_SCANOUT_POLICY_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_DMABUF_SCANOUT_POLICY_H_

@@ -12,7 +12,7 @@
 
 #include "core/main_loop.h"
 
-namespace dot::display {
+namespace orbital::display {
 
 namespace {
 
@@ -64,4 +64,4 @@ void NightLight::step()
     m_apply(transformFor(m_current));
 }
 
-} // namespace dot::display
+} // namespace orbital::display

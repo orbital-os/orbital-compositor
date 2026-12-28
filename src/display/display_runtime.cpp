@@ -34,16 +34,16 @@
 #include <cstring>
 #include <format>
 
-namespace dot::display {
+namespace orbital::display {
 
 namespace {
 
-dot::base::Rect logicalBounds(const dot::compositor::Output &model)
+orbital::base::Rect logicalBounds(const orbital::compositor::Output &model)
 {
-    return dot::base::Rect(model.position, model.logicalSize());
+    return orbital::base::Rect(model.position, model.logicalSize());
 }
 
-dot::render::OutputRenderContext renderContext(const dot::compositor::Output &model,
+orbital::render::OutputRenderContext renderContext(const orbital::compositor::Output &model,
                                                     uint64_t frame)
 {
     return {model.name, logicalBounds(model), model.pixelSize, model.renderScale,
@@ -111,6 +111,7 @@ DisplayRuntime::~DisplayRuntime()
 {
     activityConnection.reset();
     if (backend) {
+        backend->finishConfigurationRetry(false);
         const auto detach = [](const auto &outputs) {
             for (const auto &output : outputs) {
                 output->presentationSubmitted = {};
@@ -141,17 +142,17 @@ HardwareSnapshot DisplayRuntime::discover(backend::DrmBackend *backend,
                                           const std::string &instance, uint64_t generation,
                                           DisplayIdentity &identity)
 {
-    std::vector<dot::display::DisplaySnapshot> physicalDisplays;
+    std::vector<orbital::display::DisplaySnapshot> physicalDisplays;
     for (size_t index = 0; index < models.size(); ++index) {
         const auto *model = models[index];
         auto *nativeBackend = backend && index < backend->allOutputs().size()
                 ? backend->allOutputs()[index]->backend()
                 : nullptr;
         const auto displayMode = [](const drmModeModeInfo &nativeMode) {
-            dot::display::DisplayMode mode;
+            orbital::display::DisplayMode mode;
             mode.pixelSize = base::Size(nativeMode.hdisplay, nativeMode.vdisplay);
             mode.refreshMilliHz = static_cast<int>(
-                    std::lround(dot::backend::refreshRate(nativeMode) * 1000.0));
+                    std::lround(orbital::backend::refreshRate(nativeMode) * 1000.0));
             mode.pixelClockKHz = nativeMode.clock;
             mode.horizontalTotal = nativeMode.htotal;
             mode.verticalTotal = nativeMode.vtotal;
@@ -161,8 +162,8 @@ HardwareSnapshot DisplayRuntime::discover(backend::DrmBackend *backend,
             mode.preferred = nativeMode.type & DRM_MODE_TYPE_PREFERRED;
             return mode;
         };
-        dot::display::DisplayMode mode;
-        std::vector<dot::display::DisplayMode> modes;
+        orbital::display::DisplayMode mode;
+        std::vector<orbital::display::DisplayMode> modes;
         if (backend && index < backend->allOutputs().size()) {
             const auto *drmOutput = backend->allOutputs()[index];
             mode = displayMode(drmOutput->mode());
@@ -190,7 +191,7 @@ HardwareSnapshot DisplayRuntime::discover(backend::DrmBackend *backend,
                     modes.push_back(alternative);
             }
         }
-        dot::display::DisplaySnapshot physical;
+        orbital::display::DisplaySnapshot physical;
         EdidInfo edid;
         const std::string modelName = model->model;
         const std::string outputName = model->name;
@@ -225,18 +226,18 @@ HardwareSnapshot DisplayRuntime::discover(backend::DrmBackend *backend,
         physical.connectionType =
                 (!nativeBackend || driver == "virtio_gpu" || driver == "vmwgfx" || driver == "qxl"
                  || driver == "vkms")
-                ? dot::display::DisplayConnectionType::Virtual
+                ? orbital::display::DisplayConnectionType::Virtual
                 : (base::strings::startsWith(connector, "eDP", CaseSensitivity::Insensitive)
                    || base::strings::startsWith(connector, "LVDS", CaseSensitivity::Insensitive)
                    || base::strings::startsWith(connector, "DSI", CaseSensitivity::Insensitive))
-                ? dot::display::DisplayConnectionType::Internal
-                : dot::display::DisplayConnectionType::External;
-        physical.capabilities = dot::display::DisplayCapability::Scale
-                | dot::display::DisplayCapability::Rotation
-                | dot::display::DisplayCapability::SoftwareMirror
-                | dot::display::DisplayCapability::Power;
+                ? orbital::display::DisplayConnectionType::Internal
+                : orbital::display::DisplayConnectionType::External;
+        physical.capabilities = orbital::display::DisplayCapability::Scale
+                | orbital::display::DisplayCapability::Rotation
+                | orbital::display::DisplayCapability::SoftwareMirror
+                | orbital::display::DisplayCapability::Power;
         if (backend && index < backend->allOutputs().size())
-            physical.capabilities |= dot::display::DisplayCapability::ColorTransform;
+            physical.capabilities |= orbital::display::DisplayCapability::ColorTransform;
         physical.modes = modes;
         physical.currentMode = mode;
         physical.nativeMode = mode;
@@ -271,13 +272,13 @@ void DisplayRuntime::initialize(DisplayManager &displayManager, backend::DrmBack
     if (!displayManager.installHardware(snapshot))
         return;
 
-    std::vector<dot::display::LogicalDisplay> logicalDisplays;
-    std::vector<dot::compositor::Compositor::OutputView> views;
+    std::vector<orbital::display::LogicalDisplay> logicalDisplays;
+    std::vector<orbital::compositor::Compositor::OutputView> views;
     std::vector<base::Rect> topology;
     for (size_t index = 0; index < models.size(); ++index) {
         const auto *model = models[index];
-        const dot::display::DisplayId id(model->displayId);
-        dot::display::LogicalDisplay logical;
+        const orbital::display::DisplayId id(model->displayId);
+        orbital::display::LogicalDisplay logical;
         logical.id = id;
         logical.destinations = {id};
         logical.waylandName = model->name;
@@ -289,7 +290,7 @@ void DisplayRuntime::initialize(DisplayManager &displayManager, backend::DrmBack
         views.push_back({model->displayId, logical.bounds, logical.scale, model->name});
         topology.push_back(logical.bounds);
     }
-    dot::display::AppliedConfiguration applied;
+    orbital::display::AppliedConfiguration applied;
     applied.compositorInstanceId = compositorInstanceId;
     applied.topologyGeneration = 1;
     applied.revision = displayManager.applied() ? displayManager.applied()->revision + 1 : 1;
@@ -298,7 +299,7 @@ void DisplayRuntime::initialize(DisplayManager &displayManager, backend::DrmBack
     for (size_t index = 1; index < applied.logicalDisplays.size(); ++index)
         applied.placements.push_back({applied.logicalDisplays[index].id,
                                    applied.logicalDisplays[index - 1].id,
-                                   dot::display::LayoutEdge::Right, 0});
+                                   orbital::display::LayoutEdge::Right, 0});
     displayManager.installApplied(std::move(applied));
     compositor.setOutputViews(std::move(views));
     inputManager.setTopology(topology, topology.empty() ? base::Rect() : topology.front());
@@ -344,18 +345,38 @@ std::optional<HardwareSnapshot> DisplayRuntime::reprobe()
         return std::nullopt;
     std::vector<std::unique_ptr<compositor::Output>> replacement;
     std::vector<compositor::Output *> models;
-    for (const auto &output : backend->allOutputs()) {
-        auto model = std::make_unique<compositor::Output>();
-        model->name = output->publicName();
+    const auto outputs = backend->allOutputs();
+    for (const auto &output : outputs) {
+        const auto binding = boundOutputs.find(output);
+        compositor::Output *model = nullptr;
+        if (binding != boundOutputs.end()) {
+            model = binding->second.model;
+            const auto owned = std::ranges::find_if(ownedModels, [&](const auto &old) {
+                return old.get() == model;
+            });
+            if (owned != ownedModels.end())
+                replacement.push_back(std::move(*owned));
+        } else {
+            auto created = std::make_unique<compositor::Output>();
+            model = created.get();
+            replacement.push_back(std::move(created));
+            model->name = output->publicName();
+        }
         model->model = output->name();
         model->pixelSize = output->size();
         model->physicalSizeMm = output->physicalSizeMm();
         model->subpixel = output->subpixel();
-        models.push_back(model.get());
-        replacement.push_back(std::move(model));
+        models.push_back(model);
     }
-    const auto hardware = discover(backend, models, displayManager.hardware()->compositorInstanceId,
-                                   displayManager.hardware()->topologyGeneration + 1, identity);
+    auto hardware = discover(backend, models, displayManager.hardware()->compositorInstanceId,
+                             displayManager.hardware()->topologyGeneration + 1, identity);
+    for (size_t i = 0; i < outputs.size(); ++i) {
+        const auto id = hardware.displays[i].sessionId;
+        if (outputs[i]->isEnabled())
+            hardware.retainedScanouts.push_back(id);
+        if (auto reason = outputs[i]->scanoutBlockReason(); !reason.empty())
+            hardware.blockedScanouts.emplace(id, std::move(reason));
+    }
     replaceOutputs(models);
     ownedModels = std::move(replacement);
     // A display that went away takes its power state along, or every later
@@ -613,6 +634,7 @@ void DisplayRuntime::bindFrames()
             boundOutputs.erase(output);
         }));
         auto *model = outputModels.at(index);
+        binding.model = model;
         auto tokens = std::make_shared<std::unordered_map<uint64_t, uint64_t>>();
         output->presentationOutput = model->presentation;
         output->setDirectScanoutEnabled(true);
@@ -701,17 +723,27 @@ void DisplayRuntime::bindFrames()
 ConfigurationResult DisplayRuntime::configure(const DisplayConfiguration &configuration,
                                               NativeDisplayDelegate::ConfigureMode mode)
 {
+    backend::DrmDeviceApi *failedDevice = nullptr;
     const auto exact = [&](const DisplayConfiguration &candidate,
                            NativeDisplayDelegate::ConfigureMode phase) {
+        failedDevice = nullptr;
         auto result = nativeConfigure ? nativeConfigure(candidate, phase)
-                                      : configureExact(candidate, phase);
+                                      : configureExact(candidate, phase, &failedDevice);
         if (!result.succeeded && result.error.code == DisplayErrorCode::RevertFailed
             && displayManager.applied())
             requireNativeRecovery();
         return result;
     };
-    if (!configuration.allowModeFallback || mode != NativeDisplayDelegate::ConfigureMode::TestOnly)
-        return exact(configuration, mode);
+    const auto finishRetry = [&](bool keep) {
+        if (backend && backend->finishConfigurationRetry(keep))
+            bindFrames();
+    };
+    if (!configuration.allowModeFallback || mode != NativeDisplayDelegate::ConfigureMode::TestOnly) {
+        auto result = exact(configuration, mode);
+        if (mode == NativeDisplayDelegate::ConfigureMode::Commit)
+            finishRetry(result.succeeded || result.error.code == DisplayErrorCode::RevertFailed);
+        return result;
+    }
     if (!displayManager.hardware())
         return {false,
                 false,
@@ -719,10 +751,62 @@ ConfigurationResult DisplayRuntime::configure(const DisplayConfiguration &config
                 std::nullopt};
     const auto hardware = *displayManager.hardware();
     const uint64_t revision = displayManager.applied() ? displayManager.applied()->revision : 0;
-    const auto validated =
+    const auto original =
             DisplayConfigurationValidator::validateExtended(hardware, revision, configuration);
-    if (!validated.succeeded)
-        return {false, false, validated.error, std::nullopt};
+    if (!original.succeeded)
+        return {false, false, original.error, std::nullopt};
+
+    auto validated = original;
+    std::vector<DisplayId> blocked;
+    std::vector<std::string> blockedReasons;
+    for (const auto &physical : hardware.displays) {
+        const auto reason = hardware.blockedScanouts.find(physical.sessionId);
+        const auto request = std::ranges::find(original.normalized.displays, physical.sessionId,
+                                               &DisplayRequest::display);
+        if (reason != hardware.blockedScanouts.end()
+            && request != original.normalized.displays.end() && request->enabled) {
+            blocked.push_back(physical.sessionId);
+            blockedReasons.push_back(physical.connectorName + " (" + reason->second + ')');
+        }
+    }
+    if (!blocked.empty()) {
+        auto requested = original.normalized;
+        if (std::ranges::count_if(requested.displays, &DisplayRequest::enabled)
+            == std::ssize(blocked)) {
+            // Prefer the internal panel if a saved layout only requested
+            // unavailable outputs. Use another connected display if needed.
+            const DisplaySnapshot *survivor = nullptr;
+            for (const auto &physical : hardware.displays) {
+                if (hardware.blockedScanouts.contains(physical.sessionId))
+                    continue;
+                if (std::ranges::find(requested.displays, physical.sessionId, &DisplayRequest::display)
+                    == requested.displays.end())
+                    continue;
+                if (!survivor)
+                    survivor = &physical;
+                if (physical.connectionType == DisplayConnectionType::Internal) {
+                    survivor = &physical;
+                    break;
+                }
+            }
+            if (survivor) {
+                const auto request = std::ranges::find(requested.displays, survivor->sessionId,
+                                                       &DisplayRequest::display);
+                request->enabled = true;
+                request->mode = survivor->currentMode.value_or(
+                        survivor->nativeMode.value_or(survivor->modes.front()));
+                requested.primary = request->display;
+            } else {
+                requested.allowHeadlessRecovery = true;
+            }
+        }
+        validated = DisplayConfigurationValidator::withOutputsDisabled(
+                hardware, revision, std::move(requested), blocked);
+        if (!validated.succeeded)
+            return {false, true,
+                    {validated.error.code, base::strings::join(blockedReasons, ", "), blocked},
+                    std::nullopt};
+    }
     std::vector<backend::DrmFallbackHead> heads;
     for (const auto &request : validated.normalized.displays) {
         const auto physical = std::find_if(hardware.displays.begin(), hardware.displays.end(),
@@ -733,7 +817,9 @@ ConfigurationResult DisplayRuntime::configure(const DisplayConfiguration &config
         head.connectorName = physical->connectorName;
         head.baseConnectorKey = physical->devicePath + ':' + physical->baseConnectorKey;
         head.internal =
-                !request.enabled || physical->connectionType != DisplayConnectionType::External;
+                !request.enabled || physical->connectionType != DisplayConnectionType::External
+                || std::ranges::find(hardware.retainedScanouts, request.display)
+                        != hardware.retainedScanouts.end();
         const auto append = [&](const DisplayMode &candidate, bool preferred) {
             head.modes.push_back({candidate.stableKey(), candidate.pixelSize.width(),
                                candidate.pixelSize.height(), candidate.refreshMilliHz,
@@ -755,17 +841,16 @@ ConfigurationResult DisplayRuntime::configure(const DisplayConfiguration &config
     ConfigurationResult last;
     DisplayConfiguration selected;
     const uint64_t epoch = backend ? backend->topologyEpoch() : 0;
+    const auto current = [&] {
+        return displayManager.hardware()
+                && displayManager.hardware()->topologyGeneration == hardware.topologyGeneration
+                && (!backend || backend->topologyEpoch() == epoch);
+    };
     int testRounds = 0;
     std::vector<std::string> diagnostics;
     auto plan = backend::DrmModeFallbackPlanner::choose(
             heads,
             [&](const auto &modes) {
-                const auto current = [&] {
-                    return displayManager.hardware()
-                            && displayManager.hardware()->topologyGeneration
-                            == hardware.topologyGeneration
-                            && (!backend || backend->topologyEpoch() == epoch);
-                };
                 if (testRounds >= 7)
                     return backend::DrmFallbackTestResult {false, {}, last.error.message, false};
                 if (!current()) {
@@ -801,7 +886,7 @@ ConfigurationResult DisplayRuntime::configure(const DisplayConfiguration &config
                 int resources = 0;
                 while (!last.succeeded && last.error.code == DisplayErrorCode::TestFailed
                        && current() && testRounds < 7 && resources < 3 && backend
-                       && backend->tryNextConfigurationResources()) {
+                       && backend->tryNextConfigurationResources(failedDevice)) {
                     if (!current())
                         break;
                     bindFrames();
@@ -837,7 +922,48 @@ ConfigurationResult DisplayRuntime::configure(const DisplayConfiguration &config
                         last.error.code == DisplayErrorCode::TestFailed};
             },
             7);
-    if (!plan && last.error.code == DisplayErrorCode::TestFailed && testRounds < 8
+    if (!plan)
+        finishRetry(false);
+
+    // A rejected GPU can have several external connectors. Drop a candidate
+    // on that GPU at a time and leave the remaining displays in the request.
+    const bool identifiedFailure = !last.error.affectedDisplays.empty();
+    if (!plan && identifiedFailure && current()) {
+        selected = validated.normalized;
+        selected.allowModeFallback = false;
+        std::vector<std::string> disabled;
+        while ((last.error.code == DisplayErrorCode::TestFailed
+                || last.error.code == DisplayErrorCode::ResourceExhausted)
+               && current()) {
+            const auto failed = std::ranges::find_if(hardware.displays, [&](const auto &physical) {
+                return physical.connectionType == DisplayConnectionType::External
+                        && std::ranges::find(hardware.retainedScanouts, physical.sessionId)
+                                == hardware.retainedScanouts.end()
+                        && std::ranges::find(last.error.affectedDisplays, physical.sessionId)
+                                != last.error.affectedDisplays.end()
+                        && std::ranges::any_of(selected.displays, [&](const auto &request) {
+                               return request.enabled && request.display == physical.sessionId;
+                           });
+            });
+            if (failed == hardware.displays.end()
+                || std::ranges::count_if(selected.displays, &DisplayRequest::enabled) <= 1)
+                break;
+
+            const auto checked = DisplayConfigurationValidator::withOutputsDisabled(
+                    hardware, revision, selected, {failed->sessionId});
+            disabled.push_back(failed->connectorName);
+            if (!checked.succeeded)
+                break;
+            selected = checked.normalized;
+            ++testRounds;
+            CF_WARNING(cfCompositor) << "Testing display recovery without" << failed->connectorName;
+            last = exact(selected, NativeDisplayDelegate::ConfigureMode::TestOnly);
+            if (last.succeeded && current())
+                plan = backend::DrmFallbackPlan {{}, disabled, "Output disabled", testRounds};
+        }
+    }
+    if (!plan && !identifiedFailure && last.error.code == DisplayErrorCode::TestFailed && testRounds < 8
+        && hardware.retainedScanouts.empty()
         && validated.normalized.displays.size() > 1 && displayManager.hardware()
         && displayManager.hardware()->topologyGeneration == hardware.topologyGeneration
         && (!backend || backend->topologyEpoch() == epoch)) {
@@ -883,41 +1009,54 @@ ConfigurationResult DisplayRuntime::configure(const DisplayConfiguration &config
     }
     if (!plan) {
         last.succeeded = false;
+        if (!current())
+            last.error = {DisplayErrorCode::StaleConfiguration,
+                          "Hardware invalidated during display recovery", {}};
         last.error.message +=
                 std::format("; recovery exhausted after {} candidate rounds", testRounds);
+        if (!blocked.empty() && last.error.code != DisplayErrorCode::StaleConfiguration) {
+            last.degraded = true;
+            last.error.affectedDisplays = blocked;
+            last.error.message += "; " + base::strings::join(blockedReasons, ", ");
+        }
         return last;
     }
     last.selected = selected;
-    last.degraded = !plan->downgradedConnectors.empty();
+    last.degraded = !plan->downgradedConnectors.empty() || !blocked.empty();
     last.error.code = DisplayErrorCode::None;
     last.error.affectedDisplays.clear();
     for (size_t i = 0; i < selected.displays.size(); ++i)
         if (selected.displays[i].mode.stableKey()
-                    != validated.normalized.displays[i].mode.stableKey()
-            || selected.displays[i].enabled != validated.normalized.displays[i].enabled)
+                    != original.normalized.displays[i].mode.stableKey()
+            || selected.displays[i].enabled != original.normalized.displays[i].enabled)
             last.error.affectedDisplays.push_back(selected.displays[i].display);
-    if (last.degraded)
+    if (last.degraded) {
+        auto affected = blockedReasons;
+        affected.insert(affected.end(), plan->downgradedConnectors.begin(),
+                        plan->downgradedConnectors.end());
         last.error.message = std::format(
                 "Recovery selected a degraded configuration for {} after {} test rounds. {}",
-                base::strings::join(plan->downgradedConnectors, ","), testRounds,
+                base::strings::join(affected, ", "), testRounds,
                 base::strings::join(diagnostics, "; "));
+    }
     return last;
 }
 
 ConfigurationResult DisplayRuntime::configureExact(const DisplayConfiguration &configuration,
-                                                   NativeDisplayDelegate::ConfigureMode mode)
+                                                   NativeDisplayDelegate::ConfigureMode mode,
+                                                   backend::DrmDeviceApi **failedDevice)
 {
     const uint64_t revision = displayManager.applied() ? displayManager.applied()->revision : 0;
-    const auto result = dot::display::DisplayConfigurationValidator::validateExtended(
+    const auto result = orbital::display::DisplayConfigurationValidator::validateExtended(
             *displayManager.hardware(), revision, configuration);
     if (!result.succeeded)
-        return dot::display::ConfigurationResult {false, false, result.error, std::nullopt};
+        return orbital::display::ConfigurationResult {false, false, result.error, std::nullopt};
     if (backend) {
-        std::vector<dot::backend::DrmOutput::Configuration> changes;
-        bool changed = false;
-        for (size_t index = 0; index < backend->allOutputs().size(); ++index) {
-            auto *output = backend->allOutputs()[index];
-            const dot::display::DisplayId id(outputModels.at(index)->displayId);
+        std::vector<orbital::backend::DrmOutput::Configuration> changes;
+        const auto outputs = backend->allOutputs();
+        for (size_t index = 0; index < outputs.size(); ++index) {
+            auto *output = outputs[index];
+            const orbital::display::DisplayId id(outputModels.at(index)->displayId);
             for (const auto &request : configuration.displays) {
                 if (request.display != id)
                     continue;
@@ -935,41 +1074,63 @@ ConfigurationResult DisplayRuntime::configureExact(const DisplayConfiguration &c
                     }
                 }
                 if (!found)
-                    return dot::display::ConfigurationResult {
+                    return orbital::display::ConfigurationResult {
                             false,
                             false,
-                            {dot::display::DisplayErrorCode::UnsupportedMode,
+                            {orbital::display::DisplayErrorCode::UnsupportedMode,
                              "The requested native mode is unavailable",
                              {id}},
                             std::nullopt};
                 const bool blanked =
                         request.enabled && isPoweredOff(id) && output->requiresSoftwareBlanking();
                 const bool enabled = request.enabled && (!isPoweredOff(id) || blanked);
-                changed |= output->isEnabled() != enabled || output->isBlanked() != blanked
-                        || output->size() != request.mode.pixelSize
-                        || output->mode().clock != selected.clock
-                        || output->mode().flags != selected.flags
-                        || output->mode().htotal != selected.htotal
-                        || output->mode().vtotal != selected.vtotal;
-                changes.push_back({output, selected, enabled, blanked});
+                if (enabled) {
+                    const auto reason = output->scanoutBlockReason();
+                    if (!reason.empty()) {
+                        if (failedDevice)
+                            *failedDevice = output->backend()->device();
+                        return {false, false, {DisplayErrorCode::TestFailed, reason, {id}},
+                                std::nullopt};
+                    }
+                }
+                const bool modeChanged = enabled
+                        && (output->size() != request.mode.pixelSize
+                            || output->mode().clock != selected.clock
+                            || output->mode().flags != selected.flags
+                            || output->mode().htotal != selected.htotal
+                            || output->mode().vtotal != selected.vtotal);
+                if (output->isEnabled() != enabled || output->isBlanked() != blanked
+                    || output->hasProbedRoute() || modeChanged)
+                    changes.push_back({output, selected, enabled, blanked});
             }
         }
         backend::DrmCommitStatus status = backend::DrmCommitStatus::Success;
-        backend::DrmDeviceApi *failedDevice = nullptr;
+        backend::DrmDeviceApi *rejectedDevice = nullptr;
         std::string diagnostic;
-        if (changed
-            && !dot::backend::DrmOutput::configure(
+        if (!changes.empty()
+            && !orbital::backend::DrmOutput::configure(
                     changes,
-                    mode == dot::display::NativeDisplayDelegate::ConfigureMode::TestOnly,
-                    &status, &diagnostic, &failedDevice)) {
+                    mode == orbital::display::NativeDisplayDelegate::ConfigureMode::TestOnly,
+                    &status, &diagnostic, &rejectedDevice)) {
+            if (failedDevice)
+                *failedDevice = rejectedDevice;
             std::vector<DisplayId> affected;
-            const auto outputs = backend->allOutputs();
             for (size_t i = 0; i < outputs.size(); ++i)
-                if (outputs[i]->backend()->device() == failedDevice)
+                if (outputs[i]->backend()->device() == rejectedDevice)
                     affected.push_back(DisplayId(outputModels[i]->displayId));
+            std::string names;
+            for (auto *output : outputs)
+                if (output->backend()->device() == rejectedDevice)
+                    names += ' ' + output->publicName();
+            CF_WARNING(cfCompositor).printf(
+                    "Display %s failed: %s; outputs:%s",
+                    mode == orbital::display::NativeDisplayDelegate::ConfigureMode::TestOnly
+                            ? "test"
+                            : "configuration",
+                    diagnostic.c_str(), names.empty() ? " unknown" : names.c_str());
             if (status == backend::DrmCommitStatus::RollbackFailed)
                 requireNativeRecovery();
-            return dot::display::ConfigurationResult {
+            return orbital::display::ConfigurationResult {
                     false,
                     false,
                     {status == backend::DrmCommitStatus::RollbackFailed
@@ -986,7 +1147,7 @@ ConfigurationResult DisplayRuntime::configureExact(const DisplayConfiguration &c
                     std::nullopt};
         }
     }
-    return dot::display::ConfigurationResult {true, false, {}, std::nullopt};
+    return orbital::display::ConfigurationResult {true, false, {}, std::nullopt};
 }
 
 ConfigurationResult DisplayRuntime::setPower(const std::vector<DisplayId> &displays,
@@ -1062,8 +1223,9 @@ ConfigurationResult DisplayRuntime::setPower(const std::vector<DisplayId> &displ
             }
             const bool off = nextState(id) != NativeDisplayDelegate::PowerState::On;
             // Virtual scanouts need a black framebuffer instead of a detached CRTC.
-            const bool blanked = active && off && output->requiresSoftwareBlanking();
-            changes.push_back({output, selected, active && (!off || blanked), blanked});
+            const bool available = output->scanoutBlockReason().empty();
+            const bool blanked = active && available && off && output->requiresSoftwareBlanking();
+            changes.push_back({output, selected, active && available && (!off || blanked), blanked});
         }
         backend::DrmCommitStatus status;
         std::string diagnostic;
@@ -1142,14 +1304,15 @@ void DisplayRuntime::publish()
     const auto &models = outputModels;
     // The empty baseline between a reprobe and its configuration disables no
     // display, so no global is withdrawn.
-    const bool baseline = displayManager.applied()->logicalDisplays.empty();
-    std::vector<dot::compositor::Compositor::OutputView> views;
+    const bool baseline = displayManager.applied()->logicalDisplays.empty()
+            && !displayManager.applied()->headlessRecovery;
+    std::vector<orbital::compositor::Compositor::OutputView> views;
     std::vector<base::Rect> topology;
     std::set<std::string> logicalViews;
     base::Rect desktop;
     for (int index = 0; index < models.size(); ++index) {
         auto *model = models.at(index);
-        const dot::display::DisplayId destination(models.at(index)->displayId);
+        const orbital::display::DisplayId destination(models.at(index)->displayId);
         for (const auto &physical : displayManager.applied()->physicalDisplays) {
             if (physical.sessionId == destination && physical.currentMode) {
                 model->pixelSize = physical.currentMode->pixelSize;
@@ -1157,7 +1320,7 @@ void DisplayRuntime::publish()
                 model->preferred = physical.currentMode->preferred;
             }
         }
-        const dot::display::LogicalDisplay *logical = nullptr;
+        const orbital::display::LogicalDisplay *logical = nullptr;
         for (const auto &candidate : displayManager.applied()->logicalDisplays) {
             if (candidate.hasDestination(destination)) {
                 logical = &candidate;
@@ -1173,7 +1336,7 @@ void DisplayRuntime::publish()
         if (!published && !baseline && index < int(outputGlobals.size()) && outputGlobals[index]) {
             if (outputGlobal == outputGlobals[index])
                 outputGlobal = nullptr;
-            dot::wayland::removeOutputGlobal(outputGlobals[index]);
+            orbital::wayland::removeOutputGlobal(outputGlobals[index]);
             outputGlobals[index] = nullptr;
         }
         if (!logical)
@@ -1181,7 +1344,7 @@ void DisplayRuntime::publish()
         model->logicalExtent = logical->bounds.size();
         model->position = logical->bounds.topLeft();
         model->scale = logical->scale;
-        model->transform = static_cast<dot::compositor::Output::Transform>(logical->rotation);
+        model->transform = static_cast<orbital::compositor::Output::Transform>(logical->rotation);
         const auto mapping = displayManager.mappingFor(destination);
         assert(mapping);
         model->renderScale = mapping->renderScale;
@@ -1193,9 +1356,9 @@ void DisplayRuntime::publish()
         }
         desktop = desktop.united(bounds);
         if (published && index < int(outputGlobals.size()) && !outputGlobals[index])
-            outputGlobals[index] = dot::wayland::createOutputGlobal(waylandDisplay, model);
+            outputGlobals[index] = orbital::wayland::createOutputGlobal(waylandDisplay, model);
         if (published && index < int(outputGlobals.size()))
-            dot::wayland::updateOutputGlobal(outputGlobals[index], model);
+            orbital::wayland::updateOutputGlobal(outputGlobals[index], model);
     }
     for (auto *global : outputGlobals) {
         if (global) {
@@ -1217,11 +1380,11 @@ void DisplayRuntime::publish()
     if (startupCover)
         startupCover->setGeometry(base::Rect(desktop.size()));
     if (cursorRouter && backend) {
-        std::vector<dot::cursor::OutputCursorRouter::Target> targets;
+        std::vector<orbital::cursor::OutputCursorRouter::Target> targets;
         for (int index = 0; index < models.size() && index < int(backend->allOutputs().size());
              ++index) {
-            const dot::display::DisplayId destination(models.at(index)->displayId);
-            const dot::display::LogicalDisplay *logical = nullptr;
+            const orbital::display::DisplayId destination(models.at(index)->displayId);
+            const orbital::display::LogicalDisplay *logical = nullptr;
             for (const auto &candidate : displayManager.applied()->logicalDisplays) {
                 if (candidate.hasDestination(destination)) {
                     logical = &candidate;
@@ -1238,7 +1401,7 @@ void DisplayRuntime::publish()
         bool uniform = primary != nullptr;
         for (const auto &logical : displayManager.applied()->logicalDisplays) {
             uniform &= primary && logical.scale == primary->scale
-                    && logical.rotation == dot::display::DisplayRotation::Normal
+                    && logical.rotation == orbital::display::DisplayRotation::Normal
                     && logical.destinations.size() == 1;
         }
         cursor.setSink(uniform ? cursorRouter : nullptr);
@@ -1247,6 +1410,6 @@ void DisplayRuntime::publish()
     }
     updatingOutput = false;
     for (auto *global : outputGlobals)
-        dot::wayland::updateOutputMembership(global);
+        orbital::wayland::updateOutputMembership(global);
 }
-} // namespace dot::display
+} // namespace orbital::display

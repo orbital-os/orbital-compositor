@@ -19,10 +19,10 @@
 #include "shell/notification/notification_images.h"
 #include "shell/notification/notification_settings.h"
 
-using dot::i18n::tr;
-using dot::i18n::trn;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 
 // Rounds half away from zero.
@@ -385,4 +385,4 @@ void NotificationBanners::removePending()
     m_pendingRemovals.clear();
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

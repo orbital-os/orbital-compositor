@@ -2,17 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WAYLAND_SHELL_CONTROL_CHANNEL_H_
-#define DOT_WAYLAND_SHELL_CONTROL_CHANNEL_H_
+#ifndef ORBITAL_WAYLAND_SHELL_CONTROL_CHANNEL_H_
+#define ORBITAL_WAYLAND_SHELL_CONTROL_CHANNEL_H_
 
 #include <functional>
 #include <string>
 
-namespace dot::base {
+namespace orbital::base {
 class EventLoop;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 // A SOCK_STREAM UNIX socket over which the session passes, by SCM_RIGHTS, one end of each
 // socketpair it gives a privileged client; it carries file descriptors and nothing else.
@@ -46,6 +46,6 @@ private:
     std::string m_path;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_SHELL_CONTROL_CHANNEL_H_
+#endif // ORBITAL_WAYLAND_SHELL_CONTROL_CHANNEL_H_

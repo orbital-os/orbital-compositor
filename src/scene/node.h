@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SCENE_NODE_H_
-#define DOT_SCENE_NODE_H_
+#ifndef ORBITAL_SCENE_NODE_H_
+#define ORBITAL_SCENE_NODE_H_
 
 #include <functional>
 #include <memory>
@@ -15,7 +15,7 @@
 #include "render/renderer.h"
 #include "base/region.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 // Geometry is relative to the parent; the first child is furthest back.
 class Node
@@ -227,6 +227,6 @@ private:
     float m_alpha = 1.0f;
 };
 
-} // namespace dot::scene
+} // namespace orbital::scene
 
-#endif // DOT_SCENE_NODE_H_
+#endif // ORBITAL_SCENE_NODE_H_

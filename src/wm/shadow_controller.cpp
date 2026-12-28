@@ -12,7 +12,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 ShadowController::ShadowController(WindowManager* manager, ShadowProvider* provider,
                                    ShadowControllerDelegate* delegate)
@@ -133,4 +133,4 @@ void ShadowController::onWindowFrameChanged(Window* window)
     handlePossibleShadowVisibilityChange(window);
 }
 
-} // namespace dot::wm
+} // namespace orbital::wm

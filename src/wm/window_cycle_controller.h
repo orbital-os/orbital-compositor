@@ -8,8 +8,8 @@
 //
 // Adapted for Dot: one entry per application, not per window.
 
-#ifndef DOT_WM_WINDOW_CYCLE_CONTROLLER_H_
-#define DOT_WM_WINDOW_CYCLE_CONTROLLER_H_
+#ifndef ORBITAL_WM_WINDOW_CYCLE_CONTROLLER_H_
+#define ORBITAL_WM_WINDOW_CYCLE_CONTROLLER_H_
 
 #include <cstdint>
 #include <optional>
@@ -21,7 +21,7 @@
 #include "base/signal.h"
 #include "base/timer.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class MruWindowTracker;
 class Window;
@@ -104,6 +104,6 @@ private:
     std::optional<base::PointF> m_pointerOrigin;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_WINDOW_CYCLE_CONTROLLER_H_
+#endif // ORBITAL_WM_WINDOW_CYCLE_CONTROLLER_H_

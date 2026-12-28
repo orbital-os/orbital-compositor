@@ -14,7 +14,7 @@
 
 #include "display/display_types.h"
 
-namespace dot::display {
+namespace orbital::display {
 
 class DisplayLayout
 {
@@ -36,4 +36,4 @@ public:
                           int minimumSharedEdge = preferredMinimumSharedEdge);
 };
 
-} // namespace dot::display
+} // namespace orbital::display

@@ -12,7 +12,7 @@
 #include "base/settings.h"
 #include "base/signal.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class DBusExport;
 
@@ -62,4 +62,4 @@ private:
     std::unique_ptr<DBusExport> m_object;
 };
 
-} // namespace dot::input
+} // namespace orbital::input

@@ -5,13 +5,13 @@
 // Upstream: chromium/src/ash/accelerators/accelerator_launcher_state_machine.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_LAUNCHPAD_STATE_MACHINE_H_
-#define DOT_ACCELERATORS_ACCELERATOR_LAUNCHPAD_STATE_MACHINE_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_LAUNCHPAD_STATE_MACHINE_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_LAUNCHPAD_STATE_MACHINE_H_
 
 #include <cstdint>
 #include <functional>
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 // Releasing Meta may open the launchpad only when nothing else was pressed or
 // clicked while it was down.
@@ -43,6 +43,6 @@ private:
     std::function<bool()> m_anyKeysPressed;
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_LAUNCHPAD_STATE_MACHINE_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_LAUNCHPAD_STATE_MACHINE_H_

@@ -19,8 +19,8 @@
 #include "scene/node.h"
 #include "scene/scene.h"
 
-using namespace dot;
-using namespace dot::input;
+using namespace orbital;
+using namespace orbital::input;
 
 namespace {
 

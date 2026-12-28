@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_NOTIFICATION_NOTIFICATION_POPUPS_H_
-#define DOT_SHELL_NOTIFICATION_NOTIFICATION_POPUPS_H_
+#ifndef ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_POPUPS_H_
+#define ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_POPUPS_H_
 
 #include <chrono>
 #include <cstdint>
@@ -15,7 +15,7 @@
 #include "base/timer.h"
 #include "shell/notification/notification.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class NotificationBanners;
 class NotificationCard;
@@ -102,6 +102,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_POPUPS_H_
+#endif // ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_POPUPS_H_

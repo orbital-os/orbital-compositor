@@ -10,12 +10,12 @@
 
 #include "surface_association.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 class PrivilegedClients;
 class Server;
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-namespace dot::xwayland {
+namespace orbital::xwayland {
 
 class XwaylandShell
 {
@@ -43,4 +43,4 @@ private:
     std::vector<std::unique_ptr<Role>> m_roles;
 };
 
-} // namespace dot::xwayland
+} // namespace orbital::xwayland

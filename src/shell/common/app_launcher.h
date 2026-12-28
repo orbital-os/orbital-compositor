@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_COMMON_APP_LAUNCHER_H_
-#define DOT_SHELL_COMMON_APP_LAUNCHER_H_
+#ifndef ORBITAL_SHELL_COMMON_APP_LAUNCHER_H_
+#define ORBITAL_SHELL_COMMON_APP_LAUNCHER_H_
 
 #include <functional>
 #include <string>
@@ -12,13 +12,13 @@
 #include "base/dbus.h"
 #include "shell/common/pending_calls.h"
 
-namespace dot::base {
+namespace orbital::base {
 struct DesktopEntry;
-} // namespace dot::base
+} // namespace orbital::base
 
-namespace dot::shell {
+namespace orbital::shell {
 
-// Starts applications through org.dot.AppRuntime, or directly when it does
+// Starts applications through org.orbital.AppRuntime, or directly when it does
 // not answer.
 class ApplicationLauncher
 {
@@ -50,6 +50,6 @@ private:
     PendingCalls m_calls;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_COMMON_APP_LAUNCHER_H_
+#endif // ORBITAL_SHELL_COMMON_APP_LAUNCHER_H_

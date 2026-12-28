@@ -6,14 +6,14 @@
 //           desk_animation_impl.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_WM_DESKS_DESK_ANIMATION_H_
-#define DOT_WM_DESKS_DESK_ANIMATION_H_
+#ifndef ORBITAL_WM_DESKS_DESK_ANIMATION_H_
+#define ORBITAL_WM_DESKS_DESK_ANIMATION_H_
 
 #include "base/timer.h"
 #include "base/weak_ptr.h"
 #include "wm/desks/desks_controller.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Desk;
 
@@ -106,6 +106,6 @@ private:
     const int m_deskToRemove;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_DESKS_DESK_ANIMATION_H_
+#endif // ORBITAL_WM_DESKS_DESK_ANIMATION_H_

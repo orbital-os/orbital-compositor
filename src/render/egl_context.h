@@ -12,7 +12,7 @@
 
 struct gbm_device;
 
-namespace dot::render {
+namespace orbital::render {
 
 class EglRenderTarget;
 class EglDisplay;
@@ -78,4 +78,4 @@ private:
     bool m_valid;
 };
 
-} // namespace dot::render
+} // namespace orbital::render

@@ -2,13 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_CORE_PREFERENCES_H_
-#define DOT_CORE_PREFERENCES_H_
+#ifndef ORBITAL_CORE_PREFERENCES_H_
+#define ORBITAL_CORE_PREFERENCES_H_
 
 #include <string>
 #include <string_view>
 
-namespace dot {
+namespace orbital {
 
 std::string preferencesDirectory();
 
@@ -18,6 +18,6 @@ std::string preferencesFile(std::string_view process);
 // Empty restores the user's.
 void setConfigHomeForTesting(std::string configHome);
 
-} // namespace dot
+} // namespace orbital
 
-#endif // DOT_CORE_PREFERENCES_H_
+#endif // ORBITAL_CORE_PREFERENCES_H_

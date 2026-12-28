@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_MENUBAR_BRIGHTNESS_H_
-#define DOT_SHELL_MENUBAR_BRIGHTNESS_H_
+#ifndef ORBITAL_SHELL_MENUBAR_BRIGHTNESS_H_
+#define ORBITAL_SHELL_MENUBAR_BRIGHTNESS_H_
 
 #include <string>
 #include <vector>
@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "shell/common/pending_calls.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Brightness
 {
@@ -63,6 +63,6 @@ private:
     int m_maximum = 0;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_MENUBAR_BRIGHTNESS_H_
+#endif // ORBITAL_SHELL_MENUBAR_BRIGHTNESS_H_

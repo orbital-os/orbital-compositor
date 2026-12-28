@@ -7,8 +7,8 @@
 //           chromium/src/ui/gfx/font_fallback_linux.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_DECORATION_TEXT_H_
-#define DOT_DECORATION_TEXT_H_
+#ifndef ORBITAL_DECORATION_TEXT_H_
+#define ORBITAL_DECORATION_TEXT_H_
 
 #include <memory>
 #include <string>
@@ -18,7 +18,7 @@
 
 #include "decoration/raster.h"
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 // Owned by the decoration theme on the compositor thread.
 class TextRenderer
@@ -41,6 +41,6 @@ private:
     std::unique_ptr<Impl> m_impl;
 };
 
-} // namespace dot::decoration
+} // namespace orbital::decoration
 
-#endif // DOT_DECORATION_TEXT_H_
+#endif // ORBITAL_DECORATION_TEXT_H_

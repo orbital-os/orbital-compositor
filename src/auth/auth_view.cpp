@@ -27,9 +27,9 @@
 #include "ui/text_field.h"
 #include "ui/window.h"
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
-namespace dot::auth {
+namespace orbital::auth {
 
 namespace {
 
@@ -1632,4 +1632,4 @@ void AuthScreen::childrenLaidOut()
     m_sessions->placeList();
 }
 
-} // namespace dot::auth
+} // namespace orbital::auth

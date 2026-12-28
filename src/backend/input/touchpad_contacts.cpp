@@ -9,7 +9,7 @@
 
 #include <array>
 
-namespace dot::backend {
+namespace orbital::backend {
 
 namespace {
 
@@ -128,4 +128,4 @@ bool TouchpadContacts::clicked() const
     return testBit(keys.data(), BTN_LEFT);
 }
 
-} // namespace dot::backend
+} // namespace orbital::backend

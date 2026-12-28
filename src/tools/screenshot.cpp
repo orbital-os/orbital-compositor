@@ -19,8 +19,8 @@
 
 namespace {
 
-namespace base = dot::base;
-namespace dbus = dot::base::dbus;
+namespace base = orbital::base;
+namespace dbus = orbital::base::dbus;
 
 struct Output {
     wl_output *proxy = nullptr;
@@ -94,7 +94,7 @@ int main(int argc, char **argv)
     std::unique_ptr<dbus::Connection> bus = dbus::Connection::open(dbus::Connection::Bus::Session, &loop);
     if (!bus)
         return fail("Cannot connect to the session bus");
-    dbus::Proxy shell(bus.get(), "org.dot.Screenshot", "/Screenshot", "org.dot.Screenshot");
+    dbus::Proxy shell(bus.get(), "org.orbital.Screenshot", "/Screenshot", "org.orbital.Screenshot");
     shell.setTimeout(std::chrono::seconds(30));
     const dbus::Reply reply = shell.call("captureOutput", parser.value("output"), parser.isSet("cursor"));
     if (reply.isError())

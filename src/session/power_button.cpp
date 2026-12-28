@@ -8,7 +8,7 @@
 #include "base/logging.h"
 #include <linux/input-event-codes.h>
 
-namespace dot::session {
+namespace orbital::session {
 
 namespace {
 
@@ -156,4 +156,4 @@ void PowerButton::onTouchCancel(input::Timestamp timestamp)
     if (m_next)
         m_next->onTouchCancel(timestamp);
 }
-} // namespace dot::session
+} // namespace orbital::session

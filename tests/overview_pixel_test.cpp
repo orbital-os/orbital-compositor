@@ -13,8 +13,8 @@
 #include "scene/window_animation.h"
 #include "base/geometry.h"
 
-using namespace dot;
-using namespace dot::render;
+using namespace orbital;
+using namespace orbital::render;
 
 namespace {
 

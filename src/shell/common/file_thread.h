@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_COMMON_FILE_THREAD_H_
-#define DOT_SHELL_COMMON_FILE_THREAD_H_
+#ifndef ORBITAL_SHELL_COMMON_FILE_THREAD_H_
+#define ORBITAL_SHELL_COMMON_FILE_THREAD_H_
 
 #include <functional>
 #include <string>
@@ -11,7 +11,7 @@
 #include "base/settings.h"
 #include "base/thread_pool.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Runs work in order, so a write never overtakes an earlier one to the same
 // file.
@@ -29,6 +29,6 @@ void waitForFileThread();
 // shell.conf keep each other's keys.
 void writeSettings(const std::string &path, std::function<void(base::Settings &settings)> change);
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_COMMON_FILE_THREAD_H_
+#endif // ORBITAL_SHELL_COMMON_FILE_THREAD_H_

@@ -17,7 +17,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 namespace {
 
@@ -307,4 +307,4 @@ void ToplevelDrag::detach()
     m_surface = nullptr;
 }
 
-} // namespace dot::wm
+} // namespace orbital::wm

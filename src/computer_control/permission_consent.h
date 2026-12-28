@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_COMPUTER_CONTROL_PERMISSION_CONSENT_H_
-#define DOT_COMPUTER_CONTROL_PERMISSION_CONSENT_H_
+#ifndef ORBITAL_COMPUTER_CONTROL_PERMISSION_CONSENT_H_
+#define ORBITAL_COMPUTER_CONTROL_PERMISSION_CONSENT_H_
 
 #include <cstdint>
 #include <functional>
@@ -15,7 +15,7 @@
 #include "computer_control/controller.h"
 #include "computer_control/remembered_apps.h"
 
-namespace dot::computer_control {
+namespace orbital::computer_control {
 
 // Any session client can own a bus name first, so the owner's process must show
 // system dialogs, and the prompt goes to the owner's unique name.
@@ -43,6 +43,6 @@ private:
     base::dbus::Connection *m_bus;
 };
 
-} // namespace dot::computer_control
+} // namespace orbital::computer_control
 
-#endif // DOT_COMPUTER_CONTROL_PERMISSION_CONSENT_H_
+#endif // ORBITAL_COMPUTER_CONTROL_PERMISSION_CONSENT_H_

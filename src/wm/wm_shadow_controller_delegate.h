@@ -6,12 +6,12 @@
 // Upstream: chromium/src/ash/wm/wm_shadow_controller_delegate.{h,cc}
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WM_WM_SHADOW_CONTROLLER_DELEGATE_H_
-#define DOT_WM_WM_SHADOW_CONTROLLER_DELEGATE_H_
+#ifndef ORBITAL_WM_WM_SHADOW_CONTROLLER_DELEGATE_H_
+#define ORBITAL_WM_WM_SHADOW_CONTROLLER_DELEGATE_H_
 
 #include "wm/shadow_controller_delegate.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class WmShadowControllerDelegate : public ShadowControllerDelegate
 {
@@ -20,6 +20,6 @@ public:
     ShadowElevation elevationForWindow(const Window* window) override;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_WM_SHADOW_CONTROLLER_DELEGATE_H_
+#endif // ORBITAL_WM_WM_SHADOW_CONTROLLER_DELEGATE_H_

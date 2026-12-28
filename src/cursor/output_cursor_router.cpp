@@ -10,7 +10,7 @@
 
 #include <algorithm>
 
-namespace dot::cursor {
+namespace orbital::cursor {
 
 static bool contains(const base::Rect &bounds, const base::PointF &position)
 {
@@ -97,4 +97,4 @@ void OutputCursorRouter::moveCursor(const base::PointF& position)
                 : position - base::PointF(m_targets[target].logicalBounds.topLeft()));
 }
 
-} // namespace dot::cursor
+} // namespace orbital::cursor

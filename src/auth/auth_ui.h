@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_AUTH_UI_H
-#define DOT_AUTH_UI_H
+#ifndef ORBITAL_AUTH_UI_H
+#define ORBITAL_AUTH_UI_H
 #include "base/dbus.h"
 #include "base/geometry.h"
 #include "base/signal.h"
@@ -21,33 +21,33 @@
 #include <memory>
 #include <vector>
 
-namespace dot::input {
+namespace orbital::input {
 class XkbTracker;
 }
 
-namespace dot::render {
+namespace orbital::render {
 class Renderer;
 class Texture;
-} // namespace dot::render
+} // namespace orbital::render
 
-namespace dot::toolkit {
+namespace orbital::toolkit {
 class PanelTexture;
 }
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::ui {
+namespace orbital::ui {
 class EmbeddedWindow;
 class View;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::session {
+namespace orbital::session {
 class SessionController;
 }
 
-namespace dot::auth {
+namespace orbital::auth {
 class AuthBackend;
 class AuthController;
 class AuthScreen;
@@ -164,5 +164,5 @@ private:
     const void *m_judgedPixels = nullptr;
     bool m_judged = false;
 };
-} // namespace dot::auth
+} // namespace orbital::auth
 #endif

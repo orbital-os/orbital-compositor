@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WM_WINDOW_H_
-#define DOT_WM_WINDOW_H_
+#ifndef ORBITAL_WM_WINDOW_H_
+#define ORBITAL_WM_WINDOW_H_
 
 #include <cstdint>
 #include <functional>
@@ -19,15 +19,15 @@
 #include "wm/types.h"
 #include "wm/window_frame.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class WindowManager;
 class WindowObserver;
@@ -370,6 +370,6 @@ private:
     std::vector<WindowObserver *> m_observers;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_WINDOW_H_
+#endif // ORBITAL_WM_WINDOW_H_

@@ -31,7 +31,7 @@
 #include "scene/overlay_candidate.h"
 #include "scene/surface_node.h"
 
-namespace dot {
+namespace orbital {
 
 namespace {
 
@@ -1049,11 +1049,11 @@ TEST_F(ScanoutTest, AClientDestroyedMidScanoutLeavesItsBufferOnTheScreen)
     EXPECT_TRUE(m_device->openHandles.empty());
 }
 
-} // namespace dot
+} // namespace orbital
 
 TEST(CrossGpuScanout, CpuTransferCopiesRowsAndRetiresFramebufferBeforeDumbBuffer)
 {
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     const uint8_t pixels[] = {1, 2,  3,  4,  5,  6,  7,  8,  99, 99, 99, 99,
                               9, 10, 11, 12, 13, 14, 15, 16, 99, 99, 99, 99};
     std::vector<uint8_t> copied;
@@ -1061,7 +1061,7 @@ TEST(CrossGpuScanout, CpuTransferCopiesRowsAndRetiresFramebufferBeforeDumbBuffer
         const auto *bytes = static_cast<const uint8_t *>(data);
         copied.assign(bytes, bytes + 16);
     };
-    auto framebuffer = dot::backend::DrmFramebuffer::fromPixels(&device, {2, 2}, pixels, 12);
+    auto framebuffer = orbital::backend::DrmFramebuffer::fromPixels(&device, {2, 2}, pixels, 12);
     ASSERT_TRUE(framebuffer);
     EXPECT_EQ(copied,
               std::vector<uint8_t>({1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}));
@@ -1085,17 +1085,17 @@ TEST(CrossGpuScanout, EachBufferIsImportedOrCopiedOnceAndRetiredWithIt)
     }
     gbm_bo *bo = gbm_bo_create(gbm, 4, 4, GBM_FORMAT_XRGB8888,
                                GBM_BO_USE_RENDERING | GBM_BO_USE_LINEAR);
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     if (bo) {
-        auto *imported = dot::backend::DrmFramebuffer::importForBuffer(&device, bo);
+        auto *imported = orbital::backend::DrmFramebuffer::importForBuffer(&device, bo);
         ASSERT_NE(imported, nullptr);
-        EXPECT_EQ(dot::backend::DrmFramebuffer::importForBuffer(&device, bo), imported);
+        EXPECT_EQ(orbital::backend::DrmFramebuffer::importForBuffer(&device, bo), imported);
         EXPECT_EQ(device.addFramebufferCalls.size(), 1u);
         const std::vector<uint8_t> pixels(4 * 4 * 4, 7);
-        auto *copy = dot::backend::DrmFramebuffer::copyForBuffer(&device, bo, pixels.data(),
+        auto *copy = orbital::backend::DrmFramebuffer::copyForBuffer(&device, bo, pixels.data(),
                                                                       16);
         ASSERT_NE(copy, nullptr);
-        EXPECT_EQ(dot::backend::DrmFramebuffer::copyForBuffer(&device, bo, pixels.data(), 16),
+        EXPECT_EQ(orbital::backend::DrmFramebuffer::copyForBuffer(&device, bo, pixels.data(), 16),
                   copy);
         EXPECT_EQ(device.addFramebufferCalls.size(), 2u);
         EXPECT_EQ(device.liveFramebuffers.size(), 1u);
@@ -1122,15 +1122,15 @@ TEST(SharedFileScanout, AClientBufferTakesTheRenderersHandleAndNeverClosesIt)
     }
     gbm_bo *bo = gbm_bo_create(gbm, 64, 64, GBM_FORMAT_XRGB8888,
                                GBM_BO_USE_SCANOUT | GBM_BO_USE_RENDERING | GBM_BO_USE_LINEAR);
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     device.gbm = gbm;
     if (bo) {
-        dot::render::DmaBufAttributes attributes;
-        attributes.size = dot::base::Size(gbm_bo_get_width(bo), gbm_bo_get_height(bo));
+        orbital::render::DmaBufAttributes attributes;
+        attributes.size = orbital::base::Size(gbm_bo_get_width(bo), gbm_bo_get_height(bo));
         attributes.format = gbm_bo_get_format(bo);
         attributes.modifier = gbm_bo_get_modifier(bo);
         for (int plane = 0; plane < gbm_bo_get_plane_count(bo); ++plane)
-            attributes.planes.push_back({dot::ScopedFd(gbm_bo_get_fd_for_plane(bo, plane)),
+            attributes.planes.push_back({orbital::ScopedFd(gbm_bo_get_fd_for_plane(bo, plane)),
                                          gbm_bo_get_offset(bo, plane),
                                          gbm_bo_get_stride_for_plane(bo, plane)});
         const uint32_t handle = gbm_bo_get_handle(bo).u32;
@@ -1142,7 +1142,7 @@ TEST(SharedFileScanout, AClientBufferTakesTheRenderersHandleAndNeverClosesIt)
             return true;
         };
 
-        auto framebuffer = dot::backend::DrmFramebuffer::fromDmaBuf(&device, attributes);
+        auto framebuffer = orbital::backend::DrmFramebuffer::fromDmaBuf(&device, attributes);
         ASSERT_TRUE(framebuffer);
         ASSERT_EQ(device.addFramebufferCalls.size(), 1u);
         EXPECT_EQ(device.addFramebufferCalls.back().handles[0], handle);
@@ -1153,7 +1153,7 @@ TEST(SharedFileScanout, AClientBufferTakesTheRenderersHandleAndNeverClosesIt)
         EXPECT_TRUE(handleIsOpen());
 
         device.addFramebufferFails = true;
-        EXPECT_FALSE(dot::backend::DrmFramebuffer::fromDmaBuf(&device, attributes));
+        EXPECT_FALSE(orbital::backend::DrmFramebuffer::fromDmaBuf(&device, attributes));
         EXPECT_TRUE(device.closedHandles.empty());
         EXPECT_TRUE(handleIsOpen());
         gbm_bo_destroy(bo);
@@ -1165,19 +1165,78 @@ TEST(SharedFileScanout, AClientBufferTakesTheRenderersHandleAndNeverClosesIt)
 
 TEST(CrossGpuScanout, CpuTransferRejectsOversizeAndCleansFailedFramebufferAllocation)
 {
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     uint8_t pixels[16] = {};
     EXPECT_FALSE(
-            dot::backend::DrmFramebuffer::fromPixels(&device, {5120, 2880}, pixels, 5120 * 4));
+            orbital::backend::DrmFramebuffer::fromPixels(&device, {5120, 2880}, pixels, 5120 * 4));
     EXPECT_EQ(device.liveDumbBuffers, 0);
     EXPECT_TRUE(device.addFramebufferCalls.empty());
     device.addFramebufferFails = true;
-    EXPECT_FALSE(dot::backend::DrmFramebuffer::fromPixels(&device, {2, 2}, pixels, 8));
+    EXPECT_FALSE(orbital::backend::DrmFramebuffer::fromPixels(&device, {2, 2}, pixels, 8));
     EXPECT_EQ(device.liveDumbBuffers, 0);
     EXPECT_EQ(device.liveMappings, 0);
 }
 
-namespace dot {
+TEST(CrossGpuScanout, CpuTransferPreservesArgb8888AndRejectsUnsupportedFormats)
+{
+    orbital::testing::FakeDrmDevice device;
+    const uint8_t pixels[] = {10, 20, 30, 255, 40, 50, 60, 128,
+                              70, 80, 90, 64,  100, 110, 120, 255};
+    std::vector<uint8_t> copied;
+    device.beforeUnmap = [&](const void *data) {
+        const auto *bytes = static_cast<const uint8_t *>(data);
+        copied.assign(bytes, bytes + sizeof(pixels));
+    };
+
+    auto framebuffer = orbital::backend::DrmFramebuffer::fromPixels(
+            &device, {2, 2}, pixels, 8, DRM_FORMAT_ARGB8888);
+    ASSERT_TRUE(framebuffer);
+    EXPECT_EQ(framebuffer->format(), uint32_t(DRM_FORMAT_ARGB8888));
+    ASSERT_EQ(device.addFramebufferCalls.size(), 1u);
+    EXPECT_EQ(device.addFramebufferCalls.back().format, uint32_t(DRM_FORMAT_ARGB8888));
+    EXPECT_EQ(copied, std::vector<uint8_t>(pixels, pixels + sizeof(pixels)));
+    framebuffer.reset();
+
+    EXPECT_FALSE(orbital::backend::DrmFramebuffer::fromPixels(
+            &device, {2, 2}, pixels, 8, DRM_FORMAT_RGB565));
+    EXPECT_EQ(device.liveDumbBuffers, 0);
+    EXPECT_EQ(device.addFramebufferCalls.size(), 1u);
+}
+
+TEST(CrossGpuScanout, CopyForBufferPreservesArgb8888Format)
+{
+    const int fd = ::open("/dev/dri/renderD128", O_RDWR | O_CLOEXEC);
+    if (fd < 0)
+        GTEST_SKIP() << "No render node to allocate buffers on";
+    gbm_device *gbm = gbm_create_device(fd);
+    if (!gbm) {
+        ::close(fd);
+        GTEST_SKIP() << "No GBM on the render node";
+    }
+    gbm_bo *bo = gbm_bo_create(gbm, 4, 4, GBM_FORMAT_ARGB8888,
+                               GBM_BO_USE_RENDERING | GBM_BO_USE_LINEAR);
+    orbital::testing::FakeDrmDevice device;
+    if (bo) {
+        const std::vector<uint8_t> pixels(4 * 4 * 4, 0xff);
+        auto *copy = orbital::backend::DrmFramebuffer::copyForBuffer(&device, bo, pixels.data(),
+                                                                      16);
+        ASSERT_NE(copy, nullptr);
+        EXPECT_EQ(copy->format(), uint32_t(DRM_FORMAT_ARGB8888));
+        ASSERT_EQ(device.addFramebufferCalls.size(), 1u);
+        EXPECT_EQ(device.addFramebufferCalls.back().format, uint32_t(DRM_FORMAT_ARGB8888));
+        EXPECT_EQ(orbital::backend::DrmFramebuffer::copyForBuffer(&device, bo, pixels.data(), 16),
+                  copy);
+        EXPECT_EQ(device.addFramebufferCalls.size(), 1u);
+        gbm_bo_destroy(bo);
+        EXPECT_TRUE(device.liveFramebuffers.empty());
+        EXPECT_EQ(device.liveDumbBuffers, 0);
+    }
+    gbm_device_destroy(gbm);
+    ::close(fd);
+    ASSERT_NE(bo, nullptr);
+}
+
+namespace orbital {
 TEST_F(ScanoutTest, ExplicitAcquireWithoutPlaneFencePropertyFallsBack)
 {
     auto config = makeConfig();
@@ -1222,9 +1281,9 @@ TEST_F(ScanoutTest, NonIdentityPlaneStateFallsBackEvenIfKernelWouldAccept)
         EXPECT_FALSE(result.front().isDirectScanout());
     }
 }
-} // namespace dot
+} // namespace orbital
 
-namespace dot {
+namespace orbital {
 TEST_F(ScanoutTest, YuvNeedsColorStateEvenWhenAdvertisedByThePlane)
 {
     auto config = makeConfig();
@@ -1238,9 +1297,9 @@ TEST_F(ScanoutTest, YuvNeedsColorStateEvenWhenAdvertisedByThePlane)
     EXPECT_FALSE(result.front().isDirectScanout());
     EXPECT_EQ(m_device->testCommitCount(), 0u);
 }
-} // namespace dot
+} // namespace orbital
 
-namespace dot {
+namespace orbital {
 namespace {
 
 void expectPlaneDisabled(const backend::AtomicRequest &request, uint32_t planeId)
@@ -1305,4 +1364,4 @@ TEST_F(ScanoutTest, ASecureDirectScanoutConfigurationIsNotSecure)
             backend::DrmOutput::isSecureConfiguration({compositedContent(), compositedContent()}));
 }
 
-} // namespace dot
+} // namespace orbital

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_TESTS_TEMPORARY_DIRECTORY_H
-#define DOT_TESTS_TEMPORARY_DIRECTORY_H
+#ifndef ORBITAL_TESTS_TEMPORARY_DIRECTORY_H
+#define ORBITAL_TESTS_TEMPORARY_DIRECTORY_H
 
 #include <filesystem>
 #include <fstream>
@@ -12,14 +12,14 @@
 
 #include "base/file.h"
 
-namespace dot::test {
+namespace orbital::test {
 
 class TemporaryDirectory : public base::file::TemporaryDirectory
 {
 public:
     TemporaryDirectory()
         : base::file::TemporaryDirectory(std::filesystem::temp_directory_path().string(),
-                                         "dot-test-")
+                                         "orbital-test-")
     {
     }
 
@@ -37,6 +37,6 @@ public:
     }
 };
 
-} // namespace dot::test
+} // namespace orbital::test
 
-#endif // DOT_TESTS_TEMPORARY_DIRECTORY_H
+#endif // ORBITAL_TESTS_TEMPORARY_DIRECTORY_H

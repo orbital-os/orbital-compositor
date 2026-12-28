@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_DECORATION_DECORATION_H_
-#define DOT_DECORATION_DECORATION_H_
+#ifndef ORBITAL_DECORATION_DECORATION_H_
+#define ORBITAL_DECORATION_DECORATION_H_
 
 #include <memory>
 #include <optional>
@@ -17,11 +17,11 @@
 #include "wm/window_frame.h"
 #include "wm/window_observer.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 }
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 class DecorationNode;
 
@@ -127,6 +127,6 @@ private:
     Theme* m_theme = nullptr;
 };
 
-} // namespace dot::decoration
+} // namespace orbital::decoration
 
-#endif // DOT_DECORATION_DECORATION_H_
+#endif // ORBITAL_DECORATION_DECORATION_H_

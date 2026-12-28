@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WAYLAND_SECURITY_DELEGATE_H_
-#define DOT_WAYLAND_SECURITY_DELEGATE_H_
+#ifndef ORBITAL_WAYLAND_SECURITY_DELEGATE_H_
+#define ORBITAL_WAYLAND_SECURITY_DELEGATE_H_
 
 #include <cstdint>
 #include <string>
@@ -11,7 +11,7 @@
 
 struct wl_client;
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class SecurityDelegate
 {
@@ -65,6 +65,6 @@ private:
     const bool m_captureEnabled;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_SECURITY_DELEGATE_H_
+#endif // ORBITAL_WAYLAND_SECURITY_DELEGATE_H_

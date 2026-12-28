@@ -15,8 +15,8 @@
 #include "ui/bitmap.h"
 #include "ui/embedded_window.h"
 
-using namespace dot;
-using namespace dot::render;
+using namespace orbital;
+using namespace orbital::render;
 
 namespace {
 

@@ -13,7 +13,7 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 bool canIncludeWindowInMruList(const Window *window)
 {
@@ -97,4 +97,4 @@ void MruWindowTracker::setActiveWindow(Window *window)
     m_mruWindows.push_back(window);
 }
 
-} // namespace dot::wm
+} // namespace orbital::wm

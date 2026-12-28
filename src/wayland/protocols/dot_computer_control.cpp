@@ -15,13 +15,13 @@
 #include <unistd.h>
 #include <utility>
 
-#include <dot-computer-control-v1-server-protocol.h>
+#include <orbital-computer-control-v1-server-protocol.h>
 #include <wayland-server-protocol.h>
 
 #include "computer_control/controller.h"
 #include "wayland/server_util.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 namespace {
 
 using computer_control::Control;
@@ -36,31 +36,31 @@ struct ControlResource final : computer_control::ControlClient {
     {
     }
 
-    void granted() override { dot_computer_control_v1_send_granted(resource); }
+    void granted() override { orbital_computer_control_v1_send_granted(resource); }
 
     void revoked(RevokeReason reason) override
     {
-        dot_computer_control_v1_send_revoked(resource, static_cast<uint32_t>(reason));
+        orbital_computer_control_v1_send_revoked(resource, static_cast<uint32_t>(reason));
     }
 
     void rejected(Rejection rejection) override
     {
-        dot_computer_control_v1_send_rejected(resource, static_cast<uint32_t>(rejection));
+        orbital_computer_control_v1_send_rejected(resource, static_cast<uint32_t>(rejection));
     }
 
     void window(uint32_t handle, const WindowInfo &window) override
     {
-        dot_computer_control_v1_send_window(
+        orbital_computer_control_v1_send_window(
                 resource, handle, window.applicationId.c_str(), window.title.c_str(),
                 window.bounds.x(), window.bounds.y(),
                 window.bounds.width(), window.bounds.height(), window.flags);
     }
 
-    void windowsDone() override { dot_computer_control_v1_send_windows_done(resource); }
+    void windowsDone() override { orbital_computer_control_v1_send_windows_done(resource); }
 
     void pointer(const base::PointF &position) override
     {
-        dot_computer_control_v1_send_pointer(resource, wl_fixed_from_double(position.x()),
+        orbital_computer_control_v1_send_pointer(resource, wl_fixed_from_double(position.x()),
                                                   wl_fixed_from_double(position.y()));
     }
 
@@ -76,12 +76,12 @@ Control *controlOf(wl_resource *resource)
 // Returns the state as a press, or nothing after posting the error.
 std::optional<bool> pressed(wl_resource *resource, uint32_t state)
 {
-    if (state > DOT_COMPUTER_CONTROL_V1_STATE_PRESSED) {
-        wl_resource_post_error(resource, DOT_COMPUTER_CONTROL_V1_ERROR_INVALID_STATE,
+    if (state > ORBITAL_COMPUTER_CONTROL_V1_STATE_PRESSED) {
+        wl_resource_post_error(resource, ORBITAL_COMPUTER_CONTROL_V1_ERROR_INVALID_STATE,
                                "state must be released or pressed");
         return std::nullopt;
     }
-    return state == DOT_COMPUTER_CONTROL_V1_STATE_PRESSED;
+    return state == ORBITAL_COMPUTER_CONTROL_V1_STATE_PRESSED;
 }
 
 // Only a regular file is read at once, so the client cannot keep the
@@ -94,7 +94,7 @@ std::optional<std::string> readClipboard(wl_resource *resource, int fd)
     struct stat info {};
     if (fstat(fd, &info) < 0 || !S_ISREG(info.st_mode) || info.st_size > kClipboardLimit) {
         close(fd);
-        wl_resource_post_error(resource, DOT_COMPUTER_CONTROL_V1_ERROR_INVALID_CLIPBOARD,
+        wl_resource_post_error(resource, ORBITAL_COMPUTER_CONTROL_V1_ERROR_INVALID_CLIPBOARD,
                                "the fd must be a regular file of at most 16 MiB");
         return std::nullopt;
     }
@@ -147,7 +147,7 @@ void settle(wl_client *client, wl_resource *resource, uint32_t id, uint32_t time
     });
 }
 
-const struct dot_computer_control_v1_interface controlImplementation = {
+const struct orbital_computer_control_v1_interface controlImplementation = {
         destroy,
         [](wl_client *, wl_resource *resource, wl_fixed_t x, wl_fixed_t y) {
             controlOf(resource)->motion(
@@ -197,7 +197,7 @@ const struct dot_computer_control_v1_interface controlImplementation = {
 void requestControl(wl_client *client, wl_resource *manager, uint32_t id, const char *agentName)
 {
     auto *controller = getUserDataAs<Controller>(manager);
-    wl_resource *resource = wl_resource_create(client, &dot_computer_control_v1_interface,
+    wl_resource *resource = wl_resource_create(client, &orbital_computer_control_v1_interface,
                                                wl_resource_get_version(manager), id);
     if (!resource) {
         wl_client_post_no_memory(client);
@@ -215,7 +215,7 @@ void requestControl(wl_client *client, wl_resource *manager, uint32_t id, const 
                                            pid);
 }
 
-const struct dot_computer_control_manager_v1_interface managerImplementation = {
+const struct orbital_computer_control_manager_v1_interface managerImplementation = {
         destroy,
         requestControl,
 };
@@ -227,7 +227,7 @@ WaylandComputerControl::WaylandComputerControl(wl_display *display, Controller *
     : m_controller(controller)
     , m_authorize(std::move(authorize))
 {
-    m_global = wl_global_create(display, &dot_computer_control_manager_v1_interface, 1, this,
+    m_global = wl_global_create(display, &orbital_computer_control_manager_v1_interface, 1, this,
                                 bind);
 }
 
@@ -245,7 +245,7 @@ void WaylandComputerControl::bind(wl_client *client, void *data, uint32_t versio
         return;
     }
     wl_resource *resource =
-            wl_resource_create(client, &dot_computer_control_manager_v1_interface, version, id);
+            wl_resource_create(client, &orbital_computer_control_manager_v1_interface, version, id);
     if (!resource) {
         wl_client_post_no_memory(client);
         return;
@@ -253,4 +253,4 @@ void WaylandComputerControl::bind(wl_client *client, void *data, uint32_t versio
     wl_resource_set_implementation(resource, &managerImplementation, self->m_controller, nullptr);
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

@@ -7,14 +7,14 @@
 //
 // Adapted for Dot: a desk owns no container; Window::setDeskHidden hides its windows.
 
-#ifndef DOT_WM_DESKS_DESK_H_
-#define DOT_WM_DESKS_DESK_H_
+#ifndef ORBITAL_WM_DESKS_DESK_H_
+#define ORBITAL_WM_DESKS_DESK_H_
 
 #include <cstdint>
 #include <string>
 #include <vector>
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class DesksController;
 class Window;
@@ -65,6 +65,6 @@ private:
     bool m_active = false;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_DESKS_DESK_H_
+#endif // ORBITAL_WM_DESKS_DESK_H_

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_MENUBAR_MENU_BAR_H_
-#define DOT_SHELL_MENUBAR_MENU_BAR_H_
+#ifndef ORBITAL_SHELL_MENUBAR_MENU_BAR_H_
+#define ORBITAL_SHELL_MENUBAR_MENU_BAR_H_
 
 #include <array>
 #include <memory>
@@ -22,15 +22,15 @@
 #include "shell/menubar/status_notifier_watcher.h"
 #include "shell/menubar/system_tray_model.h"
 
-namespace dot::powerprofiles {
+namespace orbital::powerprofiles {
 class PowerProfiles;
-} // namespace dot::powerprofiles
+} // namespace orbital::powerprofiles
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class TaskManager;
 
-// Exports org.dot.MenuBar at /MenuBar.
+// Exports org.orbital.MenuBar at /MenuBar.
 class MenuBar
 {
 public:
@@ -105,6 +105,6 @@ private:
     std::string m_timeFormat;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_MENUBAR_MENU_BAR_H_
+#endif // ORBITAL_SHELL_MENUBAR_MENU_BAR_H_

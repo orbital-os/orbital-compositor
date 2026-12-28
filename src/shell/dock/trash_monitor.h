@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_DOCK_TRASH_MONITOR_H_
-#define DOT_SHELL_DOCK_TRASH_MONITOR_H_
+#ifndef ORBITAL_SHELL_DOCK_TRASH_MONITOR_H_
+#define ORBITAL_SHELL_DOCK_TRASH_MONITOR_H_
 
 #include <chrono>
 #include <map>
@@ -16,7 +16,7 @@
 #include "base/thread_pool.h"
 #include "base/timer.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Looked into on a worker, since a slow mount must not hold the compositor.
 class TrashMonitor
@@ -72,6 +72,6 @@ private:
     int m_mountFd = -1;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_DOCK_TRASH_MONITOR_H_
+#endif // ORBITAL_SHELL_DOCK_TRASH_MONITOR_H_

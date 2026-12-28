@@ -6,8 +6,8 @@
 // drag-lifecycle half of ash/wm/workspace/workspace_window_resizer.*
 // (revision 7acd40ddefff49c9d36144999aafdbb674dbd07a).
 
-#ifndef DOT_WM_TOPLEVEL_EVENT_HANDLER_H_
-#define DOT_WM_TOPLEVEL_EVENT_HANDLER_H_
+#ifndef ORBITAL_WM_TOPLEVEL_EVENT_HANDLER_H_
+#define ORBITAL_WM_TOPLEVEL_EVENT_HANDLER_H_
 
 #include <memory>
 #include <optional>
@@ -16,7 +16,7 @@
 #include "base/signal.h"
 #include "wm/window_snap.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class SnapDragController;
 class Window;
@@ -89,6 +89,6 @@ private:
     WindowStateType m_initialStateType = WindowStateType::Normal;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_TOPLEVEL_EVENT_HANDLER_H_
+#endif // ORBITAL_WM_TOPLEVEL_EVENT_HANDLER_H_

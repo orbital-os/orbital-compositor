@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_LAUNCHPAD_LAUNCHPAD_H_
-#define DOT_SHELL_LAUNCHPAD_LAUNCHPAD_H_
+#ifndef ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_H_
+#define ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_H_
 
 #include <functional>
 #include <memory>
@@ -14,12 +14,12 @@
 #include "base/signal.h"
 #include "shell/launchpad/launchpad_model.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Dock;
 class TaskManager;
 
-// Exports org.dot.Launchpad at /Launchpad.
+// Exports org.orbital.Launchpad at /Launchpad.
 class Launchpad
 {
 public:
@@ -74,6 +74,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_H_
+#endif // ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_H_

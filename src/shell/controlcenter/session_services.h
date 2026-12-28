@@ -2,14 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_CONTROLCENTER_SESSION_SERVICES_H_
-#define DOT_SHELL_CONTROLCENTER_SESSION_SERVICES_H_
+#ifndef ORBITAL_SHELL_CONTROLCENTER_SESSION_SERVICES_H_
+#define ORBITAL_SHELL_CONTROLCENTER_SESSION_SERVICES_H_
 
 #include <memory>
 
 #include "shell/controlcenter/control_center_services.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class NotificationSettings;
 class Shell;
@@ -19,6 +19,6 @@ class MenuBar;
 std::unique_ptr<ControlCenterServices> createSessionServices(Shell *shell, MenuBar &menuBar,
                                                              NotificationSettings *notifications);
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_CONTROLCENTER_SESSION_SERVICES_H_
+#endif // ORBITAL_SHELL_CONTROLCENTER_SESSION_SERVICES_H_

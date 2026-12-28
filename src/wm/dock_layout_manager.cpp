@@ -21,7 +21,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 namespace {
 
@@ -615,4 +615,4 @@ void DockLayoutManager::onWindowTransientParentChanged(Window *, Window *)
     update();
 }
 
-} // namespace dot::wm
+} // namespace orbital::wm

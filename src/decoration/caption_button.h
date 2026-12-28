@@ -2,12 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_DECORATION_CAPTION_BUTTON_H_
-#define DOT_DECORATION_CAPTION_BUTTON_H_
+#ifndef ORBITAL_DECORATION_CAPTION_BUTTON_H_
+#define ORBITAL_DECORATION_CAPTION_BUTTON_H_
 
 #include "base/geometry.h"
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 enum class CaptionButtonType {
     Close,
@@ -39,6 +39,6 @@ private:
     bool m_pressed = false;
 };
 
-} // namespace dot::decoration
+} // namespace orbital::decoration
 
-#endif // DOT_DECORATION_CAPTION_BUTTON_H_
+#endif // ORBITAL_DECORATION_CAPTION_BUTTON_H_

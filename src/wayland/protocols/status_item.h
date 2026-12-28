@@ -2,19 +2,19 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WAYLAND_STATUS_ITEM_H
-#define DOT_WAYLAND_STATUS_ITEM_H
+#ifndef ORBITAL_WAYLAND_STATUS_ITEM_H
+#define ORBITAL_WAYLAND_STATUS_ITEM_H
 
 #include <wayland-server-core.h>
 
-namespace dot::wm {
+namespace orbital::wm {
 class StatusItems;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 wl_global *createStatusItemGlobal(wl_display *display, wm::StatusItems *items);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 #endif

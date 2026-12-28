@@ -2,26 +2,28 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_BACKEND_DRM_DRM_BACKEND_H_
-#define DOT_BACKEND_DRM_DRM_BACKEND_H_
+#ifndef ORBITAL_BACKEND_DRM_DRM_BACKEND_H_
+#define ORBITAL_BACKEND_DRM_DRM_BACKEND_H_
 
 #include "backend/drm/drm_output.h"
 #include "base/signal.h"
 
 #include <cstdint>
 #include <memory>
+#include <set>
 #include <string>
 #include <vector>
 
 struct gbm_device;
 
-namespace dot::render {
+namespace orbital::render {
 class EglRenderer;
 }
 
-namespace dot::backend {
+namespace orbital::backend {
 
 class AmdgpuBoost;
+class CrossGpuBlitter;
 class DrmDevice;
 class DrmDeviceApi;
 class DrmOutput;
@@ -41,7 +43,13 @@ public:
     bool open(const std::string &devicePath = {});
 
     bool createOutputs();
-    bool tryNextConfigurationResources();
+    bool tryNextConfigurationResources(DrmDeviceApi *failedDevice);
+    bool finishConfigurationRetry(bool keep);
+    void quarantineOutput(uint32_t connector);
+    bool outputQuarantined(uint32_t connector) const
+    {
+        return m_quarantinedConnectors.contains(connector);
+    }
     bool reprobe();
     void retainFlipEvent(std::unique_ptr<DrmOutput::FlipEvent> event);
 
@@ -64,6 +72,7 @@ public:
     gbm_device *gbmDevice() const { return m_renderBackend ? m_renderBackend->gbmDevice() : m_gbm; }
 
     bool usesForeignRenderer() const { return m_renderBackend != nullptr; }
+    const DrmBackend *renderDevice() const { return m_renderBackend ? m_renderBackend : this; }
 
     uint32_t format() const { return m_format; }
 
@@ -76,6 +85,10 @@ public:
 
     // Valid between open() and destruction.
     DrmDeviceApi *device() const;
+
+    // Created on first use. A failure is final until the next reprobe.
+    CrossGpuBlitter *crossGpuBlitter();
+    CrossGpuBlitter *existingBlitter() const { return m_blitter.get(); }
 
     DrmOutput *primaryOutput() const
     {
@@ -96,6 +109,8 @@ public:
     void invalidateOutputsLater();
 
 private:
+    bool tryNextLocalConfigurationResources();
+    bool finishLocalConfigurationRetry(bool keep);
     void invalidateOutputs();
     void stopWatching();
     void onDrmEvent();
@@ -111,6 +126,11 @@ private:
     bool m_autoDevices = false;
     int m_routeAlternative = 0;
     bool m_linearAttempt = false;
+    int m_routeBeforeRetry = 0;
+    std::vector<bool> m_linearBeforeRetry;
+    std::vector<bool> m_gpuCopyBeforeRetry;
+    std::vector<std::unique_ptr<DrmOutput>> m_outputsBeforeRetry;
+    std::set<uint32_t> m_quarantinedConnectors;
     std::vector<std::unique_ptr<DrmBackend>> m_devices;
     std::vector<std::unique_ptr<DrmBackend>> m_retiredDevices;
 
@@ -122,6 +142,8 @@ private:
 
     std::unique_ptr<DrmDevice> m_device;
     std::unique_ptr<AmdgpuBoost> m_boost;
+    std::unique_ptr<CrossGpuBlitter> m_blitter;
+    bool m_blitterFailed = false;
     gbm_device *m_gbm = nullptr;
     uint32_t m_format = 0;
 
@@ -138,6 +160,6 @@ private:
     std::vector<std::unique_ptr<DrmOutput::FlipEvent>> m_retiredEvents;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
-#endif // DOT_BACKEND_DRM_DRM_BACKEND_H_
+#endif // ORBITAL_BACKEND_DRM_DRM_BACKEND_H_

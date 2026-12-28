@@ -21,7 +21,7 @@
 #include "render/shape_mask.h"
 #include "ui/bitmap.h"
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 namespace {
 
@@ -399,4 +399,4 @@ void paintStretchedShadow(render::Renderer &renderer, const ShadowGeometry &geom
     renderer.drawTextureMappedRects(image, slices, opacity);
 }
 
-} // namespace dot::decoration
+} // namespace orbital::decoration

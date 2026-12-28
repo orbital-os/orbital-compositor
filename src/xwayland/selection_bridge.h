@@ -14,7 +14,7 @@
 #include <memory>
 #include <xcb/xcb.h>
 
-namespace dot::xwayland {
+namespace orbital::xwayland {
 
 class SelectionBridge
 {
@@ -86,4 +86,4 @@ private:
     base::WeakPtrFactory<SelectionBridge> m_weakFactory {this};
 };
 
-} // namespace dot::xwayland
+} // namespace orbital::xwayland

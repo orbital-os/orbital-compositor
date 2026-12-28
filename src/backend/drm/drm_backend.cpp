@@ -11,7 +11,7 @@
 #include <filesystem>
 #include <gbm.h>
 #include <map>
-#include <set>
+#include <span>
 #include <sys/epoll.h>
 #include <utility>
 #include <vector>
@@ -23,6 +23,7 @@
 #include "base/strings.h"
 
 #include "backend/drm/amdgpu_boost.h"
+#include "backend/drm/cross_gpu_blitter.h"
 #include "backend/drm/drm_configuration_planner.h"
 #include "backend/drm/drm_device.h"
 #include "backend/drm/drm_framebuffer.h"
@@ -36,7 +37,7 @@
 #include "core/main_loop.h"
 #include "render/egl_renderer.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 namespace {
 
@@ -96,6 +97,12 @@ void DrmBackend::invalidateOutputsLater()
     });
 }
 
+void DrmBackend::quarantineOutput(uint32_t connector)
+{
+    if (m_quarantinedConnectors.insert(connector).second)
+        invalidateOutputsLater();
+}
+
 void DrmBackend::stopWatching()
 {
     if (m_watch)
@@ -115,6 +122,8 @@ DrmBackend::~DrmBackend()
     // close would have their planes turned off.
     m_outputs.clear();
     m_retiringOutputs.clear();
+    m_outputsBeforeRetry.clear();
+    m_blitter.reset();
     m_renderer.reset();
     closeDevice();
 }
@@ -278,6 +287,15 @@ DrmDeviceApi *DrmBackend::device() const
     return m_device.get();
 }
 
+CrossGpuBlitter *DrmBackend::crossGpuBlitter()
+{
+    if (!m_blitter && !m_blitterFailed && m_renderBackend && m_fd >= 0) {
+        m_blitter = CrossGpuBlitter::create(m_fd, m_format);
+        m_blitterFailed = !m_blitter;
+    }
+    return m_blitter.get();
+}
+
 namespace {
 
 // IN_FORMATS is the only place a plane publishes its modifiers; without it
@@ -411,11 +429,37 @@ bool DrmBackend::createOutputs()
         connected.push_back(entry);
     }
 
+    std::erase_if(m_quarantinedConnectors, [&](uint32_t id) {
+        const auto connector = std::ranges::find_if(connectors, [id](const auto *item) {
+            return item->connector_id == id;
+        });
+        if (connector != connectors.end())
+            return (*connector)->connection == DRM_MODE_DISCONNECTED;
+        return std::ranges::none_of(std::span(resources->connectors, resources->count_connectors),
+                                    [id](uint32_t reported) { return reported == id; });
+    });
+
     bool ok = false;
     if (connected.empty()) {
         ok = true;
     } else {
         std::vector<DrmPlane> planes = enumeratePlanes(m_fd);
+        bool hasPrimary = false;
+        bool allPrimarySupportXrgb = true;
+        bool allPrimarySupportArgb = true;
+        for (const DrmPlane &plane : planes) {
+            if (plane.type != DRM_PLANE_TYPE_PRIMARY)
+                continue;
+            hasPrimary = true;
+            if (!plane.formats.contains(DRM_FORMAT_XRGB8888))
+                allPrimarySupportXrgb = false;
+            if (!plane.formats.contains(DRM_FORMAT_ARGB8888))
+                allPrimarySupportArgb = false;
+        }
+        if (hasPrimary && !allPrimarySupportXrgb && allPrimarySupportArgb && m_format == DRM_FORMAT_XRGB8888) {
+            m_format = DRM_FORMAT_ARGB8888;
+            CF_INFO(cfDrm) << "Primary plane lacks XRGB8888; using ARGB8888 for scanout";
+        }
         std::vector<DrmCrtcCandidate> crtcCandidates;
         for (int i = 0; i < resources->count_crtcs; ++i)
             crtcCandidates.push_back({resources->crtcs[i], i, {}});
@@ -546,8 +590,9 @@ bool DrmBackend::reprobe()
 {
     if (!m_session->isActive())
         return false;
+    finishLocalConfigurationRetry(false);
+    m_blitterFailed = false;
     m_routeAlternative = 0;
-    m_linearAttempt = false;
     if (!m_renderBackend && !refreshDevices())
         return false;
     for (const auto &device : m_devices)
@@ -568,6 +613,34 @@ bool DrmBackend::reprobe()
     // Routes are planned while the old ones are still lit, so a route that
     // survives is never turned off.
     const bool planned = createOutputs();
+    if (planned) {
+        for (auto &next : m_outputs) {
+            const auto match = std::ranges::find_if(m_retiringOutputs, [&](const auto &old) {
+                return old && old->keepScanoutOnReprobe(*next);
+            });
+            if (match != m_retiringOutputs.end())
+                next = std::move(*match);
+        }
+    } else {
+        // A new connector can make a complete assignment impossible. Keep
+        // connected scanouts that still own their CRTC.
+        for (auto &old : m_retiringOutputs) {
+            if (!old->isEnabled() || !connectors.contains(old->connectorId()))
+                continue;
+            auto *connector = drmModeGetConnectorCurrent(m_fd, old->connectorId());
+            if (!connector)
+                continue;
+            const bool connected = connector->connection == DRM_MODE_CONNECTED;
+            drmModeFreeConnector(connector);
+            if (connected && DrmPropertyMap::fromObject(m_fd, old->connectorId(),
+                                                         DRM_MODE_OBJECT_CONNECTOR)
+                                             .value("CRTC_ID") == old->crtcId())
+                m_outputs.push_back(std::move(old));
+        }
+        CF_WARNING(cfDrm) << "Could not assign new output routes on" << m_devicePath
+                          << "; kept" << m_outputs.size() << "active outputs";
+    }
+    std::erase(m_retiringOutputs, nullptr);
     for (const auto &output : m_retiringOutputs) {
         const bool keepRoute =
                 planned && std::any_of(m_outputs.begin(), m_outputs.end(), [&](const auto &next) {
@@ -580,11 +653,11 @@ bool DrmBackend::reprobe()
         }
     }
     m_retiringOutputs.clear();
-    if (!planned)
+    if (!renderer() || (!planned && !m_renderBackend && allOutputs().empty()))
         return false;
     for (const auto &output : m_outputs) {
-        if (!output->init(renderer()))
-            return false;
+        if (!output->isEnabled())
+            output->initForConfiguration(renderer());
     }
     return true;
 }
@@ -602,61 +675,119 @@ bool DrmBackend::initRenderer()
     return true;
 }
 
-bool DrmBackend::tryNextConfigurationResources()
+bool DrmBackend::tryNextConfigurationResources(DrmDeviceApi *failedDevice)
 {
-    const auto outputs = allOutputs();
-    if (outputs.empty() || std::any_of(outputs.begin(), outputs.end(), [](auto *output) {
-            return output->isEnabled();
+    if (!failedDevice)
+        return false;
+    if (device() == failedDevice)
+        return tryNextLocalConfigurationResources();
+    for (const auto &backend : m_devices) {
+        if (backend->device() == failedDevice)
+            return backend->tryNextLocalConfigurationResources();
+    }
+    return false;
+}
+
+bool DrmBackend::tryNextLocalConfigurationResources()
+{
+    if (m_outputs.empty())
+        return false;
+    const auto remember = [this] {
+        if (!m_linearBeforeRetry.empty())
+            return;
+        m_routeBeforeRetry = m_routeAlternative;
+        for (const auto &output : m_outputs) {
+            m_linearBeforeRetry.push_back(output->usesLinearBuffers());
+            m_gpuCopyBeforeRetry.push_back(output->usesGpuCopy());
+        }
+        m_linearAttempt = std::ranges::all_of(m_linearBeforeRetry, [](bool linear) {
+            return linear;
+        });
+    };
+
+    // Changes no route, so the device's other screens may stay lit.
+    if (std::ranges::any_of(m_outputs, &DrmOutput::mayTryGpuCopy)) {
+        remember();
+        for (const auto &output : m_outputs) {
+            if (!output->mayTryGpuCopy())
+                continue;
+            CF_INFO(cfDrm) << "Trying GPU copy for" << output->publicName();
+            output->setGpuCopy(true);
+        }
+        // Buffers for another GPU are linear already.
+        m_linearAttempt = true;
+        return true;
+    }
+
+    // A reprobed output may be disabled in software while its CRTC is still
+    // driving a screen. Never rebuild the routes of such a device.
+    if (std::ranges::any_of(m_outputs, [](const auto &output) {
+            return output->isEnabled() || output->hasProbedRoute();
         }))
         return false;
+
+    remember();
     if (!m_linearAttempt) {
         m_linearAttempt = true;
-        for (auto *output : outputs)
+        for (const auto &output : m_outputs)
             output->setLinearBuffers(true);
         return true;
     }
-    std::vector<DrmBackend *> devices {this};
-    for (const auto &device : m_devices)
-        devices.push_back(device.get());
-    for (auto *device : devices) {
-        if (device->m_routeAlternative >= 7)
-            continue;
-        std::vector<std::string> previous;
-        std::vector<DrmOutput *> previousObjects;
-        for (const auto &output : device->m_outputs) {
-            previous.push_back(output->publicName());
-            previousObjects.push_back(output.get());
-        }
-        ++device->m_routeAlternative;
-        if (!device->createOutputs()) {
-            --device->m_routeAlternative;
-            std::vector<DrmOutput *> remaining;
-            for (const auto &output : device->m_outputs)
-                remaining.push_back(output.get());
-            if (remaining != previousObjects) {
-                invalidateOutputs();
-                return false;
-            }
-            continue;
-        }
-        std::vector<std::string> current;
-        for (const auto &output : device->m_outputs) {
-            current.push_back(output->publicName());
-            if (!output->init(renderer())) {
-                invalidateOutputs();
-                return false;
-            }
-        }
-        if (current != previous) {
-            invalidateOutputs();
-            return false;
-        }
-        m_linearAttempt = false;
-        for (auto *output : allOutputs())
-            output->setLinearBuffers(false);
-        return true;
+    if (m_routeAlternative >= 7)
+        return false;
+
+    auto previous = std::move(m_outputs);
+    ++m_routeAlternative;
+    if (!createOutputs() || m_outputs.size() != previous.size()
+        || !std::equal(m_outputs.begin(), m_outputs.end(), previous.begin(),
+                       [](const auto &output, const auto &old) {
+                           return output->connectorId() == old->connectorId()
+                                   && !output->hasProbedRoute();
+                       })) {
+        m_outputs = std::move(previous);
+        --m_routeAlternative;
+        return false;
     }
-    return false;
+    for (size_t i = 0; i < m_outputs.size(); ++i) {
+        if (previous[i]->usesGpuCopy())
+            m_outputs[i]->setGpuCopy(true);
+        m_outputs[i]->initForConfiguration(renderer());
+    }
+    m_linearAttempt = std::ranges::all_of(m_outputs, &DrmOutput::usesGpuCopy);
+    if (m_outputsBeforeRetry.empty())
+        m_outputsBeforeRetry = std::move(previous);
+    return true;
+}
+
+bool DrmBackend::finishLocalConfigurationRetry(bool keep)
+{
+    if (m_linearBeforeRetry.empty())
+        return false;
+
+    const bool replaced = !keep && !m_outputsBeforeRetry.empty();
+    if (!keep) {
+        if (replaced)
+            m_outputs = std::move(m_outputsBeforeRetry);
+        m_routeAlternative = m_routeBeforeRetry;
+        for (size_t i = 0; i < m_outputs.size(); ++i) {
+            m_outputs[i]->setLinearBuffers(m_linearBeforeRetry[i]);
+            if (m_outputs[i]->usesGpuCopy() != m_gpuCopyBeforeRetry[i])
+                m_outputs[i]->setGpuCopy(m_gpuCopyBeforeRetry[i]);
+        }
+    }
+    m_outputsBeforeRetry.clear();
+    m_linearBeforeRetry.clear();
+    m_gpuCopyBeforeRetry.clear();
+    m_linearAttempt = false;
+    return replaced;
+}
+
+bool DrmBackend::finishConfigurationRetry(bool keep)
+{
+    bool replaced = finishLocalConfigurationRetry(keep);
+    for (const auto &backend : m_devices)
+        replaced |= backend->finishLocalConfigurationRetry(keep);
+    return replaced;
 }
 
 std::vector<DrmOutput *> DrmBackend::allOutputs(bool retiring) const
@@ -687,6 +818,10 @@ void DrmBackend::retireDevice()
         m_device->invalidate();
     m_outputs.clear();
     m_retiringOutputs.clear();
+    m_outputsBeforeRetry.clear();
+    m_blitter.reset();
+    m_linearBeforeRetry.clear();
+    m_gpuCopyBeforeRetry.clear();
     m_retiredEvents.clear();
 }
 
@@ -782,4 +917,4 @@ void DrmBackend::onSessionActiveChanged(bool active)
     invalidateOutputs();
 }
 
-} // namespace dot::backend
+} // namespace orbital::backend

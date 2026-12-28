@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_DECORATION_DECORATION_THEME_H_
-#define DOT_DECORATION_DECORATION_THEME_H_
+#ifndef ORBITAL_DECORATION_DECORATION_THEME_H_
+#define ORBITAL_DECORATION_DECORATION_THEME_H_
 
 #include <algorithm>
 #include <functional>
@@ -23,7 +23,7 @@
 #include "wm/shadow_types.h"
 #include "wm/types.h"
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 // Frame layout uses logical pixels; the exterior hairline uses physical pixels.
 struct Metrics {
@@ -162,6 +162,6 @@ private:
     std::map<std::string, std::unique_ptr<render::Texture>> m_textures;
 };
 
-} // namespace dot::decoration
+} // namespace orbital::decoration
 
-#endif // DOT_DECORATION_DECORATION_THEME_H_
+#endif // ORBITAL_DECORATION_DECORATION_THEME_H_

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_INPUT_EVENT_SINK_H_
-#define DOT_INPUT_EVENT_SINK_H_
+#ifndef ORBITAL_INPUT_EVENT_SINK_H_
+#define ORBITAL_INPUT_EVENT_SINK_H_
 
 #include <cstdint>
 
@@ -11,7 +11,7 @@
 #include "input/types.h"
 #include "base/geometry.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class EventSink
 {
@@ -43,6 +43,6 @@ public:
     virtual void onTouchCancel(Timestamp) { }
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
-#endif // DOT_INPUT_EVENT_SINK_H_
+#endif // ORBITAL_INPUT_EVENT_SINK_H_

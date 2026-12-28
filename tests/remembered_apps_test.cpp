@@ -13,7 +13,7 @@
 
 #include "computer_control/remembered_apps.h"
 
-using namespace dot::computer_control;
+using namespace orbital::computer_control;
 
 namespace {
 

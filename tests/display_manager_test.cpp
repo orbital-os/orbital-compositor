@@ -10,7 +10,7 @@
 
 #include "display/display_manager.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 

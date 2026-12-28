@@ -5,8 +5,8 @@
 // Upstream: chromium/src/ash/wm/desks/desks_controller.h and desks_util.cc
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_WM_DESKS_DESKS_CONTROLLER_H_
-#define DOT_WM_DESKS_DESKS_CONTROLLER_H_
+#ifndef ORBITAL_WM_DESKS_DESKS_CONTROLLER_H_
+#define ORBITAL_WM_DESKS_DESKS_CONTROLLER_H_
 
 #include <algorithm>
 #include <functional>
@@ -20,11 +20,11 @@
 #include "wm/activation.h"
 #include "wm/window_observer.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 class SlideOutNode;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Desk;
 class DeskAnimationBase;
@@ -201,6 +201,6 @@ private:
     std::vector<DesksObserver *> m_observers;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_DESKS_DESKS_CONTROLLER_H_
+#endif // ORBITAL_WM_DESKS_DESKS_CONTROLLER_H_

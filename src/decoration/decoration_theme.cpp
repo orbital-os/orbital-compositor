@@ -9,7 +9,7 @@
 
 #include <algorithm>
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 namespace {
 
@@ -173,4 +173,4 @@ void Theme::clearTextures()
     m_renderer = nullptr;
 }
 
-} // namespace dot::decoration
+} // namespace orbital::decoration

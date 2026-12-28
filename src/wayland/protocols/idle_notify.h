@@ -7,7 +7,7 @@
 struct wl_display;
 struct wl_global;
 
-namespace dot::wayland {
+namespace orbital::wayland {
 class IdleInhibition;
 wl_global *createIdleNotifierGlobal(wl_display *display, IdleInhibition *inhibition);
-} // namespace dot::wayland
+} // namespace orbital::wayland

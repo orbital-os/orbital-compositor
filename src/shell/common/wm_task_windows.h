@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_COMMON_WM_TASK_WINDOWS_H_
-#define DOT_SHELL_COMMON_WM_TASK_WINDOWS_H_
+#ifndef ORBITAL_SHELL_COMMON_WM_TASK_WINDOWS_H_
+#define ORBITAL_SHELL_COMMON_WM_TASK_WINDOWS_H_
 
 #include <unordered_map>
 #include <vector>
@@ -12,12 +12,12 @@
 #include "shell/common/task_windows.h"
 #include "wm/window_observer.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 class WindowManager;
-} // namespace dot::wm
+} // namespace orbital::wm
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Shell windows and popups are left out.
 class WmTaskWindows : public TaskWindows, private wm::WindowObserver, private compositor::SurfaceObserver
@@ -81,6 +81,6 @@ private:
     base::Subscription m_activeChanged;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_COMMON_WM_TASK_WINDOWS_H_
+#endif // ORBITAL_SHELL_COMMON_WM_TASK_WINDOWS_H_

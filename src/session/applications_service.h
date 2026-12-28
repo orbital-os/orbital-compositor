@@ -9,11 +9,11 @@
 #include <memory>
 #include <vector>
 
-namespace dot::wm {
+namespace orbital::wm {
 class QuitAll;
 }
 
-namespace dot::session {
+namespace orbital::session {
 
 class ApplicationsService
 {
@@ -42,4 +42,4 @@ private:
     bool m_registered = false;
 };
 
-} // namespace dot::session
+} // namespace orbital::session

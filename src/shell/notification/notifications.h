@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_NOTIFICATION_NOTIFICATIONS_H_
-#define DOT_SHELL_NOTIFICATION_NOTIFICATIONS_H_
+#ifndef ORBITAL_SHELL_NOTIFICATION_NOTIFICATIONS_H_
+#define ORBITAL_SHELL_NOTIFICATION_NOTIFICATIONS_H_
 
 #include <memory>
 #include <string>
@@ -14,13 +14,13 @@
 #include "shell/notification/notification_server.h"
 #include "shell/notification/notification_settings.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ApplicationLauncher;
 class Applications;
 class TaskManager;
 
-// Exports org.dot.Notification at /Notification, which Settings and the
+// Exports org.orbital.Notification at /Notification, which Settings and the
 // session call.
 class Notifications
 {
@@ -42,7 +42,7 @@ public:
     Notifications(const Notifications &) = delete;
     Notifications &operator=(const Notifications &) = delete;
 
-    // org.freedesktop.Notifications, then org.dot.Notification.
+    // org.freedesktop.Notifications, then org.orbital.Notification.
     bool registerServices();
 
     NotificationSettings &settings() { return m_settings; }
@@ -59,6 +59,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_NOTIFICATION_NOTIFICATIONS_H_
+#endif // ORBITAL_SHELL_NOTIFICATION_NOTIFICATIONS_H_

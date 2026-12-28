@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_COMMON_APPLICATION_BADGES_H_
-#define DOT_SHELL_COMMON_APPLICATION_BADGES_H_
+#ifndef ORBITAL_SHELL_COMMON_APPLICATION_BADGES_H_
+#define ORBITAL_SHELL_COMMON_APPLICATION_BADGES_H_
 
 #include <cstdint>
 #include <map>
@@ -12,7 +12,7 @@
 #include "base/dbus.h"
 #include "base/signal.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Counts from com.canonical.Unity.LauncherEntry's Update signal, shown while
 // count-visible is true and the count is above zero.
@@ -52,6 +52,6 @@ private:
     base::dbus::Match m_nameOwnerChanged;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_COMMON_APPLICATION_BADGES_H_
+#endif // ORBITAL_SHELL_COMMON_APPLICATION_BADGES_H_

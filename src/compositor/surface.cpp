@@ -27,7 +27,7 @@
 #include "render/renderer.h"
 #include "scene/surface_node.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 
 namespace {
 
@@ -1373,4 +1373,4 @@ void Surface::notifyMenuChanged()
     }
 }
 
-} // namespace dot::compositor
+} // namespace orbital::compositor

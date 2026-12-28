@@ -4,21 +4,21 @@
 
 #include "core/logging.h"
 
-namespace dot::core {
+namespace orbital::core {
 
 void setLoggingRules(std::string_view rules)
 {
     base::logging::setRules(rules);
 }
 
-} // namespace dot::core
+} // namespace orbital::core
 
-const dot::core::LogCategory cfWayland("dot.wayland");
-const dot::core::LogCategory cfSession("dot.session");
-const dot::core::LogCategory cfDrm("dot.drm");
-const dot::core::LogCategory cfRender("dot.render");
-const dot::core::LogCategory cfScene("dot.scene");
-const dot::core::LogCategory cfCompositor("dot.compositor");
-const dot::core::LogCategory cfInput("dot.input");
-const dot::core::LogCategory cfInputTransitions("dot.input.transitions");
-const dot::core::LogCategory cfCursorTransitions("dot.cursor.transitions");
+const orbital::core::LogCategory cfWayland("dot.wayland");
+const orbital::core::LogCategory cfSession("dot.session");
+const orbital::core::LogCategory cfDrm("dot.drm");
+const orbital::core::LogCategory cfRender("dot.render");
+const orbital::core::LogCategory cfScene("dot.scene");
+const orbital::core::LogCategory cfCompositor("dot.compositor");
+const orbital::core::LogCategory cfInput("dot.input");
+const orbital::core::LogCategory cfInputTransitions("dot.input.transitions");
+const orbital::core::LogCategory cfCursorTransitions("dot.cursor.transitions");

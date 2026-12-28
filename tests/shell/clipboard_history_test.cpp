@@ -19,7 +19,7 @@
 #include "shell_test_util.h"
 #include "temporary_directory.h"
 
-using namespace dot;
+using namespace orbital;
 using shell::ClipboardEntry;
 using shell::ClipboardPayload;
 using shell::ClipboardStore;

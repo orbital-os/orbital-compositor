@@ -6,8 +6,8 @@
 //           chromium/src/gpu/command_buffer/common/capabilities.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_RENDER_DMABUF_H_
-#define DOT_RENDER_DMABUF_H_
+#ifndef ORBITAL_RENDER_DMABUF_H_
+#define ORBITAL_RENDER_DMABUF_H_
 
 #include <sys/types.h>
 
@@ -21,7 +21,7 @@
 #include "render/texture.h"
 #include "base/geometry.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 // linux-dmabuf allows at most four planes per buffer.
 constexpr size_t kMaxDmaBufPlanes = 4;
@@ -58,11 +58,16 @@ public:
     // protocol version.
     virtual dev_t dmaBufMainDevice() const = 0;
 
+    // The KMS device that scans buffers out, named by the scanout tranche. It
+    // differs from the main device where display and render are split (Apple
+    // silicon); on single-GPU hardware it is the same device.
+    virtual dev_t dmaBufScanoutDevice() const { return dmaBufMainDevice(); }
+
     // The plane fds must outlive the returned texture; null when the import
     // fails.
     virtual std::shared_ptr<Texture> importDmaBuf(const DmaBufAttributes& attributes) = 0;
 };
 
-} // namespace dot::render
+} // namespace orbital::render
 
-#endif // DOT_RENDER_DMABUF_H_
+#endif // ORBITAL_RENDER_DMABUF_H_

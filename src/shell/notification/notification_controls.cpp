@@ -15,9 +15,9 @@
 #include "ui/path.h"
 #include "ui/theme.h"
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static double linear(double channel)
 {
@@ -299,4 +299,4 @@ void PillButton::paint(ui::Painter &painter)
     painter.drawSmoothRectangle(rect, rect.height / 2, pillFill(ui::Theme::current().background, m_hovered, m_pressed));
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

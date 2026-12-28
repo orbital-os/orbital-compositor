@@ -6,8 +6,8 @@
 // Upstream: chromium/src/ui/compositor_extra/shadow.{h,cc}
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_DECORATION_SHADOW_NODE_H_
-#define DOT_DECORATION_SHADOW_NODE_H_
+#ifndef ORBITAL_DECORATION_SHADOW_NODE_H_
+#define ORBITAL_DECORATION_SHADOW_NODE_H_
 
 #include "base/geometry.h"
 #include "decoration/raster.h"
@@ -16,11 +16,11 @@
 #include "ui/path.h"
 #include "wm/window_shadow.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 }
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 class Theme;
 
@@ -117,6 +117,6 @@ private:
     Theme *m_theme = nullptr;
 };
 
-} // namespace dot::decoration
+} // namespace orbital::decoration
 
-#endif // DOT_DECORATION_SHADOW_NODE_H_
+#endif // ORBITAL_DECORATION_SHADOW_NODE_H_

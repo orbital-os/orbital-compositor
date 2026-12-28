@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WAYLAND_PROTOCOLS_WINDOW_PLACEMENT_H_
-#define DOT_WAYLAND_PROTOCOLS_WINDOW_PLACEMENT_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_WINDOW_PLACEMENT_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_WINDOW_PLACEMENT_H_
 
 #include <functional>
 #include <vector>
@@ -12,12 +12,12 @@
 
 #include "base/signal.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 class WindowManager;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class WaylandWindowPlacement
 {
@@ -47,6 +47,6 @@ private:
     base::Subscription m_windowMoved;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_WINDOW_PLACEMENT_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_WINDOW_PLACEMENT_H_

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_DOCK_DOCK_ICON_H_
-#define DOT_SHELL_DOCK_DOCK_ICON_H_
+#ifndef ORBITAL_SHELL_DOCK_DOCK_ICON_H_
+#define ORBITAL_SHELL_DOCK_DOCK_ICON_H_
 
 #include <cstdint>
 #include <memory>
@@ -14,12 +14,12 @@
 #include "ui/image.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Animation;
 class ThemeIcon;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class CountBadge;
 class DockWindow;
@@ -166,6 +166,6 @@ private:
     bool m_held = false;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_DOCK_DOCK_ICON_H_
+#endif // ORBITAL_SHELL_DOCK_DOCK_ICON_H_

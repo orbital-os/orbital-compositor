@@ -15,11 +15,11 @@
 #include "base/settings.h"
 #include "base/signal.h"
 
-namespace dot::input {
+namespace orbital::input {
 class DBusExport;
 }
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 enum class HotCorner {
     TopLeft,
@@ -78,4 +78,4 @@ private:
     std::unique_ptr<input::DBusExport> m_object;
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators

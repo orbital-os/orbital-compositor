@@ -8,7 +8,7 @@
 #include <EGL/eglext.h>
 #include "base/geometry.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 struct TargetRetirement {
     EglRenderer *renderer;
@@ -78,4 +78,4 @@ public:
     }
 };
 
-} // namespace dot::render
+} // namespace orbital::render

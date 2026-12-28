@@ -19,9 +19,9 @@
 #include "scene/surface_node.h"
 #include "shm_test_util.h"
 
-using namespace dot;
-using namespace dot::compositor;
-using dot::testsupport::makePool;
+using namespace orbital;
+using namespace orbital::compositor;
+using orbital::testsupport::makePool;
 
 namespace {
 
@@ -55,7 +55,7 @@ protected:
     Compositor m_compositor {m_scene.root()};
     std::unique_ptr<Surface> m_surface;
     std::shared_ptr<ShmPool> m_pool = makePool(4 * 1024 * 1024);
-    dot::testsupport::FakeRenderer m_renderer;
+    orbital::testsupport::FakeRenderer m_renderer;
     int32_t m_offset = 0;
 };
 

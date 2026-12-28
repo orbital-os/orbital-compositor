@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_RENDER_DRM_SYNCOBJ_H_
-#define DOT_RENDER_DRM_SYNCOBJ_H_
+#ifndef ORBITAL_RENDER_DRM_SYNCOBJ_H_
+#define ORBITAL_RENDER_DRM_SYNCOBJ_H_
 
 #include <cstdint>
 #include <memory>
@@ -11,7 +11,7 @@
 #include "core/scoped_fd.h"
 #include "render/sync_fence.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 class DrmSyncobj
 {
@@ -47,6 +47,6 @@ private:
     uint32_t m_handle = 0;
 };
 
-} // namespace dot::render
+} // namespace orbital::render
 
-#endif // DOT_RENDER_DRM_SYNCOBJ_H_
+#endif // ORBITAL_RENDER_DRM_SYNCOBJ_H_

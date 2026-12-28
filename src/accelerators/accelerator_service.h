@@ -6,8 +6,8 @@
 //           accelerator_configuration_provider.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_SERVICE_H_
-#define DOT_ACCELERATORS_ACCELERATOR_SERVICE_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_SERVICE_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_SERVICE_H_
 
 #include <memory>
 #include <optional>
@@ -20,12 +20,12 @@
 #include "base/json.h"
 #include "base/signal.h"
 
-namespace dot::input {
+namespace orbital::input {
 class DBusExport;
 class XkbTracker;
 }
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 class AcceleratorController;
 
@@ -108,6 +108,6 @@ private:
     ConflictErrorState m_conflictState = ConflictErrorState::Standby;
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_SERVICE_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_SERVICE_H_

@@ -2,19 +2,19 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_SCREENSHOT_CAPTURE_CLIPBOARD_H_
-#define DOT_SHELL_SCREENSHOT_CAPTURE_CLIPBOARD_H_
+#ifndef ORBITAL_SHELL_SCREENSHOT_CAPTURE_CLIPBOARD_H_
+#define ORBITAL_SHELL_SCREENSHOT_CAPTURE_CLIPBOARD_H_
 
 #include <memory>
 
 #include "base/thread_pool.h"
 #include "ui/bitmap.h"
 
-namespace dot::clipboard {
+namespace orbital::clipboard {
 class SelectionController;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // The selection is offered at once and encoded on a worker; a reader that asks
 // before that waits for it.
@@ -32,6 +32,6 @@ private:
     base::Job m_encode;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_SCREENSHOT_CAPTURE_CLIPBOARD_H_
+#endif // ORBITAL_SHELL_SCREENSHOT_CAPTURE_CLIPBOARD_H_

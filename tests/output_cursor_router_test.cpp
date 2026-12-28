@@ -9,7 +9,7 @@
 
 #include "cursor/output_cursor_router.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 class Sink final : public render::CursorSink

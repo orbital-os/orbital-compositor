@@ -10,8 +10,8 @@
 #include "base/strings.h"
 #include "display/edid.h"
 
-using namespace dot::display;
-using dot::base::strings::fromHex;
+using namespace orbital::display;
+using orbital::base::strings::fromHex;
 
 namespace {
 

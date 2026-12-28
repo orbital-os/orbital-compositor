@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/wayland/wayland_dmabuf_feedback_manager.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_DMABUF_FEEDBACK_MANAGER_H_
-#define DOT_WAYLAND_PROTOCOLS_DMABUF_FEEDBACK_MANAGER_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_DMABUF_FEEDBACK_MANAGER_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_DMABUF_FEEDBACK_MANAGER_H_
 
 #include <sys/types.h>
 
@@ -24,16 +24,16 @@
 struct wl_client;
 struct wl_resource;
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Compositor;
 class Surface;
 }
 
-namespace dot::render {
+namespace orbital::render {
 class DmaBufDevice;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class DmaBufFeedback;
 class DmaBufFeedbackTranche;
@@ -108,11 +108,13 @@ private:
     ScopedFd m_formatTableFd;
     size_t m_formatTableSize = 0;
     std::unique_ptr<DmaBufFeedback> m_defaultFeedback;
+    // The KMS device; the main device may be a separate render node.
+    dev_t m_scanoutDevice = 0;
     std::function<ScanoutFormats()> m_scanoutFormats;
     std::set<compositor::Surface*> m_scanoutCandidates;
     std::map<compositor::Surface*, std::unique_ptr<DmaBufSurfaceFeedback>> m_surfaceFeedbacks;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_DMABUF_FEEDBACK_MANAGER_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_DMABUF_FEEDBACK_MANAGER_H_

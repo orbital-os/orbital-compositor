@@ -14,9 +14,9 @@
 #include "shell/menubar/dbus_menu.h"
 #include "shell/menubar/gtk_menu.h"
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 ApplicationMenu::ApplicationMenu(base::dbus::Connection *bus, TaskWindows &windows, TaskManager &tasks,
                                  AppMenuRegistrar *registrar)
@@ -341,4 +341,4 @@ void ApplicationMenu::hideOtherApplications()
     m_windows.hideOtherApplications(keepActive ? window : 0);
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

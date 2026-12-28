@@ -7,7 +7,7 @@
 #include "input/cursor_shape.h"
 #include "wm/types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 inline input::CursorShape resizeCursor(ResizeEdge edge)
 {
@@ -30,4 +30,4 @@ inline input::CursorShape resizeCursor(ResizeEdge edge)
     }
 }
 
-} // namespace dot::wm
+} // namespace orbital::wm

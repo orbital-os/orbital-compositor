@@ -40,7 +40,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using namespace dot;
+using namespace orbital;
 namespace dbus = base::dbus;
 
 namespace {
@@ -550,7 +550,7 @@ TEST_F(AppMenusTest, TheDesktopsProcessOtherWindowsDoNotShowItsMenus)
     ASSERT_EQ(titles(), (std::vector<std::string> {"", "Desktop", "File", "Edit"}));
 
     shell::TaskWindow browser;
-    browser.appId = "dot-filemanager";
+    browser.appId = "orbital-filemanager";
     browser.title = "Home";
     browser.pid = getpid();
     const uint64_t id = windows->add(browser);

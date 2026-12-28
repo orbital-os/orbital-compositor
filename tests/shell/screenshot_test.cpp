@@ -47,7 +47,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 
@@ -109,7 +109,7 @@ protected:
 
     void SetUp() override
     {
-        shell::setShellDataDirectoryForTesting(DOT_SOURCE_DIR "/data/shell");
+        shell::setShellDataDirectoryForTesting(ORBITAL_SOURCE_DIR "/data/shell");
         scene.setSize(kOutput.size());
         manager.setOutputBounds(kOutput);
         input.setBounds(kOutput.size());
@@ -223,7 +223,7 @@ protected:
 
 } // namespace
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ScreenCaptureTestAccess
 {
@@ -236,7 +236,7 @@ public:
     static bool expiryPending(const ScreenCapture &capture) { return capture.m_overlayExpiry.isActive(); }
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
 TEST_F(ScreenshotTest, CaptureModeCoversTheOutputWithTheToolbarAndASelection)
 {
@@ -608,22 +608,22 @@ TEST_F(ScreenshotTest, ServesOrgDotScreenshot)
     ASSERT_TRUE(capture->registerService());
 
     test::DBusTestClient client;
-    const std::string xml = client.introspect("org.dot.Screenshot", "/Screenshot");
-    EXPECT_NE(std::string::npos, xml.find("<interface name=\"org.dot.Screenshot\">")) << xml;
+    const std::string xml = client.introspect("org.orbital.Screenshot", "/Screenshot");
+    EXPECT_NE(std::string::npos, xml.find("<interface name=\"org.orbital.Screenshot\">")) << xml;
     EXPECT_NE(std::string::npos, xml.find("name=\"toClipboard\"")) << xml;
     EXPECT_NE(std::string::npos, xml.find("name=\"recording\"")) << xml;
-    EXPECT_FALSE(client.getProperty("org.dot.Screenshot", "/Screenshot", "org.dot.Screenshot", "recording")
+    EXPECT_FALSE(client.getProperty("org.orbital.Screenshot", "/Screenshot", "org.orbital.Screenshot", "recording")
                          .value<base::dbus::Variant>()
                          ->value<bool>(true));
 
-    client.call("org.dot.Screenshot", "/Screenshot", "org.dot.Screenshot", "startCaptureMode");
+    client.call("org.orbital.Screenshot", "/Screenshot", "org.orbital.Screenshot", "startCaptureMode");
     EXPECT_TRUE(capture->isActive());
-    client.call("org.dot.Screenshot", "/Screenshot", "org.dot.Screenshot", "startCaptureMode");
+    client.call("org.orbital.Screenshot", "/Screenshot", "org.orbital.Screenshot", "startCaptureMode");
     EXPECT_FALSE(capture->isActive());
-    client.call("org.dot.Screenshot", "/Screenshot", "org.dot.Screenshot", "takePartialScreenshot", true);
+    client.call("org.orbital.Screenshot", "/Screenshot", "org.orbital.Screenshot", "takePartialScreenshot", true);
     EXPECT_TRUE(capture->isActive());
     EXPECT_FALSE(capture->isToolbarStyle());
-    client.call("org.dot.Screenshot", "/Screenshot", "org.dot.Screenshot", "takeScreenshot", true);
+    client.call("org.orbital.Screenshot", "/Screenshot", "org.orbital.Screenshot", "takeScreenshot", true);
     EXPECT_FALSE(capture->isActive());
     ASSERT_TRUE(test::runUntil([this] { return seat.selection()->source() != nullptr; }));
     EXPECT_EQ("outputs 1", grabber->calls.back());
@@ -692,7 +692,7 @@ TEST(ScreenshotHelpers, TheRecorderIsToldWhatToRecord)
     shell::ScreenRecording::Target window;
     window.window = 42;
     window.cursor = false;
-    EXPECT_EQ((std::vector<std::string> {"--window", "dot-42", "/tmp/b.mp4"}),
+    EXPECT_EQ((std::vector<std::string> {"--window", "orbital-42", "/tmp/b.mp4"}),
               shell::ScreenRecording::arguments(window, "/tmp/b.mp4"));
 }
 

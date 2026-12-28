@@ -30,7 +30,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Shell::ThemeFollower : public decoration::ThemeObserver
 {
@@ -45,9 +45,9 @@ public:
         m_fontFamily = settings.stringValue("Appearance/Font", "");
         m_fontPointSize = settings.doubleValue("Appearance/FontSize", 9);
         if (bus) {
-            m_appearance = base::dbus::Proxy(bus, "org.dot.Services",
-                                             "/org/dot/Services/Appearance",
-                                             "org.dot.Services.Appearance");
+            m_appearance = base::dbus::Proxy(bus, "org.orbital.Services",
+                                             "/org/orbital/Services/Appearance",
+                                             "org.orbital.Services.Appearance");
             // The service writes services.conf before it signals.
             m_iconThemeChanged = m_appearance.onSignal(
                     "iconThemeChanged", [this](const base::dbus::Message &) { reloadIconTheme(); });
@@ -215,7 +215,7 @@ void Shell::openSettings(const std::vector<std::string> &arguments)
 {
     const std::string token = m_environment.createActivationToken ? m_environment.createActivationToken()
                                                                   : std::string();
-    ApplicationLauncher::startDetached("dot-settings", arguments,
+    ApplicationLauncher::startDetached("orbital-settings", arguments,
                                        token.empty() ? std::vector<std::string>()
                                                      : std::vector<std::string> {"XDG_ACTIVATION_TOKEN=" + token});
 }
@@ -274,4 +274,4 @@ void Shell::updateOutputs()
     outputsChanged();
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

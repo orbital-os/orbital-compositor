@@ -6,8 +6,8 @@
 //           chromium/src/ash/accelerators/pre_target_accelerator_handler.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_FILTER_H_
-#define DOT_ACCELERATORS_ACCELERATOR_FILTER_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_FILTER_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_FILTER_H_
 
 #include "accelerators/accelerator.h"
 #include "base/geometry.h"
@@ -15,16 +15,16 @@
 #include "input/event_sink.h"
 #include "input/types.h"
 
-namespace dot::input {
+namespace orbital::input {
 class XkbTracker;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class WindowCycleController;
 class WindowManager;
-} // namespace dot::wm
+} // namespace orbital::wm
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 class AcceleratorController;
 
@@ -84,6 +84,6 @@ private:
     Accelerator m_repeatAccelerator;
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_FILTER_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_FILTER_H_

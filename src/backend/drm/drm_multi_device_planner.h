@@ -12,11 +12,12 @@
 
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "base/geometry.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 struct DrmDeviceTransaction {
     std::string deviceKey;
@@ -60,6 +61,18 @@ struct CrossGpuCapabilities {
 
 CrossGpuTransfer chooseCrossGpuTransfer(const CrossGpuCapabilities& capabilities);
 
+enum class DrmTransferOverride { Auto, Import, GpuCopy, CpuCopy, Off };
+
+// Accepts "", "import", "gpu-copy", "cpu-copy" and "off".
+std::optional<DrmTransferOverride> parseDrmTransferOverride(std::string_view text);
+// Withdraws every path but the forced one; a shared device is never affected.
+CrossGpuCapabilities applyTransferOverride(CrossGpuCapabilities capabilities,
+                                           DrmTransferOverride forced);
+
+// After a rejected import. A lit output is left alone, and a forced path has
+// no fallback.
+bool shouldTryGpuCopy(DrmTransferOverride forced, bool foreign, bool enabled, bool alreadyCopies);
+
 struct DrmTileSnapshot {
     uint32_t connectorId = 0;
     std::string groupId;
@@ -83,4 +96,4 @@ bool hardwareCloneEligible(const std::string& firstDevice, const std::string& se
                            const std::string& firstMode, const std::string& secondMode,
                            uint32_t firstPossibleCrtcs, uint32_t secondPossibleCrtcs);
 
-} // namespace dot::backend
+} // namespace orbital::backend

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SCENE_OVERVIEW_NODE_H_
-#define DOT_SCENE_OVERVIEW_NODE_H_
+#ifndef ORBITAL_SCENE_OVERVIEW_NODE_H_
+#define ORBITAL_SCENE_OVERVIEW_NODE_H_
 
 #include <functional>
 #include <list>
@@ -20,7 +20,7 @@
 #include "base/geometry.h"
 #include "ui/bitmap.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 class WindowAnimation;
 
@@ -313,6 +313,6 @@ private:
     mutable OverviewChromeCache m_chromeCache;
 };
 
-} // namespace dot::scene
+} // namespace orbital::scene
 
-#endif // DOT_SCENE_OVERVIEW_NODE_H_
+#endif // ORBITAL_SCENE_OVERVIEW_NODE_H_

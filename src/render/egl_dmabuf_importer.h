@@ -10,7 +10,7 @@
 #include "base/geometry.h"
 struct gbm_device;
 
-namespace dot::render {
+namespace orbital::render {
 class EglImageTexture : public GlTexture
 {
 public:
@@ -30,6 +30,7 @@ public:
     const DmaBufFormats &formats() const { return m_dmaBufFormats; }
 
     dev_t mainDevice() const { return m_dmaBufMainDevice; }
+    dev_t scanoutDevice() const { return m_dmaBufScanoutDevice; }
 
     std::shared_ptr<Texture> import(const DmaBufAttributes &attributes);
 
@@ -40,5 +41,6 @@ private:
     std::shared_ptr<EglContext> m_context;
     DmaBufFormats m_dmaBufFormats;
     dev_t m_dmaBufMainDevice = 0;
+    dev_t m_dmaBufScanoutDevice = 0;
 };
-} // namespace dot::render
+} // namespace orbital::render

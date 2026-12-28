@@ -16,11 +16,11 @@
 #include "shell/common/mime_icons.h"
 #include "shell/common/text_match.h"
 
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trn;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static const base::LogCategory cfClipboard("dot.shell.clipboard");
 
@@ -191,7 +191,7 @@ ClipboardHistory::ClipboardHistory(base::dbus::Connection *bus, clipboard::Selec
 ClipboardHistory::~ClipboardHistory()
 {
     if (m_object && m_bus)
-        m_bus->releaseName("org.dot.ClipboardHistory");
+        m_bus->releaseName("org.orbital.ClipboardHistory");
 }
 
 bool ClipboardHistory::registerService()
@@ -200,11 +200,11 @@ bool ClipboardHistory::registerService()
         return true;
     if (!m_bus)
         return false;
-    auto object = std::make_unique<base::dbus::Object>(m_bus, "/ClipboardHistory", "org.dot.ClipboardHistory");
+    auto object = std::make_unique<base::dbus::Object>(m_bus, "/ClipboardHistory", "org.orbital.ClipboardHistory");
     object->addMethod("toggle", [this] { toggle(); });
     if (!object->publish()
-        || !m_bus->requestName("org.dot.ClipboardHistory", base::dbus::Connection::DoNotQueue)) {
-        CF_WARNING(cfClipboard) << "Cannot own org.dot.ClipboardHistory";
+        || !m_bus->requestName("org.orbital.ClipboardHistory", base::dbus::Connection::DoNotQueue)) {
+        CF_WARNING(cfClipboard) << "Cannot own org.orbital.ClipboardHistory";
         return false;
     }
     m_object = std::move(object);
@@ -261,4 +261,4 @@ void ClipboardHistory::clear()
     m_store.clear();
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

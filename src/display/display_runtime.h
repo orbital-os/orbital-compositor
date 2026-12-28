@@ -21,9 +21,10 @@
 struct wl_display;
 struct wl_global;
 
-namespace dot {
+namespace orbital {
 namespace backend {
 class DrmBackend;
+class DrmDeviceApi;
 class DrmOutput;
 } // namespace backend
 
@@ -138,7 +139,8 @@ public:
 
 private:
     ConfigurationResult configureExact(const DisplayConfiguration &configuration,
-                                       NativeDisplayDelegate::ConfigureMode mode);
+                                       NativeDisplayDelegate::ConfigureMode mode,
+                                       backend::DrmDeviceApi **failedDevice = nullptr);
     NativeConfigure nativeConfigure;
     void requireNativeRecovery();
     void publish();
@@ -155,6 +157,7 @@ private:
     std::vector<std::unique_ptr<compositor::Output>> ownedModels;
     uint64_t nextFrameToken = 0;
     struct OutputBinding {
+        compositor::Output *model = nullptr;
         std::vector<base::Subscription> subscriptions;
         base::Subscription repaint;
     };
@@ -185,4 +188,4 @@ private:
     base::Timer startupCoverDeadline {core::mainLoop()};
 };
 } // namespace display
-} // namespace dot
+} // namespace orbital

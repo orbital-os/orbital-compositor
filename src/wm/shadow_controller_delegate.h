@@ -6,12 +6,12 @@
 // Upstream: chromium/src/ui/wm/core/shadow_controller_delegate.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WM_SHADOW_CONTROLLER_DELEGATE_H_
-#define DOT_WM_SHADOW_CONTROLLER_DELEGATE_H_
+#ifndef ORBITAL_WM_SHADOW_CONTROLLER_DELEGATE_H_
+#define ORBITAL_WM_SHADOW_CONTROLLER_DELEGATE_H_
 
 #include "wm/shadow_types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -27,6 +27,6 @@ public:
     virtual ShadowElevation elevationForWindow(const Window* window) = 0;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_SHADOW_CONTROLLER_DELEGATE_H_
+#endif // ORBITAL_WM_SHADOW_CONTROLLER_DELEGATE_H_

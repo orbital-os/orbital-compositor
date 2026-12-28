@@ -6,11 +6,11 @@
 
 #include <cmath>
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static std::string &dataDirectory()
 {
-    static std::string directory = DOT_SHELL_DATA_DIR;
+    static std::string directory = ORBITAL_SHELL_DATA_DIR;
     return directory;
 }
 
@@ -75,4 +75,4 @@ render::GlassParams popupGlass(double red, double green, double blue, double alp
     return glass;
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

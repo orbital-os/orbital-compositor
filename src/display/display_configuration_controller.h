@@ -16,7 +16,7 @@
 #include "display/display_manager.h"
 #include "display/display_preferences.h"
 
-namespace dot::display {
+namespace orbital::display {
 
 class DisplayConfigurationController
 {
@@ -58,6 +58,8 @@ public:
     base::Signal<const std::string &, int64_t> previewChanged;
 
 private:
+    friend class DisplayTopologyCoordinator;
+
     struct Preview {
         std::string token;
         std::string owner;
@@ -89,4 +91,4 @@ private:
     uint64_t m_hardwareEpoch = 0;
 };
 
-} // namespace dot::display
+} // namespace orbital::display

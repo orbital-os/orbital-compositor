@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_LAUNCHPAD_LAUNCHPAD_CELL_H_
-#define DOT_SHELL_LAUNCHPAD_LAUNCHPAD_CELL_H_
+#ifndef ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_CELL_H_
+#define ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_CELL_H_
 
 #include <chrono>
 #include <cstdint>
@@ -15,12 +15,12 @@
 #include "ui/bitmap.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 class ThemeIcon;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class CountBadge;
 class LaunchpadView;
@@ -114,6 +114,6 @@ private:
     size_t m_childCount = 0;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_CELL_H_
+#endif // ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_CELL_H_

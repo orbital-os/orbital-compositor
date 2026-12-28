@@ -5,15 +5,15 @@
 // Upstream: chromium/src/components/exo/wayland/wayland_keyboard_delegate.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_WAYLAND_KEYBOARD_DELEGATE_H_
-#define DOT_WAYLAND_PROTOCOLS_WAYLAND_KEYBOARD_DELEGATE_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_WAYLAND_KEYBOARD_DELEGATE_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_WAYLAND_KEYBOARD_DELEGATE_H_
 
 #include <wayland-server-core.h>
 
 #include "clipboard/selection.h"
 #include "input/keyboard_delegate.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class SerialTracker;
 
@@ -52,6 +52,6 @@ private:
 // The rate in Hz that wl_keyboard.repeat_info carries.
 int32_t waylandRepeatRate(bool enabled, std::chrono::milliseconds interval);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_WAYLAND_KEYBOARD_DELEGATE_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_WAYLAND_KEYBOARD_DELEGATE_H_

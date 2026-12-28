@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WAYLAND_PROTOCOL_GLOBALS_H_
-#define DOT_WAYLAND_PROTOCOL_GLOBALS_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOL_GLOBALS_H_
+#define ORBITAL_WAYLAND_PROTOCOL_GLOBALS_H_
 
 #include <memory>
 #include <string>
@@ -12,7 +12,7 @@
 
 #include "base/signal.h"
 
-namespace dot {
+namespace orbital {
 
 namespace compositor {
 class Compositor;
@@ -148,6 +148,6 @@ private:
 };
 
 } // namespace wayland
-} // namespace dot
+} // namespace orbital
 
-#endif // DOT_WAYLAND_PROTOCOL_GLOBALS_H_
+#endif // ORBITAL_WAYLAND_PROTOCOL_GLOBALS_H_

@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <functional>
+#include <map>
 #include <optional>
 #include <string>
 #include <vector>
@@ -17,7 +18,7 @@
 #include "base/geometry.h"
 #include "compositor/output_scale.h"
 
-namespace dot::display {
+namespace orbital::display {
 
 class DisplayId
 {
@@ -161,6 +162,10 @@ struct HardwareSnapshot {
     std::string seatId;
     uint64_t topologyGeneration = 0;
     std::vector<DisplaySnapshot> displays;
+    // Native outputs whose existing scanout survived this reprobe.
+    std::vector<DisplayId> retainedScanouts;
+    // Outputs the backend must leave off, with the reason for recovery.
+    std::map<DisplayId, std::string> blockedScanouts;
 
     bool isValid() const;
 };
@@ -208,6 +213,7 @@ struct DisplayConfiguration {
     std::vector<std::vector<DisplayId>> mirrorGroups;
     // Internal recovery policy; never accepted from IPC or persisted.
     bool allowModeFallback = false;
+    bool allowHeadlessRecovery = false;
 };
 
 struct LogicalDisplay {
@@ -234,6 +240,7 @@ struct AppliedConfiguration {
     std::vector<DisplaySnapshot> physicalDisplays;
     std::vector<LogicalDisplay> logicalDisplays;
     std::vector<DisplayPlacement> placements;
+    bool headlessRecovery = false;
 };
 
 enum class DisplayErrorCode : uint32_t {
@@ -269,12 +276,12 @@ struct ConfigurationResult {
     std::optional<DisplayConfiguration> selected;
 };
 
-} // namespace dot::display
+} // namespace orbital::display
 
 template<>
-struct std::hash<dot::display::DisplayId>
+struct std::hash<orbital::display::DisplayId>
 {
-    size_t operator()(const dot::display::DisplayId &id) const noexcept
+    size_t operator()(const orbital::display::DisplayId &id) const noexcept
     {
         return std::hash<std::string>()(id.value());
     }

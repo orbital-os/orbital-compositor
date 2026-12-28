@@ -38,9 +38,9 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 using Panel = MenuBarPanels::Panel;
 
@@ -646,4 +646,4 @@ ui::RectF MenuBarWindow::availableGeometry() const
             double(area.height())};
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

@@ -9,11 +9,11 @@
 #include "ui/label.h"
 #include "ui/text_field.h"
 
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trn;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static constexpr int kDemiBold = 600;
 static constexpr int kNormal = 400;
@@ -119,4 +119,4 @@ void BluetoothPairingDialog::update()
     primaryButton()->setEnabled(!inputRequired() || !m_field->text().empty());
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

@@ -9,7 +9,7 @@
 #include "input/input_manager.h"
 #include "input/seat.h"
 
-using namespace dot;
+using namespace orbital;
 
 TEST(OutputScale, ParsingCanonicalValuesAndLimits)
 {

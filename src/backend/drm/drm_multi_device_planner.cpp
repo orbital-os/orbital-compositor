@@ -11,7 +11,7 @@
 #include <map>
 #include <set>
 
-namespace dot::backend {
+namespace orbital::backend {
 
 DrmMultiDeviceResult
 DrmMultiDeviceCommitCoordinator::run(const std::vector<DrmDeviceTransaction> &devices,
@@ -64,6 +64,37 @@ CrossGpuTransfer chooseCrossGpuTransfer(const CrossGpuCapabilities &capabilities
     return CrossGpuTransfer::Unavailable;
 }
 
+std::optional<DrmTransferOverride> parseDrmTransferOverride(std::string_view text)
+{
+    if (text.empty())
+        return DrmTransferOverride::Auto;
+    if (text == "import")
+        return DrmTransferOverride::Import;
+    if (text == "gpu-copy")
+        return DrmTransferOverride::GpuCopy;
+    if (text == "cpu-copy")
+        return DrmTransferOverride::CpuCopy;
+    if (text == "off")
+        return DrmTransferOverride::Off;
+    return std::nullopt;
+}
+
+CrossGpuCapabilities applyTransferOverride(CrossGpuCapabilities capabilities,
+                                           DrmTransferOverride forced)
+{
+    if (forced == DrmTransferOverride::Auto)
+        return capabilities;
+    capabilities.dmaBufImport &= forced == DrmTransferOverride::Import;
+    capabilities.gpuCopy &= forced == DrmTransferOverride::GpuCopy;
+    capabilities.cpuMappable &= forced == DrmTransferOverride::CpuCopy;
+    return capabilities;
+}
+
+bool shouldTryGpuCopy(DrmTransferOverride forced, bool foreign, bool enabled, bool alreadyCopies)
+{
+    return forced == DrmTransferOverride::Auto && foreign && !enabled && !alreadyCopies;
+}
+
 std::optional<std::vector<DrmTiledMonitor>>
 groupDrmTiles(const std::vector<DrmTileSnapshot> &tiles)
 {
@@ -110,4 +141,4 @@ bool hardwareCloneEligible(const std::string &firstDevice, const std::string &se
             && firstMode == secondMode && (firstPossibleCrtcs & secondPossibleCrtcs) != 0;
 }
 
-} // namespace dot::backend
+} // namespace orbital::backend

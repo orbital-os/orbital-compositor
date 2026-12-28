@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_DOCK_DOCK_PRESENTATION_H_
-#define DOT_SHELL_DOCK_DOCK_PRESENTATION_H_
+#ifndef ORBITAL_SHELL_DOCK_DOCK_PRESENTATION_H_
+#define ORBITAL_SHELL_DOCK_DOCK_PRESENTATION_H_
 
 #include <cstdint>
 #include <functional>
@@ -12,7 +12,7 @@
 
 #include "ui/frame_client.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class DockPresentation : public ui::FrameClient
 {
@@ -132,6 +132,6 @@ private:
     bool m_placeholderPinned = true;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_DOCK_DOCK_PRESENTATION_H_
+#endif // ORBITAL_SHELL_DOCK_DOCK_PRESENTATION_H_

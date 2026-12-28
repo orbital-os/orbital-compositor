@@ -2,15 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_MENUBAR_POWER_ACTIONS_H_
-#define DOT_SHELL_MENUBAR_POWER_ACTIONS_H_
+#ifndef ORBITAL_SHELL_MENUBAR_POWER_ACTIONS_H_
+#define ORBITAL_SHELL_MENUBAR_POWER_ACTIONS_H_
 
 #include "base/dbus.h"
 #include "base/signal.h"
 #include "base/timer.h"
 #include "shell/common/pending_calls.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class PowerActions
 {
@@ -53,6 +53,6 @@ private:
     base::Timer m_clear;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_MENUBAR_POWER_ACTIONS_H_
+#endif // ORBITAL_SHELL_MENUBAR_POWER_ACTIONS_H_

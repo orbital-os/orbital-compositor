@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<protocol name="dot_surface_blur_v1">
-  <interface name="dot_surface_blur_v1" version="1">
+<protocol name="orbital_surface_blur_v1">
+  <interface name="orbital_surface_blur_v1" version="1">
     <description summary="compositor background blur for translucent surfaces">
       A Dot extension inspired by Chromium ui::Layer backdrop filters.
       This is not a ChromeOS wire protocol. Requests modify pending wl_surface

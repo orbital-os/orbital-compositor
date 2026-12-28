@@ -10,11 +10,11 @@
 #include "base/settings.h"
 #include "base/signal.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class DBusExport;
 
-// Exported as org.dot.Touchpad1.
+// Exported as org.orbital.Touchpad1.
 class TouchpadSettings
 {
 public:
@@ -97,4 +97,4 @@ private:
     std::unique_ptr<DBusExport> m_object;
 };
 
-} // namespace dot::input
+} // namespace orbital::input

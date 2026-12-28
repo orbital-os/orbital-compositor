@@ -2,19 +2,19 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_CONTROLCENTER_CONTROL_CENTER_VIEW_H_
-#define DOT_SHELL_CONTROLCENTER_CONTROL_CENTER_VIEW_H_
+#ifndef ORBITAL_SHELL_CONTROLCENTER_CONTROL_CENTER_VIEW_H_
+#define ORBITAL_SHELL_CONTROLCENTER_CONTROL_CENTER_VIEW_H_
 
 #include <functional>
 #include <memory>
 
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Animation;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class CardItem;
 class ControlCenterServices;
@@ -111,6 +111,6 @@ private:
     double m_target = 0;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_CONTROLCENTER_CONTROL_CENTER_VIEW_H_
+#endif // ORBITAL_SHELL_CONTROLCENTER_CONTROL_CENTER_VIEW_H_

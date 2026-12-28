@@ -9,7 +9,7 @@
 #include <cstdlib>
 #include <numbers>
 
-namespace dot::scene::motion {
+namespace orbital::scene::motion {
 
 namespace {
 
@@ -209,4 +209,4 @@ Spring settlingSpring(double time, double from, double target, double velocity, 
     return spring;
 }
 
-} // namespace dot::scene::motion
+} // namespace orbital::scene::motion

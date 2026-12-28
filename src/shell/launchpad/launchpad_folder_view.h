@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_LAUNCHPAD_LAUNCHPAD_FOLDER_VIEW_H_
-#define DOT_SHELL_LAUNCHPAD_LAUNCHPAD_FOLDER_VIEW_H_
+#ifndef ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_FOLDER_VIEW_H_
+#define ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_FOLDER_VIEW_H_
 
 #include <chrono>
 #include <map>
@@ -18,11 +18,11 @@
 #include "ui/scroller.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class TextField;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ApplicationBadges;
 class LaunchpadCell;
@@ -164,6 +164,6 @@ private:
     std::shared_ptr<bool> m_alive = std::make_shared<bool>(true);
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_FOLDER_VIEW_H_
+#endif // ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_FOLDER_VIEW_H_

@@ -29,7 +29,7 @@
 #include "wm/window_state.h"
 #include "wm/wm_event.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 namespace {
 
@@ -892,4 +892,4 @@ void ShellSurface::resetConfigureState()
     stopAwaitingContent();
 }
 
-} // namespace dot::wm
+} // namespace orbital::wm

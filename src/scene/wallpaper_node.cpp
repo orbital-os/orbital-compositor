@@ -10,7 +10,7 @@
 
 #include "render/texture.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 static double gradientStrength(double position)
 {
@@ -155,4 +155,4 @@ void WallpaperNode::renderMapped(render::Renderer &renderer, const base::RectF &
     paintInto(renderer, target, true);
 }
 
-} // namespace dot::scene
+} // namespace orbital::scene

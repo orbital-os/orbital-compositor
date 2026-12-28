@@ -12,7 +12,7 @@
 #include "compositor/output_scale.h"
 #include "render/presentation.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 
 // Metrics for the selected native mode; UI scale never changes pixelSize.
 struct Output {
@@ -64,4 +64,4 @@ struct Output {
     base::Size logicalExtent;
     std::string displayId;
 };
-} // namespace dot::compositor
+} // namespace orbital::compositor

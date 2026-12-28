@@ -5,10 +5,12 @@
 // Upstream: chromium/src/ui/ozone/platform/drm/gpu/drm_framebuffer.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_BACKEND_DRM_DRM_FRAMEBUFFER_H_
-#define DOT_BACKEND_DRM_DRM_FRAMEBUFFER_H_
+#ifndef ORBITAL_BACKEND_DRM_DRM_FRAMEBUFFER_H_
+#define ORBITAL_BACKEND_DRM_DRM_FRAMEBUFFER_H_
 
 #include "base/geometry.h"
+
+#include <drm_fourcc.h>
 
 #include <cstdint>
 #include <memory>
@@ -18,7 +20,7 @@
 
 struct gbm_bo;
 
-namespace dot::backend {
+namespace orbital::backend {
 
 class DrmDeviceApi;
 
@@ -47,7 +49,8 @@ public:
                                                       const render::DmaBufAttributes &attributes);
 
     static std::unique_ptr<DrmFramebuffer> fromPixels(DrmDeviceApi *device, const base::Size &size,
-                                                      const uint8_t *pixels, uint32_t stride);
+                                                      const uint8_t *pixels, uint32_t stride,
+                                                      uint32_t format = DRM_FORMAT_XRGB8888);
 
     uint32_t id() const { return m_id; }
 
@@ -79,6 +82,6 @@ private:
     uint64_t m_dumbSize = 0;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
-#endif // DOT_BACKEND_DRM_DRM_FRAMEBUFFER_H_
+#endif // ORBITAL_BACKEND_DRM_DRM_FRAMEBUFFER_H_

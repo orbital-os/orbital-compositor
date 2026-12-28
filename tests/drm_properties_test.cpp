@@ -7,7 +7,7 @@
 #include "backend/drm/drm_output.h"
 #include "backend/drm/drm_properties.h"
 
-using namespace dot::backend;
+using namespace orbital::backend;
 
 namespace {
 

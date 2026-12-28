@@ -12,9 +12,10 @@
 #include "backend/drm/drm_commit_coordinator.h"
 #include "backend/drm/drm_configuration_planner.h"
 #include "backend/drm/drm_mode_fallback_planner.h"
+#include "backend/drm/drm_multi_device_planner.h"
 #include "fake_drm_device.h"
 
-using namespace dot;
+using namespace orbital;
 
 TEST(DrmConfigurationPlanner, BacktracksAcrossAsymmetricCrtcCompatibility)
 {
@@ -66,6 +67,34 @@ TEST(DrmModeFallbackPlanner, DowngradesOnlyTheFailedMstBranchWithinABound)
     EXPECT_LE(plan->attempts, 4);
 }
 
+TEST(DrmTransferOverride, GpuCopyFollowsOnlyARejectedAutomaticImport)
+{
+    using O = backend::DrmTransferOverride;
+    EXPECT_TRUE(backend::shouldTryGpuCopy(O::Auto, true, false, false));
+    EXPECT_FALSE(backend::shouldTryGpuCopy(O::Auto, false, false, false));
+    EXPECT_FALSE(backend::shouldTryGpuCopy(O::Auto, true, true, false));
+    EXPECT_FALSE(backend::shouldTryGpuCopy(O::Auto, true, false, true));
+    for (const O forced : {O::Import, O::GpuCopy, O::CpuCopy, O::Off})
+        EXPECT_FALSE(backend::shouldTryGpuCopy(forced, true, false, false));
+}
+
+TEST(DrmTransferOverride, LeavesOnlyTheForcedPath)
+{
+    using namespace backend;
+    const CrossGpuCapabilities all {false, true, true, true, 1920 * 1080};
+    const auto chosen = [&](const char *text) {
+        return chooseCrossGpuTransfer(applyTransferOverride(all, *parseDrmTransferOverride(text)));
+    };
+    EXPECT_EQ(chosen(""), CrossGpuTransfer::DmaBufImport);
+    EXPECT_EQ(chosen("import"), CrossGpuTransfer::DmaBufImport);
+    EXPECT_EQ(chosen("gpu-copy"), CrossGpuTransfer::GpuCopy);
+    EXPECT_EQ(chosen("cpu-copy"), CrossGpuTransfer::CpuCopy);
+    EXPECT_EQ(chosen("off"), CrossGpuTransfer::Unavailable);
+    EXPECT_FALSE(parseDrmTransferOverride("cpu"));
+    EXPECT_EQ(chooseCrossGpuTransfer(applyTransferOverride({true}, DrmTransferOverride::Off)),
+              CrossGpuTransfer::Direct);
+}
+
 TEST(DrmConfigurationPlanner, RejectsSharedOrInsufficientResources)
 {
     const std::vector<backend::DrmRouteCandidate> routes = {{10, 0b11, 0}, {20, 0b11, 0}};
@@ -75,7 +104,7 @@ TEST(DrmConfigurationPlanner, RejectsSharedOrInsufficientResources)
 
 TEST(DrmCommitCoordinator, TestAndCommitAreAtomicFromPublishedStatesPerspective)
 {
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     backend::DrmCommitCoordinator coordinator(&device);
     backend::AtomicRequest first;
     first.add(1, 2, 3);
@@ -96,7 +125,7 @@ TEST(DrmCommitCoordinator, TestAndCommitAreAtomicFromPublishedStatesPerspective)
 
 TEST(DrmCommitCoordinator, FailedRealCommitDoesNotPublishCandidate)
 {
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     backend::DrmCommitCoordinator coordinator(&device);
     backend::AtomicRequest request;
     request.add(1, 2, 3);
@@ -112,7 +141,7 @@ TEST(DrmCommitCoordinator, FailedRealCommitDoesNotPublishCandidate)
 
 TEST(DrmCommitCoordinator, InvalidationAfterTestKeepsThePreviousRequest)
 {
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     backend::DrmCommitCoordinator coordinator(&device);
     backend::AtomicRequest first;
     first.add(1, 2, 3);
@@ -136,7 +165,7 @@ TEST(DrmCommitCoordinator, InvalidationAfterTestKeepsThePreviousRequest)
 
 TEST(DrmCommitCoordinator, RejectsConflictingPropertiesBeforeTesting)
 {
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     backend::DrmCommitCoordinator coordinator(&device);
     backend::AtomicRequest request;
     request.add(1, 2, 3);
@@ -147,7 +176,7 @@ TEST(DrmCommitCoordinator, RejectsConflictingPropertiesBeforeTesting)
 
 TEST(DrmCommitCoordinator, TestOnlyDoesNotPublishAndStripsPageFlipEventFlag)
 {
-    dot::testing::FakeDrmDevice device;
+    orbital::testing::FakeDrmDevice device;
     backend::DrmCommitCoordinator coordinator(&device);
     backend::AtomicRequest request;
     request.add(1, 2, 3);

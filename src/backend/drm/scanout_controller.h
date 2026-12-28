@@ -11,8 +11,8 @@
 //               drm_gpu_util.cc (CreateCTMBlob CreateLutBlob)
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_BACKEND_DRM_SCANOUT_CONTROLLER_H_
-#define DOT_BACKEND_DRM_SCANOUT_CONTROLLER_H_
+#ifndef ORBITAL_BACKEND_DRM_SCANOUT_CONTROLLER_H_
+#define ORBITAL_BACKEND_DRM_SCANOUT_CONTROLLER_H_
 
 #include <cstdint>
 #include <memory>
@@ -27,7 +27,7 @@
 #include "render/sync_fence.h"
 #include "scene/overlay_candidate.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 struct PlaneContent {
     uint32_t planeId = 0;
@@ -72,6 +72,11 @@ public:
     size_t maxOverlays() const { return m_overlayPlanes.size(); }
 
     bool hasPrimaryPlane() const { return m_primaryPlane != nullptr; }
+
+    bool primarySupportsInFence() const
+    {
+        return m_primaryPlane && m_primaryPlane->properties.id("IN_FENCE_FD") != 0;
+    }
 
     // Drops the topmost overlay until TEST_ONLY passes; returns the planes
     // primary first, or just `composited`.
@@ -138,6 +143,6 @@ private:
     uint64_t m_importFailures = 0;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
-#endif // DOT_BACKEND_DRM_SCANOUT_CONTROLLER_H_
+#endif // ORBITAL_BACKEND_DRM_SCANOUT_CONTROLLER_H_

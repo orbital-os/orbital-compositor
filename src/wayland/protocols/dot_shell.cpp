@@ -4,7 +4,7 @@
 
 #include "wayland/protocols/dot_shell.h"
 
-#include <dot-shell-v1-server-protocol.h>
+#include <orbital-shell-v1-server-protocol.h>
 
 #include <algorithm>
 #include <memory>
@@ -21,18 +21,18 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 namespace {
 
-using dot::wm::FocusPolicy;
-using dot::wm::ShellWindowMetadata;
-using dot::wm::WindowRole;
+using orbital::wm::FocusPolicy;
+using orbital::wm::ShellWindowMetadata;
+using orbital::wm::WindowRole;
 
 std::optional<WindowRole> roleFromWayland(uint32_t role)
 {
     switch (role) {
-    case DOT_SHELL_SURFACE_V1_ROLE_DESKTOP:
+    case ORBITAL_SHELL_SURFACE_V1_ROLE_DESKTOP:
         return WindowRole::Desktop;
     default:
         return std::nullopt;
@@ -174,7 +174,7 @@ private:
         if (m_sentWorkArea && *m_sentWorkArea == area)
             return;
         m_sentWorkArea = area;
-        dot_shell_surface_v1_send_work_area(m_resource, area.x(), area.y(), area.width(),
+        orbital_shell_surface_v1_send_work_area(m_resource, area.x(), area.y(), area.width(),
                                                  area.height());
     }
 
@@ -196,7 +196,7 @@ void shellSurfaceSetRole(wl_client*, wl_resource* resource, uint32_t role)
 {
     const std::optional<WindowRole> parsed = roleFromWayland(role);
     if (!parsed) {
-        wl_resource_post_error(resource, DOT_SHELL_SURFACE_V1_ERROR_INVALID_ROLE,
+        wl_resource_post_error(resource, ORBITAL_SHELL_SURFACE_V1_ERROR_INVALID_ROLE,
                                "unknown role %u", role);
         return;
     }
@@ -207,14 +207,14 @@ void shellSurfaceSetFocusPolicy(wl_client*, wl_resource* resource, uint32_t poli
 {
     FocusPolicy parsed = FocusPolicy::Normal;
     switch (policy) {
-    case DOT_SHELL_SURFACE_V1_FOCUS_POLICY_NORMAL:
+    case ORBITAL_SHELL_SURFACE_V1_FOCUS_POLICY_NORMAL:
         parsed = FocusPolicy::Normal;
         break;
-    case DOT_SHELL_SURFACE_V1_FOCUS_POLICY_NO_FOCUS:
+    case ORBITAL_SHELL_SURFACE_V1_FOCUS_POLICY_NO_FOCUS:
         parsed = FocusPolicy::NoFocus;
         break;
     default:
-        wl_resource_post_error(resource, DOT_SHELL_SURFACE_V1_ERROR_INVALID_FOCUS_POLICY,
+        wl_resource_post_error(resource, ORBITAL_SHELL_SURFACE_V1_ERROR_INVALID_FOCUS_POLICY,
                                "unknown focus policy %u", policy);
         return;
     }
@@ -230,12 +230,12 @@ void shellSurfaceSetOutput(wl_client*, wl_resource* resource, const char* name)
 {
     auto* surface = getUserDataAs<DotShellSurface>(resource);
     if (!surface->setOutput(base::strings::sanitizedUtf8(name))) {
-        wl_resource_post_error(resource, DOT_SHELL_SURFACE_V1_ERROR_INVALID_OUTPUT,
+        wl_resource_post_error(resource, ORBITAL_SHELL_SURFACE_V1_ERROR_INVALID_OUTPUT,
                                "unknown logical output %s", name);
     }
 }
 
-const struct dot_shell_surface_v1_interface kShellSurfaceImplementation = {
+const struct orbital_shell_surface_v1_interface kShellSurfaceImplementation = {
     shellSurfaceDestroy,
     shellSurfaceSetRole,
     shellSurfaceSetFocusPolicy,
@@ -254,18 +254,18 @@ void shellGetShellSurface(wl_client* client, wl_resource* resource, uint32_t id,
     auto* shell = getUserDataAs<WaylandDotShell>(resource);
     compositor::Surface* surface = surfaceFromResource(surfaceResource);
     if (!surface) {
-        wl_resource_post_error(resource, DOT_SHELL_V1_ERROR_ROLE,
+        wl_resource_post_error(resource, ORBITAL_SHELL_V1_ERROR_ROLE,
                                "the surface is already gone");
         return;
     }
     if (shell->windowManager()->shellMetadata(surface)) {
-        wl_resource_post_error(resource, DOT_SHELL_V1_ERROR_ROLE,
-                               "the surface already has a dot_shell_surface_v1");
+        wl_resource_post_error(resource, ORBITAL_SHELL_V1_ERROR_ROLE,
+                               "the surface already has a orbital_shell_surface_v1");
         return;
     }
 
     wl_resource* shellSurfaceResource =
-        wl_resource_create(client, &dot_shell_surface_v1_interface,
+        wl_resource_create(client, &orbital_shell_surface_v1_interface,
                            wl_resource_get_version(resource), id);
     if (!shellSurfaceResource) {
         wl_client_post_no_memory(client);
@@ -280,7 +280,7 @@ void shellGetShellSurface(wl_client* client, wl_resource* resource, uint32_t id,
     setImplementation(shellSurfaceResource, &kShellSurfaceImplementation, std::move(shellSurface));
 }
 
-const struct dot_shell_v1_interface kShellImplementation = {
+const struct orbital_shell_v1_interface kShellImplementation = {
     shellDestroy,
     shellGetShellSurface,
 };
@@ -291,12 +291,12 @@ void bindShell(wl_client* client, void* data, uint32_t version, uint32_t id)
 
     // The global filter already hides this interface; a bind must still be refused to anything but the trusted shell.
     if (!shell->privileged()->isTrusted(client)) {
-        wl_client_post_implementation_error(client, "dot_shell_v1 is not available");
+        wl_client_post_implementation_error(client, "orbital_shell_v1 is not available");
         return;
     }
 
     wl_resource* resource =
-        wl_resource_create(client, &dot_shell_v1_interface,
+        wl_resource_create(client, &orbital_shell_v1_interface,
                            std::min(version, kDotShellVersion), id);
     if (!resource) {
         wl_client_post_no_memory(client);
@@ -316,7 +316,7 @@ WaylandDotShell::WaylandDotShell(wm::WindowManager* windowManager,
 
 wl_global* createDotShellGlobal(wl_display* display, WaylandDotShell* shell)
 {
-    wl_global* global = wl_global_create(display, &dot_shell_v1_interface,
+    wl_global* global = wl_global_create(display, &orbital_shell_v1_interface,
                                          kDotShellVersion, shell, bindShell);
     if (!global)
         return nullptr;
@@ -324,4 +324,4 @@ wl_global* createDotShellGlobal(wl_display* display, WaylandDotShell* shell)
     return global;
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

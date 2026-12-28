@@ -78,7 +78,7 @@ Buffer createBuffer(Client* client, int width, int height)
     const int stride = width * 4;
     buffer.bytes = static_cast<size_t>(stride) * height;
 
-    const int fd = memfd_create("dot-decoration-demo", MFD_CLOEXEC);
+    const int fd = memfd_create("orbital-decoration-demo", MFD_CLOEXEC);
     if (fd < 0 || ftruncate(fd, static_cast<off_t>(buffer.bytes)) != 0) {
         if (fd >= 0)
             close(fd);
@@ -431,7 +431,7 @@ int main(int argc, char** argv)
     client.toplevel = xdg_surface_get_toplevel(client.xdgSurface);
     xdg_toplevel_add_listener(client.toplevel, &toplevelListener, &client);
     xdg_toplevel_set_title(client.toplevel, "Dot decoration demo");
-    xdg_toplevel_set_app_id(client.toplevel, "org.dot.DecorationDemo");
+    xdg_toplevel_set_app_id(client.toplevel, "org.orbital.DecorationDemo");
     xdg_toplevel_set_min_size(client.toplevel, 240, 160);
 
     // Before the first buffer: the protocol forbids attaching one to a toplevel

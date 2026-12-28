@@ -8,11 +8,11 @@
 #include "scene/window_visual_node.h"
 #include "wm/window_observer.h"
 
-namespace dot::decoration {
+namespace orbital::decoration {
 struct WindowVisualStyle;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class WindowVisualController : public WindowObserver
 {
@@ -55,4 +55,4 @@ private:
     scene::WindowVisualNode* m_node = nullptr;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm

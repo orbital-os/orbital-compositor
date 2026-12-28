@@ -15,7 +15,7 @@
 
 #include "input/xkb_tracker.h"
 
-using namespace dot::input;
+using namespace orbital::input;
 
 TEST(XkbTrackerTest, TheDefaultKeymapCompilesAndIsSerializable)
 {

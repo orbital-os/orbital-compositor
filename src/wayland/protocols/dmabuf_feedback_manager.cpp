@@ -26,7 +26,7 @@
 #include "render/dmabuf.h"
 #include "wayland/server_util.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 namespace {
 
@@ -73,7 +73,7 @@ ScopedFd createFormatTable(const std::vector<DmaBufFeedbackFormat>& table)
     if (size == 0)
         return ScopedFd();
 
-    ScopedFd fd(memfd_create("dot-dmabuf-format-table",
+    ScopedFd fd(memfd_create("orbital-dmabuf-format-table",
                              MFD_CLOEXEC | MFD_ALLOW_SEALING));
     if (!fd.isValid()) {
         CF_WARNING(cfWayland) << "memfd_create failed for the dmabuf format table";
@@ -287,6 +287,9 @@ DmaBufFeedbackManager::DmaBufFeedbackManager(compositor::Compositor* compositor,
     auto tranche = std::make_unique<DmaBufFeedbackTranche>(mainDevice, TrancheFlags::kNone,
                                                            m_formatsAndModifiers);
     m_defaultFeedback = std::make_unique<DmaBufFeedback>(mainDevice, std::move(tranche));
+    m_scanoutDevice = device->dmaBufScanoutDevice();
+    if (!m_scanoutDevice)
+        m_scanoutDevice = mainDevice;
 
     m_version = ZWP_LINUX_DMABUF_V1_GET_DEFAULT_FEEDBACK_SINCE_VERSION;
 }
@@ -469,8 +472,8 @@ std::unique_ptr<DmaBufFeedbackTranche> DmaBufFeedbackManager::makeScanoutTranche
     if (scanout.empty())
         return nullptr;
 
-    return std::make_unique<DmaBufFeedbackTranche>(m_defaultFeedback->mainDeviceId(),
-                                                   TrancheFlags::kScanout, std::move(scanout));
+    return std::make_unique<DmaBufFeedbackTranche>(m_scanoutDevice, TrancheFlags::kScanout,
+                                                   std::move(scanout));
 }
 
 void DmaBufFeedbackManager::sendFeedback(const DmaBufFeedback* feedback,
@@ -523,4 +526,4 @@ void DmaBufFeedbackManager::sendTranche(const DmaBufFeedbackTranche* tranche,
     zwp_linux_dmabuf_feedback_v1_send_tranche_done(resource);
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

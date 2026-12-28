@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_RENDER_EGL_RENDERER_H_
-#define DOT_RENDER_EGL_RENDERER_H_
+#ifndef ORBITAL_RENDER_EGL_RENDERER_H_
+#define ORBITAL_RENDER_EGL_RENDERER_H_
 
 #include <EGL/egl.h>
 #include <EGL/eglext.h>
@@ -34,7 +34,7 @@
 struct gbm_device;
 struct gbm_surface;
 
-namespace dot::render {
+namespace orbital::render {
 
 // DRM/KMS lives entirely outside it.
 class EglRenderer : public Renderer, public DmaBufDevice
@@ -128,6 +128,8 @@ public:
     const DmaBufFormats &dmaBufFormats() const override { return m_importer.formats(); }
 
     dev_t dmaBufMainDevice() const override { return m_importer.mainDevice(); }
+
+    dev_t dmaBufScanoutDevice() const override { return m_importer.scanoutDevice(); }
 
     std::shared_ptr<Texture> importDmaBuf(const DmaBufAttributes &attributes) override;
 
@@ -250,6 +252,6 @@ private:
     uint64_t m_framesAtRelease = 0;
 };
 
-} // namespace dot::render
+} // namespace orbital::render
 
-#endif // DOT_RENDER_EGL_RENDERER_H_
+#endif // ORBITAL_RENDER_EGL_RENDERER_H_

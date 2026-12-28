@@ -19,7 +19,7 @@
 #include "base/paths.h"
 #include "ui/geometry.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static constexpr char kMagic[4] = {'C', 'F', 'W', 'P'};
 static constexpr int kMaxDecodeSide = 16384;
@@ -341,4 +341,4 @@ void WallpaperCache::scheduleExpiry(bool restart)
         m_expiry->start(m_expiryDelay);
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

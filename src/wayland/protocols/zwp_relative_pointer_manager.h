@@ -9,6 +9,6 @@
 struct wl_display;
 struct wl_global;
 
-namespace dot::wayland {
+namespace orbital::wayland {
 wl_global *createRelativePointerManagerGlobal(wl_display *display);
-} // namespace dot::wayland
+} // namespace orbital::wayland

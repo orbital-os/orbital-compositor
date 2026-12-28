@@ -9,7 +9,7 @@
 #include "dot/networkmanager/handler.h"
 #include "dot/networkmanager/wifi_utils.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 namespace nm = networkmanager;
@@ -104,4 +104,4 @@ void WirelessStatus::updateActiveConnection()
     m_wired = wired;
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

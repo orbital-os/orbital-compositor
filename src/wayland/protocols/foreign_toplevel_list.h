@@ -19,17 +19,17 @@ struct wl_display;
 struct wl_global;
 struct wl_resource;
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class CaptureSource;
 class Compositor;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 class WindowManager;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 // Only announced to clients allowed to capture.
 class ForeignToplevelList : private wm::WindowObserver
@@ -90,4 +90,4 @@ private:
     base::Subscription m_windowRemoved;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

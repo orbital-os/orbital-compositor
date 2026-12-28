@@ -12,7 +12,7 @@
 #include "dot/networkmanager/variants.h"
 #include "shell/secrets/secret_store.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 using base::dbus::ObjectPath;
 using base::dbus::Variant;
@@ -26,11 +26,11 @@ static const std::string kAgentPath = "/org/freedesktop/NetworkManager/SecretAge
 static const std::string kAgentInterface = "org.freedesktop.NetworkManager.SecretAgent";
 static const std::string kAgentManagerPath = "/org/freedesktop/NetworkManager/AgentManager";
 static const std::string kAgentManagerInterface = "org.freedesktop.NetworkManager.AgentManager";
-static const std::string kAgentIdentifier = "org.dot.network";
+static const std::string kAgentIdentifier = "org.orbital.network";
 
-static const std::string kPromptService = "org.dot.SecretAgent";
+static const std::string kPromptService = "org.orbital.SecretAgent";
 static const std::string kPromptPath = "/SecretAgent";
-static const std::string kPromptInterface = "org.dot.SecretAgent";
+static const std::string kPromptInterface = "org.orbital.SecretAgent";
 
 static const std::string kConnectionSetting = "connection";
 static const std::string kWirelessSecurity = "802-11-wireless-security";
@@ -661,4 +661,4 @@ void NetworkSecretAgent::dismissStalePrompts()
         requestChanged.emit();
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

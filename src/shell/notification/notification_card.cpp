@@ -18,7 +18,7 @@
 #include "ui/theme.h"
 #include "toolkit/compositor_colors.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static constexpr const char *kFallbackIcon = "preferences-desktop-notification";
 static constexpr int kBodyLines = 4;
@@ -608,4 +608,4 @@ void NotificationCard::paint(ui::Painter &painter)
     }
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

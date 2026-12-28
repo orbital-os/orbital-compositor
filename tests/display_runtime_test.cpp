@@ -33,7 +33,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 
@@ -912,6 +912,200 @@ TEST_F(DisplayRuntimeTest, ExhaustedCombinedModesUseOneBoundedSingleOutputRescue
     EXPECT_EQ(manager.applied()->logicalDisplays.size(), 1);
     EXPECT_EQ(result.error.affectedDisplays.size(), 1);
     EXPECT_FALSE(std::filesystem::exists(filePath("display.json")));
+}
+
+TEST_F(DisplayRuntimeTest, RejectingANewOutputKeepsBothWorkingDisplays)
+{
+    const auto original = *manager.hardware();
+    auto next = original;
+    auto external = original.displays.back();
+    external.sessionId = display::DisplayId("rejected-hdmi");
+    external.portKey = "card1/HDMI-A-1";
+    external.persistentKey = "port:card1/HDMI-A-1";
+    external.connectorName = external.baseConnectorKey = "HDMI-A-1";
+    external.devicePath = "card1";
+    external.connectionType = display::DisplayConnectionType::External;
+    next.displays.push_back(external);
+    next.retainedScanouts = {original.displays.front().sessionId, original.displays.back().sessionId};
+    ++next.topologyGeneration;
+    compositor::Output model;
+    model.name = external.connectorName;
+    model.displayId = external.sessionId.value();
+    model.pixelSize = external.currentMode->pixelSize;
+    runtime->setNativeConfigureForTesting([&](const auto &candidate, auto phase) {
+        EXPECT_TRUE(manager.applied());
+        EXPECT_EQ(manager.applied() ? manager.applied()->logicalDisplays.size() : 0, 2);
+        EXPECT_TRUE(candidate.displays[0].enabled);
+        EXPECT_TRUE(candidate.displays[1].enabled);
+        if (phase == display::NativeDisplayDelegate::ConfigureMode::Commit)
+            EXPECT_FALSE(candidate.displays[2].enabled);
+        return candidate.displays[2].enabled
+                ? display::ConfigurationResult {false, false,
+                                                {display::DisplayErrorCode::TestFailed,
+                                                 "HDMI atomic test refused", {external.sessionId}},
+                                                std::nullopt}
+                : display::ConfigurationResult {true, false, {}, std::nullopt};
+    });
+    display::DisplayTopologyCoordinator topology(
+            &manager, delegate.get(), controller.get(),
+            [&] {
+                runtime->replaceOutputs({&first, &second, &model});
+                return std::optional(next);
+            },
+            display::DisplayPreferences(filePath("display.json")));
+    Spy operations(controller->operationFinished);
+    Spy reconciled(topology.reconciled);
+    topology.invalidate();
+    ASSERT_TRUE(reconciled.wait(2000));
+    EXPECT_TRUE(reconciled.first<0>());
+    ASSERT_EQ(operations.size(), 1);
+    EXPECT_TRUE(operations.first<1>().degraded);
+    EXPECT_EQ(operations.first<1>().error.affectedDisplays,
+              std::vector<display::DisplayId> {external.sessionId});
+    EXPECT_FALSE(manager.applied()->physicalDisplays.back().currentMode);
+    EXPECT_EQ(manager.applied()->logicalDisplays.size(), 2);
+}
+
+TEST_F(DisplayRuntimeTest, ExhaustedRecoveryLeavesRetainedScanoutPublished)
+{
+    const auto original = *manager.hardware();
+    auto hardware = original;
+    ++hardware.topologyGeneration;
+    hardware.displays.back().connectionType = display::DisplayConnectionType::External;
+    hardware.retainedScanouts = {original.displays.front().sessionId};
+    int commits = 0;
+    runtime->setNativeConfigureForTesting([&](const auto &, auto phase) {
+        commits += phase == display::NativeDisplayDelegate::ConfigureMode::Commit;
+        return display::ConfigurationResult {false, false,
+                                             {display::DisplayErrorCode::TestFailed,
+                                              "No combination accepted", {}},
+                                             std::nullopt};
+    });
+    display::DisplayTopologyCoordinator topology(
+            &manager, delegate.get(), controller.get(), [&] { return std::optional(hardware); },
+            display::DisplayPreferences(filePath("display.json")));
+    Spy reconciled(topology.reconciled);
+    topology.invalidate();
+    ASSERT_TRUE(reconciled.wait(2000));
+    EXPECT_FALSE(reconciled.first<0>());
+    EXPECT_EQ(commits, 0);
+    ASSERT_TRUE(manager.applied());
+    ASSERT_EQ(manager.applied()->logicalDisplays.size(), 1);
+    EXPECT_EQ(manager.applied()->logicalDisplays.front().id, original.displays.front().sessionId);
+    EXPECT_NE(primaryGlobal, nullptr);
+}
+
+TEST_F(DisplayRuntimeTest, QuarantinedLiveOutputIsDisabledThroughTopologyCommit)
+{
+    const auto original = *manager.hardware();
+    auto hardware = original;
+    ++hardware.topologyGeneration;
+    hardware.displays.front().connectionType = display::DisplayConnectionType::Internal;
+    hardware.displays.back().connectionType = display::DisplayConnectionType::External;
+    const auto panel = hardware.displays.front().sessionId;
+    const auto hdmi = hardware.displays.back().sessionId;
+    hardware.retainedScanouts = {panel, hdmi};
+    hardware.blockedScanouts.emplace(hdmi, "Repeated flip failures");
+    int committed = 0;
+    runtime->setNativeConfigureForTesting([&](const auto &candidate, auto phase) {
+        EXPECT_TRUE(candidate.displays.front().enabled);
+        EXPECT_FALSE(candidate.displays.back().enabled);
+        if (phase == display::NativeDisplayDelegate::ConfigureMode::Commit)
+            ++committed;
+        return display::ConfigurationResult {true, false, {}, std::nullopt};
+    });
+    display::DisplayTopologyCoordinator topology(
+            &manager, delegate.get(), controller.get(), [&] { return std::optional(hardware); },
+            display::DisplayPreferences(filePath("display.json")));
+    Spy operations(controller->operationFinished);
+    Spy reconciled(topology.reconciled);
+    topology.invalidate();
+    ASSERT_TRUE(reconciled.wait(2000));
+    EXPECT_TRUE(reconciled.first<0>());
+    EXPECT_EQ(committed, 1);
+    ASSERT_EQ(operations.size(), 1);
+    const auto result = operations.first<1>();
+    EXPECT_TRUE(result.degraded);
+    EXPECT_EQ(result.error.affectedDisplays, std::vector<display::DisplayId> {hdmi});
+    EXPECT_NE(result.error.message.find("Repeated flip failures"), std::string::npos);
+    ASSERT_EQ(manager.applied()->logicalDisplays.size(), 1);
+    EXPECT_EQ(manager.applied()->logicalDisplays.front().id, panel);
+    EXPECT_FALSE(manager.applied()->physicalDisplays.back().currentMode);
+}
+
+TEST_F(DisplayRuntimeTest, CrashMarkerRecoversSavedHdmiOnlyLayoutOnInternalPanel)
+{
+    auto hardware = *manager.hardware();
+    hardware.displays.front().connectionType = display::DisplayConnectionType::Internal;
+    hardware.displays.back().connectionType = display::DisplayConnectionType::External;
+    auto hdmiOnly = request();
+    hdmiOnly.displays.front().enabled = false;
+    hdmiOnly.primary = hdmiOnly.displays.back().display;
+    hdmiOnly.placements.clear();
+    display::DisplayPreferences preferences(filePath("display.json"));
+    ASSERT_TRUE(preferences.save(hardware, hdmiOnly));
+    const auto saved = base::file::read(filePath("display.json"));
+    ++hardware.topologyGeneration;
+    hardware.blockedScanouts.emplace(hdmiOnly.primary, "Interrupted driver trial");
+    runtime->setNativeConfigureForTesting([&](const auto &candidate, auto) {
+        EXPECT_TRUE(candidate.displays.front().enabled);
+        EXPECT_FALSE(candidate.displays.back().enabled);
+        EXPECT_EQ(candidate.primary, candidate.displays.front().display);
+        return display::ConfigurationResult {true, false, {}, std::nullopt};
+    });
+    display::DisplayTopologyCoordinator topology(
+            &manager, delegate.get(), controller.get(), [&] { return std::optional(hardware); },
+            std::move(preferences));
+    Spy reconciled(topology.reconciled);
+    topology.start();
+    ASSERT_TRUE(reconciled.wait(2000));
+    EXPECT_TRUE(reconciled.first<0>());
+    ASSERT_EQ(manager.applied()->logicalDisplays.size(), 1);
+    EXPECT_EQ(manager.applied()->logicalDisplays.front().id, hardware.displays.front().sessionId);
+    EXPECT_EQ(base::file::read(filePath("display.json")), saved);
+}
+
+TEST_F(DisplayRuntimeTest, InterruptedTrialsWithNoSurvivorOnlySubmitDisabledOutputs)
+{
+    auto hardware = *manager.hardware();
+    ++hardware.topologyGeneration;
+    for (auto &physical : hardware.displays) {
+        physical.connectionType = display::DisplayConnectionType::External;
+        hardware.blockedScanouts.emplace(physical.sessionId, "Interrupted driver trial");
+    }
+    ASSERT_TRUE(replaceTestHardware(hardware));
+    int nativeCalls = 0;
+    runtime->setNativeConfigureForTesting([&](const auto &candidate, auto) {
+        ++nativeCalls;
+        for (const auto &item : candidate.displays)
+            EXPECT_FALSE(item.enabled);
+        return display::ConfigurationResult {true, false, {}, std::nullopt};
+    });
+    Spy operations(controller->operationFinished);
+    controller->apply(request(), "topology", -1);
+    ASSERT_TRUE(operations.wait(2000));
+    EXPECT_TRUE(operations.first<1>().succeeded);
+    EXPECT_TRUE(operations.first<1>().degraded);
+    EXPECT_EQ(operations.first<1>().error.affectedDisplays.size(), 2);
+    EXPECT_EQ(nativeCalls, 2);
+    EXPECT_TRUE(manager.applied()->logicalDisplays.empty());
+    EXPECT_EQ(primaryGlobal, nullptr);
+    EXPECT_TRUE(std::ranges::all_of(globals, [](const auto *global) { return global == nullptr; }));
+}
+
+TEST_F(DisplayRuntimeTest, OrdinaryRequestCannotOptIntoHeadlessRecovery)
+{
+    auto candidate = request();
+    for (auto &item : candidate.displays)
+        item.enabled = false;
+    candidate.primary = {};
+    candidate.placements.clear();
+    candidate.allowHeadlessRecovery = true;
+    Spy operations(controller->operationFinished);
+    controller->apply(candidate, "settings", 0);
+    ASSERT_EQ(operations.size(), 1);
+    EXPECT_FALSE(operations.first<1>().succeeded);
+    EXPECT_EQ(operations.first<1>().error.code, display::DisplayErrorCode::NoEnabledOutput);
 }
 
 TEST_F(DisplayRuntimeTest, StableDevicePathReadsLegacyCardPortPreferencesWithoutRewriting)

@@ -2,19 +2,19 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_OSD_LEVEL_TRACK_H_
-#define DOT_SHELL_OSD_LEVEL_TRACK_H_
+#ifndef ORBITAL_SHELL_OSD_LEVEL_TRACK_H_
+#define ORBITAL_SHELL_OSD_LEVEL_TRACK_H_
 
 #include <memory>
 #include <string>
 
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Animation;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class LevelTrack : public ui::View
 {
@@ -50,6 +50,6 @@ private:
     std::unique_ptr<ui::Animation> m_animation;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_OSD_LEVEL_TRACK_H_
+#endif // ORBITAL_SHELL_OSD_LEVEL_TRACK_H_

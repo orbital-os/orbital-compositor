@@ -16,8 +16,8 @@
 
 #include <gtest/gtest.h>
 
-using namespace dot;
-using namespace dot::auth;
+using namespace orbital;
+using namespace orbital::auth;
 using base::json::Value;
 
 TEST(GreetdBackendTest, CancellationAcknowledgementCannotAuthenticate)

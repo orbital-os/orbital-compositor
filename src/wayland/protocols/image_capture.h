@@ -16,23 +16,23 @@ struct wl_display;
 struct wl_global;
 struct wl_resource;
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class CaptureSource;
 }
 
-namespace dot::render {
+namespace orbital::render {
 class Renderer;
 }
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::ui {
+namespace orbital::ui {
 class Bitmap;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class ImageCaptureManager
 {
@@ -110,4 +110,4 @@ private:
     wl_global *m_copyGlobal = nullptr;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

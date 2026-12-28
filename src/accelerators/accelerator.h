@@ -5,8 +5,8 @@
 // Upstream: chromium/src/ui/base/accelerators/accelerator.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_H_
-#define DOT_ACCELERATORS_ACCELERATOR_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_H_
 
 #include <cstddef>
 #include <cstdint>
@@ -16,7 +16,7 @@
 #include <string>
 #include <string_view>
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 enum Modifier : uint32_t {
     NoModifier = 0,
@@ -125,16 +125,16 @@ uint32_t positionalUsKeysym(uint32_t evdevCode, uint32_t layoutKeysym);
 bool isModifierKeysym(uint32_t keysym);
 bool isFunctionKeysym(uint32_t keysym);
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
 namespace std {
 template<>
-struct hash<dot::accelerators::Accelerator> {
-    size_t operator()(const dot::accelerators::Accelerator &accelerator) const
+struct hash<orbital::accelerators::Accelerator> {
+    size_t operator()(const orbital::accelerators::Accelerator &accelerator) const
     {
         return accelerator.hash();
     }
 };
 } // namespace std
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_H_

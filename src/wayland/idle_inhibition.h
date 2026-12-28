@@ -9,11 +9,11 @@
 #include "base/signal.h"
 #include "base/weak_ptr.h"
 
-namespace dot::input {
+namespace orbital::input {
 class InputManager;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 // Wayland inhibitors and the org.freedesktop.ScreenSaver service share this count.
 class IdleInhibition
@@ -43,4 +43,4 @@ private:
     bool m_ignored = false;
     base::WeakPtrFactory<IdleInhibition> m_weakFactory {this};
 };
-} // namespace dot::wayland
+} // namespace orbital::wayland

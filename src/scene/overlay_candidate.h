@@ -8,8 +8,8 @@
 //               overlay_strategy_single_on_top.cc
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_SCENE_OVERLAY_CANDIDATE_H_
-#define DOT_SCENE_OVERLAY_CANDIDATE_H_
+#ifndef ORBITAL_SCENE_OVERLAY_CANDIDATE_H_
+#define ORBITAL_SCENE_OVERLAY_CANDIDATE_H_
 
 #include <memory>
 #include <vector>
@@ -20,7 +20,7 @@
 #include "render/sync_fence.h"
 #include "base/geometry.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 class Node;
 void removeOccludedPresentation(Node& root, const base::Size& logicalSize,
@@ -76,6 +76,6 @@ struct OverlayPlan {
 OverlayPlan proposeOverlays(Node& root, const base::Size& outputSize, size_t maxOverlays,
                             double outputScale = 1);
 
-} // namespace dot::scene
+} // namespace orbital::scene
 
-#endif // DOT_SCENE_OVERLAY_CANDIDATE_H_
+#endif // ORBITAL_SCENE_OVERLAY_CANDIDATE_H_

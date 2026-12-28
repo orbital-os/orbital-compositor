@@ -23,19 +23,19 @@
 #include "clipboard/selection.h"
 #include "xwayland/selection_bridge.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::input {
+namespace orbital::input {
 class DragOffer;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class WindowManager;
 }
 
-namespace dot::xwayland {
+namespace orbital::xwayland {
 
 // For an X11 drag over a Wayland surface, an XdndAware proxy window is mapped over the output while
 // the pointer is off every X11 window.
@@ -130,4 +130,4 @@ private:
     base::WeakPtrFactory<DndBridge> m_weakFactory {this};
 };
 
-} // namespace dot::xwayland
+} // namespace orbital::xwayland

@@ -8,7 +8,7 @@
 #include <cmath>
 #include "base/geometry.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 void setGaussianKernel(const GlProgram &program, float sigma, float stepX, float stepY, int reach)
 {
@@ -54,4 +54,4 @@ void setGaussianClamp(const GlProgram &program, const base::Rect &texels, const 
                 (texels.bottom() - 0.5f) / size.height());
 }
 
-} // namespace dot::render
+} // namespace orbital::render

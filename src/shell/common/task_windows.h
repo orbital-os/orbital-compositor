@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_COMMON_TASK_WINDOWS_H_
-#define DOT_SHELL_COMMON_TASK_WINDOWS_H_
+#ifndef ORBITAL_SHELL_COMMON_TASK_WINDOWS_H_
+#define ORBITAL_SHELL_COMMON_TASK_WINDOWS_H_
 
 #include <cstdint>
 #include <memory>
@@ -14,11 +14,11 @@
 #include "base/signal.h"
 #include "compositor/menu_model.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Bitmap;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 struct TaskWindow {
     uint64_t id = 0;
@@ -91,6 +91,6 @@ public:
     base::Signal<uint64_t> minimizeLanded;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_COMMON_TASK_WINDOWS_H_
+#endif // ORBITAL_SHELL_COMMON_TASK_WINDOWS_H_

@@ -8,8 +8,8 @@
 //               (CreateMergedGpuFenceFromFDs)
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_RENDER_SYNC_FENCE_H_
-#define DOT_RENDER_SYNC_FENCE_H_
+#ifndef ORBITAL_RENDER_SYNC_FENCE_H_
+#define ORBITAL_RENDER_SYNC_FENCE_H_
 
 #include <cstdint>
 #include <optional>
@@ -18,7 +18,7 @@
 
 #include "core/scoped_fd.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 // An invalid fence means nothing to wait for and counts as signalled.
 class SyncFence
@@ -62,6 +62,6 @@ private:
     ScopedFd m_fd;
 };
 
-} // namespace dot::render
+} // namespace orbital::render
 
-#endif // DOT_RENDER_SYNC_FENCE_H_
+#endif // ORBITAL_RENDER_SYNC_FENCE_H_

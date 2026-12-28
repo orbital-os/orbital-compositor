@@ -29,18 +29,18 @@
 #include "shell/menubar/menu_bar.h"
 #include "shell/menubar/wireless_status.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 namespace nm = networkmanager;
 
 static const base::LogCategory cfControlCenter("dot.shell.controlcenter");
 
-static const char kPrivacyService[] = "org.dot.Privacy";
-static const char kPrivacyPath[] = "/org/dot/Privacy";
-static const char kPrivacyInterface[] = "org.dot.Privacy";
+static const char kPrivacyService[] = "org.orbital.Privacy";
+static const char kPrivacyPath[] = "/org/orbital/Privacy";
+static const char kPrivacyInterface[] = "org.orbital.Privacy";
 // Read directly so that showing the switches starts no root process.
-static const char kPrivacyState[] = "/var/lib/dot-privacy/";
+static const char kPrivacyState[] = "/var/lib/orbital-privacy/";
 
 struct PendingJoin {
     std::string accessPoint;
@@ -62,8 +62,8 @@ public:
         , m_bluetooth(bluez::Manager::shared())
         , m_pairedDevices(std::make_unique<bluez::DevicesModel>(m_bluetooth))
         , m_audio(std::make_unique<audio::AudioModel>(audio::AudioObject::Sink, audio::Backend::shared()))
-        , m_appearance(shell->bus(), "org.dot.Services", "/org/dot/Services/Appearance",
-                       "org.dot.Services.Appearance")
+        , m_appearance(shell->bus(), "org.orbital.Services", "/org/orbital/Services/Appearance",
+                       "org.orbital.Services.Appearance")
         , m_privacy(dbus::Connection::system(), kPrivacyService, kPrivacyPath, kPrivacyInterface)
     {
         const auto notify = [this] { scheduleChanged(); };
@@ -502,4 +502,4 @@ std::unique_ptr<ControlCenterServices> createSessionServices(Shell *shell, MenuB
     return std::make_unique<SessionServices>(shell, menuBar, notifications);
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

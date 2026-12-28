@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_INPUT_KEY_TRANSLATOR_H_
-#define DOT_INPUT_KEY_TRANSLATOR_H_
+#ifndef ORBITAL_INPUT_KEY_TRANSLATOR_H_
+#define ORBITAL_INPUT_KEY_TRANSLATOR_H_
 
 #include <cstdint>
 #include <functional>
@@ -15,7 +15,7 @@
 
 #include "input/types.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class XkbTracker;
 
@@ -113,6 +113,6 @@ private:
     bool m_secondaryClick = false;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
-#endif // DOT_INPUT_KEY_TRANSLATOR_H_
+#endif // ORBITAL_INPUT_KEY_TRANSLATOR_H_

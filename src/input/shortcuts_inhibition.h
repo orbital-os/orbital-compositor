@@ -2,14 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_INPUT_SHORTCUTS_INHIBITION_H_
-#define DOT_INPUT_SHORTCUTS_INHIBITION_H_
+#ifndef ORBITAL_INPUT_SHORTCUTS_INHIBITION_H_
+#define ORBITAL_INPUT_SHORTCUTS_INHIBITION_H_
 
 #include <map>
 
 #include "compositor/surface_observer.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class Seat;
 
@@ -58,6 +58,6 @@ private:
     bool m_permitted = true;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
-#endif // DOT_INPUT_SHORTCUTS_INHIBITION_H_
+#endif // ORBITAL_INPUT_SHORTCUTS_INHIBITION_H_

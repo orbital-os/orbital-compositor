@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_SECRETS_SECRET_DIALOG_H_
-#define DOT_SHELL_SECRETS_SECRET_DIALOG_H_
+#ifndef ORBITAL_SHELL_SECRETS_SECRET_DIALOG_H_
+#define ORBITAL_SHELL_SECRETS_SECRET_DIALOG_H_
 
 #include <functional>
 #include <memory>
@@ -12,12 +12,12 @@
 
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogButton;
 class Label;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Shell;
 class ShellWindow;
@@ -78,6 +78,6 @@ private:
     Frame *m_frame = nullptr;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_SECRETS_SECRET_DIALOG_H_
+#endif // ORBITAL_SHELL_SECRETS_SECRET_DIALOG_H_

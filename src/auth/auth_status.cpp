@@ -13,7 +13,7 @@
 #include "shell/menubar/status_icon.h"
 #include "shell/menubar/wireless_status.h"
 
-namespace dot::auth {
+namespace orbital::auth {
 
 namespace {
 
@@ -109,4 +109,4 @@ void AuthStatus::layout()
     }
 }
 
-} // namespace dot::auth
+} // namespace orbital::auth

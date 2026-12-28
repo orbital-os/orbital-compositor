@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_MENUBAR_APPLICATION_MENU_H_
-#define DOT_SHELL_MENUBAR_APPLICATION_MENU_H_
+#ifndef ORBITAL_SHELL_MENUBAR_APPLICATION_MENU_H_
+#define ORBITAL_SHELL_MENUBAR_APPLICATION_MENU_H_
 
 #include <chrono>
 #include <cstdint>
@@ -17,7 +17,7 @@
 #include "base/timer.h"
 #include "compositor/menu_model.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class AppMenuRegistrar;
 class TaskManager;
@@ -99,6 +99,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_MENUBAR_APPLICATION_MENU_H_
+#endif // ORBITAL_SHELL_MENUBAR_APPLICATION_MENU_H_

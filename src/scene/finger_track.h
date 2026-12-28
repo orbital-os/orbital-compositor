@@ -2,13 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SCENE_FINGER_TRACK_H_
-#define DOT_SCENE_FINGER_TRACK_H_
+#ifndef ORBITAL_SCENE_FINGER_TRACK_H_
+#define ORBITAL_SCENE_FINGER_TRACK_H_
 
 #include <deque>
 #include <optional>
 
-namespace dot::scene::motion {
+namespace orbital::scene::motion {
 
 // Positions are in the caller's unit; velocities are that unit per second.
 class FingerTrack
@@ -55,6 +55,6 @@ private:
     std::deque<Sample> m_samples;
 };
 
-} // namespace dot::scene::motion
+} // namespace orbital::scene::motion
 
-#endif // DOT_SCENE_FINGER_TRACK_H_
+#endif // ORBITAL_SCENE_FINGER_TRACK_H_

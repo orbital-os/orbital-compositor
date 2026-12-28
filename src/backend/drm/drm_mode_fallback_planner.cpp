@@ -11,7 +11,7 @@
 #include <deque>
 #include <set>
 
-namespace dot::backend {
+namespace orbital::backend {
 namespace {
 
 std::vector<DrmModeCandidate> sortedModes(const DrmFallbackHead &head)
@@ -90,4 +90,4 @@ DrmModeFallbackPlanner::choose(const std::vector<DrmFallbackHead> &heads, Tester
     return std::nullopt;
 }
 
-} // namespace dot::backend
+} // namespace orbital::backend

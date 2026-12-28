@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/display.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_COMPOSITOR_COMPOSITOR_H_
-#define DOT_COMPOSITOR_COMPOSITOR_H_
+#ifndef ORBITAL_COMPOSITOR_COMPOSITOR_H_
+#define ORBITAL_COMPOSITOR_COMPOSITOR_H_
 
 #include <cstdint>
 #include <memory>
@@ -20,19 +20,19 @@
 
 #include "compositor/output_scale.h"
 
-namespace dot::render {
+namespace orbital::render {
 class DmaBufDevice;
 class PresentationSubmission;
 class Renderer;
 struct DmaBufAttributes;
-} // namespace dot::render
+} // namespace orbital::render
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 class SurfaceNode;
-} // namespace dot::scene
+} // namespace orbital::scene
 
-namespace dot::compositor {
+namespace orbital::compositor {
 
 class Buffer;
 class ShmPool;
@@ -153,6 +153,6 @@ private:
     int m_placementIndex = 0;
 };
 
-} // namespace dot::compositor
+} // namespace orbital::compositor
 
-#endif // DOT_COMPOSITOR_COMPOSITOR_H_
+#endif // ORBITAL_COMPOSITOR_COMPOSITOR_H_

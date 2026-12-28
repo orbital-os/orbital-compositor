@@ -17,10 +17,10 @@
 #include "compositor/shm_pool.h"
 #include "shm_test_util.h"
 
-using namespace dot;
-using namespace dot::compositor;
-using dot::testsupport::makeMemfd;
-using dot::testsupport::makePool;
+using namespace orbital;
+using namespace orbital::compositor;
+using orbital::testsupport::makeMemfd;
+using orbital::testsupport::makePool;
 
 namespace {
 

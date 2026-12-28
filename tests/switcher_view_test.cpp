@@ -23,7 +23,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace {
 

@@ -8,7 +8,7 @@
 
 #include "display/night_light.h"
 
-using namespace dot;
+using namespace orbital;
 using namespace std::chrono_literals;
 
 namespace {

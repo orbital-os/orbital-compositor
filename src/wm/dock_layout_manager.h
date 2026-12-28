@@ -6,8 +6,8 @@
 // Upstream: chromium/src/ash/shelf/shelf_layout_manager.{h,cc}
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WM_DOCK_LAYOUT_MANAGER_H_
-#define DOT_WM_DOCK_LAYOUT_MANAGER_H_
+#ifndef ORBITAL_WM_DOCK_LAYOUT_MANAGER_H_
+#define ORBITAL_WM_DOCK_LAYOUT_MANAGER_H_
 
 #include <map>
 #include <memory>
@@ -21,7 +21,7 @@
 #include "wm/types.h"
 #include "wm/window_observer.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -84,8 +84,8 @@ public:
     void onWindowTransientParentChanged(Window *window, Window *oldParent) override;
 
 private:
-    void onWindowAdded(dot::wm::Window *window);
-    void onWindowRemoved(dot::wm::Window *window);
+    void onWindowAdded(orbital::wm::Window *window);
+    void onWindowRemoved(orbital::wm::Window *window);
     void onPointerMoved(const base::PointF &location);
 
 private:
@@ -137,6 +137,6 @@ private:
     std::vector<base::Subscription> m_managerSignals;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_DOCK_LAYOUT_MANAGER_H_
+#endif // ORBITAL_WM_DOCK_LAYOUT_MANAGER_H_

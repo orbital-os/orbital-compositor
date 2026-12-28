@@ -9,7 +9,7 @@
 
 #include <xf86drm.h>
 
-namespace dot::backend {
+namespace orbital::backend {
 
 bool isDesktopOutput(const ConnectorInfo& connector)
 {
@@ -143,4 +143,4 @@ std::string connectorName(uint32_t type, uint32_t typeId)
     return std::string(name ? name : "Unknown") + '-' + std::to_string(typeId);
 }
 
-} // namespace dot::backend
+} // namespace orbital::backend

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_SCREENSHOT_SCREEN_GRABBER_H_
-#define DOT_SHELL_SCREENSHOT_SCREEN_GRABBER_H_
+#ifndef ORBITAL_SHELL_SCREENSHOT_SCREEN_GRABBER_H_
+#define ORBITAL_SHELL_SCREENSHOT_SCREEN_GRABBER_H_
 
 #include <cstdint>
 #include <functional>
@@ -13,20 +13,20 @@
 
 #include "ui/bitmap.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 class ForeignToplevelList;
 class ImageCaptureManager;
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class CaptureSource;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ScreenGrabber
 {
@@ -55,6 +55,6 @@ std::unique_ptr<ScreenGrabber> createScreenGrabber(wayland::ImageCaptureManager 
 // From its buffer orientation and its wl_output transform.
 ui::Bitmap uprightImage(const ui::Bitmap &image, uint32_t transform);
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_SCREENSHOT_SCREEN_GRABBER_H_
+#endif // ORBITAL_SHELL_SCREENSHOT_SCREEN_GRABBER_H_

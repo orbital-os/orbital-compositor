@@ -6,7 +6,7 @@
 
 #include "backend/drm/drm_selection.h"
 
-using namespace dot::backend;
+using namespace orbital::backend;
 
 namespace {
 

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SCENE_SCENE_H_
-#define DOT_SCENE_SCENE_H_
+#ifndef ORBITAL_SCENE_SCENE_H_
+#define ORBITAL_SCENE_SCENE_H_
 
 #include <memory>
 
@@ -11,7 +11,7 @@
 #include "scene/node.h"
 #include "base/geometry.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 class Scene
 {
@@ -53,6 +53,6 @@ private:
     render::Color m_background;
 };
 
-} // namespace dot::scene
+} // namespace orbital::scene
 
-#endif // DOT_SCENE_SCENE_H_
+#endif // ORBITAL_SCENE_SCENE_H_

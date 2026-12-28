@@ -5,23 +5,23 @@
 // Upstream: chromium/src/ash/accelerators/accelerator_commands.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_COMMANDS_H_
-#define DOT_ACCELERATORS_ACCELERATOR_COMMANDS_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_COMMANDS_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_COMMANDS_H_
 
 #include "accelerators/accelerator_actions.h"
 
-namespace dot::session {
+namespace orbital::session {
 class ScreenSaverService;
 class SessionController;
-} // namespace dot::session
+} // namespace orbital::session
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 class WindowCycleController;
 class WindowManager;
-} // namespace dot::wm
+} // namespace orbital::wm
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 class AcceleratorDelegate;
 
@@ -89,6 +89,6 @@ void keyboardBrightnessDown(const CommandContext &context);
 void keyboardBrightnessUp(const CommandContext &context);
 
 } // namespace commands
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_COMMANDS_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_COMMANDS_H_

@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/seat.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_INPUT_SEAT_H_
-#define DOT_INPUT_SEAT_H_
+#ifndef ORBITAL_INPUT_SEAT_H_
+#define ORBITAL_INPUT_SEAT_H_
 
 #include <functional>
 #include <map>
@@ -28,15 +28,15 @@
 #include "input/key_translator.h"
 #include "input/xkb_tracker.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Compositor;
 }
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::input {
+namespace orbital::input {
 
 class Keyboard;
 class Pointer;
@@ -326,6 +326,6 @@ private:
     std::set<uint32_t> m_suppressedKeys;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
-#endif // DOT_INPUT_SEAT_H_
+#endif // ORBITAL_INPUT_SEAT_H_

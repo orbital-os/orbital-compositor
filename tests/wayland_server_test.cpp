@@ -22,7 +22,7 @@
 #include <string>
 #include <thread>
 
-namespace dot::wayland {
+namespace orbital::wayland {
 namespace {
 
 // Runs the client on its own thread; the server dispatches on the main thread.
@@ -119,8 +119,8 @@ TEST_F(WaylandServerTest, AddSocketAutoPicksAName)
 
 TEST_F(WaylandServerTest, AddSocketHonoursAnExplicitName)
 {
-    ASSERT_TRUE(m_server->addSocket("dot-test-0"));
-    EXPECT_EQ("dot-test-0", m_server->socketName());
+    ASSERT_TRUE(m_server->addSocket("orbital-test-0"));
+    EXPECT_EQ("orbital-test-0", m_server->socketName());
 }
 
 TEST_F(WaylandServerTest, EventLoopFdIsExposedOnlyWithADisplay)
@@ -253,12 +253,12 @@ TEST_F(WaylandServerTest, FlushDoesNotCrashDuringClientDisconnect)
 }
 
 } // namespace
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
 TEST(ClientRect, EdgesStayWithinRangeAndNegativeSizesAreEmpty)
 {
-    using dot::base::Rect;
-    using dot::wayland::clientRect;
+    using orbital::base::Rect;
+    using orbital::wayland::clientRect;
     EXPECT_EQ(clientRect(10, 20, 30, 40), Rect(10, 20, 30, 40));
     EXPECT_EQ(clientRect(-5, -6, 10, 12), Rect(-5, -6, 10, 12));
     EXPECT_TRUE(clientRect(10, 20, -30, 40).isEmpty());

@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/keyboard.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_INPUT_KEYBOARD_H_
-#define DOT_INPUT_KEYBOARD_H_
+#ifndef ORBITAL_INPUT_KEYBOARD_H_
+#define ORBITAL_INPUT_KEYBOARD_H_
 
 #include <memory>
 #include <set>
@@ -16,7 +16,7 @@
 #include "input/seat_observer.h"
 #include "input/types.h"
 
-namespace dot::input {
+namespace orbital::input {
 
 class Seat;
 
@@ -58,6 +58,6 @@ private:
     KeyboardDelegate::PressedKeys m_pressedKeys;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
-#endif // DOT_INPUT_KEYBOARD_H_
+#endif // ORBITAL_INPUT_KEYBOARD_H_

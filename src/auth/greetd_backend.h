@@ -2,17 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_AUTH_GREETD_BACKEND_H
-#define DOT_AUTH_GREETD_BACKEND_H
+#ifndef ORBITAL_AUTH_GREETD_BACKEND_H
+#define ORBITAL_AUTH_GREETD_BACKEND_H
 #include "auth/auth_backend.h"
 #include "base/json.h"
 #include "base/timer.h"
 
-namespace dot::base {
+namespace orbital::base {
 class EventLoop;
 }
 
-namespace dot::auth {
+namespace orbital::auth {
 class GreetdBackend : public AuthBackend
 {
 public:
@@ -59,5 +59,5 @@ private:
     bool m_sessionOpen = false;
     bool m_retry = false;
 };
-} // namespace dot::auth
+} // namespace orbital::auth
 #endif

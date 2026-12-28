@@ -19,7 +19,7 @@
 #include <cerrno>
 #include <cstring>
 
-namespace dot::render {
+namespace orbital::render {
 
 namespace {
 
@@ -104,4 +104,4 @@ SyncFence SyncFence::merge(std::vector<SyncFence> fences)
     return merged;
 }
 
-} // namespace dot::render
+} // namespace orbital::render

@@ -11,11 +11,11 @@
 #include "accelerators/hot_corner_settings.h"
 #include "base/geometry.h"
 
-namespace dot::input {
+namespace orbital::input {
 class Seat;
-} // namespace dot::input
+} // namespace orbital::input
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 // Only the outer corners of the whole layout count. A corner fires once per visit.
 class HotCornerController
@@ -53,4 +53,4 @@ private:
     base::PointF m_lastPosition {-1e9, -1e9};
 };
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators

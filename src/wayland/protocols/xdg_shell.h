@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/wayland/xdg_shell.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_XDG_SHELL_H_
-#define DOT_WAYLAND_PROTOCOLS_XDG_SHELL_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_XDG_SHELL_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_XDG_SHELL_H_
 
 #include <wayland-server-core.h>
 
@@ -16,20 +16,20 @@
 
 #include "base/geometry.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Compositor;
 }
 
-namespace dot::input {
+namespace orbital::input {
 class Seat;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class ShellSurface;
 class WindowManager;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class SerialTracker;
 
@@ -92,6 +92,6 @@ ParentlessPopupResult adoptParentlessPopup(wl_resource* popupResource, wm::Shell
                                            const base::Point& anchorOffset,
                                            const std::function<bool(wm::ShellSurface*, const base::Rect&)>& adopt);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_XDG_SHELL_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_XDG_SHELL_H_

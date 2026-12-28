@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WM_WORK_AREA_H_
-#define DOT_WM_WORK_AREA_H_
+#ifndef ORBITAL_WM_WORK_AREA_H_
+#define ORBITAL_WM_WORK_AREA_H_
 
 #include <map>
 #include <string>
@@ -11,7 +11,7 @@
 #include "base/geometry.h"
 #include "wm/types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 // Keys are opaque tokens owned by the caller.
 class ExclusiveZones
@@ -41,6 +41,6 @@ private:
     std::map<const void*, Zone> m_zones;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_WORK_AREA_H_
+#endif // ORBITAL_WM_WORK_AREA_H_

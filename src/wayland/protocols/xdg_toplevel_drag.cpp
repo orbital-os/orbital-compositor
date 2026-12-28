@@ -15,7 +15,7 @@
 #include "wm/shell_surface.h"
 #include "wm/toplevel_drag.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 namespace {
 
@@ -100,4 +100,4 @@ wl_global *createXdgToplevelDragGlobal(wl_display *display, wm::WindowManager *w
                             &bindXdgToplevelDragManager);
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

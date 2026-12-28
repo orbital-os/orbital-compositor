@@ -29,7 +29,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::switcher {
+namespace orbital::switcher {
 
 namespace {
 
@@ -491,4 +491,4 @@ void SwitcherView::releaseRenderResources()
         m_panelTexture->releaseRenderResources();
 }
 
-} // namespace dot::switcher
+} // namespace orbital::switcher

@@ -23,7 +23,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static const char kDefaultWallpaper[] = "/usr/share/backgrounds/dot-linux/default.jpg";
 static const char kDefaultBackgroundColor[] = "#2B8ADA";
@@ -486,4 +486,4 @@ std::shared_ptr<compositor::CaptureSource> Wallpaper::desktopCaptureSource(wm::W
     return screen.captureSource;
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

@@ -5,8 +5,8 @@
 // The pause follows remoting/host/remote_input_filter.cc at Chromium revision
 // 8abbac30b9cf2fe976422c58c000c94685648b65.
 
-#ifndef DOT_COMPUTER_CONTROL_CONTROLLER_H_
-#define DOT_COMPUTER_CONTROL_CONTROLLER_H_
+#ifndef ORBITAL_COMPUTER_CONTROL_CONTROLLER_H_
+#define ORBITAL_COMPUTER_CONTROL_CONTROLLER_H_
 
 #include <chrono>
 #include <cstdint>
@@ -24,13 +24,13 @@
 #include "input/types.h"
 #include "input/xkb_tracker.h"
 
-namespace dot::input {
+namespace orbital::input {
 class InputManager;
 }
 
-namespace dot::computer_control {
+namespace orbital::computer_control {
 
-// The values are dot_computer_control_v1's.
+// The values are orbital_computer_control_v1's.
 enum class RevokeReason : uint32_t {
     Denied = 0,
     Stopped = 1,
@@ -48,7 +48,7 @@ enum class Rejection : uint32_t {
 };
 
 struct WindowInfo {
-    // The value is dot_computer_control_v1's window_state.
+    // The value is orbital_computer_control_v1's window_state.
     enum Flag : uint32_t {
         Active = 1,
         Minimized = 2,
@@ -247,6 +247,6 @@ private:
     std::map<uint32_t, uint64_t> m_handleWindows;
 };
 
-} // namespace dot::computer_control
+} // namespace orbital::computer_control
 
-#endif // DOT_COMPUTER_CONTROL_CONTROLLER_H_
+#endif // ORBITAL_COMPUTER_CONTROL_CONTROLLER_H_

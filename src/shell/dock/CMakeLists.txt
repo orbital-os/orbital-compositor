@@ -1,4 +1,4 @@
-add_library(dot-shell-dock STATIC
+add_library(orbital-shell-dock STATIC
     dock.cpp
     dock.h
     dock_model.cpp
@@ -10,4 +10,4 @@ add_library(dot-shell-dock STATIC
     trash_monitor.cpp
     trash_monitor.h
 )
-target_link_libraries(dot-shell-dock PUBLIC dot-shell-common)
+target_link_libraries(orbital-shell-dock PUBLIC orbital-shell-common)

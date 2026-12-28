@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_COMMON_SERVICE_OWNER_H_
-#define DOT_SHELL_COMMON_SERVICE_OWNER_H_
+#ifndef ORBITAL_SHELL_COMMON_SERVICE_OWNER_H_
+#define ORBITAL_SHELL_COMMON_SERVICE_OWNER_H_
 
 #include <functional>
 #include <string>
@@ -11,7 +11,7 @@
 
 #include "base/dbus.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // The session's services are not D-Bus activatable and start after the
 // compositor: `appeared` runs each time `name` gets an owner.
@@ -26,6 +26,6 @@ inline base::dbus::NameWatch followServiceOwner(base::dbus::Connection *bus, con
     });
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_COMMON_SERVICE_OWNER_H_
+#endif // ORBITAL_SHELL_COMMON_SERVICE_OWNER_H_

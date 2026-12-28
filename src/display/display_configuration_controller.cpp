@@ -13,7 +13,7 @@
 #include "base/uuid.h"
 #include "core/main_loop.h"
 
-namespace dot::display {
+namespace orbital::display {
 namespace {
 
 const DisplaySnapshot *snapshotForId(const HardwareSnapshot &hardware, const DisplayId &id)
@@ -80,6 +80,7 @@ std::string DisplayConfigurationController::test(const DisplayConfiguration &req
     const uint64_t revision = m_manager->applied() ? m_manager->applied()->revision : 0;
     auto exact = request;
     exact.allowModeFallback = false;
+    exact.allowHeadlessRecovery = false;
     m_configurator.test(*m_manager->hardware(), revision, exact,
                         [this, token](ConfigurationResult result) mutable {
                             finish(token, std::move(result));
@@ -113,6 +114,7 @@ std::string DisplayConfigurationController::apply(const DisplayConfiguration &re
     const auto previous = *m_manager->applied();
     auto exactRequest = request;
     exactRequest.allowModeFallback = owner == "topology" && timeoutMs < 0;
+    exactRequest.allowHeadlessRecovery = false;
     const auto validated = DisplayConfigurationValidator::validateExtended(
             hardware, previous.revision, exactRequest);
     if (!validated.succeeded) {
@@ -384,6 +386,8 @@ DisplayConfigurationController::makeApplied(const HardwareSnapshot &hardware,
                  physical ? physical->connectorName : request.display.value(), bounds, bounds,
                  request.scale, request.rotation, request.display == validated.normalized.primary});
     }
+    applied.headlessRecovery = validated.normalized.allowHeadlessRecovery
+            && applied.logicalDisplays.empty();
     return applied;
 }
 
@@ -393,6 +397,7 @@ DisplayConfigurationController::makeRequest(const HardwareSnapshot &hardware,
 {
     DisplayConfiguration result;
     result.base = {hardware.compositorInstanceId, hardware.topologyGeneration, applied.revision};
+    result.allowHeadlessRecovery = applied.headlessRecovery;
     for (const auto &physical : applied.physicalDisplays) {
         const LogicalDisplay *logical = nullptr;
         for (const auto &candidate : applied.logicalDisplays) {
@@ -418,4 +423,4 @@ DisplayConfigurationController::makeRequest(const HardwareSnapshot &hardware,
     return result;
 }
 
-} // namespace dot::display
+} // namespace orbital::display

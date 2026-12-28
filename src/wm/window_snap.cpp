@@ -4,7 +4,7 @@
 
 #include "wm/window_snap.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 namespace {
 
@@ -107,4 +107,4 @@ const char *toString(SnapType type)
     return "unknown";
 }
 
-} // namespace dot::wm
+} // namespace orbital::wm

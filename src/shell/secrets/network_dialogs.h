@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_SECRETS_NETWORK_DIALOGS_H_
-#define DOT_SHELL_SECRETS_NETWORK_DIALOGS_H_
+#ifndef ORBITAL_SHELL_SECRETS_NETWORK_DIALOGS_H_
+#define ORBITAL_SHELL_SECRETS_NETWORK_DIALOGS_H_
 
 #include <string>
 #include <vector>
@@ -11,12 +11,12 @@
 #include "shell/secrets/network_secret_agent.h"
 #include "shell/secrets/secret_dialog.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class CheckBox;
 class TextField;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Connect stays off until the field holds a valid WEP key or WPA passphrase.
 class WirelessPasswordDialog final : public SecretDialog
@@ -81,6 +81,6 @@ private:
     ui::CheckBox *m_show = nullptr;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_SECRETS_NETWORK_DIALOGS_H_
+#endif // ORBITAL_SHELL_SECRETS_NETWORK_DIALOGS_H_

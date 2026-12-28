@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SESSION_SECURE_CONTAINER_H_
-#define DOT_SESSION_SECURE_CONTAINER_H_
+#ifndef ORBITAL_SESSION_SECURE_CONTAINER_H_
+#define ORBITAL_SESSION_SECURE_CONTAINER_H_
 
 #include <functional>
 #include <memory>
@@ -16,16 +16,16 @@
 #include "base/signal.h"
 #include "ui/bitmap.h"
 
-namespace dot::render {
+namespace orbital::render {
 class Renderer;
 }
 
-namespace dot::scene {
+namespace orbital::scene {
 class ColorNode;
 class Node;
-} // namespace dot::scene
+} // namespace orbital::scene
 
-namespace dot::session {
+namespace orbital::session {
 
 struct SecureOutput {
     std::string name;
@@ -98,7 +98,7 @@ public:
     // Empty for the plain colour.
     const std::string &picture() const { return m_picture; }
 
-    // At the login screen, the copy dot-dm keeps for the account picked.
+    // At the login screen, the copy orbital-dm keeps for the account picked.
     void setSettingsFile(const std::string &path, bool crossfade);
     const std::string &settingsFile() const { return m_settingsFile; }
 
@@ -128,6 +128,6 @@ private:
     mutable std::optional<double> m_start;
 };
 
-} // namespace dot::session
+} // namespace orbital::session
 
-#endif // DOT_SESSION_SECURE_CONTAINER_H_
+#endif // ORBITAL_SESSION_SECURE_CONTAINER_H_

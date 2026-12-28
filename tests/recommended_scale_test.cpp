@@ -6,8 +6,8 @@
 
 #include "display/recommended_scale.h"
 
-using namespace dot::display;
-namespace base = dot::base;
+using namespace orbital::display;
+namespace base = orbital::base;
 
 namespace {
 

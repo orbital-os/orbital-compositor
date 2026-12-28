@@ -25,8 +25,8 @@
 #include "scene/node.h"
 #include "scene/scene.h"
 
-using namespace dot;
-using namespace dot::computer_control;
+using namespace orbital;
+using namespace orbital::computer_control;
 using namespace std::chrono_literals;
 
 namespace {

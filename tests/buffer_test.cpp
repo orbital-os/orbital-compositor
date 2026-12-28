@@ -16,16 +16,16 @@
 #include "scene/surface_node.h"
 #include "shm_test_util.h"
 
-using namespace dot;
-using namespace dot::compositor;
-using dot::testsupport::makePool;
+using namespace orbital;
+using namespace orbital::compositor;
+using orbital::testsupport::makePool;
 
 namespace {
 
 class RetainingBuffer : public Buffer
 {
 public:
-    dot::base::Size size() const override { return {8, 8}; }
+    orbital::base::Size size() const override { return {8, 8}; }
 
     render::PixelFormat format() const override { return render::PixelFormat::Bgra8888; }
 
@@ -60,7 +60,7 @@ protected:
     Compositor m_compositor {m_scene.root()};
     std::vector<std::unique_ptr<Surface>> m_surfaces;
     std::shared_ptr<ShmPool> m_pool = makePool(1024 * 1024);
-    dot::testsupport::FakeRenderer m_renderer;
+    orbital::testsupport::FakeRenderer m_renderer;
 };
 
 TEST_F(BufferTest, ANewBufferOwesNoRelease)

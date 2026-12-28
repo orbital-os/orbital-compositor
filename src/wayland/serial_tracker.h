@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/wayland/serial_tracker.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_SERIAL_TRACKER_H_
-#define DOT_WAYLAND_SERIAL_TRACKER_H_
+#ifndef ORBITAL_WAYLAND_SERIAL_TRACKER_H_
+#define ORBITAL_WAYLAND_SERIAL_TRACKER_H_
 
 #include <array>
 #include <chrono>
@@ -19,7 +19,7 @@
 
 struct wl_display;
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class SerialTracker
 {
@@ -86,6 +86,6 @@ private:
     std::optional<uint32_t> m_keySerial;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_SERIAL_TRACKER_H_
+#endif // ORBITAL_WAYLAND_SERIAL_TRACKER_H_

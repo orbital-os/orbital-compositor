@@ -5,12 +5,12 @@
 // Upstream: chromium/src/components/exo/surface_observer.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_COMPOSITOR_SURFACE_OBSERVER_H_
-#define DOT_COMPOSITOR_SURFACE_OBSERVER_H_
+#ifndef ORBITAL_COMPOSITOR_SURFACE_OBSERVER_H_
+#define ORBITAL_COMPOSITOR_SURFACE_OBSERVER_H_
 
 #include <functional>
 
-namespace dot::compositor {
+namespace orbital::compositor {
 
 class Surface;
 
@@ -38,6 +38,6 @@ public:
     virtual bool onSurfaceStateApplying(Surface* surface) { return true; }
 };
 
-} // namespace dot::compositor
+} // namespace orbital::compositor
 
-#endif // DOT_COMPOSITOR_SURFACE_OBSERVER_H_
+#endif // ORBITAL_COMPOSITOR_SURFACE_OBSERVER_H_

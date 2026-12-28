@@ -2,13 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_DOCK_DOCK_METRICS_H_
-#define DOT_SHELL_DOCK_DOCK_METRICS_H_
+#ifndef ORBITAL_SHELL_DOCK_DOCK_METRICS_H_
+#define ORBITAL_SHELL_DOCK_DOCK_METRICS_H_
 
 #include <algorithm>
 #include <cmath>
 
-namespace dot::shell {
+namespace orbital::shell {
 
 struct DockMetrics {
     static constexpr int kBaseIconSize = 54;
@@ -91,6 +91,6 @@ struct DrawnDockMetrics {
     }
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_DOCK_DOCK_METRICS_H_
+#endif // ORBITAL_SHELL_DOCK_DOCK_METRICS_H_

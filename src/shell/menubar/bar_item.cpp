@@ -11,7 +11,7 @@
 #include "ui/theme.h"
 #include "ui/window.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 ui::Color BarContext::textColor() const
 {
@@ -380,4 +380,4 @@ void BarLabel::layout()
     }
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

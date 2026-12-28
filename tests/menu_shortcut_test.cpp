@@ -10,8 +10,8 @@
 #include "input_test_util.h"
 #include "ui/event.h"
 
-using namespace dot;
-using namespace dot::accelerators;
+using namespace orbital;
+using namespace orbital::accelerators;
 
 namespace {
 

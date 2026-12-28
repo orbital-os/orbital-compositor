@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_CORE_COMPOSITOR_SHELL_H_
-#define DOT_CORE_COMPOSITOR_SHELL_H_
+#ifndef ORBITAL_CORE_COMPOSITOR_SHELL_H_
+#define ORBITAL_CORE_COMPOSITOR_SHELL_H_
 
 #include <memory>
 #include <string>
@@ -47,7 +47,7 @@
 
 struct wl_global;
 
-namespace dot {
+namespace orbital {
 
 namespace backend {
 class DrmBackend;
@@ -312,6 +312,7 @@ private:
     std::optional<ProbedCursor> m_probedCursor;
     bool m_cursorProbed = false;
     bool m_cursorHeld = false;
+    int m_cursorCoverWaits = 0;
     base::Timer m_cursorRelease {mainLoop()};
     base::Timer m_sceneSync {mainLoop()};
     std::string m_compositorInstanceId;
@@ -345,6 +346,6 @@ private:
 };
 
 } // namespace core
-} // namespace dot
+} // namespace orbital
 
-#endif // DOT_CORE_COMPOSITOR_SHELL_H_
+#endif // ORBITAL_CORE_COMPOSITOR_SHELL_H_

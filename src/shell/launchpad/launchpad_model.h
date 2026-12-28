@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_LAUNCHPAD_LAUNCHPAD_MODEL_H_
-#define DOT_SHELL_LAUNCHPAD_LAUNCHPAD_MODEL_H_
+#ifndef ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_MODEL_H_
+#define ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_MODEL_H_
 
 #include <optional>
 #include <set>
@@ -16,7 +16,7 @@
 #include "shell/common/list_model.h"
 #include "shell/common/synced_list.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Applications;
 class ApplicationLauncher;
@@ -159,6 +159,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_MODEL_H_
+#endif // ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_MODEL_H_

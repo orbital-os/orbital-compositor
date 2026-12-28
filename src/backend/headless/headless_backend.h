@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_BACKEND_HEADLESS_BACKEND_H_
-#define DOT_BACKEND_HEADLESS_BACKEND_H_
+#ifndef ORBITAL_BACKEND_HEADLESS_BACKEND_H_
+#define ORBITAL_BACKEND_HEADLESS_BACKEND_H_
 
 #include <memory>
 #include <vector>
@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "base/timer.h"
 
-namespace dot {
+namespace orbital {
 
 namespace compositor {
 class Compositor;
@@ -48,6 +48,6 @@ private:
 };
 
 } // namespace backend
-} // namespace dot
+} // namespace orbital
 
-#endif // DOT_BACKEND_HEADLESS_BACKEND_H_
+#endif // ORBITAL_BACKEND_HEADLESS_BACKEND_H_

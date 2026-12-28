@@ -12,7 +12,7 @@
 #include "wm/window.h"
 #include "wm/window_manager.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 namespace {
 
@@ -225,4 +225,4 @@ void ShowDesktopController::requestFrame()
         compositor->scheduleRepaint();
 }
 
-} // namespace dot::wm
+} // namespace orbital::wm

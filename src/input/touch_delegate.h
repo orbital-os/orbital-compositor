@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/touch_delegate.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_INPUT_TOUCH_DELEGATE_H_
-#define DOT_INPUT_TOUCH_DELEGATE_H_
+#ifndef ORBITAL_INPUT_TOUCH_DELEGATE_H_
+#define ORBITAL_INPUT_TOUCH_DELEGATE_H_
 
 #include <cstdint>
 
@@ -14,11 +14,11 @@
 #include "input/types.h"
 #include "base/geometry.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::input {
+namespace orbital::input {
 
 class Touch;
 
@@ -48,6 +48,6 @@ protected:
     virtual ~TouchDelegate() = default;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
-#endif // DOT_INPUT_TOUCH_DELEGATE_H_
+#endif // ORBITAL_INPUT_TOUCH_DELEGATE_H_

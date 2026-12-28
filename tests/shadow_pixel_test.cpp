@@ -35,8 +35,8 @@
 
 #include "egl_test_util.h"
 
-using namespace dot;
-using namespace dot::decoration;
+using namespace orbital;
+using namespace orbital::decoration;
 
 namespace {
 
@@ -383,7 +383,7 @@ TEST_F(ShadowPixelTest, ActiveInactiveAndTransientOverlapUseWindowStacking)
     }
     scene.render(*renderer);
     image = pixels();
-    const char *artifact = std::getenv("DOT_SHADOW_TEST_IMAGE");
+    const char *artifact = std::getenv("ORBITAL_SHADOW_TEST_IMAGE");
     if (artifact && *artifact) {
         const ui::Bitmap bottomUp = ui::Bitmap::copyOf(image.data(), width, height, width * 4,
                                                        ui::Bitmap::Format::Rgba8888Premultiplied);

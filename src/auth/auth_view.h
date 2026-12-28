@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_AUTH_AUTH_VIEW_H
-#define DOT_AUTH_AUTH_VIEW_H
+#ifndef ORBITAL_AUTH_AUTH_VIEW_H
+#define ORBITAL_AUTH_AUTH_VIEW_H
 
 #include <ctime>
 #include <memory>
@@ -15,13 +15,13 @@
 #include "base/timer.h"
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Animation;
 class ColumnLayout;
 class Window;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::auth {
+namespace orbital::auth {
 
 class AuthController;
 class ChoiceMenu;
@@ -92,6 +92,6 @@ private:
     double m_pickerFrom = 0;
 };
 
-} // namespace dot::auth
+} // namespace orbital::auth
 
-#endif // DOT_AUTH_AUTH_VIEW_H
+#endif // ORBITAL_AUTH_AUTH_VIEW_H

@@ -8,7 +8,7 @@
 #include <cmath>
 #include <map>
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace {
 
@@ -378,4 +378,4 @@ void DockPresentation::changed()
         onChanged();
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

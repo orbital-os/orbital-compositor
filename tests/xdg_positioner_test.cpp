@@ -11,10 +11,10 @@
 #include "base/geometry.h"
 #include "wayland/protocols/xdg_positioner.h"
 
-using dot::base::Point;
-using dot::base::Rect;
-using dot::base::Size;
-using dot::wayland::WaylandPositioner;
+using orbital::base::Point;
+using orbital::base::Rect;
+using orbital::base::Size;
+using orbital::wayland::WaylandPositioner;
 
 namespace {
 

@@ -5,10 +5,10 @@
 // Upstream: chromium/src/ui/wm/core/window_modality_controller.{h,cc}
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WM_WINDOW_MODALITY_CONTROLLER_H_
-#define DOT_WM_WINDOW_MODALITY_CONTROLLER_H_
+#ifndef ORBITAL_WM_WINDOW_MODALITY_CONTROLLER_H_
+#define ORBITAL_WM_WINDOW_MODALITY_CONTROLLER_H_
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -35,6 +35,6 @@ private:
     WindowManager *m_manager = nullptr;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_WINDOW_MODALITY_CONTROLLER_H_
+#endif // ORBITAL_WM_WINDOW_MODALITY_CONTROLLER_H_

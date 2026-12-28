@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/surface.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_COMPOSITOR_SURFACE_H_
-#define DOT_COMPOSITOR_SURFACE_H_
+#ifndef ORBITAL_COMPOSITOR_SURFACE_H_
+#define ORBITAL_COMPOSITOR_SURFACE_H_
 
 #include <cstdint>
 #include <deque>
@@ -28,19 +28,19 @@
 #include "render/presentation.h"
 #include "ui/path.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 class DrmSyncobj;
 class Renderer;
-} // namespace dot::render
+} // namespace orbital::render
 
-namespace dot::scene {
+namespace orbital::scene {
 
 class Node;
 class SurfaceNode;
-} // namespace dot::scene
+} // namespace orbital::scene
 
-namespace dot::compositor {
+namespace orbital::compositor {
 
 class Compositor;
 class SubSurface;
@@ -535,6 +535,6 @@ private:
     std::deque<std::unique_ptr<CommitRequest>> m_heldCommits;
 };
 
-} // namespace dot::compositor
+} // namespace orbital::compositor
 
-#endif // DOT_COMPOSITOR_SURFACE_H_
+#endif // ORBITAL_COMPOSITOR_SURFACE_H_

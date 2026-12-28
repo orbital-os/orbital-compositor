@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WM_WINDOW_FRAME_H_
-#define DOT_WM_WINDOW_FRAME_H_
+#ifndef ORBITAL_WM_WINDOW_FRAME_H_
+#define ORBITAL_WM_WINDOW_FRAME_H_
 
 #include <memory>
 #include <vector>
@@ -13,7 +13,7 @@
 #include "input/types.h"
 #include "wm/types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -72,6 +72,6 @@ public:
     virtual Insets defaultExtents() const = 0;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_WINDOW_FRAME_H_
+#endif // ORBITAL_WM_WINDOW_FRAME_H_

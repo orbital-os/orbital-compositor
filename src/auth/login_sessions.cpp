@@ -20,12 +20,12 @@
 #include "base/settings.h"
 #include "base/strings.h"
 
-namespace dot::auth {
+namespace orbital::auth {
 
 namespace {
 
-const std::string kStatePath = "/var/lib/dot-dm/state.conf";
-const std::string kBackgroundDirectory = "/var/lib/dot-dm/backgrounds";
+const std::string kStatePath = "/var/lib/orbital-dm/state.conf";
+const std::string kBackgroundDirectory = "/var/lib/orbital-dm/backgrounds";
 
 constexpr std::array<std::string_view, 14> kLanguageKeys = {
     "LANG",       "LANGUAGE",   "LC_CTYPE",    "LC_NUMERIC", "LC_TIME",
@@ -328,4 +328,4 @@ std::map<std::string, std::string> currentLanguageEnvironment()
     return variables;
 }
 
-} // namespace dot::auth
+} // namespace orbital::auth

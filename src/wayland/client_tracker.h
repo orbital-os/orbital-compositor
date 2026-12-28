@@ -5,15 +5,15 @@
 // Upstream: chromium/src/components/exo/wayland/client_tracker.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_CLIENT_TRACKER_H_
-#define DOT_WAYLAND_CLIENT_TRACKER_H_
+#ifndef ORBITAL_WAYLAND_CLIENT_TRACKER_H_
+#define ORBITAL_WAYLAND_CLIENT_TRACKER_H_
 
 #include <wayland-server-core.h>
 
 #include <memory>
 #include <unordered_map>
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 // Resources of a wl_client are freed while it is destroyed, so they must not be accessed once that begins.
 class ClientTracker
@@ -52,6 +52,6 @@ private:
     std::unordered_map<wl_client*, std::unique_ptr<ClientListener>> m_clientDestroyedListeners;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_CLIENT_TRACKER_H_
+#endif // ORBITAL_WAYLAND_CLIENT_TRACKER_H_

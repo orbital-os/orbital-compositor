@@ -8,14 +8,14 @@
 
 #include "base/logging.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
 static const base::LogCategory cfPower("dot.shell.power");
 
 PowerActions::PowerActions(dbus::Connection *bus)
-    : m_session(bus, "org.dot.Session", "/Session", "org.dot.Session")
+    : m_session(bus, "org.orbital.Session", "/Session", "org.orbital.Session")
     , m_screenSaver(bus, "org.freedesktop.ScreenSaver", "/ScreenSaver", "org.freedesktop.ScreenSaver")
 {
     m_clear.setSingleShot(true);
@@ -108,4 +108,4 @@ void PowerActions::lockScreen()
     });
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

@@ -5,11 +5,12 @@
 // Upstream: chromium/src/ui/ozone/platform/drm/common/drm_wrapper.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_BACKEND_DRM_DRM_DEVICE_API_H_
-#define DOT_BACKEND_DRM_DRM_DEVICE_API_H_
+#ifndef ORBITAL_BACKEND_DRM_DRM_DEVICE_API_H_
+#define ORBITAL_BACKEND_DRM_DRM_DEVICE_API_H_
 
 #include "base/geometry.h"
 
+#include <string>
 #include <cstdint>
 #include <vector>
 
@@ -17,7 +18,7 @@
 
 struct gbm_device;
 
-namespace dot::backend {
+namespace orbital::backend {
 
 struct AtomicProperty {
     uint32_t objectId = 0;
@@ -81,6 +82,10 @@ public:
     virtual bool createPropertyBlob(const void* data, size_t size, uint32_t* id) = 0;
     virtual void destroyPropertyBlob(uint32_t id) = 0;
 
+    // Driver and node, for the log.
+    virtual std::string description() const { return "unknown device"; }
+
+    // A failed commit leaves the kernel's reason in errno.
     // `flags` are DRM_MODE_ATOMIC_*; `userData` is the page-flip event token
     // and must be null for a TEST_ONLY commit.
     virtual bool atomicCommit(const AtomicRequest& request, uint32_t flags, void* userData) = 0;
@@ -107,6 +112,6 @@ public:
     virtual void unmapDumbBuffer(void* data, uint64_t size) = 0;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
-#endif // DOT_BACKEND_DRM_DRM_DEVICE_API_H_
+#endif // ORBITAL_BACKEND_DRM_DRM_DEVICE_API_H_

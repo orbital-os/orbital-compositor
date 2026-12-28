@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_SCREENSHOT_CAPTURE_TOOLBAR_H_
-#define DOT_SHELL_SCREENSHOT_CAPTURE_TOOLBAR_H_
+#ifndef ORBITAL_SHELL_SCREENSHOT_CAPTURE_TOOLBAR_H_
+#define ORBITAL_SHELL_SCREENSHOT_CAPTURE_TOOLBAR_H_
 
 #include <chrono>
 #include <functional>
@@ -16,17 +16,17 @@
 #include "ui/geometry.h"
 #include "ui/view.h"
 
-namespace dot::audio {
+namespace orbital::audio {
 class AudioModel;
 }
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 class Menu;
 class Window;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class CaptureOverlay;
 class CaptureTooltip;
@@ -191,6 +191,6 @@ private:
     bool m_released = false;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_SCREENSHOT_CAPTURE_TOOLBAR_H_
+#endif // ORBITAL_SHELL_SCREENSHOT_CAPTURE_TOOLBAR_H_

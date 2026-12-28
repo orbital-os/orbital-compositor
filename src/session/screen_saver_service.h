@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::session {
+namespace orbital::session {
 class SessionController;
 
 // A second object at either path fails to register.
@@ -54,4 +54,4 @@ private:
     bool m_registered = false;
     bool m_active;
 };
-} // namespace dot::session
+} // namespace orbital::session

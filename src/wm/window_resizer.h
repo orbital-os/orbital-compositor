@@ -5,13 +5,13 @@
 // Modelled on chromium/src/ash/wm/window_resizer.* and
 // default_window_resizer.* (revision 7acd40ddefff49c9d36144999aafdbb674dbd07a).
 
-#ifndef DOT_WM_WINDOW_RESIZER_H_
-#define DOT_WM_WINDOW_RESIZER_H_
+#ifndef ORBITAL_WM_WINDOW_RESIZER_H_
+#define ORBITAL_WM_WINDOW_RESIZER_H_
 
 #include "base/geometry.h"
 #include "wm/types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -60,6 +60,6 @@ private:
     bool m_movedOrResized = false;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_WINDOW_RESIZER_H_
+#endif // ORBITAL_WM_WINDOW_RESIZER_H_

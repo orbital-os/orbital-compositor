@@ -26,10 +26,10 @@
 #include "ui/theme.h"
 #include "toolkit/compositor_colors.h"
 
-using dot::i18n::tr;
-using dot::i18n::trn;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static ui::Color cardColor()
 {
@@ -911,4 +911,4 @@ void NotificationCentre::disarmClears(std::optional<ui::PointF> windowPoint)
         header->disarmUnless(point);
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

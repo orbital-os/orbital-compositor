@@ -22,11 +22,11 @@
 #include "input/cursor_shape.h"
 #include "input/types.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 class SurfaceNode;
 }
 
-namespace dot::input {
+namespace orbital::input {
 
 class Seat;
 
@@ -238,4 +238,4 @@ private:
     base::WeakPtrFactory<DragController> m_weakFactory {this};
 };
 
-} // namespace dot::input
+} // namespace orbital::input

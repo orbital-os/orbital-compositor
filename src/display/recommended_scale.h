@@ -9,9 +9,9 @@
 
 #include "display/display_types.h"
 
-namespace dot::display {
+namespace orbital::display {
 
 // Snapped to the steps Settings offers.
 compositor::OutputScale recommendedScale(const DisplaySnapshot &display);
 
-} // namespace dot::display
+} // namespace orbital::display

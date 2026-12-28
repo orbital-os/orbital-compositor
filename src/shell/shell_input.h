@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_SHELL_INPUT_H_
-#define DOT_SHELL_SHELL_INPUT_H_
+#ifndef ORBITAL_SHELL_SHELL_INPUT_H_
+#define ORBITAL_SHELL_SHELL_INPUT_H_
 
 #include <cstdint>
 #include <map>
@@ -15,17 +15,17 @@
 #include "base/timer.h"
 #include "ui/event.h"
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::input {
+namespace orbital::input {
 class Keyboard;
 class Pointer;
 class Touch;
-} // namespace dot::input
+} // namespace orbital::input
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Shell;
 class ShellWindow;
@@ -81,6 +81,6 @@ private:
     std::chrono::milliseconds m_repeatInterval {40};
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_SHELL_INPUT_H_
+#endif // ORBITAL_SHELL_SHELL_INPUT_H_

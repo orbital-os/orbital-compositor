@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_NOTIFICATION_NOTIFICATION_CENTRE_H_
-#define DOT_SHELL_NOTIFICATION_NOTIFICATION_CENTRE_H_
+#ifndef ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_CENTRE_H_
+#define ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_CENTRE_H_
 
 #include <functional>
 #include <optional>
@@ -20,12 +20,12 @@
 #include "ui/view.h"
 #include "ui/window.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 class ScrollView;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ClearButton;
 class PillButton;
@@ -235,6 +235,6 @@ private:
     Tween m_opacity;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_CENTRE_H_
+#endif // ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_CENTRE_H_

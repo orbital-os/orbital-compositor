@@ -4,10 +4,10 @@
 
 // Session state follows Ash at revision 7acd40ddefff49c9d36144999aafdbb674dbd07a.
 
-#ifndef DOT_SESSION_SESSION_STATE_H_
-#define DOT_SESSION_SESSION_STATE_H_
+#ifndef ORBITAL_SESSION_SESSION_STATE_H_
+#define ORBITAL_SESSION_SESSION_STATE_H_
 
-namespace dot::session {
+namespace orbital::session {
 
 enum class SessionState {
     Active,
@@ -35,6 +35,6 @@ public:
     virtual void onSessionOutputsChanged() { }
 };
 
-} // namespace dot::session
+} // namespace orbital::session
 
-#endif // DOT_SESSION_SESSION_STATE_H_
+#endif // ORBITAL_SESSION_SESSION_STATE_H_

@@ -12,7 +12,7 @@
 #include "shell/secrets/network_secret_agent.h"
 #include "ui/application.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace {
 
@@ -156,4 +156,4 @@ void SecretPrompts::pairingChanged()
     m_pairing->open();
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

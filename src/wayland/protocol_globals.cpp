@@ -56,7 +56,7 @@
 #include "wayland/security_delegate.h"
 #include "wayland/server.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 ProtocolGlobals::ProtocolGlobals(const Dependencies &dependencies)
     : m_deps(dependencies)
@@ -352,4 +352,4 @@ void ProtocolGlobals::shutdown()
         m_privileged->shutdown();
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_CLIPBOARD_CLIPBOARD_MONITOR_H_
-#define DOT_SHELL_CLIPBOARD_CLIPBOARD_MONITOR_H_
+#ifndef ORBITAL_SHELL_CLIPBOARD_CLIPBOARD_MONITOR_H_
+#define ORBITAL_SHELL_CLIPBOARD_CLIPBOARD_MONITOR_H_
 
 #include <memory>
 #include <string>
@@ -13,12 +13,12 @@
 #include "base/timer.h"
 #include "shell/clipboard/clipboard_store.h"
 
-namespace dot::clipboard {
+namespace orbital::clipboard {
 class DataSource;
 class SelectionController;
-} // namespace dot::clipboard
+} // namespace orbital::clipboard
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // A newer selection cancels a read in progress, so a program that writes the
 // clipboard twice in a row leaves one copy.
@@ -27,10 +27,10 @@ class ClipboardMonitor
 public:
     static constexpr std::chrono::milliseconds kReadDeadline{2000};
     // Carries the history entry's key, so the selection coming back is known.
-    static constexpr const char *kEntryType = "application/x-dot-clipboard-history";
-    // dot-services takes over every selection to keep it after its owner
+    static constexpr const char *kEntryType = "application/x-orbital-clipboard-history";
+    // orbital-services takes over every selection to keep it after its owner
     // quits, except one that carries this.
-    static constexpr const char *kServicesType = "application/x-dot-clipboard";
+    static constexpr const char *kServicesType = "application/x-orbital-clipboard";
 
     explicit ClipboardMonitor(clipboard::SelectionController &selection);
     ~ClipboardMonitor();
@@ -65,6 +65,6 @@ private:
     std::string m_ownKey;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_CLIPBOARD_CLIPBOARD_MONITOR_H_
+#endif // ORBITAL_SHELL_CLIPBOARD_CLIPBOARD_MONITOR_H_

@@ -8,15 +8,15 @@
 
 #include "shell/common/service_owner.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace dbus = base::dbus;
 
 Brightness::Brightness(dbus::Connection *bus)
-    : m_proxy(bus, "org.dot.Services", "/org/dot/Services/Brightness", "org.dot.Services.Brightness")
+    : m_proxy(bus, "org.orbital.Services", "/org/orbital/Services/Brightness", "org.orbital.Services.Brightness")
 {
     m_changed = m_proxy.onSignal("brightnessChanged", [this](const dbus::Message &) { refresh(); });
-    m_owner = followServiceOwner(bus, "org.dot.Services", [this] { refresh(); });
+    m_owner = followServiceOwner(bus, "org.orbital.Services", [this] { refresh(); });
 }
 
 void Brightness::refresh()
@@ -101,4 +101,4 @@ void KeyboardBrightness::setValue(int value)
     m_proxy.send("SetBrightness", int32_t(std::clamp(value, 0, m_maximum)));
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

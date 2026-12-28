@@ -9,7 +9,7 @@
 #include "core/main_loop.h"
 #include "wayland/server_util.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 HeadlessBackend::HeadlessBackend(compositor::Compositor *compositor, int outputCount)
     : m_compositor(compositor)
@@ -53,4 +53,4 @@ void HeadlessBackend::startClock()
     m_clock.start(std::chrono::milliseconds(16));
 }
 
-} // namespace dot::backend
+} // namespace orbital::backend

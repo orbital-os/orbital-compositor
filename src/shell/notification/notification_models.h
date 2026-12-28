@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_NOTIFICATION_NOTIFICATION_MODELS_H_
-#define DOT_SHELL_NOTIFICATION_NOTIFICATION_MODELS_H_
+#ifndef ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_MODELS_H_
+#define ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_MODELS_H_
 
 #include <cstdint>
 #include <set>
@@ -17,13 +17,13 @@
 #include "shell/notification/notification.h"
 #include "shell/notification/notification_server.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class NotificationSettings;
 
 std::string friendlyTime(std::optional<int64_t> created, int64_t nowMs);
 
-// Persisted in ~/.config/dot/notification-history.json, read and written
+// Persisted in ~/.config/orbital/notification-history.json, read and written
 // on the file thread.
 class NotificationHistory : public ListModelSignals
 {
@@ -98,6 +98,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_NOTIFICATION_NOTIFICATION_MODELS_H_
+#endif // ORBITAL_SHELL_NOTIFICATION_NOTIFICATION_MODELS_H_

@@ -5,15 +5,15 @@
 // Upstream: chromium/src/components/exo/wayland/wayland_touch_delegate.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_WAYLAND_TOUCH_DELEGATE_H_
-#define DOT_WAYLAND_PROTOCOLS_WAYLAND_TOUCH_DELEGATE_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_WAYLAND_TOUCH_DELEGATE_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_WAYLAND_TOUCH_DELEGATE_H_
 
 #include <wayland-server-core.h>
 
 #include "clipboard/selection.h"
 #include "input/touch_delegate.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class SerialTracker;
 
@@ -42,6 +42,6 @@ private:
     base::WeakPtr<clipboard::SelectionController> m_selection;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_WAYLAND_TOUCH_DELEGATE_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_WAYLAND_TOUCH_DELEGATE_H_

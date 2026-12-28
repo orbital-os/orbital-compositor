@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_DOCK_MINIMIZED_WINDOWS_H_
-#define DOT_SHELL_DOCK_MINIMIZED_WINDOWS_H_
+#ifndef ORBITAL_SHELL_DOCK_MINIMIZED_WINDOWS_H_
+#define ORBITAL_SHELL_DOCK_MINIMIZED_WINDOWS_H_
 
 #include <chrono>
 #include <cstdint>
@@ -17,11 +17,11 @@
 #include "base/timer.h"
 #include "shell/common/list_model.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Bitmap;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class DockModel;
 class DockSettings;
@@ -78,6 +78,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_DOCK_MINIMIZED_WINDOWS_H_
+#endif // ORBITAL_SHELL_DOCK_MINIMIZED_WINDOWS_H_

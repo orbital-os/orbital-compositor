@@ -6,8 +6,8 @@
 // chromium/src/ash/wm/workspace/workspace_window_resizer.cc (revision
 // 7acd40ddefff49c9d36144999aafdbb674dbd07a).
 
-#ifndef DOT_WM_SNAP_DRAG_CONTROLLER_H_
-#define DOT_WM_SNAP_DRAG_CONTROLLER_H_
+#ifndef ORBITAL_WM_SNAP_DRAG_CONTROLLER_H_
+#define ORBITAL_WM_SNAP_DRAG_CONTROLLER_H_
 
 #include <optional>
 
@@ -15,11 +15,11 @@
 #include "base/timer.h"
 #include "wm/window_snap.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 class SnapPreviewNode;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -65,6 +65,6 @@ private:
     scene::SnapPreviewNode *m_preview = nullptr;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_SNAP_DRAG_CONTROLLER_H_
+#endif // ORBITAL_WM_SNAP_DRAG_CONTROLLER_H_

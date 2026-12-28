@@ -2,14 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_RENDER_CURSOR_SINK_H_
-#define DOT_RENDER_CURSOR_SINK_H_
+#ifndef ORBITAL_RENDER_CURSOR_SINK_H_
+#define ORBITAL_RENDER_CURSOR_SINK_H_
 
 
 #include <cstdint>
 #include "base/geometry.h"
 
-namespace dot::render {
+namespace orbital::render {
 
 // Premultiplied RGBA8888 in increasing address order, matching the compositor's
 // own texture upload format.
@@ -37,6 +37,6 @@ public:
     virtual void moveCursor(const base::PointF& position) = 0;
 };
 
-} // namespace dot::render
+} // namespace orbital::render
 
-#endif // DOT_RENDER_CURSOR_SINK_H_
+#endif // ORBITAL_RENDER_CURSOR_SINK_H_

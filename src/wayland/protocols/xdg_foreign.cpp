@@ -17,11 +17,11 @@
 #include "wayland/server_util.h"
 #include "wm/shell_surface.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 namespace {
 
-using dot::wm::ShellSurface;
+using orbital::wm::ShellSurface;
 
 class ExportedSurface;
 
@@ -328,4 +328,4 @@ wl_global *createXdgImporterV2Global(wl_display *display)
                             &bindXdgImporter);
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

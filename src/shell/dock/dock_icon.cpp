@@ -22,7 +22,7 @@
 #include "ui/painter.h"
 #include "ui/theme.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 static constexpr std::chrono::milliseconds kPressAndHold {800};
 static constexpr double kStartDragDistance = 10;
@@ -681,4 +681,4 @@ void DockIcon::paintThumbnail(ui::Painter &painter, const ui::RectF &slot)
     painter.restore();
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

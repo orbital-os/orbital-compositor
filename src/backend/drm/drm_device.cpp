@@ -15,12 +15,13 @@
 
 #include <algorithm>
 #include <cerrno>
+#include <cstdlib>
 #include <cstring>
 #include <string_view>
 
 #include "core/logging.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 namespace {
 
@@ -48,8 +49,12 @@ DrmDevice::DrmDevice(int fd, gbm_device *gbm)
                                     version->name ? size_t(std::max(version->name_len, 0)) : 0);
         m_cursorWaitsForFlips = name == "nvidia-drm";
         m_flipTimesMarkRefresh = name == "nvidia-drm";
+        m_description = name;
         drmFreeVersion(version);
     }
+    char *path = drmGetDeviceNameFromFd2(m_fd);
+    m_description += std::string(" on ") + (path ? path : "unknown node");
+    std::free(path);
 }
 
 DrmDevice::~DrmDevice() = default;
@@ -165,7 +170,22 @@ bool DrmDevice::atomicCommit(const AtomicRequest& request, uint32_t flags, void*
 
     const int result = built ? drmModeAtomicCommit(m_fd, atomic, flags, userData) : -EINVAL;
     drmModeAtomicFree(atomic);
-    return result == 0;
+    if (result == 0)
+        return true;
+    // A test without a modeset only probes hardware planes and fails routinely;
+    // DrmOutput reports failed flips, naming the output.
+    const bool modeset = flags & DRM_MODE_ATOMIC_ALLOW_MODESET;
+    const bool test = flags & DRM_MODE_ATOMIC_TEST_ONLY;
+    if (modeset) {
+        CF_WARNING(cfDrm).printf("Atomic %s on %s failed: %s (errno %d)",
+                                 test ? "modeset test" : "modeset", m_description.c_str(),
+                                 std::strerror(-result), -result);
+    } else if (test) {
+        CF_DEBUG(cfDrm).printf("Atomic plane test on %s failed: %s (errno %d)",
+                               m_description.c_str(), std::strerror(-result), -result);
+    }
+    errno = -result;
+    return false;
 }
 
 bool DrmDevice::setCursor(uint32_t crtcId, uint32_t handle, const base::Size& size,
@@ -229,4 +249,4 @@ void DrmDevice::unmapDumbBuffer(void* data, uint64_t size)
         munmap(data, size);
 }
 
-} // namespace dot::backend
+} // namespace orbital::backend

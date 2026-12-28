@@ -15,11 +15,11 @@ struct wl_display;
 struct wl_global;
 struct wl_resource;
 
-namespace dot::wm {
+namespace orbital::wm {
 class WindowManager;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 struct WaylandSeat;
 
@@ -54,4 +54,4 @@ private:
 
 wl_global *createXdgActivationGlobal(wl_display *display, WaylandXdgActivation *activation);
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_TESTS_FAKE_RENDERER_H_
-#define DOT_TESTS_FAKE_RENDERER_H_
+#ifndef ORBITAL_TESTS_FAKE_RENDERER_H_
+#define ORBITAL_TESTS_FAKE_RENDERER_H_
 
 #include <algorithm>
 #include <cstring>
@@ -14,7 +14,7 @@
 #include "render/renderer.h"
 #include "base/region.h"
 
-namespace dot::testsupport {
+namespace orbital::testsupport {
 
 class FakeTexture : public render::Texture
 {
@@ -172,6 +172,6 @@ public:
     std::vector<render::ShadowLobe> lastShadowLobes;
 };
 
-} // namespace dot::testsupport
+} // namespace orbital::testsupport
 
-#endif // DOT_TESTS_FAKE_RENDERER_H_
+#endif // ORBITAL_TESTS_FAKE_RENDERER_H_

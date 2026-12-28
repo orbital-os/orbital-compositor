@@ -16,7 +16,7 @@
 #include "base/strings.h"
 #include "input/xkb_tracker.h"
 
-namespace dot::input {
+namespace orbital::input {
 namespace {
 
 enum Role : uint32_t {
@@ -103,7 +103,7 @@ uint32_t defaultCode(ModifierKind kind)
 bool isTerminal(std::string_view applicationId)
 {
     static const std::set<std::string, std::less<>> terminals = {
-            "dot-terminal",
+            "orbital-terminal",
             "alacritty",
             "kitty",
             "foot",
@@ -498,4 +498,4 @@ std::vector<uint32_t> KeyTranslator::deliveredKeys() const
     return keys;
 }
 
-} // namespace dot::input
+} // namespace orbital::input

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_MENUBAR_STATUS_ITEMS_VIEW_H_
-#define DOT_SHELL_MENUBAR_STATUS_ITEMS_VIEW_H_
+#ifndef ORBITAL_SHELL_MENUBAR_STATUS_ITEMS_VIEW_H_
+#define ORBITAL_SHELL_MENUBAR_STATUS_ITEMS_VIEW_H_
 
 #include <functional>
 #include <vector>
@@ -12,16 +12,16 @@
 #include "shell/menubar/bar_item.h"
 #include "ui/view.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 class StatusItem;
 class StatusItems;
-} // namespace dot::wm
+} // namespace orbital::wm
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class StatusItemSlot;
 
-// Items from dot_status_item_v1, in the window manager's order, newest
+// Items from orbital_status_item_v1, in the window manager's order, newest
 // leftmost.
 class StatusItemsView : public ui::View
 {
@@ -65,6 +65,6 @@ private:
     wm::StatusItem *m_item;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_MENUBAR_STATUS_ITEMS_VIEW_H_
+#endif // ORBITAL_SHELL_MENUBAR_STATUS_ITEMS_VIEW_H_

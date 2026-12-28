@@ -6,7 +6,7 @@
 
 #include "base/paths.h"
 
-namespace dot {
+namespace orbital {
 
 namespace {
 
@@ -34,4 +34,4 @@ void setConfigHomeForTesting(std::string configHome)
     testConfigHome() = std::move(configHome);
 }
 
-} // namespace dot
+} // namespace orbital

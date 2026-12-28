@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_COMMON_RUNNING_APPLICATIONS_H_
-#define DOT_SHELL_COMMON_RUNNING_APPLICATIONS_H_
+#ifndef ORBITAL_SHELL_COMMON_RUNNING_APPLICATIONS_H_
+#define ORBITAL_SHELL_COMMON_RUNNING_APPLICATIONS_H_
 
 #include <cstdint>
 #include <map>
@@ -14,18 +14,18 @@
 #include "base/signal.h"
 #include "shell/common/applications.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class TaskManager;
 
-// Each owns org.dot.Application.<id> on the session bus while it runs;
-// /org/dot/Application holds its AppId and ShowsInDock.
+// Each owns org.orbital.Application.<id> on the session bus while it runs;
+// /org/orbital/Application holds its AppId and ShowsInDock.
 class RunningApplications
 {
 public:
-    static constexpr const char *kNamePrefix = "org.dot.Application.";
-    static constexpr const char *kPath = "/org/dot/Application";
-    static constexpr const char *kInterface = "org.dot.Application";
+    static constexpr const char *kNamePrefix = "org.orbital.Application.";
+    static constexpr const char *kPath = "/org/orbital/Application";
+    static constexpr const char *kInterface = "org.orbital.Application";
 
     // `bus` may be null; `tasks` must outlive this.
     RunningApplications(base::dbus::Connection *bus, TaskManager &tasks);
@@ -71,6 +71,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_COMMON_RUNNING_APPLICATIONS_H_
+#endif // ORBITAL_SHELL_COMMON_RUNNING_APPLICATIONS_H_

@@ -8,7 +8,7 @@
 
 #include "clipboard/selection.h"
 
-using namespace dot::clipboard;
+using namespace orbital::clipboard;
 
 namespace {
 

@@ -12,7 +12,7 @@
 #include "display/display_layout.h"
 #include "display/display_types.h"
 
-namespace dot::display {
+namespace orbital::display {
 
 class DisplayConfigurationValidator
 {
@@ -26,6 +26,9 @@ public:
 
     static Result validateExtended(const HardwareSnapshot& hardware, uint64_t appliedRevision,
                                    const DisplayConfiguration& requested);
+    static Result withOutputsDisabled(const HardwareSnapshot &hardware, uint64_t revision,
+                                      DisplayConfiguration requested,
+                                      const std::vector<DisplayId> &disabled);
 };
 
-} // namespace dot::display
+} // namespace orbital::display

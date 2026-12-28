@@ -5,12 +5,12 @@
 // Upstream: chromium/src/ui/wm/core/focus_controller.* and base_focus_rules.*
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WM_ACTIVATION_H_
-#define DOT_WM_ACTIVATION_H_
+#ifndef ORBITAL_WM_ACTIVATION_H_
+#define ORBITAL_WM_ACTIVATION_H_
 
 #include <vector>
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 class WindowManager;
@@ -63,6 +63,6 @@ private:
     bool m_updating = false;
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_ACTIVATION_H_
+#endif // ORBITAL_WM_ACTIVATION_H_

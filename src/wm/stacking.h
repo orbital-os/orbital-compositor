@@ -2,12 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_WM_STACKING_H_
-#define DOT_WM_STACKING_H_
+#ifndef ORBITAL_WM_STACKING_H_
+#define ORBITAL_WM_STACKING_H_
 
 #include "wm/types.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -31,6 +31,6 @@ enum class StackingLayer {
 StackingLayer layerFor(WindowRole role, PanelBehavior behavior);
 StackingLayer layerFor(const Window *window);
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_STACKING_H_
+#endif // ORBITAL_WM_STACKING_H_

@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_BACKEND_DRM_DRM_OUTPUT_H_
-#define DOT_BACKEND_DRM_DRM_OUTPUT_H_
+#ifndef ORBITAL_BACKEND_DRM_DRM_OUTPUT_H_
+#define ORBITAL_BACKEND_DRM_DRM_OUTPUT_H_
 
 #include <chrono>
 #include <ctime>
@@ -24,6 +24,7 @@
 #include "core/main_loop.h"
 #include "backend/drm/drm_plane.h"
 #include "backend/drm/drm_properties.h"
+#include "backend/drm/drm_scanout_recovery.h"
 #include "backend/drm/presentation_tracker.h"
 #include "backend/drm/scanout_controller.h"
 #include "render/cursor_sink.h"
@@ -36,14 +37,14 @@
 struct gbm_bo;
 struct gbm_surface;
 
-namespace dot::render {
+namespace orbital::render {
 
 class EglRenderer;
 class EglRenderTarget;
 class Renderer;
-} // namespace dot::render
+} // namespace orbital::render
 
-namespace dot::backend {
+namespace orbital::backend {
 
 class DrmBackend;
 class DrmCursor;
@@ -118,6 +119,7 @@ public:
     // `keepRoute`: the replacement drives the same connector from the same
     // CRTC, so the route stays lit until its first commit.
     bool retireForReprobe(bool connectorExists, bool keepRoute = false);
+    bool keepScanoutOnReprobe(DrmOutput &probed);
 
     const std::string &name() const { return m_config.name; }
 
@@ -144,6 +146,7 @@ public:
     const std::vector<drmModeModeInfo> &modes() const { return m_config.modes; }
 
     bool init(render::EglRenderer *renderer);
+    void initForConfiguration(render::EglRenderer *renderer);
 
     bool enable();
 
@@ -155,8 +158,15 @@ public:
     bool isBlanked() const { return m_blanked; }
 
     bool requiresSoftwareBlanking() const;
+    std::string scanoutBlockReason() const;
 
     void setLinearBuffers(bool linear) { m_linearBuffers = linear; }
+    bool usesLinearBuffers() const { return m_linearBuffers; }
+    bool hasProbedRoute() const { return m_probedRoute; }
+    // Whether frames for another GPU are copied by it rather than imported.
+    void setGpuCopy(bool gpuCopy);
+    bool usesGpuCopy() const { return m_gpuCopy; }
+    bool mayTryGpuCopy() const;
     gbm_surface *createSurface(const base::Size &size) const;
 
     struct Configuration {
@@ -278,6 +288,7 @@ public:
     base::Signal<> destroyed;
 
 private:
+    void initScanout();
     struct SubmittedFrame {
         render::PresentationSubmission presentation;
         std::vector<PlaneContent> planes;
@@ -298,7 +309,11 @@ private:
         SubmittedFrame submitted;
     };
 
-    std::unique_ptr<CompositedBuffer> acquireComposited(gbm_surface *surface);
+    // `drawn` signals once the frame is rendered; invalid waits for it here.
+    std::unique_ptr<CompositedBuffer> acquireComposited(gbm_surface *surface,
+                                                        const render::SyncFence &drawn = {},
+                                                        bool useOutFence = false);
+    void destroySurface(gbm_surface *surface);
     void commitQueued();
     // Returns their tokens for frameDiscarded once the caller's state is
     // consistent.
@@ -313,6 +328,7 @@ private:
     void finishFlip(uint64_t frame, uint32_t timeMs,
                     std::optional<render::OutputScheduler::Time> presented);
     void onFlipTimeout();
+    void scanoutFailed();
     // The kernel keeps the event's address as its cookie, so it must outlive
     // this output.
     void retireEvent(std::unique_ptr<FlipEvent> event);
@@ -356,6 +372,8 @@ private:
 
     std::unique_ptr<ScanoutController> m_scanout;
     std::unique_ptr<DrmCursor> m_cursor;
+    std::unique_ptr<DrmScanoutTrial> m_scanoutTrial;
+    DrmScanoutHealth m_scanoutHealth;
     // Cleared once the frame is committed, so a later fallback composites them
     // again.
     std::vector<scene::SurfaceNode *> m_promoted;
@@ -378,8 +396,10 @@ private:
     uint64_t m_directScanoutFrames = 0, m_overlayFrames = 0;
 
     bool m_enabled = false;
+    bool m_probedRoute = false;
     bool m_blanked = false;
     bool m_linearBuffers = false;
+    bool m_gpuCopy = false;
     bool m_transferUnavailable = false;
     int m_transferRoute = -1;
     bool m_retiring = false;
@@ -404,6 +424,6 @@ private:
     base::WeakPtrFactory<DrmOutput> m_weakFactory {this};
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
-#endif // DOT_BACKEND_DRM_DRM_OUTPUT_H_
+#endif // ORBITAL_BACKEND_DRM_DRM_OUTPUT_H_

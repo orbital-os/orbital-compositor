@@ -5,10 +5,10 @@
 // Modelled on chromium/src/ui/wm/core/transient_window_manager.*
 // (revision 7acd40ddefff49c9d36144999aafdbb674dbd07a).
 
-#ifndef DOT_WM_TRANSIENT_MANAGER_H_
-#define DOT_WM_TRANSIENT_MANAGER_H_
+#ifndef ORBITAL_WM_TRANSIENT_MANAGER_H_
+#define ORBITAL_WM_TRANSIENT_MANAGER_H_
 
-namespace dot::wm {
+namespace orbital::wm {
 
 class Window;
 
@@ -29,6 +29,6 @@ private:
     static bool wouldCreateCycle(const Window *child, const Window *parent);
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_TRANSIENT_MANAGER_H_
+#endif // ORBITAL_WM_TRANSIENT_MANAGER_H_

@@ -12,7 +12,7 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 namespace {
 
@@ -178,4 +178,4 @@ void SnapDragController::clearPreview()
         m_manager->compositor()->scheduleRepaint();
 }
 
-} // namespace dot::wm
+} // namespace orbital::wm

@@ -2,17 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_DECORATION_OVERVIEW_WINDOW_FRAME_H_
-#define DOT_DECORATION_OVERVIEW_WINDOW_FRAME_H_
+#ifndef ORBITAL_DECORATION_OVERVIEW_WINDOW_FRAME_H_
+#define ORBITAL_DECORATION_OVERVIEW_WINDOW_FRAME_H_
 
 #include "scene/overview_node.h"
 
-namespace dot::decoration {
+namespace orbital::decoration {
 
 class Theme;
 
 scene::OverviewWindowFrame overviewWindowFrame(const Theme *theme);
 
-} // namespace dot::decoration
+} // namespace orbital::decoration
 
-#endif // DOT_DECORATION_OVERVIEW_WINDOW_FRAME_H_
+#endif // ORBITAL_DECORATION_OVERVIEW_WINDOW_FRAME_H_

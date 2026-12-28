@@ -45,8 +45,8 @@
 #include "wm/window_state.h"
 #include "wm/wm_event.h"
 
-using namespace dot;
-using namespace dot::wm;
+using namespace orbital;
+using namespace orbital::wm;
 
 namespace {
 

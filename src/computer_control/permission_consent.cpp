@@ -10,13 +10,13 @@
 #include <climits>
 #include <utility>
 
-namespace dot::computer_control {
+namespace orbital::computer_control {
 
 namespace {
 
-const std::string serviceName = "org.dot.Services";
-const std::string permissionsPath = "/org/dot/Services/Permissions";
-const std::string permissionsInterface = "org.dot.Services.Permissions";
+const std::string serviceName = "org.orbital.Services";
+const std::string permissionsPath = "/org/orbital/Services/Permissions";
+const std::string permissionsInterface = "org.orbital.Services.Permissions";
 
 } // namespace
 
@@ -156,4 +156,4 @@ void PermissionConsent::prompt(const std::shared_ptr<Request> &request, const st
             owner);
 }
 
-} // namespace dot::computer_control
+} // namespace orbital::computer_control

@@ -5,14 +5,14 @@
 // Upstream: chromium/src/components/exo/wayland/wayland_positioner.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_XDG_POSITIONER_H_
-#define DOT_WAYLAND_PROTOCOLS_XDG_POSITIONER_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_XDG_POSITIONER_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_XDG_POSITIONER_H_
 
 #include <cstdint>
 
 #include "base/geometry.h"
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class WaylandPositioner
 {
@@ -64,6 +64,6 @@ private:
     base::Point m_offset;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_XDG_POSITIONER_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_XDG_POSITIONER_H_

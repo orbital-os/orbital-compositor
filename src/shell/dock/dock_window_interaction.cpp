@@ -29,9 +29,9 @@
 #include "ui/menu.h"
 #include "ui/theme.h"
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
-namespace dot::shell {
+namespace orbital::shell {
 
 namespace {
 
@@ -810,4 +810,4 @@ void DockWindow::updateDropGap()
     m_drop.hasLastAlong = false;
 }
 
-} // namespace dot::shell
+} // namespace orbital::shell

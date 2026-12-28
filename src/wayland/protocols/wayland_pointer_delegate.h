@@ -5,8 +5,8 @@
 // Upstream: chromium/src/components/exo/wayland/wayland_pointer_delegate.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WAYLAND_PROTOCOLS_WAYLAND_POINTER_DELEGATE_H_
-#define DOT_WAYLAND_PROTOCOLS_WAYLAND_POINTER_DELEGATE_H_
+#ifndef ORBITAL_WAYLAND_PROTOCOLS_WAYLAND_POINTER_DELEGATE_H_
+#define ORBITAL_WAYLAND_PROTOCOLS_WAYLAND_POINTER_DELEGATE_H_
 
 #include <array>
 #include <optional>
@@ -15,11 +15,11 @@
 #include "clipboard/selection.h"
 #include "input/pointer_delegate.h"
 
-namespace dot::input {
+namespace orbital::input {
 class Seat;
 }
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 class SerialTracker;
 
@@ -63,6 +63,6 @@ private:
     base::WeakPtr<clipboard::SelectionController> m_selection;
 };
 
-} // namespace dot::wayland
+} // namespace orbital::wayland
 
-#endif // DOT_WAYLAND_PROTOCOLS_WAYLAND_POINTER_DELEGATE_H_
+#endif // ORBITAL_WAYLAND_PROTOCOLS_WAYLAND_POINTER_DELEGATE_H_

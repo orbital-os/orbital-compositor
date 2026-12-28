@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_CLIPBOARD_CLIPBOARD_PICKER_H_
-#define DOT_SHELL_CLIPBOARD_CLIPBOARD_PICKER_H_
+#ifndef ORBITAL_SHELL_CLIPBOARD_CLIPBOARD_PICKER_H_
+#define ORBITAL_SHELL_CLIPBOARD_CLIPBOARD_PICKER_H_
 
 #include <memory>
 #include <vector>
@@ -12,7 +12,7 @@
 #include "base/signal.h"
 #include "shell/shell.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class ClipboardHistory;
 class ClipboardPickerView;
@@ -51,6 +51,6 @@ private:
     std::vector<base::Subscription> m_subscriptions;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_CLIPBOARD_CLIPBOARD_PICKER_H_
+#endif // ORBITAL_SHELL_CLIPBOARD_CLIPBOARD_PICKER_H_

@@ -5,8 +5,8 @@
 // Upstream: chromium/src/ash/public/cpp/accelerator_actions.h
 // Revision: 8abbac30b9cf2fe976422c58c000c94685648b65
 
-#ifndef DOT_ACCELERATORS_ACCELERATOR_ACTIONS_H_
-#define DOT_ACCELERATORS_ACCELERATOR_ACTIONS_H_
+#ifndef ORBITAL_ACCELERATORS_ACCELERATOR_ACTIONS_H_
+#define ORBITAL_ACCELERATORS_ACCELERATOR_ACTIONS_H_
 
 #include <cstdint>
 #include <optional>
@@ -15,7 +15,7 @@
 #include <string>
 #include <string_view>
 
-namespace dot::accelerators {
+namespace orbital::accelerators {
 
 // Persisted and exposed over D-Bus by name, never by value, so the order here
 // is free to change.
@@ -92,6 +92,6 @@ std::optional<AcceleratorAction> acceleratorActionFromName(std::string_view name
 // An action need not have a default binding to exist.
 std::vector<AcceleratorAction> allAcceleratorActions();
 
-} // namespace dot::accelerators
+} // namespace orbital::accelerators
 
-#endif // DOT_ACCELERATORS_ACCELERATOR_ACTIONS_H_
+#endif // ORBITAL_ACCELERATORS_ACCELERATOR_ACTIONS_H_

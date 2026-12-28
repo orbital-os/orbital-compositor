@@ -5,12 +5,12 @@
 // Upstream: chromium/src/ui/ozone/platform/drm/common/drm_wrapper.h
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_BACKEND_DRM_DRM_DEVICE_H_
-#define DOT_BACKEND_DRM_DRM_DEVICE_H_
+#ifndef ORBITAL_BACKEND_DRM_DRM_DEVICE_H_
+#define ORBITAL_BACKEND_DRM_DRM_DEVICE_H_
 
 #include "backend/drm/drm_device_api.h"
 
-namespace dot::backend {
+namespace orbital::backend {
 
 // The fd is owned by the session and the GBM device by DrmBackend.
 class DrmDevice final : public DrmDeviceApi
@@ -20,6 +20,8 @@ public:
     ~DrmDevice() override;
 
     int fd() const override { return m_fd; }
+
+    std::string description() const override { return m_description; }
 
     gbm_device *gbmDevice() const override { return m_gbm; }
 
@@ -53,6 +55,7 @@ public:
 private:
     int m_fd = -1;
     gbm_device *m_gbm = nullptr;
+    std::string m_description;
     base::Size m_maxCursorSize;
     // Without drmModeSetCursor2 the caller folds the hotspot into the position.
     bool m_hasCursor2 = true;
@@ -60,6 +63,6 @@ private:
     bool m_flipTimesMarkRefresh = false;
 };
 
-} // namespace dot::backend
+} // namespace orbital::backend
 
-#endif // DOT_BACKEND_DRM_DRM_DEVICE_H_
+#endif // ORBITAL_BACKEND_DRM_DRM_DEVICE_H_

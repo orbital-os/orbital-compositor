@@ -16,13 +16,13 @@
 #include "base/uuid.h"
 #include "display/recommended_scale.h"
 
-namespace dot::display::ipc {
+namespace orbital::display::ipc {
 
 namespace dbus = base::dbus;
 
-static constexpr const char* kPath = "/org/dot/DisplayConfig1";
-static constexpr const char* kInterface = "org.dot.DisplayConfig1";
-static constexpr const char* kUnauthorized = "org.dot.DisplayConfig1.Error.Unauthorized";
+static constexpr const char* kPath = "/org/orbital/DisplayConfig1";
+static constexpr const char* kInterface = "org.orbital.DisplayConfig1";
+static constexpr const char* kUnauthorized = "org.orbital.DisplayConfig1.Error.Unauthorized";
 
 DisplayConfigService::DisplayConfigService(DisplayManager* manager,
                                            DisplayConfigurationController* controller,
@@ -297,4 +297,4 @@ std::string DisplayConfigService::reject(DisplayErrorCode code, const std::strin
     return token;
 }
 
-} // namespace dot::display::ipc
+} // namespace orbital::display::ipc

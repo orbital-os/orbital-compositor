@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_LAUNCHPAD_LAUNCHPAD_WALLPAPER_H_
-#define DOT_SHELL_LAUNCHPAD_LAUNCHPAD_WALLPAPER_H_
+#ifndef ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_WALLPAPER_H_
+#define ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_WALLPAPER_H_
 
 #include <memory>
 #include <optional>
@@ -15,12 +15,12 @@
 #include "ui/geometry.h"
 #include "ui/image.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Bitmap;
 class Painter;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Wallpaper;
 
@@ -75,6 +75,6 @@ private:
     std::string m_pendingKey;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_LAUNCHPAD_LAUNCHPAD_WALLPAPER_H_
+#endif // ORBITAL_SHELL_LAUNCHPAD_LAUNCHPAD_WALLPAPER_H_

@@ -14,7 +14,7 @@
 #include <numeric>
 #include <utility>
 
-namespace dot::wayland {
+namespace orbital::wayland {
 
 namespace {
 
@@ -280,4 +280,4 @@ WaylandPositioner::Result WaylandPositioner::calculateBounds(const base::Rect& w
                        std::max(1, y.first.end - y.first.start))};
 }
 
-} // namespace dot::wayland
+} // namespace orbital::wayland

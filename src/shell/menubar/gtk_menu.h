@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_MENUBAR_GTK_MENU_H_
-#define DOT_SHELL_MENUBAR_GTK_MENU_H_
+#ifndef ORBITAL_SHELL_MENUBAR_GTK_MENU_H_
+#define ORBITAL_SHELL_MENUBAR_GTK_MENU_H_
 
 #include <array>
 #include <cstddef>
@@ -22,7 +22,7 @@
 #include "shell/common/pending_calls.h"
 #include "shell/common/sender_filter.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // Every menu group is subscribed as soon as it is linked, so the whole tree
 // stays current; untrusted sizes are capped.
@@ -119,6 +119,6 @@ private:
     base::Timer m_preparedTimer;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_MENUBAR_GTK_MENU_H_
+#endif // ORBITAL_SHELL_MENUBAR_GTK_MENU_H_

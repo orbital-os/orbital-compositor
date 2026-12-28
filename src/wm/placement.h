@@ -7,12 +7,12 @@
 //           chromium/src/ui/gfx/geometry/rect.cc (AdjustToFit)
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_WM_PLACEMENT_H_
-#define DOT_WM_PLACEMENT_H_
+#ifndef ORBITAL_WM_PLACEMENT_H_
+#define ORBITAL_WM_PLACEMENT_H_
 
 #include "base/geometry.h"
 
-namespace dot::wm {
+namespace orbital::wm {
 
 inline constexpr int kMinimumOnScreenArea = 30;
 
@@ -34,6 +34,6 @@ public:
                          const base::Rect &workArea);
 };
 
-} // namespace dot::wm
+} // namespace orbital::wm
 
-#endif // DOT_WM_PLACEMENT_H_
+#endif // ORBITAL_WM_PLACEMENT_H_

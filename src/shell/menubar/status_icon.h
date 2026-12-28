@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_MENUBAR_STATUS_ICON_H_
-#define DOT_SHELL_MENUBAR_STATUS_ICON_H_
+#ifndef ORBITAL_SHELL_MENUBAR_STATUS_ICON_H_
+#define ORBITAL_SHELL_MENUBAR_STATUS_ICON_H_
 
 #include <functional>
 #include <optional>
@@ -12,11 +12,11 @@
 #include "shell/menubar/bar_item.h"
 #include "shell/menubar/menu_bar_panels.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class RowLayout;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class Battery;
 
@@ -95,6 +95,6 @@ private:
     BarIcon *m_icon;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_MENUBAR_STATUS_ICON_H_
+#endif // ORBITAL_SHELL_MENUBAR_STATUS_ICON_H_

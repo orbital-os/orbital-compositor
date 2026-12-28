@@ -11,14 +11,14 @@
 
 #include <gtest/gtest.h>
 
-using namespace dot::auth;
-using dot::test::TemporaryDirectory;
+using namespace orbital::auth;
+using orbital::test::TemporaryDirectory;
 
 TEST(AuthControllerTest, LoginStartsTheChosenSession)
 {
     FakeBackend backend;
     AuthController controller(AuthController::Login, &backend);
-    controller.setSessions({{"gnome", "GNOME", {}, {}}, {"dot-wayland", "Dot", {}, {}}});
+    controller.setSessions({{"gnome", "GNOME", {}, {}}, {"orbital-wayland", "Dot", {}, {}}});
     EXPECT_EQ(controller.sessionNames(), (std::vector<std::string> {"GNOME", "Dot"}));
     EXPECT_TRUE(controller.canSelectSession());
     EXPECT_EQ(controller.sessionIndex(), 1);
@@ -96,7 +96,7 @@ TEST(AuthControllerTest, EveryDesktopNameReachesTheSessionEnvironment)
 {
     TemporaryDirectory directory;
     ASSERT_TRUE(directory.isValid());
-    ASSERT_TRUE(directory.write("dot-wayland.desktop",
+    ASSERT_TRUE(directory.write("orbital-wayland.desktop",
                                 "[Desktop Entry]\nName=Dot\nExec=/bin/true\n"
                                 "DesktopNames=DotDesktopSession; SecondDesktopName ;;\n"));
     const auto sessions = findLoginSessions({directory.path()});

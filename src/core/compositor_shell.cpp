@@ -29,6 +29,8 @@
 #include "backend/session/libseat_session.h"
 #include "base/dbus.h"
 #include "base/event_loop.h"
+#include "base/i18n.h"
+#include "base/strings.h"
 #include "compositor/surface.h"
 #include "computer_control/controller.h"
 #include "computer_control/permission_consent.h"
@@ -111,11 +113,11 @@
 #include "wm/window.h"
 #include "wm/window_cycle_controller.h"
 
-#ifdef DOT_ENABLE_XWAYLAND
+#ifdef ORBITAL_ENABLE_XWAYLAND
 #include "xwayland/xwayland_server.h"
 #endif
 
-namespace dot::core {
+namespace orbital::core {
 
 namespace {
 constexpr int kSwitcherPreloadDelayMs = 3000;
@@ -132,8 +134,8 @@ void callAppRuntime(const std::string &method, int64_t pid)
     base::dbus::Connection *bus = base::dbus::Connection::session(mainLoop());
     if (!bus)
         return;
-    base::dbus::Message message = bus->newMethodCall("org.dot.AppRuntime", "/AppRuntime",
-                                                     "org.dot.AppRuntime", method);
+    base::dbus::Message message = bus->newMethodCall("org.orbital.AppRuntime", "/AppRuntime",
+                                                     "org.orbital.AppRuntime", method);
     message.append(uint32_t(pid));
     bus->send(message);
 }
@@ -294,8 +296,10 @@ CompositorShell::CompositorShell(const CompositorOptions &options)
     , m_sleepLock(&m_sessionController)
     , m_compositorInstanceId(base::Uuid::generate().toString())
 {
-    // The live medium is mounted there; its user was logged in without typing a password.
-    m_authUi.setPasswordRequired(!std::filesystem::exists("/run/live/medium"));
+    // A live system's user was logged in without typing a password: Debian's live-boot
+    // mounts the medium on /run/live/medium, Arch's archiso keeps its mounts in /run/archiso.
+    m_authUi.setPasswordRequired(!std::filesystem::exists("/run/live/medium")
+                                 && !std::filesystem::exists("/run/archiso"));
 
     // Before any output is up, so the preselected account's wallpaper is decoded first.
     if (m_options.login && !auth::lastLoginUser().empty())
@@ -617,7 +621,7 @@ bool CompositorShell::init()
         m_windowDebugService = std::make_unique<session::WindowDebugService>(&m_windowManager);
         m_windowDebugService->setInput(&m_inputManager);
         if (!m_options.noDrm)
-            m_windowDebugService->setInputGate("/etc/dot/window-debug-input");
+            m_windowDebugService->setInputGate("/etc/orbital/window-debug-input");
         m_windowDebugService->setOutputStats([this] {
             std::vector<std::string> lines;
             if (m_backend) {
@@ -805,7 +809,7 @@ shell::ScreenCaptureServices CompositorShell::screenCaptureServices(shell::DockW
         services.grabber = shell::createScreenGrabber(m_globals->imageCapture(), m_globals->toplevelList());
     services.selection = m_seat.selection();
     services.settingsPath = preferencesFile("shell");
-    services.recorder = DOT_SCREEN_RECORDER;
+    services.recorder = ORBITAL_SCREEN_RECORDER;
     services.recorderEnvironment = childEnvironment();
     services.recorderConnection = [this] {
         return m_globals ? m_globals->privileged()->createCaptureConnection() : -1;
@@ -830,12 +834,12 @@ bool CompositorShell::initWayland()
         return false;
 
     m_security = std::make_unique<wayland::ExecutableSecurityDelegate>(
-            withExecutables({"/usr/bin/dot-services"}, m_options.clipboardClients),
+            withExecutables({"/usr/bin/orbital-services"}, m_options.clipboardClients),
             captureExecutables(m_options),
-            std::vector<std::string> {"/usr/bin/dot-services",
-                                      "/usr/bin/dot-polkit-agent"},
+            std::vector<std::string> {"/usr/bin/orbital-services",
+                                      "/usr/bin/orbital-polkit-agent"},
             !m_options.noDrm,
-            withExecutables({"/usr/bin/dot-computer-use"}, m_options.computerControlClients),
+            withExecutables({"/usr/bin/orbital-computer-use"}, m_options.computerControlClients),
             withExecutables({"/usr/bin/reef"}, m_options.windowPlacementClients));
 
     wayland::ProtocolGlobals::Dependencies dependencies;
@@ -949,7 +953,7 @@ bool CompositorShell::initWayland()
 
 void CompositorShell::initXwayland()
 {
-#ifdef DOT_ENABLE_XWAYLAND
+#ifdef ORBITAL_ENABLE_XWAYLAND
     m_xwayland = std::make_unique<xwayland::XwaylandServer>(
             m_server->display(), m_globals->privileged(), &m_windowManager);
     // Xwayland starts on demand, so the input method runs without X11 until it does.
@@ -1029,8 +1033,17 @@ void CompositorShell::probeCursor()
 
 void CompositorShell::releaseCursor()
 {
-    if (!std::exchange(m_cursorHeld, false))
+    if (!m_cursorHeld)
         return;
+    // Not over the boot splash the startup cover still shows: the cursor comes
+    // with the login screen or the desktop, at the latest a little after the
+    // cover's own timeout.
+    if (m_displayRuntime && m_displayRuntime->isStartupCoverShowing() && m_cursorCoverWaits < 60) {
+        ++m_cursorCoverWaits;
+        m_cursorRelease.start(std::chrono::milliseconds(100));
+        return;
+    }
+    m_cursorHeld = false;
     m_cursorRelease.stop();
     const auto mapping = m_probedCursor ? m_displayManager.mappingFor(m_probedCursor->destination)
                                         : std::nullopt;
@@ -1066,7 +1079,7 @@ void CompositorShell::applyScale()
     m_cursor.setScale(m_outputModel.scale.value());
     if (m_backend && m_backend->renderer())
         m_backend->renderer()->setRasterScale(m_outputModel.scale.value());
-#ifdef DOT_ENABLE_XWAYLAND
+#ifdef ORBITAL_ENABLE_XWAYLAND
     // Before the outputs are re-sent: Xwayland sizes its screen from them.
     if (m_xwayland)
         m_xwayland->setScale(m_outputModel.scale.value());
@@ -1238,7 +1251,7 @@ bool CompositorShell::initDisplay()
                 m_dockLayout.setSessionStarting(false);
         }));
     }
-#ifdef DOT_ENABLE_XWAYLAND
+#ifdef ORBITAL_ENABLE_XWAYLAND
     m_displayRuntime->maximumScaleChanged = [this](double scale) {
         if (m_xwayland)
             m_xwayland->setScale(scale);
@@ -1289,6 +1302,61 @@ bool CompositorShell::initDisplay()
                         CF_WARNING(cfWayland) << "Display topology recovery failed; waiting for "
                                                 "another hardware event or seat activation";
                 }));
+        if (!m_options.login) {
+            m_backendSubscriptions.push_back(m_displayController->operationFinished.connect(
+                    [this, reported = std::map<display::DisplayId, std::string>()](
+                            const std::string &, const display::ConfigurationResult &result) mutable {
+                        const auto &hardware = m_displayManager.hardware();
+                        const auto &applied = m_displayManager.applied();
+                        if (!hardware)
+                            return;
+                        std::erase_if(reported, [&](const auto &entry) {
+                            const auto &id = entry.first;
+                            const bool missing = std::ranges::none_of(hardware->displays,
+                                    [&](const auto &physical) { return physical.sessionId == id; });
+                            const bool lit = applied && std::ranges::any_of(applied->physicalDisplays,
+                                    [&](const auto &physical) {
+                                        return physical.sessionId == id && physical.currentMode;
+                                    });
+                            return missing || (lit && !hardware->blockedScanouts.contains(id));
+                        });
+                        if (!result.degraded)
+                            return;
+
+                        std::vector<std::string> connectors;
+                        for (const auto &id : result.error.affectedDisplays) {
+                            const auto blocked = hardware->blockedScanouts.find(id);
+                            const auto physical = std::ranges::find(hardware->displays, id,
+                                                                   &display::DisplaySnapshot::sessionId);
+                            const bool disabled = result.selected
+                                    && std::ranges::any_of(result.selected->displays, [&](const auto &item) {
+                                           return item.display == id && !item.enabled;
+                                       });
+                            if (physical == hardware->displays.end()
+                                || (!disabled && blocked == hardware->blockedScanouts.end()))
+                                continue;
+                            const auto reason = blocked == hardware->blockedScanouts.end()
+                                    ? i18n::tr("Display configuration rejected")
+                                    : blocked->second;
+                            if (const auto last = reported.find(id);
+                                last != reported.end() && last->second == reason)
+                                continue;
+                            reported.insert_or_assign(id, reason);
+                            connectors.push_back(physical->connectorName + " (" + reason + ')');
+                        }
+                        if (connectors.empty())
+                            return;
+                        base::dbus::Proxy notifications(
+                                base::dbus::Connection::session(mainLoop()),
+                                "org.freedesktop.Notifications", "/org/freedesktop/Notifications",
+                                "org.freedesktop.Notifications");
+                        notifications.send(
+                                "Notify", std::string("Orbital"), uint32_t(0),
+                                std::string("video-display"), i18n::tr("External display unavailable"),
+                                base::strings::join(connectors, "\n"), std::vector<std::string> {},
+                                base::dbus::VariantMap {}, int32_t(-1));
+                    }));
+        }
         m_topologyCoordinator->start();
     } else {
         display::DisplayPreferences preferences;
@@ -1434,4 +1502,4 @@ void CompositorShell::onKeyboardLayoutUpdated()
     }
 }
 
-} // namespace dot::core
+} // namespace orbital::core

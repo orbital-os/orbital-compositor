@@ -2,27 +2,27 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_SECRETS_SECRET_PROMPTS_H_
-#define DOT_SHELL_SECRETS_SECRET_PROMPTS_H_
+#ifndef ORBITAL_SHELL_SECRETS_SECRET_PROMPTS_H_
+#define ORBITAL_SHELL_SECRETS_SECRET_PROMPTS_H_
 
 #include <memory>
 
 #include "base/signal.h"
 #include "shell/shell.h"
 
-namespace dot::base::dbus {
+namespace orbital::base::dbus {
 class Connection;
 }
 
-namespace dot::bluez {
+namespace orbital::bluez {
 class Manager;
 }
 
-namespace dot::networkmanager {
+namespace orbital::networkmanager {
 class Client;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class BluetoothPairingDialog;
 class NetworkSecretAgent;
@@ -68,6 +68,6 @@ private:
     bool m_systemServices = false;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_SECRETS_SECRET_PROMPTS_H_
+#endif // ORBITAL_SHELL_SECRETS_SECRET_PROMPTS_H_

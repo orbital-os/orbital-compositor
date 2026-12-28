@@ -7,18 +7,18 @@
 // chromium/src/ash/wm/window_util.cc (GetBlockingContainersForRoot).
 // Revision: 7acd40ddefff49c9d36144999aafdbb674dbd07a
 
-#ifndef DOT_INPUT_SESSION_GATE_H_
-#define DOT_INPUT_SESSION_GATE_H_
+#ifndef ORBITAL_INPUT_SESSION_GATE_H_
+#define ORBITAL_INPUT_SESSION_GATE_H_
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class Surface;
 }
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 }
 
-namespace dot::input {
+namespace orbital::input {
 
 class EventSink;
 
@@ -40,6 +40,6 @@ public:
     virtual bool allowsActivation() const = 0;
 };
 
-} // namespace dot::input
+} // namespace orbital::input
 
-#endif // DOT_INPUT_SESSION_GATE_H_
+#endif // ORBITAL_INPUT_SESSION_GATE_H_

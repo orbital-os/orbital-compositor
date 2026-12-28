@@ -16,7 +16,7 @@
 #include "base/geometry.h"
 #include "base/transform.h"
 
-namespace dot::scene {
+namespace orbital::scene {
 
 namespace {
 
@@ -195,4 +195,4 @@ void ScreenTransitionNode::releaseRenderResources()
     Node::releaseRenderResources();
 }
 
-} // namespace dot::scene
+} // namespace orbital::scene

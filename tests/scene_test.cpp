@@ -14,12 +14,12 @@
 #include "scene/window_animation.h"
 #include "base/geometry.h"
 
-using namespace dot;
-using namespace dot::scene;
+using namespace orbital;
+using namespace orbital::scene;
 
 namespace {
 
-using RecordingRenderer = dot::testsupport::FakeRenderer;
+using RecordingRenderer = orbital::testsupport::FakeRenderer;
 
 class NamedNode : public Node
 {

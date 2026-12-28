@@ -42,7 +42,7 @@
 #include "wm/window_manager.h"
 #include "wm/window_state.h"
 
-namespace dot::xwayland {
+namespace orbital::xwayland {
 namespace {
 
 const base::LogCategory &logs()
@@ -2204,4 +2204,4 @@ void Xwm::event(xcb_generic_event_t *generic)
     }
 }
 
-} // namespace dot::xwayland
+} // namespace orbital::xwayland

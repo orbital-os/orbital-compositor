@@ -9,7 +9,7 @@
 
 #include <array>
 
-namespace dot::display {
+namespace orbital::display {
 namespace {
 
 struct Threshold {
@@ -66,4 +66,4 @@ compositor::OutputScale recommendedScale(const DisplaySnapshot &display)
                                                                       : pick(kExternal);
 }
 
-} // namespace dot::display
+} // namespace orbital::display

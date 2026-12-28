@@ -10,6 +10,6 @@
 struct wl_display;
 struct wl_global;
 
-namespace dot::wayland {
+namespace orbital::wayland {
 wl_global* createViewporterGlobal(wl_display* display);
 }

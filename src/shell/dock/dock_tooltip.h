@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_DOCK_DOCK_TOOLTIP_H_
-#define DOT_SHELL_DOCK_DOCK_TOOLTIP_H_
+#ifndef ORBITAL_SHELL_DOCK_DOCK_TOOLTIP_H_
+#define ORBITAL_SHELL_DOCK_DOCK_TOOLTIP_H_
 
 #include <memory>
 #include <string>
@@ -11,12 +11,12 @@
 #include "base/geometry.h"
 #include "ui/geometry.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 class Window;
-} // namespace dot::ui
+} // namespace orbital::ui
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class DockWindow;
 class Shell;
@@ -50,6 +50,6 @@ private:
     std::string m_text;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_DOCK_DOCK_TOOLTIP_H_
+#endif // ORBITAL_SHELL_DOCK_DOCK_TOOLTIP_H_

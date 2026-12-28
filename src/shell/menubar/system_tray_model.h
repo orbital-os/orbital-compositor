@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_MENUBAR_SYSTEM_TRAY_MODEL_H_
-#define DOT_SHELL_MENUBAR_SYSTEM_TRAY_MODEL_H_
+#ifndef ORBITAL_SHELL_MENUBAR_SYSTEM_TRAY_MODEL_H_
+#define ORBITAL_SHELL_MENUBAR_SYSTEM_TRAY_MODEL_H_
 
 #include <memory>
 #include <string>
@@ -13,7 +13,7 @@
 #include "shell/common/list_model.h"
 #include "shell/menubar/status_notifier_item.h"
 
-namespace dot::shell {
+namespace orbital::shell {
 
 class StatusNotifierWatcher;
 class TaskManager;
@@ -54,6 +54,6 @@ private:
     base::Subscription m_unregistered;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_MENUBAR_SYSTEM_TRAY_MODEL_H_
+#endif // ORBITAL_SHELL_MENUBAR_SYSTEM_TRAY_MODEL_H_

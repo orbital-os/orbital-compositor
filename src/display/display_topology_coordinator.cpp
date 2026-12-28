@@ -11,7 +11,7 @@
 #include "base/event_loop.h"
 #include "core/main_loop.h"
 
-namespace dot::display {
+namespace orbital::display {
 
 DisplayTopologyCoordinator::DisplayTopologyCoordinator(DisplayManager *manager,
                                                        CallbackNativeDisplayDelegate *delegate,
@@ -192,7 +192,40 @@ void DisplayTopologyCoordinator::run()
     empty.physicalDisplays = hardware->displays;
     for (auto &physical : empty.physicalDisplays)
         physical.currentMode.reset();
-    if (!m_manager->installApplied(empty)) {
+    auto baseline = empty;
+    if (!hardware->retainedScanouts.empty()) {
+        auto retained = m_previous ? m_controller->makeRequest(*hardware, *m_previous) : request;
+        retained.base = request.base;
+        const auto present = [&](const DisplayId &id) {
+            return std::ranges::any_of(hardware->displays, [&](const auto &physical) {
+                return physical.sessionId == id;
+            });
+        };
+        std::erase_if(retained.displays, [&](const auto &display) { return !present(display.display); });
+        std::vector<DisplayId> disabled;
+        for (const auto &physical : hardware->displays) {
+            auto display = std::ranges::find(retained.displays, physical.sessionId,
+                                            &DisplayRequest::display);
+            if (display == retained.displays.end()) {
+                retained.displays.push_back({physical.sessionId, false, physical.modes.front(),
+                                             recommendedScale(physical), DisplayRotation::Normal});
+                display = std::prev(retained.displays.end());
+            }
+            if (physical.currentMode
+                && std::ranges::find(hardware->retainedScanouts, physical.sessionId)
+                        != hardware->retainedScanouts.end()) {
+                display->enabled = true;
+                display->mode = *physical.currentMode;
+            } else {
+                disabled.push_back(physical.sessionId);
+            }
+        }
+        const auto checked = DisplayConfigurationValidator::withOutputsDisabled(
+                *hardware, revision, std::move(retained), disabled);
+        if (checked.succeeded)
+            baseline = m_controller->makeApplied(*hardware, checked, revision);
+    }
+    if (!m_manager->installApplied(std::move(baseline))) {
         reconciled(false);
         return;
     }
@@ -206,4 +239,4 @@ void DisplayTopologyCoordinator::run()
     m_operationToken = m_controller->apply(request, "topology", -1);
 }
 
-} // namespace dot::display
+} // namespace orbital::display

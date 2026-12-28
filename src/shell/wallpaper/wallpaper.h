@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef DOT_SHELL_WALLPAPER_WALLPAPER_H_
-#define DOT_SHELL_WALLPAPER_WALLPAPER_H_
+#ifndef ORBITAL_SHELL_WALLPAPER_WALLPAPER_H_
+#define ORBITAL_SHELL_WALLPAPER_WALLPAPER_H_
 
 #include <map>
 #include <memory>
@@ -19,24 +19,24 @@
 #include "ui/bitmap.h"
 #include "ui/geometry.h"
 
-namespace dot::appearance {
+namespace orbital::appearance {
 class Appearance;
 }
 
-namespace dot::compositor {
+namespace orbital::compositor {
 class CaptureSource;
 }
 
-namespace dot::scene {
+namespace orbital::scene {
 class Node;
 class WallpaperNode;
 }
 
-namespace dot::wm {
+namespace orbital::wm {
 class Window;
 }
 
-namespace dot::shell {
+namespace orbital::shell {
 
 // A new picture replaces the old one only once it is decoded and, on the primary
 // output, judged for the bar, so the picture, the gradient and the bar's contents
@@ -115,6 +115,6 @@ private:
     base::Subscription m_themeChanged;
 };
 
-} // namespace dot::shell
+} // namespace orbital::shell
 
-#endif // DOT_SHELL_WALLPAPER_WALLPAPER_H_
+#endif // ORBITAL_SHELL_WALLPAPER_WALLPAPER_H_

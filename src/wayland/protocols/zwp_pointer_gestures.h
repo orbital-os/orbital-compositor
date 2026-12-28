@@ -9,7 +9,7 @@
 struct wl_display;
 struct wl_global;
 
-namespace dot::wayland {
+namespace orbital::wayland {
 struct WaylandSeat;
 wl_global *createPointerGesturesGlobal(wl_display *display, WaylandSeat *seat);
-} // namespace dot::wayland
+} // namespace orbital::wayland
