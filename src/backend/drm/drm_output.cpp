@@ -1373,8 +1373,15 @@ void DrmOutput::finishFlip(uint64_t frame, uint32_t timeMs,
     if (m_cursor && m_events.empty())
         m_cursor->setFlipPending(false);
     if (frame == m_bufferFrame && !m_pendingFrame.planes.empty()) {
-        if (const auto done = m_renderer ? m_renderer->drawnAt(m_pendingFrame.drawnMark)
-                                         : std::nullopt) {
+        // A frame copied to another GPU is only ready once the copy is.
+        const auto &copied = m_pendingFrame.composited
+                ? m_pendingFrame.composited->primary.acquireFence
+                : nullptr;
+        if (const auto done = copied ? copied->signalTimeNs() : std::nullopt) {
+            m_scheduler.drawn(frame,
+                              render::OutputScheduler::Time(std::chrono::nanoseconds(*done)));
+        } else if (const auto done = m_renderer ? m_renderer->drawnAt(m_pendingFrame.drawnMark)
+                                                : std::nullopt) {
             m_scheduler.drawn(frame, *done);
         } else if (const auto done = m_pendingFrame.drawnFence.signalTimeNs()) {
             m_scheduler.drawn(frame,

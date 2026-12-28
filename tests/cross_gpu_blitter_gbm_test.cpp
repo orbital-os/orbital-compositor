@@ -11,12 +11,15 @@
 #include <gtest/gtest.h>
 #include <xf86drm.h>
 
+#include <algorithm>
 #include <array>
+#include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <deque>
 #include <map>
 #include <memory>
+#include <thread>
 #include <vector>
 
 #include "backend/drm/drm_framebuffer.h"
@@ -29,7 +32,8 @@ using backend::CrossGpuBlitter;
 
 namespace {
 
-constexpr base::Size kSize(320, 200);
+// Not constexpr: the timing test uses a full screen.
+base::Size kSize(320, 200);
 using Pixel = std::array<uint8_t, 3>;
 
 struct Gpu {
@@ -276,5 +280,43 @@ TEST_F(CrossGpuBlitterGbm, FailedFramebufferFailsTheCopy)
     Frame frame = draw(surface, kRed, kBlue, true);
     expectShows(frame, kRed, kBlue);
     release(surface, frame);
+    m_blitter->retireSourceSurface(surface.surface);
+}
+
+TEST_F(CrossGpuBlitterGbm, TheFenceTellsWhenAFullScreenCopyFinished)
+{
+    struct Restore {
+        base::Size size = kSize;
+        ~Restore() { kSize = size; }
+    } restore;
+    kSize = base::Size(3440, 1440);
+    Surface surface(m_source, kSourceFlags);
+    ASSERT_TRUE(surface.target);
+    std::vector<double> took;
+    for (int i = 0; i < 100; ++i) {
+        const auto began = std::chrono::steady_clock::now();
+        Frame frame = draw(surface, kRed, kBlue, true);
+        ASSERT_TRUE(frame.copy.framebuffer);
+        const double submitted = std::chrono::duration<double, std::milli>(
+                std::chrono::steady_clock::now() - began).count();
+        if (frame.copy.acquireFence) {
+            ASSERT_TRUE(frame.copy.acquireFence->wait(1000));
+            const auto signalled = frame.copy.acquireFence->signalTimeNs();
+            ASSERT_TRUE(signalled);
+            const double ms = double(*signalled - began.time_since_epoch().count()) / 1e6;
+            EXPECT_GT(ms, 0);
+            EXPECT_LT(ms, 1000);
+            took.push_back(ms);
+        }
+        if (i % 25 == 0)
+            std::printf("frame %d: submitted after %.2f ms\n", i, submitted);
+        release(surface, frame);
+        std::this_thread::sleep_for(std::chrono::milliseconds(8));
+    }
+    if (!took.empty()) {
+        std::sort(took.begin(), took.end());
+        std::printf("copy finished: median %.2f ms, p95 %.2f ms, slowest %.2f ms\n",
+                    took[took.size() / 2], took[took.size() * 95 / 100], took.back());
+    }
     m_blitter->retireSourceSurface(surface.surface);
 }

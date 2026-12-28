@@ -29,6 +29,8 @@ namespace {
 
 constexpr EGLTimeKHR kFenceWaitTimeoutNs = 1'000'000'000ULL;
 constexpr int kFenceWaitTimeoutMs = 1000;
+// On screen, waiting for its flip, queued behind it and being drawn.
+constexpr size_t kMaxBuffers = 4;
 
 struct SavedEglContext {
     EGLDisplay display = EGL_NO_DISPLAY;
@@ -75,7 +77,8 @@ constexpr const char *kVertexShader =
         "varying vec2 vTexCoord;\n"
         "void main() {\n"
         "    gl_Position = vec4(aPos, 0.0, 1.0);\n"
-        "    vTexCoord = vec2(aPos.x * 0.5 + 0.5, 0.5 - aPos.y * 0.5);\n"
+        // Both buffers start with the top row, so nothing is flipped.
+        "    vTexCoord = aPos * 0.5 + 0.5;\n"
         "}\n";
 
 constexpr const char *kFragmentShader =
@@ -100,19 +103,27 @@ bool hasExt(const char *list, const char *name)
 } // namespace
 
 struct CrossGpuBlitter::Impl {
+    // The destination buffers of one source surface. Not a gbm_surface: taking
+    // a frame from one makes nvidia's CPU side wait until the frame is drawn.
     struct Target {
-        EGLDisplay display = EGL_NO_DISPLAY;
-        gbm_surface *surface = nullptr;
-        EGLSurface eglSurface = EGL_NO_SURFACE;
+        struct Buffer {
+            gbm_bo *bo = nullptr;
+            EGLImageKHR image = EGL_NO_IMAGE_KHR;
+            GLuint renderbuffer = 0;
+            GLuint framebuffer = 0;
+            bool busy = false;
+        };
+
         base::Size size;
         std::vector<uint64_t> modifiers;
+        // Addresses are held by the frames on screen.
+        std::vector<std::unique_ptr<Buffer>> buffers;
 
+        // The GL side is gone by now; see releaseDrawing().
         ~Target()
         {
-            if (display != EGL_NO_DISPLAY && eglSurface != EGL_NO_SURFACE)
-                eglDestroySurface(display, eglSurface);
-            if (surface)
-                gbm_surface_destroy(surface);
+            for (const auto &buffer : buffers)
+                gbm_bo_destroy(buffer->bo);
         }
     };
 
@@ -145,6 +156,7 @@ struct CrossGpuBlitter::Impl {
     PFNEGLCREATEIMAGEKHRPROC createImage = nullptr;
     PFNEGLDESTROYIMAGEKHRPROC destroyImage = nullptr;
     PFNGLEGLIMAGETARGETTEXTURE2DOESPROC imageTargetTexture = nullptr;
+    PFNGLEGLIMAGETARGETRENDERBUFFERSTORAGEOESPROC imageTargetRenderbuffer = nullptr;
     PFNEGLCREATESYNCKHRPROC createSync = nullptr;
     PFNEGLDESTROYSYNCKHRPROC destroySync = nullptr;
     PFNEGLWAITSYNCKHRPROC waitSync = nullptr;
@@ -172,12 +184,36 @@ struct CrossGpuBlitter::Impl {
         entry = {};
     }
 
+    // Needs the context; the buffers themselves may still be on screen.
+    void releaseDrawing(Target &target)
+    {
+        for (const auto &buffer : target.buffers) {
+            if (buffer->framebuffer)
+                glDeleteFramebuffers(1, &buffer->framebuffer);
+            if (buffer->renderbuffer)
+                glDeleteRenderbuffers(1, &buffer->renderbuffer);
+            if (buffer->image != EGL_NO_IMAGE_KHR)
+                destroyImage(display, buffer->image);
+            buffer->framebuffer = buffer->renderbuffer = 0;
+            buffer->image = EGL_NO_IMAGE_KHR;
+        }
+    }
+
+    void releaseSource(Source &source)
+    {
+        for (auto &[bo, image] : source.images)
+            releaseImage(image);
+        source.images.clear();
+        if (source.target)
+            releaseDrawing(*source.target);
+        source.target.reset();
+    }
+
     void clearSources()
     {
         drainLastBlit();
         for (auto &[key, source] : sources)
-            for (auto &[bo, image] : source.images)
-                releaseImage(image);
+            releaseSource(source);
         sources.clear();
     }
 
@@ -203,8 +239,9 @@ struct CrossGpuBlitter::Impl {
         return fence.wait(kFenceWaitTimeoutMs);
     }
 
-    std::shared_ptr<Target> createTarget(const base::Size &size,
-                                         const std::vector<uint64_t> &modifiers) const;
+    EGLImageKHR importBo(gbm_bo *bo, const base::Size &size) const;
+    Target::Buffer *freeBuffer(Target &target);
+    bool addBuffer(Target &target);
     GLuint textureFor(Source &source, gbm_bo *bo, const base::Size &size);
 
     ~Impl()
@@ -280,7 +317,10 @@ std::unique_ptr<CrossGpuBlitter> CrossGpuBlitter::create(int drmFd, uint32_t for
             eglGetProcAddress("eglDestroyImageKHR"));
     impl->imageTargetTexture = reinterpret_cast<PFNGLEGLIMAGETARGETTEXTURE2DOESPROC>(
             eglGetProcAddress("glEGLImageTargetTexture2DOES"));
-    if (!impl->createImage || !impl->destroyImage || !impl->imageTargetTexture) {
+    impl->imageTargetRenderbuffer = reinterpret_cast<PFNGLEGLIMAGETARGETRENDERBUFFERSTORAGEOESPROC>(
+            eglGetProcAddress("glEGLImageTargetRenderbufferStorageOES"));
+    if (!impl->createImage || !impl->destroyImage || !impl->imageTargetTexture
+        || !impl->imageTargetRenderbuffer) {
         CF_WARNING(cfDrm) << "CrossGpuBlitter: missing EGLImage entry points";
         return nullptr;
     }
@@ -309,20 +349,10 @@ std::unique_ptr<CrossGpuBlitter> CrossGpuBlitter::create(int drmFd, uint32_t for
             EGL_BLUE_SIZE, 8,
             EGL_NONE,
     };
-    EGLConfig configs[64];
     EGLint count = 0;
-    if (!eglChooseConfig(impl->display, configAttrs, configs, 64, &count) || count <= 0) {
+    if (!eglChooseConfig(impl->display, configAttrs, &impl->config, 1, &count) || count <= 0) {
         CF_WARNING(cfDrm) << "CrossGpuBlitter: eglChooseConfig failed";
         return nullptr;
-    }
-    impl->config = configs[0];
-    for (EGLint i = 0; i < count; ++i) {
-        EGLint visual = 0;
-        if (eglGetConfigAttrib(impl->display, configs[i], EGL_NATIVE_VISUAL_ID, &visual)
-            && uint32_t(visual) == format) {
-            impl->config = configs[i];
-            break;
-        }
     }
 
     const EGLint contextAttrs[] = {EGL_CONTEXT_CLIENT_VERSION, 2, EGL_NONE};
@@ -385,45 +415,107 @@ void CrossGpuBlitter::retireSourceSurface(const void *srcSurfaceKey)
     SavedEglContext saved;
     if (eglMakeCurrent(m_impl->display, EGL_NO_SURFACE, EGL_NO_SURFACE, m_impl->context)) {
         m_impl->drainLastBlit();
-        for (auto &[bo, image] : it->second.images)
-            m_impl->releaseImage(image);
+        m_impl->releaseSource(it->second);
     }
     // Frames still on screen keep the destination alive.
     m_impl->sources.erase(it);
 }
 
-std::shared_ptr<CrossGpuBlitter::Impl::Target>
-CrossGpuBlitter::Impl::createTarget(const base::Size &size,
-                                    const std::vector<uint64_t> &modifiers) const
+EGLImageKHR CrossGpuBlitter::Impl::importBo(gbm_bo *bo, const base::Size &size) const
+{
+    static constexpr struct {
+        EGLint fd, offset, pitch, modifierLow, modifierHigh;
+    } kPlanes[] = {
+            {EGL_DMA_BUF_PLANE0_FD_EXT, EGL_DMA_BUF_PLANE0_OFFSET_EXT, EGL_DMA_BUF_PLANE0_PITCH_EXT,
+             EGL_DMA_BUF_PLANE0_MODIFIER_LO_EXT, EGL_DMA_BUF_PLANE0_MODIFIER_HI_EXT},
+            {EGL_DMA_BUF_PLANE1_FD_EXT, EGL_DMA_BUF_PLANE1_OFFSET_EXT, EGL_DMA_BUF_PLANE1_PITCH_EXT,
+             EGL_DMA_BUF_PLANE1_MODIFIER_LO_EXT, EGL_DMA_BUF_PLANE1_MODIFIER_HI_EXT},
+            {EGL_DMA_BUF_PLANE2_FD_EXT, EGL_DMA_BUF_PLANE2_OFFSET_EXT, EGL_DMA_BUF_PLANE2_PITCH_EXT,
+             EGL_DMA_BUF_PLANE2_MODIFIER_LO_EXT, EGL_DMA_BUF_PLANE2_MODIFIER_HI_EXT},
+            {EGL_DMA_BUF_PLANE3_FD_EXT, EGL_DMA_BUF_PLANE3_OFFSET_EXT, EGL_DMA_BUF_PLANE3_PITCH_EXT,
+             EGL_DMA_BUF_PLANE3_MODIFIER_LO_EXT, EGL_DMA_BUF_PLANE3_MODIFIER_HI_EXT},
+    };
+    const uint64_t modifier = gbm_bo_get_modifier(bo);
+    std::vector<EGLint> attrs {
+            EGL_WIDTH, size.width(), EGL_HEIGHT, size.height(),
+            EGL_LINUX_DRM_FOURCC_EXT, EGLint(gbm_bo_get_format(bo)),
+    };
+    std::vector<ScopedFd> fds; // EGL takes no ownership.
+    const int planes = std::min<int>(gbm_bo_get_plane_count(bo), std::size(kPlanes));
+    for (int i = 0; i < planes; ++i) {
+        fds.emplace_back(gbm_bo_get_fd_for_plane(bo, i));
+        if (!fds.back().isValid())
+            return EGL_NO_IMAGE_KHR;
+        attrs.insert(attrs.end(), {kPlanes[i].fd, fds.back().get(),
+                                   kPlanes[i].offset, EGLint(gbm_bo_get_offset(bo, i)),
+                                   kPlanes[i].pitch, EGLint(gbm_bo_get_stride_for_plane(bo, i))});
+        if (modifier != DRM_FORMAT_MOD_INVALID && hasImportModifiers)
+            attrs.insert(attrs.end(), {kPlanes[i].modifierLow, EGLint(modifier & 0xffffffffu),
+                                       kPlanes[i].modifierHigh, EGLint(modifier >> 32)});
+    }
+    attrs.push_back(EGL_NONE);
+    const EGLImageKHR image =
+            createImage(display, EGL_NO_CONTEXT, EGL_LINUX_DMA_BUF_EXT, nullptr, attrs.data());
+    if (image == EGL_NO_IMAGE_KHR)
+        CF_WARNING(cfDrm).printf("CrossGpuBlitter: cannot import a buffer (0x%x)",
+                                 unsigned(eglGetError()));
+    return image;
+}
+
+bool CrossGpuBlitter::Impl::addBuffer(Target &target)
 {
     // Prefer the scanout GPU's own layouts (e.g. NVIDIA block-linear).
     std::vector<uint64_t> tiled;
-    for (uint64_t mod : modifiers) {
+    for (uint64_t mod : target.modifiers) {
         if (mod != DRM_FORMAT_MOD_INVALID && mod != DRM_FORMAT_MOD_LINEAR)
             tiled.push_back(mod);
     }
+    const uint32_t width = target.size.width(), height = target.size.height();
+    constexpr uint32_t kUsage = GBM_BO_USE_SCANOUT | GBM_BO_USE_RENDERING;
     for (const bool implicit : {false, true}) {
         if (!implicit && tiled.empty())
             continue;
-        auto next = std::make_shared<Target>();
-        next->display = display;
-        next->size = size;
-        next->modifiers = modifiers;
-        next->surface = implicit
-                ? gbm_surface_create(gbm, uint32_t(size.width()), uint32_t(size.height()), format,
-                                     GBM_BO_USE_SCANOUT | GBM_BO_USE_RENDERING)
-                : gbm_surface_create_with_modifiers(gbm, uint32_t(size.width()),
-                                                    uint32_t(size.height()), format, tiled.data(),
-                                                    static_cast<unsigned int>(tiled.size()));
-        if (!next->surface)
+        gbm_bo *bo = implicit ? gbm_bo_create(gbm, width, height, format, kUsage)
+                              : gbm_bo_create_with_modifiers2(gbm, width, height, format,
+                                                              tiled.data(), unsigned(tiled.size()),
+                                                              kUsage);
+        if (!bo)
             continue;
-        next->eglSurface = eglCreateWindowSurface(
-                display, config, reinterpret_cast<EGLNativeWindowType>(next->surface), nullptr);
-        if (next->eglSurface != EGL_NO_SURFACE)
-            return next;
+        auto buffer = std::make_unique<Target::Buffer>();
+        buffer->bo = bo;
+        buffer->image = importBo(bo, target.size);
+        target.buffers.push_back(std::move(buffer));
+        Target::Buffer &added = *target.buffers.back();
+        if (added.image != EGL_NO_IMAGE_KHR) {
+            glGenRenderbuffers(1, &added.renderbuffer);
+            glBindRenderbuffer(GL_RENDERBUFFER, added.renderbuffer);
+            imageTargetRenderbuffer(GL_RENDERBUFFER, added.image);
+            glGenFramebuffers(1, &added.framebuffer);
+            glBindFramebuffer(GL_FRAMEBUFFER, added.framebuffer);
+            glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_RENDERBUFFER,
+                                      added.renderbuffer);
+            if (glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE)
+                return true;
+        }
+        Target failed;
+        failed.buffers.push_back(std::move(target.buffers.back()));
+        target.buffers.pop_back();
+        releaseDrawing(failed);
     }
-    CF_WARNING(cfDrm) << "CrossGpuBlitter: failed to create a destination surface" << size;
-    return nullptr;
+    CF_WARNING(cfDrm) << "CrossGpuBlitter: failed to create a destination buffer" << target.size;
+    return false;
+}
+
+CrossGpuBlitter::Impl::Target::Buffer *CrossGpuBlitter::Impl::freeBuffer(Target &target)
+{
+    for (const auto &buffer : target.buffers)
+        if (!buffer->busy)
+            return buffer.get();
+    if (target.buffers.size() >= kMaxBuffers) {
+        CF_WARNING(cfDrm) << "CrossGpuBlitter: every destination buffer is in use";
+        return nullptr;
+    }
+    return addBuffer(target) ? target.buffers.back().get() : nullptr;
 }
 
 GLuint CrossGpuBlitter::Impl::textureFor(Source &source, gbm_bo *bo, const base::Size &size)
@@ -440,30 +532,11 @@ GLuint CrossGpuBlitter::Impl::textureFor(Source &source, gbm_bo *bo, const base:
         source.images.erase(it);
     }
 
-    const uint64_t modifier = gbm_bo_get_modifier(bo);
-    std::vector<EGLint> attrs {
-            EGL_WIDTH, size.width(),
-            EGL_HEIGHT, size.height(),
-            EGL_LINUX_DRM_FOURCC_EXT, EGLint(gbm_bo_get_format(bo)),
-            EGL_DMA_BUF_PLANE0_FD_EXT, dmaBuf.get(),
-            EGL_DMA_BUF_PLANE0_OFFSET_EXT, EGLint(gbm_bo_get_offset(bo, 0)),
-            EGL_DMA_BUF_PLANE0_PITCH_EXT, EGLint(gbm_bo_get_stride(bo)),
-    };
-    if (modifier != DRM_FORMAT_MOD_INVALID && hasImportModifiers) {
-        attrs.insert(attrs.end(), {EGL_DMA_BUF_PLANE0_MODIFIER_LO_EXT,
-                                   EGLint(modifier & 0xffffffffu),
-                                   EGL_DMA_BUF_PLANE0_MODIFIER_HI_EXT, EGLint(modifier >> 32)});
-    }
-    attrs.push_back(EGL_NONE);
-
     CachedImage entry;
     entry.buffer = info.st_ino;
-    entry.image = createImage(display, EGL_NO_CONTEXT, EGL_LINUX_DMA_BUF_EXT, nullptr, attrs.data());
-    if (entry.image == EGL_NO_IMAGE_KHR) {
-        CF_WARNING(cfDrm).printf("CrossGpuBlitter: cannot import the rendered buffer (0x%x)",
-                                 unsigned(eglGetError()));
+    entry.image = importBo(bo, size);
+    if (entry.image == EGL_NO_IMAGE_KHR)
         return 0;
-    }
     while (glGetError() != GL_NO_ERROR) { }
     glGenTextures(1, &entry.texture);
     glBindTexture(GL_TEXTURE_EXTERNAL_OES, entry.texture);
@@ -489,16 +562,19 @@ CrossGpuBlitter::Result CrossGpuBlitter::blit(DrmDeviceApi *device, const void *
         return {};
 
     SavedEglContext saved;
-    Impl::Source &source = m_impl->sources[srcSurfaceKey];
-    if (!source.target || source.target->size != size || source.target->modifiers != modifiers)
-        source.target = m_impl->createTarget(size, modifiers);
-    const std::shared_ptr<Impl::Target> target = source.target;
-    if (!target
-        || !eglMakeCurrent(m_impl->display, target->eglSurface, target->eglSurface,
-                           m_impl->context))
+    if (!eglMakeCurrent(m_impl->display, EGL_NO_SURFACE, EGL_NO_SURFACE, m_impl->context))
         return {};
-    // KMS atomic flips pace presentation; never block the compositor thread here.
-    eglSwapInterval(m_impl->display, 0);
+    Impl::Source &source = m_impl->sources[srcSurfaceKey];
+    if (source.target && (source.target->size != size || source.target->modifiers != modifiers)) {
+        m_impl->releaseDrawing(*source.target);
+        source.target.reset();
+    }
+    if (!source.target) {
+        source.target = std::make_shared<Impl::Target>();
+        source.target->size = size;
+        source.target->modifiers = modifiers;
+    }
+    const std::shared_ptr<Impl::Target> target = source.target;
 
     if (!m_impl->waitForSource(inFence)) {
         CF_WARNING(cfDrm) << "CrossGpuBlitter: the rendering GPU did not finish in time";
@@ -508,6 +584,12 @@ CrossGpuBlitter::Result CrossGpuBlitter::blit(DrmDeviceApi *device, const void *
     if (!texture)
         return {};
 
+    Impl::Target::Buffer *buffer = m_impl->freeBuffer(*target);
+    DrmFramebuffer *framebuffer = buffer ? DrmFramebuffer::forBuffer(device, buffer->bo) : nullptr;
+    if (!framebuffer)
+        return {};
+
+    glBindFramebuffer(GL_FRAMEBUFFER, buffer->framebuffer);
     glViewport(0, 0, size.width(), size.height());
     glDisable(GL_BLEND);
     glDisable(GL_SCISSOR_TEST);
@@ -521,13 +603,11 @@ CrossGpuBlitter::Result CrossGpuBlitter::blit(DrmDeviceApi *device, const void *
     glEnableVertexAttribArray(0);
     glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
     glDisableVertexAttribArray(0);
-    if (glGetError() != GL_NO_ERROR
-        || eglSwapBuffers(m_impl->display, target->eglSurface) != EGL_TRUE) {
+    if (glGetError() != GL_NO_ERROR) {
         CF_WARNING(cfDrm) << "CrossGpuBlitter: the copy failed";
         return {};
     }
 
-    // Created after the swap, which may itself draw (e.g. resolve compression).
     Result result;
     EGLSyncKHR outSync = EGL_NO_SYNC_KHR;
     if (m_impl->hasNativeFence)
@@ -552,20 +632,15 @@ CrossGpuBlitter::Result CrossGpuBlitter::blit(DrmDeviceApi *device, const void *
         m_impl->lastBlitSync = outSync;
     }
 
-    gbm_bo *dstBo = gbm_surface_lock_front_buffer(target->surface);
-    if (!dstBo)
-        return {};
-    DrmFramebuffer *framebuffer = finished ? DrmFramebuffer::forBuffer(device, dstBo) : nullptr;
-    if (!framebuffer) {
-        if (!finished)
-            CF_WARNING(cfDrm) << "CrossGpuBlitter: the copy did not finish in time";
-        gbm_surface_release_buffer(target->surface, dstBo);
+    if (!finished) {
+        CF_WARNING(cfDrm) << "CrossGpuBlitter: the copy did not finish in time";
         return {};
     }
 
+    buffer->busy = true;
     result.framebuffer = framebuffer;
-    result.release = [target, dstBo] {
-        gbm_surface_release_buffer(target->surface, dstBo);
+    result.release = [target, buffer] {
+        buffer->busy = false;
     };
     return result;
 }
