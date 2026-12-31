@@ -292,6 +292,7 @@ set_tests_properties(damage_pixel_test PROPERTIES ENVIRONMENT "LIBGL_ALWAYS_SOFT
 dot_add_test(damage_gbm_test orbital-scene orbital-render PkgConfig::Gbm)
 dot_add_test(dmabuf_format_gbm_test orbital-render PkgConfig::Gbm)
 dot_add_test(cross_gpu_blitter_gbm_test orbital-fake-drm PkgConfig::Gbm PkgConfig::Libdrm)
+dot_add_test(foreign_buffer_copier_gbm_test orbital-backend PkgConfig::Gbm PkgConfig::Libdrm)
 dot_add_test(capture_dmabuf_gbm_test orbital-render PkgConfig::Gbm PkgConfig::Libdrm)
 
 dot_add_test(idle_notify_protocol_test orbital-wayland-input PkgConfig::WaylandClient)

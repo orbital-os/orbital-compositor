@@ -235,6 +235,10 @@ std::shared_ptr<Texture> EglRenderer::importDmaBuf(const DmaBufAttributes &attri
 {
     if (!makeContextCurrent() || !m_externalProgram)
         return nullptr;
+    if (m_copyFactory && !m_importer.reads(attributes)) {
+        if (std::unique_ptr<DmaBufCopy> copy = m_copyFactory(attributes))
+            return std::make_shared<CopiedTexture>(m_importer, std::move(copy), attributes);
+    }
     return m_importer.import(attributes);
 }
 

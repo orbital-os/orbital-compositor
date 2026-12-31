@@ -793,6 +793,8 @@ add_library(orbital-backend STATIC
     src/backend/drm/amdgpu_boost.h
     src/backend/drm/cross_gpu_blitter.cpp
     src/backend/drm/cross_gpu_blitter.h
+    src/backend/drm/foreign_buffer_copier.cpp
+    src/backend/drm/foreign_buffer_copier.h
     src/backend/drm/drm_commit_coordinator.cpp
     src/backend/drm/drm_commit_coordinator.h
     src/backend/drm/drm_configuration_planner.cpp
@@ -836,6 +838,9 @@ add_library(orbital-backend STATIC
     src/backend/input/touchpad_contacts.cpp
     src/backend/input/touchpad_contacts.h
 )
+# Headers only: the loader is opened when a second GPU needs it.
+find_path(VULKAN_HEADERS_INCLUDE_DIR vulkan/vulkan.h REQUIRED)
+target_include_directories(orbital-backend SYSTEM PRIVATE ${VULKAN_HEADERS_INCLUDE_DIR})
 target_link_libraries(orbital-backend
     PUBLIC orbital-core orbital-render orbital-input orbital-mouse-settings PkgConfig::Libdrm
     PRIVATE PkgConfig::Libseat PkgConfig::Gbm PkgConfig::Libinput PkgConfig::Libudev

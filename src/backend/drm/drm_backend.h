@@ -24,6 +24,7 @@ namespace orbital::backend {
 
 class AmdgpuBoost;
 class CrossGpuBlitter;
+class ForeignBufferCopier;
 class DrmDevice;
 class DrmDeviceApi;
 class DrmOutput;
@@ -88,6 +89,8 @@ public:
 
     // Created on first use. A failure is final until the next reprobe.
     CrossGpuBlitter *crossGpuBlitter();
+    // Reads this GPU's own buffers for the rendering GPU. Created on first use.
+    ForeignBufferCopier *foreignBufferCopier();
     CrossGpuBlitter *existingBlitter() const { return m_blitter.get(); }
 
     DrmOutput *primaryOutput() const
@@ -144,6 +147,8 @@ private:
     std::unique_ptr<AmdgpuBoost> m_boost;
     std::unique_ptr<CrossGpuBlitter> m_blitter;
     bool m_blitterFailed = false;
+    std::shared_ptr<ForeignBufferCopier> m_copier;
+    bool m_copierFailed = false;
     gbm_device *m_gbm = nullptr;
     uint32_t m_format = 0;
 

@@ -12,6 +12,9 @@
 #include <gbm.h>
 #include <sys/stat.h>
 
+#include <algorithm>
+#include <utility>
+
 #include "core/logging.h"
 #include "base/geometry.h"
 
@@ -158,6 +161,51 @@ EglDmaBufImporter::EglDmaBufImporter(std::shared_ptr<EglContext> context, gbm_de
     }
 
     CF_INFO(cfRender).printf("EGL can import %zu DMA-BUF formats", m_dmaBufFormats.size());
+}
+
+bool EglDmaBufImporter::reads(const DmaBufAttributes &attributes) const
+{
+    const auto format = m_dmaBufFormats.find(attributes.format);
+    if (format == m_dmaBufFormats.end())
+        return false;
+    // An empty list says nothing about explicit layouts.
+    return attributes.modifier == DRM_FORMAT_MOD_INVALID || format->second.empty()
+            || std::find(format->second.begin(), format->second.end(), attributes.modifier)
+            != format->second.end();
+}
+
+CopiedTexture::CopiedTexture(EglDmaBufImporter &importer, std::unique_ptr<DmaBufCopy> copy,
+                             const DmaBufAttributes &source)
+    : m_importer(importer)
+    , m_copy(std::move(copy))
+    , m_size(source.size)
+    , m_format(drmFormatHasAlpha(source.format) ? PixelFormat::Rgba8888 : PixelFormat::Rgbx8888)
+{
+}
+
+Texture::Sampled CopiedTexture::sampled(const SyncFence &drawn)
+{
+    if (!m_current && !m_failed) {
+        if (!m_texture) {
+            const DmaBufAttributes *target = m_copy->target();
+            m_texture = target ? m_importer.import(*target) : nullptr;
+        }
+        std::optional<SyncFence> copied;
+        if (m_texture)
+            copied = m_copy->copy(drawn);
+        if (copied) {
+            m_copied = std::move(*copied);
+            m_current = m_hasContents = true;
+        } else {
+            // The frame before is better than none.
+            m_failed = !m_texture;
+            if (!std::exchange(m_warned, true))
+                CF_WARNING(cfRender) << "Could not copy a buffer of another GPU" << m_size;
+        }
+    }
+    if (!m_hasContents)
+        return {};
+    return {m_texture.get(), &m_copied};
 }
 
 EGLImageKHR EglDmaBufImporter::createImage(const DmaBufAttributes &attributes) const

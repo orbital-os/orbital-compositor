@@ -32,6 +32,7 @@
 #include "backend/drm/drm_plane.h"
 #include "backend/drm/drm_properties.h"
 #include "backend/drm/drm_selection.h"
+#include "backend/drm/foreign_buffer_copier.h"
 #include "backend/session/session.h"
 #include "core/logging.h"
 #include "core/main_loop.h"
@@ -124,6 +125,7 @@ DrmBackend::~DrmBackend()
     m_retiringOutputs.clear();
     m_outputsBeforeRetry.clear();
     m_blitter.reset();
+    m_copier.reset();
     m_renderer.reset();
     closeDevice();
 }
@@ -294,6 +296,15 @@ CrossGpuBlitter *DrmBackend::crossGpuBlitter()
         m_blitterFailed = !m_blitter;
     }
     return m_blitter.get();
+}
+
+ForeignBufferCopier *DrmBackend::foreignBufferCopier()
+{
+    if (!m_copier && !m_copierFailed && m_renderBackend && m_fd >= 0) {
+        m_copier = ForeignBufferCopier::create(m_fd);
+        m_copierFailed = !m_copier;
+    }
+    return m_copier.get();
 }
 
 namespace {
@@ -592,6 +603,7 @@ bool DrmBackend::reprobe()
         return false;
     finishLocalConfigurationRetry(false);
     m_blitterFailed = false;
+    m_copierFailed = false;
     m_routeAlternative = 0;
     if (!m_renderBackend && !refreshDevices())
         return false;
@@ -668,6 +680,17 @@ bool DrmBackend::initRenderer()
         m_renderer = render::EglRenderer::create(m_gbm, m_format);
     if (!renderer())
         return false;
+    if (!m_renderBackend) {
+        m_renderer->setDmaBufCopyFactory(
+                [this](const render::DmaBufAttributes &source) -> std::unique_ptr<render::DmaBufCopy> {
+            for (const auto &device : m_devices) {
+                ForeignBufferCopier *copier = device->foreignBufferCopier();
+                if (auto copy = copier ? copier->prepare(source, m_gbm) : nullptr)
+                    return copy;
+            }
+            return nullptr;
+        });
+    }
     for (const auto &output : m_outputs) {
         if (!output->init(renderer()))
             return false;
@@ -820,6 +843,7 @@ void DrmBackend::retireDevice()
     m_retiringOutputs.clear();
     m_outputsBeforeRetry.clear();
     m_blitter.reset();
+    m_copier.reset();
     m_linearBeforeRetry.clear();
     m_gpuCopyBeforeRetry.clear();
     m_retiredEvents.clear();

@@ -22,12 +22,43 @@ private:
     EGLImageKHR m_image = EGL_NO_IMAGE_KHR;
 };
 
+class EglDmaBufImporter;
+
+// A client buffer only another GPU can read, copied when it is drawn.
+class CopiedTexture : public Texture
+{
+public:
+    // `importer` must outlive every draw.
+    CopiedTexture(EglDmaBufImporter &importer, std::unique_ptr<DmaBufCopy> copy,
+                  const DmaBufAttributes &source);
+
+    base::Size size() const override { return m_size; }
+    PixelFormat format() const override { return m_format; }
+    Sampled sampled(const SyncFence &drawn) override;
+    void contentsReplaced() override { m_current = false; }
+
+private:
+    EglDmaBufImporter &m_importer;
+    std::unique_ptr<DmaBufCopy> m_copy;
+    std::shared_ptr<Texture> m_texture;
+    SyncFence m_copied;
+    base::Size m_size;
+    PixelFormat m_format = PixelFormat::Rgba8888;
+    bool m_current = false;
+    bool m_failed = false;
+    bool m_warned = false;
+    bool m_hasContents = false;
+};
+
 class EglDmaBufImporter
 {
 public:
     EglDmaBufImporter(std::shared_ptr<EglContext> context, gbm_device *device);
 
     const DmaBufFormats &formats() const { return m_dmaBufFormats; }
+
+    // False when this GPU is known not to read the layout.
+    bool reads(const DmaBufAttributes &attributes) const;
 
     dev_t mainDevice() const { return m_dmaBufMainDevice; }
     dev_t scanoutDevice() const { return m_dmaBufScanoutDevice; }

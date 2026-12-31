@@ -1140,6 +1140,7 @@ bool Surface::updateTexture(render::Renderer &renderer)
 
     // A DMA-BUF is sampled in place, so the release waits for detach instead.
     if (std::shared_ptr<render::Texture> imported = buffer->texture()) {
+        imported->contentsReplaced();
         m_node->setTexture(std::move(imported));
         // Aliased so the scanout view keeps the whole wl_buffer alive while KMS
         // shows it.

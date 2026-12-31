@@ -11,6 +11,8 @@
 
 namespace orbital::render {
 
+class SyncFence;
+
 // In increasing address order; wl_shm's ARGB8888 is Bgra8888 here. Alpha is
 // premultiplied.
 enum class PixelFormat {
@@ -38,6 +40,20 @@ public:
     virtual base::Size size() const = 0;
 
     virtual PixelFormat format() const { return PixelFormat::Rgba8888; }
+
+    // What to draw in its place, and the fence that draw waits on.
+    struct Sampled {
+        // Null while there is nothing to draw.
+        Texture *texture = nullptr;
+        const SyncFence *ready = nullptr;
+    };
+
+    // `drawn` guards the contents. A texture whose contents this GPU cannot read
+    // copies them here, so a buffer that is only scanned out is never copied.
+    virtual Sampled sampled(const SyncFence &drawn) { return {this, &drawn}; }
+
+    // The storage it stands for holds a new frame.
+    virtual void contentsReplaced() { }
 
     // Set by whoever filled it when every texel is opaque.
     bool contentOpaque = false;

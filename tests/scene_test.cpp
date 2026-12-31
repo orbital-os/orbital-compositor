@@ -315,6 +315,56 @@ TEST(Scene, ClearsBeforePaintingTheTree)
     EXPECT_FLOAT_EQ(renderer.calls.at(0).color.b, 0.3f);
 }
 
+TEST(Scene, AnotherGpusBufferIsCopiedOnlyWhenItIsDrawn)
+{
+    class ForeignTexture : public testsupport::FakeTexture
+    {
+    public:
+        using FakeTexture::FakeTexture;
+        Sampled sampled(const render::SyncFence&) override
+        {
+            ++asked;
+            return {copy, &ready};
+        }
+        render::Texture* copy = nullptr;
+        render::SyncFence ready;
+        int asked = 0;
+    };
+
+    Scene scene;
+    scene.setSize(base::Size(64, 64));
+    auto* surface = static_cast<SurfaceNode*>(scene.root()->addChild(std::make_unique<SurfaceNode>()));
+    surface->setGeometry(base::Rect(0, 0, 64, 64));
+    const std::vector<uint8_t> pixels(64 * 64 * 4, 255);
+    RecordingRenderer renderer;
+    const auto readable = renderer.createTexture(base::Size(64, 64), pixels.data(), 64 * 4,
+                                                 render::PixelFormat::Rgba8888);
+    auto foreign = std::make_shared<ForeignTexture>(base::Size(64, 64), pixels.data(), 64 * 4,
+                                                    render::PixelFormat::Rgba8888);
+    surface->setTexture(foreign);
+    const auto drawn = [&] {
+        renderer.calls.clear();
+        scene.render(renderer);
+        std::vector<render::Texture*> textures;
+        for (const auto& call : renderer.calls)
+            if (call.kind == "texture")
+                textures.push_back(call.texture);
+        return textures;
+    };
+
+    // Nothing readable yet: skipped, not drawn from the wrong GPU's memory.
+    EXPECT_TRUE(drawn().empty());
+    EXPECT_EQ(foreign->asked, 1);
+
+    foreign->copy = readable.get();
+    EXPECT_EQ(drawn(), std::vector<render::Texture*>{readable.get()});
+    EXPECT_EQ(foreign->asked, 2);
+
+    surface->setPromotedToOverlay(true);
+    EXPECT_TRUE(drawn().empty());
+    EXPECT_EQ(foreign->asked, 2);
+}
+
 TEST(Scene, AnOpaqueWindowCoveringTheOutputHidesTheWindowsBelowIt)
 {
     class PaintingRenderer : public RecordingRenderer

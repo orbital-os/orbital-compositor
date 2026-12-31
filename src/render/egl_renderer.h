@@ -133,6 +133,12 @@ public:
 
     std::shared_ptr<Texture> importDmaBuf(const DmaBufAttributes &attributes) override;
 
+    // Asked for buffers this GPU cannot read; returns null for those no other
+    // GPU can copy either.
+    using DmaBufCopyFactory =
+            std::function<std::unique_ptr<DmaBufCopy>(const DmaBufAttributes &attributes)>;
+    void setDmaBufCopyFactory(DmaBufCopyFactory factory) { m_copyFactory = std::move(factory); }
+
     base::Size viewportSize() const override { return m_pass.viewport(); }
 
     EGLDisplay eglDisplay() const { return m_context->display(); }
@@ -223,6 +229,7 @@ private:
     EglFence m_fences;
     GpuTimer m_timer;
     EglDmaBufImporter m_importer;
+    DmaBufCopyFactory m_copyFactory;
     gbm_device *m_device = nullptr;
     mutable std::optional<DmaBufFormats> m_captureFormats;
     mutable dev_t m_captureDevice = 0;

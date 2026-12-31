@@ -91,18 +91,24 @@ void SurfaceNode::paint(render::Renderer &renderer, const base::Rect &absoluteGe
             renderer.recordPresentation(m_presentationContent, absoluteGeometry);
         return;
     }
+    const render::Texture::Sampled sampled = m_texture->sampled(m_acquireFence);
+    if (!sampled.texture) {
+        if (m_alpha > 0)
+            renderer.recordPresentation(m_presentationContent, absoluteGeometry);
+        return;
+    }
     // The wait is queued on the GPU, so composition does not block.
-    renderer.waitFence(m_acquireFence);
+    renderer.waitFence(*sampled.ready);
     const float alpha = m_alpha * renderer.opacityScale;
     if (m_contentShape) {
         const auto region = *m_contentShape & base::Region(base::Rect(base::Point(), absoluteGeometry.size()));
         for (const auto &rect : region) {
             renderer.pushRoundedClip({base::RectF(rect.translated(absoluteGeometry.topLeft())), 0});
-            renderer.drawTextureMapped(m_texture.get(), absoluteGeometry, alpha, m_textureMapping);
+            renderer.drawTextureMapped(sampled.texture, absoluteGeometry, alpha, m_textureMapping);
             renderer.popRoundedClip();
         }
     } else {
-        renderer.drawTextureMapped(m_texture.get(), absoluteGeometry, alpha, m_textureMapping);
+        renderer.drawTextureMapped(sampled.texture, absoluteGeometry, alpha, m_textureMapping);
     }
     if (m_alpha > 0)
         renderer.recordPresentation(m_presentationContent, absoluteGeometry);

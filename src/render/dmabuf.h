@@ -14,10 +14,12 @@
 #include <cstdint>
 #include <map>
 #include <memory>
+#include <optional>
 #include <vector>
 
 
 #include "core/scoped_fd.h"
+#include "render/sync_fence.h"
 #include "render/texture.h"
 #include "base/geometry.h"
 
@@ -44,6 +46,20 @@ struct DmaBufAttributes {
 
 // DRM_FORMAT_MOD_INVALID stands for the implicit modifier.
 using DmaBufFormats = std::map<uint32_t, std::vector<uint64_t>>;
+
+// One client buffer that another GPU copies into memory this one can read.
+class DmaBufCopy
+{
+public:
+    virtual ~DmaBufCopy() = default;
+
+    // The readable buffer, allocated on first use; null when that failed.
+    virtual const DmaBufAttributes *target() = 0;
+
+    // Copies the buffer's contents once `drawn` signals. Returns the fence of
+    // the copy, or nothing when it failed.
+    virtual std::optional<SyncFence> copy(const SyncFence &drawn) = 0;
+};
 
 // Null in tests and headless runs, in which case no linux-dmabuf global is
 // advertised.
