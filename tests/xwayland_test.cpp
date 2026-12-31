@@ -1044,7 +1044,8 @@ TEST_F(XwaylandTest, InitialPositionHintsPlaceUndecoratedOrSkipTaskbarWindows)
     constexpr uint32_t winGravity = 1u << 9;
 
     auto create = [&](int x, int y, int width, int height, const char *title, bool decorated,
-                      uint32_t hintFlags, uint32_t gravity, bool skip = false,
+                      uint32_t hintFlags, uint32_t gravity,
+                      xcb_atom_t initialState = XCB_ATOM_NONE,
                       xcb_window_t transientFor = XCB_WINDOW_NONE,
                       xcb_atom_t type = XCB_ATOM_NONE) {
         const auto id = xcb_generate_id(c);
@@ -1057,9 +1058,9 @@ TEST_F(XwaylandTest, InitialPositionHintsPlaceUndecoratedOrSkipTaskbarWindows)
         if (!decorated) {
             xcb_change_property(c, XCB_PROP_MODE_REPLACE, id, motif, motif, 32, 5, undecorated);
         }
-        if (skip)
+        if (initialState)
             xcb_change_property(c, XCB_PROP_MODE_REPLACE, id, state, XCB_ATOM_ATOM, 32, 1,
-                                &skipTaskbar);
+                                &initialState);
         if (transientFor)
             xcb_change_property(c, XCB_PROP_MODE_REPLACE, id, XCB_ATOM_WM_TRANSIENT_FOR,
                                 XCB_ATOM_WINDOW, 32, 1, &transientFor);
@@ -1120,9 +1121,9 @@ TEST_F(XwaylandTest, InitialPositionHintsPlaceUndecoratedOrSkipTaskbarWindows)
     // Decorated skip-taskbar windows respect gravity: NorthWestGravity places the outer frame,
     // StaticGravity places the client content area.
     const auto nwId = create(150, 150, 240, 180, "nw", true, programPosition,
-                             XCB_GRAVITY_NORTH_WEST, true);
+                             XCB_GRAVITY_NORTH_WEST, skipTaskbar);
     const auto staticId = create(150, 150, 240, 180, "static", true, userPosition | winGravity,
-                                 XCB_GRAVITY_STATIC, true);
+                                 XCB_GRAVITY_STATIC, skipTaskbar);
     const auto mainId = create(10, 42, 600, 420, "main", true, programPosition,
                                XCB_GRAVITY_NORTH_WEST);
     const auto unpositionedId = create(30, 45, 240, 180, "unpositioned", false, 0, 0);
@@ -1139,11 +1140,22 @@ TEST_F(XwaylandTest, InitialPositionHintsPlaceUndecoratedOrSkipTaskbarWindows)
     EXPECT_EQ(mainBounds.topLeft(),
               base::Point((800 - mainBounds.width()) / 2, (600 - mainBounds.height()) / 2));
 
+    // Where a fullscreen window asks to be decides its monitor.
+    const auto gameId = create(150, 150, 240, 180, "game", true, programPosition,
+                               XCB_GRAVITY_NORTH_WEST, intern(c, "_NET_WM_STATE_FULLSCREEN"));
+    xcb_flush(c);
+    ASSERT_TRUE(until([&] {
+        return findWindow("game") != nullptr;
+    }));
+    findWindow("game")->setFullscreen(false);
+    EXPECT_EQ(findWindow("game")->bounds().topLeft(), base::Point(100, 100));
+    xcb_destroy_window(c, gameId);
+
     // A transient follows its parent even if it is undecorated and skips the taskbar.
     const auto dialogId = create(15, 30, 240, 180, "dialog", false, programPosition,
-                                 XCB_GRAVITY_NORTH_WEST, true, mainId);
+                                 XCB_GRAVITY_NORTH_WEST, skipTaskbar, mainId);
     const auto utilityId = create(240, 270, 240, 60, "utility", false, userPosition | winGravity,
-                                  XCB_GRAVITY_STATIC, false, mainId, utility);
+                                  XCB_GRAVITY_STATIC, XCB_ATOM_NONE, mainId, utility);
     xcb_flush(c);
     ASSERT_TRUE(until([&] {
         return findWindow("dialog") && findWindow("utility");

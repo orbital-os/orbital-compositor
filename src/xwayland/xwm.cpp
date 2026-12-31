@@ -1529,7 +1529,8 @@ void Xwm::present(X11Window &w)
     auto parent = m_windows.find(w.transient);
     init.transientParent = parent == m_windows.end() ? nullptr : parent->second->window;
     // A transient utility may be positioned alongside another client window, as in WPS.
-    const bool usePositionHint = w.hasPosition && (!w.decorated || w.skipTaskbar)
+    // A fullscreen one picks its monitor this way.
+    const bool usePositionHint = w.hasPosition && (!w.decorated || w.skipTaskbar || w.fullscreen)
             && (!w.transient || w.utility);
     init.positionManaged = usePositionHint;
     init.modal = w.modal;
