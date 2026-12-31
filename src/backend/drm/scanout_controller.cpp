@@ -165,10 +165,25 @@ uint32_t ScanoutController::framebufferFor(render::ScanoutBuffer &buffer, uint32
     return framebuffer->id();
 }
 
+bool ScanoutController::showsFormat(uint32_t format)
+{
+    // YUV and higher-depth formats need an explicit color-conversion contract.
+    switch (format) {
+    case DRM_FORMAT_XRGB8888:
+    case DRM_FORMAT_ARGB8888:
+    case DRM_FORMAT_XBGR8888:
+    case DRM_FORMAT_ABGR8888:
+        return true;
+    default:
+        return false;
+    }
+}
+
 std::vector<PlaneContent> ScanoutController::validate(const scene::OverlayPlan &plan,
                                                       const PlaneContent &composited,
                                                       uint32_t modeBlobId)
 {
+    m_rejection.clear();
     std::vector<PlaneContent> fallback;
     if (composited.framebufferId)
         fallback.push_back(composited);
@@ -181,16 +196,8 @@ std::vector<PlaneContent> ScanoutController::validate(const scene::OverlayPlan &
     const auto resolve = [&](const scene::OverlayCandidate &candidate) {
         if (!candidate.buffer || !candidate.opaque)
             return false;
-        // YUV and higher-depth formats need an explicit color-conversion contract.
-        switch (candidate.buffer->scanoutAttributes().format) {
-        case DRM_FORMAT_XRGB8888:
-        case DRM_FORMAT_ARGB8888:
-        case DRM_FORMAT_XBGR8888:
-        case DRM_FORMAT_ABGR8888:
-            break;
-        default:
+        if (!showsFormat(candidate.buffer->scanoutAttributes().format))
             return false;
-        }
         PlaneContent content;
         uint32_t format = 0;
         uint64_t modifier = 0;
@@ -213,8 +220,10 @@ std::vector<PlaneContent> ScanoutController::validate(const scene::OverlayPlan &
     };
 
     if (plan.hasDirectScanout()) {
-        if (!resolve(plan.primary))
+        if (!resolve(plan.primary)) {
+            m_rejection = "the display cannot import the buffer";
             return fallback;
+        }
     } else {
         if (!composited.framebufferId)
             return fallback;
@@ -259,7 +268,10 @@ std::vector<PlaneContent> ScanoutController::validate(const scene::OverlayPlan &
             const AtomicRequest request = buildRequest(contents, false, modeBlobId, false);
             if (compatible && m_device->atomicCommit(request, DRM_MODE_ATOMIC_TEST_ONLY, nullptr))
                 return contents;
+            m_rejection = compatible ? "the driver refused it" : "the plane's state does not fit";
             ++m_testFailures;
+        } else {
+            m_rejection = "no plane takes the layout";
         }
 
         // The topmost plane goes first: dropping a lower one would leave

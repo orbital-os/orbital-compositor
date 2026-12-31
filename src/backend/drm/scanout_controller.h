@@ -68,6 +68,12 @@ public:
     ScanoutController &operator=(const ScanoutController &) = delete;
     ~ScanoutController();
 
+    // Whether a client's buffer of this format can be shown without conversion.
+    static bool showsFormat(uint32_t format);
+
+    // Why the last validate() kept a client's buffer off the primary plane.
+    const std::string &rejection() const { return m_rejection; }
+
     // Zero is a normal configuration, not a failure.
     size_t maxOverlays() const { return m_overlayPlanes.size(); }
 
@@ -111,6 +117,7 @@ public:
     uint64_t importFailures() const { return m_importFailures; }
 
 private:
+    std::string m_rejection;
     friend class DrmOutput;
 
     // Zero unsets a property, as the identity does.

@@ -32,6 +32,11 @@ void DmaBufScanoutPolicy::onWindowStateTypeChanged(wm::Window* window, wm::Windo
     apply(window, false);
 }
 
+void DmaBufScanoutPolicy::onWindowBoundsChanged(wm::Window* window, const base::Rect&)
+{
+    m_manager->refreshScanoutTranche(window->rootSurface());
+}
+
 void DmaBufScanoutPolicy::onWindowAdded(wm::Window* window)
 {
     if (!window || !m_windows.insert(window).second)

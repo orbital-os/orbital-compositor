@@ -47,6 +47,18 @@ struct DmaBufAttributes {
 // DRM_FORMAT_MOD_INVALID stands for the implicit modifier.
 using DmaBufFormats = std::map<uint32_t, std::vector<uint64_t>>;
 
+// What an output can show without composition.
+struct DmaBufScanoutTarget {
+    // The display device; 0 is the main device's own.
+    dev_t device = 0;
+    DmaBufFormats formats;
+    // Another GPU's output. `formats` then holds only what can be composited as
+    // well, whether or not the main device imports it itself.
+    bool foreign = false;
+    // Buffers allocated for `device` can also be composited.
+    bool sampled = false;
+};
+
 // One client buffer that another GPU copies into memory this one can read.
 class DmaBufCopy
 {

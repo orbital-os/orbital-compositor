@@ -23,6 +23,7 @@ public:
     ~DmaBufScanoutPolicy() override;
 
     void onWindowStateTypeChanged(wm::Window* window, wm::WindowStateType oldType) override;
+    void onWindowBoundsChanged(wm::Window* window, const base::Rect& oldBounds) override;
 
 private:
     void onWindowAdded(wm::Window* window);

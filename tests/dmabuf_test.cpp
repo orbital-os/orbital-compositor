@@ -493,7 +493,7 @@ TEST_F(DmaBufTest, TheGlobalIsAdvertisedAtTheVersionThePlatformSupports)
 {
     TestClient client;
     ASSERT_TRUE(runClient(client, nullptr));
-    EXPECT_EQ(client.result.dmabufVersion, 4u);
+    EXPECT_EQ(client.result.dmabufVersion, 6u);
     // Version 4 replaces the format/modifier events with feedback.
     EXPECT_EQ(client.result.formatEvents, 0);
     EXPECT_EQ(client.result.modifierEvents, 0);
@@ -572,9 +572,10 @@ TEST_F(DmaBufTest, SurfaceFeedbackIsDeliveredForASurface)
 TEST_F(DmaBufTest, AScanoutCandidateGetsAScanoutTrancheFirstAndLosesItAgain)
 {
     auto* manager = m_dmabufGlobal->feedbackManager();
-    manager->setScanoutFormats([] {
-        return wayland::ScanoutFormats { { DRM_FORMAT_ARGB8888, { kModifierA } },
-                                         { DRM_FORMAT_NV12, {} } };
+    manager->setScanoutTargets([](const compositor::Surface*) {
+        return render::DmaBufScanoutTarget {
+            .formats = { { DRM_FORMAT_ARGB8888, { kModifierA } }, { DRM_FORMAT_NV12, {} } }
+        };
     });
 
     TestClient client;
@@ -645,6 +646,110 @@ TEST_F(DmaBufTest, AScanoutCandidateGetsAScanoutTrancheFirstAndLosesItAgain)
     EXPECT_TRUE(waitFor([&] { return m_compositor->surfaces().empty(); }));
     EXPECT_EQ(manager->surfaceFeedbackCount(), 0u);
     EXPECT_FALSE(manager->isScanoutCandidate(surface));
+}
+
+// Requests one surface's feedback and holds until the test has changed it.
+void holdSurfaceFeedback(ClientContext& context)
+{
+    ClientProxy<wl_surface, wl_surface_destroy> surface(
+        context.display, wl_compositor_create_surface(context.compositor));
+    ASSERT_TRUE(surface.get());
+    ClientProxy<zwp_linux_dmabuf_feedback_v1, zwp_linux_dmabuf_feedback_v1_destroy> feedback(
+        context.display, zwp_linux_dmabuf_v1_get_surface_feedback(context.dmabuf, surface));
+    ASSERT_TRUE(feedback.get());
+    zwp_linux_dmabuf_feedback_v1_add_listener(feedback, &feedbackListener(), context.result);
+    wl_display_roundtrip(context.display);
+    context.result->reachedHold = true;
+    EXPECT_TRUE(context.result->waitForRelease());
+    wl_display_roundtrip(context.display);
+}
+
+TEST_F(DmaBufTest, ASurfaceOnAnotherGpusOutputIsOfferedThatGpusLayouts)
+{
+    constexpr uint64_t kForeign = (0x03ull << 56) | 0x606015;
+    constexpr dev_t kForeignDevice = 0x9abc;
+    constexpr uint32_t kScanout = ZWP_LINUX_DMABUF_FEEDBACK_V1_TRANCHE_FLAGS_SCANOUT;
+    constexpr uint32_t kSampling = ZWP_LINUX_DMABUF_FEEDBACK_V1_TRANCHE_FLAGS_SAMPLING;
+    for (const uint32_t version : { 4u, 6u }) {
+        SCOPED_TRACE(version);
+        auto* manager = m_dmabufGlobal->feedbackManager();
+        bool onOther = true;
+        manager->setScanoutTargets([&](const compositor::Surface*) {
+            if (!onOther)
+                return render::DmaBufScanoutTarget();
+            return render::DmaBufScanoutTarget {
+                .device = kForeignDevice,
+                // The second format is one the compositor cannot import at all.
+                .formats = { { DRM_FORMAT_XRGB8888, { kForeign, kModifierA } },
+                             { DRM_FORMAT_XBGR2101010, { kForeign } } },
+                .foreign = true,
+                .sampled = true,
+            };
+        });
+
+        TestClient client;
+        client.start(m_server->socketName(), holdSurfaceFeedback, version);
+        ASSERT_TRUE(waitFor([&client] { return client.result.reachedHold.load(); }));
+        ASSERT_EQ(m_compositor->surfaces().size(), 1u);
+        compositor::Surface* surface = m_compositor->surfaces().front();
+        manager->setScanoutCandidate(surface, true);
+        // Nothing changed.
+        manager->refreshScanoutTranche(surface);
+        // Dragged to the main GPU's output.
+        onOther = false;
+        manager->refreshScanoutTranche(surface);
+        client.result.release();
+        ASSERT_TRUE(waitFor([&client] { return client.result.finished.load(); }));
+        client.join();
+        ASSERT_FALSE(client.result.failed);
+
+        EXPECT_EQ(client.result.feedbackDone, 3);
+        // Version 6 tells the main device by its flag alone.
+        EXPECT_EQ(client.result.mainDevice, version < 6 ? 0x1234u : 0u);
+        const uint32_t sampling = version < 6 ? 0 : kSampling;
+        std::lock_guard<std::mutex> lock(client.result.mutex);
+        ASSERT_EQ(client.result.tranches.size(), 4u);
+        EXPECT_EQ(client.result.tranches[0].flags, sampling);
+        EXPECT_EQ(client.result.tranches[1].flags, kScanout | sampling);
+        EXPECT_EQ(client.result.tranches[1].device, kForeignDevice);
+        EXPECT_EQ(client.result.tranches[2].flags, sampling);
+        EXPECT_EQ(client.result.tranches[3].flags, sampling);
+        // The table grew by the foreign layout; the default tranche did not.
+        EXPECT_EQ(client.result.formatTable.size(), 8u);
+        EXPECT_EQ(client.result.tranches[2].formats.size(), 7u);
+        std::vector<std::pair<uint32_t, uint64_t>> offered;
+        for (const uint16_t index : client.result.tranches[1].formats) {
+            ASSERT_LT(index, client.result.formatTable.size());
+            const FormatTableEntry& entry = client.result.formatTable[index];
+            offered.emplace_back(entry.format, entry.modifier);
+        }
+        const std::vector<std::pair<uint32_t, uint64_t>> expected = {
+            { DRM_FORMAT_XRGB8888, kModifierA }, { DRM_FORMAT_XRGB8888, kForeign }
+        };
+        EXPECT_EQ(offered, expected);
+        EXPECT_TRUE(waitFor([&] { return m_compositor->surfaces().empty(); }));
+    }
+}
+
+TEST_F(DmaBufTest, TheSamplingDeviceHasToBeADevice)
+{
+    for (const size_t size : { sizeof(dev_t), sizeof(dev_t) - 1 }) {
+        SCOPED_TRACE(size);
+        TestClient client;
+        const bool accepted = size == sizeof(dev_t);
+        ASSERT_TRUE(runClient(client, [size](ClientContext& context) {
+            ClientProxy<zwp_linux_buffer_params_v1, zwp_linux_buffer_params_v1_destroy> params(
+                context.display, zwp_linux_dmabuf_v1_create_params(context.dmabuf));
+            wl_array device;
+            wl_array_init(&device);
+            std::memset(wl_array_add(&device, size), 0, size);
+            zwp_linux_buffer_params_v1_set_sampling_device(params, &device);
+            wl_array_release(&device);
+            wl_display_roundtrip(context.display);
+        }, /*bindVersion=*/6));
+        EXPECT_EQ(client.result.protocolErrorCode,
+                  accepted ? -1 : int(ZWP_LINUX_BUFFER_PARAMS_V1_ERROR_INVALID_DEV_T_SIZE));
+    }
 }
 
 TEST_F(DmaBufTest, NoGlobalWithoutAnImportableFormat)

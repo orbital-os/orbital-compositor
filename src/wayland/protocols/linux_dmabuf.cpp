@@ -267,9 +267,21 @@ void linux_buffer_params_create_immed(wl_client* client, wl_resource* resource,
     create_buffer(client, resource, bufferId, width, height, format, flags);
 }
 
+// The modifier already tells whose layout a buffer has, so the device adds
+// nothing to an import that tries every GPU.
+void linux_buffer_params_set_sampling_device(wl_client*, wl_resource* resource, wl_array* device)
+{
+    if (!checkNotUsed(resource, getUserDataAs<LinuxBufferParams>(resource)))
+        return;
+    if (device->size != sizeof(dev_t)) {
+        wl_resource_post_error(resource, ZWP_LINUX_BUFFER_PARAMS_V1_ERROR_INVALID_DEV_T_SIZE,
+                               "a device takes %zu bytes, not %zu", sizeof(dev_t), device->size);
+    }
+}
+
 const struct zwp_linux_buffer_params_v1_interface linux_buffer_params_implementation = {
     linux_buffer_params_destroy, linux_buffer_params_add, linux_buffer_params_create,
-    linux_buffer_params_create_immed
+    linux_buffer_params_create_immed, linux_buffer_params_set_sampling_device
 };
 
 void linux_dmabuf_destroy(wl_client*, wl_resource* resource)

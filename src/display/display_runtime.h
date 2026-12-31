@@ -94,6 +94,11 @@ public:
     // A rotation's transition waits for it as for the desktop window.
     std::function<bool()> backgroundReady;
     std::function<bool(const std::string &)> capturePending;
+
+    // The output most of `bounds` is on, or null when that one cannot show a
+    // client's buffer directly.
+    const backend::DrmOutput *scanoutOutputFor(const base::Rect &bounds) const;
+
     // Reported before the outputs are re-sent; Xwayland renders at it.
     std::function<void(double)> maximumScaleChanged;
     // A lock is not complete until every output has shown the shield with no
@@ -147,6 +152,8 @@ private:
     void captureOutgoingFrames();
     void startStartupCover();
     void bindFrames();
+    // Null when what the output shows is not one untransformed part of the desktop.
+    const LogicalDisplay *directDisplay(const compositor::Output &model) const;
     static HardwareSnapshot discover(backend::DrmBackend *backend,
                                      const std::vector<compositor::Output *> &models,
                                      const std::string &instance, uint64_t generation,

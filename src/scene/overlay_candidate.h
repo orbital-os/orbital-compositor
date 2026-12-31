@@ -12,6 +12,7 @@
 #define ORBITAL_SCENE_OVERLAY_CANDIDATE_H_
 
 #include <memory>
+#include <string>
 #include <vector>
 
 
@@ -19,6 +20,7 @@
 #include "render/scanout.h"
 #include "render/sync_fence.h"
 #include "base/geometry.h"
+#include "base/region.h"
 
 namespace orbital::scene {
 
@@ -68,13 +70,19 @@ struct OverlayPlan {
     // Z ascending, all above the primary plane.
     std::vector<OverlayCandidate> overlays;
 
+    // Why there is no `primary`, for the log.
+    std::string blocker;
+
     bool hasDirectScanout() const { return primary.isValid(); }
     bool isEmpty() const { return !primary.isValid() && overlays.empty(); }
 };
 
 // Decides only what the scene permits; the display controller may still reject it.
+// `outputOrigin` is the output's place on the desktop. An animation that shows on
+// `otherOutputs` alone does not keep this one composited.
 OverlayPlan proposeOverlays(Node& root, const base::Size& outputSize, size_t maxOverlays,
-                            double outputScale = 1);
+                            double outputScale = 1, const base::Point& outputOrigin = {},
+                            const base::Region& otherOutputs = {});
 
 } // namespace orbital::scene
 

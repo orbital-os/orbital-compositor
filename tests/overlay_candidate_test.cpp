@@ -314,6 +314,41 @@ TEST_F(OverlayCandidateTest, CroppingAndRotationFallBackAndResetRestoresPromotio
     EXPECT_TRUE(propose().primary.isValid());
 }
 
+TEST_F(OverlayCandidateTest, EachOutputIsPlannedByItsOwnPlaceOnTheDesktop)
+{
+    const base::Size wide(3440, 1440);
+    const base::Point origin(kOutputSize.width(), 0);
+    m_scene.setSize({kOutputSize.width() + wide.width(), wide.height()});
+    const auto planOther = [&] {
+        return scene::proposeOverlays(*m_scene.root(), wide, 2, 1, origin,
+                                      base::Region(base::Rect(base::Point(), kOutputSize)));
+    };
+    auto *desktop = addSurface(m_scene.root(), base::Rect(base::Point(), kOutputSize));
+    auto *game = addSurface(m_scene.root(), base::Rect(origin, wide));
+
+    auto plan = planOther();
+    ASSERT_TRUE(plan.hasDirectScanout());
+    EXPECT_EQ(plan.primary.node, game);
+    EXPECT_EQ(plan.primary.displayRect, base::Rect(base::Point(), wide));
+    plan = propose();
+    ASSERT_TRUE(plan.hasDirectScanout());
+    EXPECT_EQ(plan.primary.node, desktop);
+
+    // A window on the other output changes nothing here, one above the game does.
+    auto *window = addSurface(m_scene.root(), {100, 100, 200, 100});
+    EXPECT_TRUE(planOther().hasDirectScanout());
+    EXPECT_FALSE(propose().hasDirectScanout());
+    window->setGeometry({origin.x() + 100, 100, 200, 100});
+    plan = planOther();
+    EXPECT_FALSE(plan.hasDirectScanout());
+    ASSERT_EQ(plan.overlays.size(), 1u);
+    EXPECT_EQ(plan.overlays.front().displayRect, base::Rect(100, 100, 200, 100));
+    // Across both.
+    window->setGeometry({origin.x() - 100, 100, 200, 100});
+    EXPECT_FALSE(planOther().hasDirectScanout());
+    EXPECT_TRUE(planOther().overlays.empty());
+}
+
 TEST_F(OverlayCandidateTest, OutputScaleFallsBackAndResetRestoresPromotion)
 {
     addSurface(m_scene.root(), base::Rect(base::Point(), kOutputSize));
@@ -386,6 +421,24 @@ TEST_F(OverlayCandidateTest, AnimationBelowFullscreenMustAdvanceThroughCompositi
     EXPECT_TRUE(propose().isEmpty());
     static_cast<scene::WindowAnimation *>(animation)->finish();
     EXPECT_TRUE(propose().hasDirectScanout());
+}
+
+TEST_F(OverlayCandidateTest, AnAnimationOnAnotherOutputLeavesThisOneAlone)
+{
+    const base::Point origin(kOutputSize.width(), 0);
+    const base::Region other(base::Rect(base::Point(), kOutputSize));
+    const auto direct = [&](const base::Region &others) {
+        return scene::proposeOverlays(*m_scene.root(), kOutputSize, 2, 1, origin, others)
+                .hasDirectScanout();
+    };
+    auto *animation = m_scene.root()->addChild(std::make_unique<scene::WindowAnimation>());
+    animation->setGeometry({10, 10, 100, 100});
+    addSurface(m_scene.root(), base::Rect(origin, kOutputSize));
+    EXPECT_TRUE(direct(other));
+    // Nobody else would step it.
+    EXPECT_FALSE(direct({}));
+    animation->setGeometry({origin.x() - 50, 10, 100, 100});
+    EXPECT_FALSE(direct(other));
 }
 
 TEST_F(OverlayCandidateTest, ATranslucentWindowIsComposited)

@@ -1160,10 +1160,15 @@ bool CompositorShell::initDrm()
         CF_WARNING(cfWayland) << "linux-dmabuf is unavailable on this device";
     } else {
         auto *feedback = m_dmabufGlobal->feedbackManager();
-        feedback->setScanoutFormats([this]() -> wayland::ScanoutFormats {
-            if (auto *output = m_backend->primaryOutput())
-                return output->primaryPlaneFormats();
-            return {};
+        feedback->setScanoutTargets([this](const compositor::Surface *surface) {
+            for (const wm::Window *window : m_windowManager.windows()) {
+                const auto *output = window->rootSurface() == surface && m_displayRuntime
+                        ? m_displayRuntime->scanoutOutputFor(window->bounds())
+                        : nullptr;
+                if (output)
+                    return output->clientScanoutTarget();
+            }
+            return render::DmaBufScanoutTarget();
         });
         m_scanoutPolicy = std::make_unique<wayland::DmaBufScanoutPolicy>(feedback, &m_windowManager);
         m_scanoutTranchesUpdate = m_displayManager.displaysChanged.connect(

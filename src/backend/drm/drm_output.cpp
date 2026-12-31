@@ -8,6 +8,7 @@
 #include <GLES2/gl2.h>
 #include <drm_fourcc.h>
 #include <gbm.h>
+#include <sys/stat.h>
 #include <xf86drm.h>
 
 #include <algorithm>
@@ -25,6 +26,7 @@
 #include "backend/drm/drm_framebuffer.h"
 #include "backend/drm/drm_multi_device_planner.h"
 #include "backend/drm/drm_selection.h"
+#include "backend/drm/foreign_buffer_copier.h"
 #include "base/auto_reset.h"
 #include "base/paths.h"
 #include "base/strings.h"
@@ -1207,6 +1209,14 @@ bool DrmOutput::renderAttempt(uint64_t frame, bool modeset, bool allowPromotion,
     }
 
     const bool direct = !planes.empty() && planes.front().isDirectScanout();
+    if (cfDrm.isEnabled(base::LogLevel::Debug)) {
+        explainComposition(direct                                       ? std::string()
+                                   : plan.hasDirectScanout()            ? m_scanout->rejection()
+                                   : !plan.blocker.empty()              ? plan.blocker
+                                   : blended                            ? "a colour transform"
+                                   : m_secureScanout                    ? "a secure session"
+                                                                        : "planes are unavailable");
+    }
     for (PlaneContent &content : planes) {
         if (!content.node)
             continue;
@@ -1465,6 +1475,17 @@ void DrmOutput::reportStats() const
     CF_INFO(base::LogCategory::defaultCategory()) << statsLine();
 }
 
+void DrmOutput::explainComposition(const std::string &reason)
+{
+    if (reason == m_compositionReason)
+        return;
+    m_compositionReason = reason;
+    if (reason.empty())
+        CF_DEBUG(cfDrm) << publicName() << "shows a client's buffer directly";
+    else
+        CF_DEBUG(cfDrm) << publicName() << "is composited:" << reason;
+}
+
 std::string DrmOutput::statsLine() const
 {
     const auto &s = m_scheduler.stats();
@@ -1580,6 +1601,51 @@ std::map<uint32_t, std::vector<uint64_t>> DrmOutput::primaryPlaneFormats() const
             return plane.formats;
     }
     return {};
+}
+
+render::DmaBufScanoutTarget DrmOutput::clientScanoutTarget() const
+{
+    render::DmaBufScanoutTarget target;
+    struct stat node = {};
+    if (!m_renderer || fstat(m_backend->fd(), &node) != 0)
+        return target;
+    target.device = node.st_rdev;
+    if (!m_backend->usesForeignRenderer()) {
+        target.formats = primaryPlaneFormats();
+        drmDevicePtr display = nullptr, main = nullptr;
+        if (drmGetDevice2(m_backend->fd(), 0, &display) == 0
+            && drmGetDeviceFromDevId(m_renderer->dmaBufMainDevice(), 0, &main) == 0)
+            target.sampled = drmDevicesEqual(display, main);
+        drmFreeDevice(&display);
+        drmFreeDevice(&main);
+        return target;
+    }
+
+    target.foreign = true;
+    const ForeignBufferCopier *copier = m_backend->foreignBufferCopier();
+    if (!copier)
+        return target;
+    const auto has = [](const render::DmaBufFormats &formats, uint32_t format, uint64_t modifier) {
+        const auto it = formats.find(format);
+        return it != formats.end()
+                && std::find(it->second.begin(), it->second.end(), modifier) != it->second.end();
+    };
+    for (const auto &[format, modifiers] : primaryPlaneFormats()) {
+        std::vector<uint64_t> offered;
+        for (const uint64_t modifier : modifiers) {
+            // Linear is what the default tranche offers; it may land in memory
+            // this display cannot reach.
+            if (modifier != DRM_FORMAT_MOD_LINEAR && modifier != DRM_FORMAT_MOD_INVALID
+                && ScanoutController::showsFormat(format)
+                && (has(copier->formats(), format, modifier)
+                    || has(m_renderer->dmaBufFormats(), format, modifier)))
+                offered.push_back(modifier);
+        }
+        if (!offered.empty())
+            target.formats.emplace(format, std::move(offered));
+    }
+    target.sampled = !target.formats.empty();
+    return target;
 }
 
 std::optional<base::Point> DrmOutput::probedCursor() const

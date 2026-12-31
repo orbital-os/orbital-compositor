@@ -28,6 +28,7 @@
 #include "backend/drm/presentation_tracker.h"
 #include "backend/drm/scanout_controller.h"
 #include "render/cursor_sink.h"
+#include "render/dmabuf.h"
 #include "render/gpu_timer.h"
 #include "render/output_render_context.h"
 #include "render/output_scheduler.h"
@@ -131,6 +132,9 @@ public:
 
     // An empty list means the plane only has a legacy format list.
     std::map<uint32_t, std::vector<uint64_t>> primaryPlaneFormats() const;
+
+    // The buffers a client can have shown here directly.
+    render::DmaBufScanoutTarget clientScanoutTarget() const;
 
     base::Size physicalSizeMm() const { return m_config.physicalSizeMm; }
 
@@ -275,6 +279,7 @@ public:
     std::function<void()> compositorFrameDrawn;
     void reportStats() const;
     std::string statsLine() const;
+    void explainComposition(const std::string &reason);
 
     // The second value is the refresh it was drawn for, in monotonic
     // nanoseconds.
@@ -388,6 +393,7 @@ private:
     // GBM surface may still hold tinted.
     int m_untintedRepaints = 0;
     bool m_secureScanout = false;
+    std::string m_compositionReason;
     std::function<bool(double)> m_secureContentCheck;
     bool m_keepCarriedFrame = false;
     bool m_carryOverWhileSecure = false;

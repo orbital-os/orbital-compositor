@@ -25,19 +25,6 @@ namespace orbital::scene {
 
 namespace {
 
-// An animation steps only when drawn, so one anywhere in the scene keeps composition going.
-bool hasAnimation(const Node &node)
-{
-    if (!node.isVisible() && !node.paintsWhenHidden())
-        return false;
-    if (const auto *animation = dynamic_cast<const WindowAnimation *>(&node);
-        animation && animation->paintsSubtree())
-        return true;
-    return std::any_of(node.children().begin(), node.children().end(), [](const Node *child) {
-        return hasAnimation(*child);
-    });
-}
-
 // A blur reads the buffers under its capture coverage, so no overlay inside it may leave composition.
 void collectBlurSamples(const Node &node, const base::Rect &outputRect,
                         std::vector<base::Rect> &samples)
@@ -81,7 +68,46 @@ struct SceneItem {
     // Non-null when the item is one client buffer a plane could show directly.
     SurfaceNode *surface = nullptr;
     std::shared_ptr<render::PresentationContent> presentation;
+    const Node *node = nullptr;
 };
+
+// An animation steps only when drawn, so one anywhere in the scene keeps
+// composition going, unless another output is sure to draw it.
+const Node *findAnimation(const Node &node, const base::Region &otherOutputs)
+{
+    if (!node.isVisible() && !node.paintsWhenHidden())
+        return nullptr;
+    if (const auto *animation = dynamic_cast<const WindowAnimation *>(&node);
+        animation && animation->paintsSubtree()) {
+        const base::Rect bounds = node.absolutePaintBounds();
+        if (bounds.isEmpty() || !(base::Region(bounds) - otherOutputs).isEmpty())
+            return &node;
+    }
+    for (const Node *child : node.children()) {
+        if (const Node *animation = findAnimation(*child, otherOutputs))
+            return animation;
+    }
+    return nullptr;
+}
+
+std::string describe(const base::Rect &rect)
+{
+    return std::to_string(rect.width()) + "x" + std::to_string(rect.height()) + "+"
+            + std::to_string(rect.x()) + "+" + std::to_string(rect.y());
+}
+
+// The nearest names say more than the type does.
+std::string describe(const Node *node)
+{
+    std::string path;
+    for (int named = 0; node && named < 3; node = node->parent()) {
+        if (node->name().empty())
+            continue;
+        path = node->name() + (path.empty() ? "" : "/" + path);
+        ++named;
+    }
+    return path.empty() ? "unnamed" : path;
+}
 
 void flatten(Node &node, const base::Rect &outputRect, std::vector<SceneItem> &items)
 {
@@ -92,7 +118,7 @@ void flatten(Node &node, const base::Rect &outputRect, std::vector<SceneItem> &i
 
     if (node.paintsSubtree()) {
         if (!bounds.isEmpty())
-            items.push_back(SceneItem {bounds, false, nullptr});
+            items.push_back(SceneItem {bounds, false, nullptr, nullptr, &node});
         return;
     }
 
@@ -102,6 +128,7 @@ void flatten(Node &node, const base::Rect &outputRect, std::vector<SceneItem> &i
             return;
         SceneItem item;
         item.bounds = bounds;
+        item.node = &node;
         item.opaque = content == Node::Content::Opaque;
         if (auto *surface = dynamic_cast<SurfaceNode *>(&node))
             item.presentation = surface->presentationContent();
@@ -155,21 +182,31 @@ OverlayCandidate makeCandidate(SurfaceNode &surface, const base::Rect &bounds, b
 bool proposeFullscreen(std::vector<SceneItem> &items, const base::Rect &outputRect,
                        const base::Size &outputPixels, OverlayPlan &plan)
 {
-    if (items.empty())
+    if (items.empty()) {
+        plan.blocker = "nothing to show";
         return false;
+    }
 
     SceneItem &top = items.back();
-    if (!top.surface || !top.opaque || top.bounds != outputRect)
+    if (!top.surface || !top.opaque || top.bounds != outputRect) {
+        plan.blocker = describe(top.node) + " on top, " + describe(top.bounds)
+                + (top.opaque ? "" : ", translucent") + (top.surface ? "" : ", no client buffer");
         return false;
-    if (!isUnscaled(*top.surface, outputPixels))
+    }
+    if (!isUnscaled(*top.surface, outputPixels)) {
+        const base::Size buffer = top.surface->scanoutBuffer()->scanoutAttributes().size;
+        plan.blocker = "a " + describe(base::Rect(base::Point(), buffer)) + " buffer needs drawing";
         return false;
+    }
 
     plan.primary = makeCandidate(*top.surface, base::Rect(base::Point(), outputPixels), true, 0);
+    if (!plan.primary.isValid())
+        plan.blocker = "no fence";
     return plan.primary.isValid();
 }
 
 void proposeSingleOnTop(std::vector<SceneItem> &items, const std::vector<base::Rect> &blurSamples,
-                        size_t maxOverlays, OverlayPlan &plan)
+                        const base::Point &outputOrigin, size_t maxOverlays, OverlayPlan &plan)
 {
     if (maxOverlays == 0)
         return;
@@ -194,7 +231,8 @@ void proposeSingleOnTop(std::vector<SceneItem> &items, const std::vector<base::R
     std::reverse(promoted.begin(), promoted.end());
     int zOrder = 1;
     for (SceneItem *item : promoted) {
-        auto candidate = makeCandidate(*item->surface, item->bounds, item->opaque, zOrder++);
+        auto candidate = makeCandidate(*item->surface, item->bounds.translated(-outputOrigin),
+                                       item->opaque, zOrder++);
         if (candidate.isValid())
             plan.overlays.push_back(std::move(candidate));
     }
@@ -217,13 +255,19 @@ void removeOccludedPresentation(Node &root, const base::Size &logicalSize,
 }
 
 OverlayPlan proposeOverlays(Node &root, const base::Size &outputSize, size_t maxOverlays,
-                            double outputScale)
+                            double outputScale, const base::Point &outputOrigin,
+                            const base::Region &otherOutputs)
 {
     OverlayPlan plan;
-    if (outputSize.isEmpty() || outputScale <= 0 || hasAnimation(root))
+    if (outputSize.isEmpty() || outputScale <= 0)
         return plan;
+    if (const Node *animation = findAnimation(root, otherOutputs)) {
+        plan.blocker = describe(animation) + " animates at "
+                + describe(animation->absolutePaintBounds());
+        return plan;
+    }
 
-    const base::Rect outputRect(base::Point(0, 0),
+    const base::Rect outputRect(outputOrigin,
                            base::Size(int(std::ceil(outputSize.width() / outputScale)),
                                  int(std::ceil(outputSize.height() / outputScale))));
     std::vector<SceneItem> items;
@@ -238,7 +282,7 @@ OverlayPlan proposeOverlays(Node &root, const base::Size &outputSize, size_t max
         return plan;
     std::vector<base::Rect> blurSamples;
     collectBlurSamples(root, outputRect, blurSamples);
-    proposeSingleOnTop(items, blurSamples, maxOverlays, plan);
+    proposeSingleOnTop(items, blurSamples, outputOrigin, maxOverlays, plan);
     return plan;
 }
 

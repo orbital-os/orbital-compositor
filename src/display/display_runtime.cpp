@@ -620,6 +620,45 @@ void DisplayRuntime::startStartupCover()
     startupCoverDeadline.start(kStartupCoverTimeout);
 }
 
+const LogicalDisplay *DisplayRuntime::directDisplay(const compositor::Output &model) const
+{
+    const auto &applied = displayManager.applied();
+    if (!applied || model.transform != compositor::Output::Transform::Normal
+        || !base::fuzzyCompare(model.renderScale, model.scale.value()))
+        return nullptr;
+    const auto display = std::find_if(
+            applied->logicalDisplays.begin(), applied->logicalDisplays.end(),
+            [&](const LogicalDisplay &logical) {
+                return logical.hasDestination(DisplayId(model.displayId));
+            });
+    // Mirrored outputs share one desktop area at several sizes.
+    return display != applied->logicalDisplays.end() && display->destinations.size() == 1
+            ? &*display
+            : nullptr;
+}
+
+const backend::DrmOutput *DisplayRuntime::scanoutOutputFor(const base::Rect &bounds) const
+{
+    const auto &applied = displayManager.applied();
+    if (!applied)
+        return nullptr;
+    const LogicalDisplay *under = nullptr;
+    int64_t most = 0;
+    for (const LogicalDisplay &logical : applied->logicalDisplays) {
+        const base::Rect shared = logical.bounds.intersected(bounds);
+        const int64_t area = int64_t(shared.width()) * shared.height();
+        if (!shared.isEmpty() && area > most) {
+            most = area;
+            under = &logical;
+        }
+    }
+    for (const auto &[output, binding] : boundOutputs) {
+        if (under && binding.model && directDisplay(*binding.model) == under)
+            return output;
+    }
+    return nullptr;
+}
+
 void DisplayRuntime::bindFrames()
 {
     if (!backend)
@@ -647,16 +686,20 @@ void DisplayRuntime::bindFrames()
         // Before its first modeset, which carries it.
         output->setColorTransform(colorTransform);
         output->setScanoutPlanner([this, model](const base::Size &size, size_t maxOverlays) {
-            const auto &applied = displayManager.applied();
-            if (!applied || applied->logicalDisplays.size() != 1
-                || applied->logicalDisplays.front().destinations.size() != 1
-                || (capturePending && capturePending(model->name))
-                || !model->position.isOrigin()
-                || model->transform != compositor::Output::Transform::Normal
-                || !base::fuzzyCompare(model->renderScale, model->scale.value()))
+            const LogicalDisplay *display = directDisplay(*model);
+            if (!display || display->bounds.topLeft() != model->position
+                || (capturePending && capturePending(model->name)))
                 return scene::OverlayPlan();
-            return scene::proposeOverlays(*scene.root(), size, maxOverlays,
-                                          model->scale.value());
+            base::Region others;
+            for (const LogicalDisplay &logical : displayManager.applied()->logicalDisplays) {
+                const bool drawn = std::any_of(
+                        logical.destinations.begin(), logical.destinations.end(),
+                        [this](const DisplayId &id) { return !isPoweredOff(id); });
+                if (&logical != display && drawn)
+                    others += logical.bounds;
+            }
+            return scene::proposeOverlays(*scene.root(), size, maxOverlays, model->scale.value(),
+                                          model->position, others);
         });
         output->setBeginFrameCallback([this, model](double frameTime) {
             compositor.frameStarted(frameTime);
@@ -1330,9 +1373,7 @@ void DisplayRuntime::publish()
         const bool published = logical && logical->destinations.front() == destination;
         if (backend && index < int(backend->allOutputs().size()))
             backend->allOutputs()[index]->setDirectScanoutEnabled(
-                    published && logical->primary
-                    && displayManager.applied()->logicalDisplays.size() == 1
-                    && logical->destinations.size() == 1);
+                    published && logical->destinations.size() == 1);
         if (!published && !baseline && index < int(outputGlobals.size()) && outputGlobals[index]) {
             if (outputGlobal == outputGlobals[index])
                 outputGlobal = nullptr;

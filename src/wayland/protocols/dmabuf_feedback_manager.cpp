@@ -30,7 +30,7 @@ namespace orbital::wayland {
 
 namespace {
 
-enum TrancheFlags : uint32_t { kNone = 0, kScanout = 1 };
+enum TrancheFlags : uint32_t { kScanout = 1, kSampling = 2, kScanoutAndSampling = 3 };
 
 // The wire layout of one format table entry.
 struct DmaBufFeedbackFormat {
@@ -67,8 +67,13 @@ const std::set<std::pair<uint64_t, uint64_t>>& modifierBlockList()
 
 // A sealed memfd holding `table`. Clients map it read-only, so it must not be
 // growable or writable once handed out.
-ScopedFd createFormatTable(const std::vector<DmaBufFeedbackFormat>& table)
+ScopedFd createFormatTable(const std::vector<std::pair<uint32_t, uint64_t>>& entries)
 {
+    std::vector<DmaBufFeedbackFormat> table;
+    table.reserve(entries.size());
+    for (const auto& [format, modifier] : entries)
+        table.push_back({ format, 0, modifier });
+
     const size_t size = table.size() * sizeof(DmaBufFeedbackFormat);
     if (size == 0)
         return ScopedFd();
@@ -156,7 +161,11 @@ public:
     bool setScanoutTranche(std::unique_ptr<DmaBufFeedbackTranche> tranche)
     {
         const bool changed = (tranche != nullptr) != (m_scanoutTranche != nullptr)
-            || (tranche && tranche->formatsAndModifiers() != m_scanoutTranche->formatsAndModifiers());
+            || (tranche
+                && (tranche->targetDeviceId() != m_scanoutTranche->targetDeviceId()
+                    || tranche->flags() != m_scanoutTranche->flags()
+                    || tranche->formatsAndModifiers()
+                        != m_scanoutTranche->formatsAndModifiers()));
         m_scanoutTranche = std::move(tranche);
         return changed;
     }
@@ -248,14 +257,13 @@ DmaBufFeedbackManager::DmaBufFeedbackManager(compositor::Compositor* compositor,
                                              render::DmaBufDevice* device)
     : m_compositor(compositor)
 {
-    std::vector<DmaBufFeedbackFormat> table;
     size_t formatTableIndex = 0;
 
     for (const auto& [drmFormat, modifiers] : device->dmaBufFormats()) {
         std::map<size_t, uint64_t> modifierEntries;
         // The implicit modifier is always importable and always comes first.
         modifierEntries.emplace(formatTableIndex++, DRM_FORMAT_MOD_INVALID);
-        table.push_back({ drmFormat, 0, DRM_FORMAT_MOD_INVALID });
+        m_formatTable.emplace_back(drmFormat, DRM_FORMAT_MOD_INVALID);
 
         for (uint64_t modifier : modifiers) {
             if (modifier == DRM_FORMAT_MOD_INVALID)
@@ -265,7 +273,7 @@ DmaBufFeedbackManager::DmaBufFeedbackManager(compositor::Compositor* compositor,
                 continue;
             }
             modifierEntries.emplace(formatTableIndex++, modifier);
-            table.push_back({ drmFormat, 0, modifier });
+            m_formatTable.emplace_back(drmFormat, modifier);
         }
 
         m_formatsAndModifiers.emplace(drmFormat, std::move(modifierEntries));
@@ -277,21 +285,21 @@ DmaBufFeedbackManager::DmaBufFeedbackManager(compositor::Compositor* compositor,
         return;
     }
 
-    m_formatTableFd = createFormatTable(table);
+    m_formatTableFd = createFormatTable(m_formatTable);
     if (!m_formatTableFd.isValid()) {
         m_version = ZWP_LINUX_DMABUF_V1_MODIFIER_SINCE_VERSION;
         return;
     }
-    m_formatTableSize = table.size() * sizeof(DmaBufFeedbackFormat);
+    m_formatTableSize = m_formatTable.size() * sizeof(DmaBufFeedbackFormat);
 
-    auto tranche = std::make_unique<DmaBufFeedbackTranche>(mainDevice, TrancheFlags::kNone,
+    auto tranche = std::make_unique<DmaBufFeedbackTranche>(mainDevice, TrancheFlags::kSampling,
                                                            m_formatsAndModifiers);
     m_defaultFeedback = std::make_unique<DmaBufFeedback>(mainDevice, std::move(tranche));
     m_scanoutDevice = device->dmaBufScanoutDevice();
     if (!m_scanoutDevice)
         m_scanoutDevice = mainDevice;
 
-    m_version = ZWP_LINUX_DMABUF_V1_GET_DEFAULT_FEEDBACK_SINCE_VERSION;
+    m_version = ZWP_LINUX_BUFFER_PARAMS_V1_SET_SAMPLING_DEVICE_SINCE_VERSION;
 }
 
 DmaBufFeedbackManager::~DmaBufFeedbackManager()
@@ -348,11 +356,11 @@ void DmaBufFeedbackManager::getSurfaceFeedback(wl_client* client, wl_resource* d
     auto it = m_surfaceFeedbacks.find(surface);
     if (it == m_surfaceFeedbacks.end()) {
         auto tranche = std::make_unique<DmaBufFeedbackTranche>(
-            m_defaultFeedback->mainDeviceId(), TrancheFlags::kNone, m_formatsAndModifiers);
+            m_defaultFeedback->mainDeviceId(), TrancheFlags::kSampling, m_formatsAndModifiers);
         auto feedback = std::make_unique<DmaBufFeedback>(m_defaultFeedback->mainDeviceId(),
                                                          std::move(tranche));
         if (m_scanoutCandidates.contains(surface))
-            feedback->setScanoutTranche(makeScanoutTranche());
+            feedback->setScanoutTranche(makeScanoutTranche(surface));
         it = m_surfaceFeedbacks.emplace_hint(
             it, surface,
             std::make_unique<DmaBufSurfaceFeedback>(this, surface, std::move(feedback)));
@@ -376,9 +384,9 @@ void DmaBufFeedbackManager::getSurfaceFeedback(wl_client* client, wl_resource* d
     sendFeedback(surfaceFeedback->feedback(), feedbackResource);
 }
 
-void DmaBufFeedbackManager::setScanoutFormats(std::function<ScanoutFormats()> provider)
+void DmaBufFeedbackManager::setScanoutTargets(ScanoutTargetProvider provider)
 {
-    m_scanoutFormats = std::move(provider);
+    m_scanoutTargets = std::move(provider);
     refreshScanoutTranches();
 }
 
@@ -400,7 +408,7 @@ void DmaBufFeedbackManager::setScanoutCandidate(compositor::Surface* surface, bo
     const auto it = m_surfaceFeedbacks.find(surface);
     if (it == m_surfaceFeedbacks.end())
         return;
-    if (it->second->feedback()->setScanoutTranche(candidate ? makeScanoutTranche() : nullptr))
+    if (it->second->feedback()->setScanoutTranche(candidate ? makeScanoutTranche(surface) : nullptr))
         sendSurfaceFeedback(it->second.get());
 }
 
@@ -416,12 +424,17 @@ void DmaBufFeedbackManager::onSurfaceDestroying(compositor::Surface* surface)
 
 void DmaBufFeedbackManager::refreshScanoutTranches()
 {
-    for (const auto& [surface, surfaceFeedback] : m_surfaceFeedbacks) {
-        if (!m_scanoutCandidates.contains(surface))
-            continue;
-        if (surfaceFeedback->feedback()->setScanoutTranche(makeScanoutTranche()))
-            sendSurfaceFeedback(surfaceFeedback.get());
-    }
+    for (const auto& [surface, surfaceFeedback] : m_surfaceFeedbacks)
+        refreshScanoutTranche(surface);
+}
+
+void DmaBufFeedbackManager::refreshScanoutTranche(compositor::Surface* surface)
+{
+    const auto it = m_surfaceFeedbacks.find(surface);
+    if (it == m_surfaceFeedbacks.end() || !m_scanoutCandidates.contains(surface))
+        return;
+    if (it->second->feedback()->setScanoutTranche(makeScanoutTranche(surface)))
+        sendSurfaceFeedback(it->second.get());
 }
 
 void DmaBufFeedbackManager::removeSurfaceFeedback(compositor::Surface* surface)
@@ -435,12 +448,14 @@ void DmaBufFeedbackManager::sendSurfaceFeedback(DmaBufSurfaceFeedback* surfaceFe
         sendFeedback(surfaceFeedback->feedback(), ref->resource());
 }
 
-std::unique_ptr<DmaBufFeedbackTranche> DmaBufFeedbackManager::makeScanoutTranche() const
+std::unique_ptr<DmaBufFeedbackTranche> DmaBufFeedbackManager::makeScanoutTranche(
+    const compositor::Surface* surface)
 {
-    if (!m_defaultFeedback || !m_scanoutFormats)
+    if (!m_defaultFeedback || !m_scanoutTargets)
         return nullptr;
 
-    const ScanoutFormats scanoutFormats = m_scanoutFormats();
+    const render::DmaBufScanoutTarget target = m_scanoutTargets(surface);
+    const render::DmaBufFormats& scanoutFormats = target.formats;
     IndexedDrmFormatsAndModifiers scanout;
     for (const auto& [format, modifierEntries] : m_formatsAndModifiers) {
         const auto planeIt = scanoutFormats.find(format);
@@ -448,7 +463,12 @@ std::unique_ptr<DmaBufFeedbackTranche> DmaBufFeedbackManager::makeScanoutTranche
             continue;
 
         std::map<size_t, uint64_t> entries;
-        if (modifierEntries.size() == 1 || planeIt->second.empty()) {
+        if (target.foreign) {
+            for (const uint64_t modifier : planeIt->second) {
+                if (const auto index = tableIndex(format, modifier))
+                    entries.emplace(*index, modifier);
+            }
+        } else if (modifierEntries.size() == 1 || planeIt->second.empty()) {
             // Only the implicit modifier on one side or the other: the driver
             // picks the layout, and a plane without IN_FORMATS takes what its
             // legacy format list implies.
@@ -472,8 +492,33 @@ std::unique_ptr<DmaBufFeedbackTranche> DmaBufFeedbackManager::makeScanoutTranche
     if (scanout.empty())
         return nullptr;
 
-    return std::make_unique<DmaBufFeedbackTranche>(m_scanoutDevice, TrancheFlags::kScanout,
-                                                   std::move(scanout));
+    return std::make_unique<DmaBufFeedbackTranche>(
+        target.device ? target.device : m_scanoutDevice,
+        target.sampled ? TrancheFlags::kScanoutAndSampling : TrancheFlags::kScanout,
+        std::move(scanout));
+}
+
+std::optional<size_t> DmaBufFeedbackManager::tableIndex(uint32_t format, uint64_t modifier)
+{
+    const std::pair entry(format, modifier);
+    if (const auto it = std::find(m_formatTable.begin(), m_formatTable.end(), entry);
+        it != m_formatTable.end())
+        return static_cast<size_t>(it - m_formatTable.begin());
+    // Tranches carry 16-bit indices.
+    if (m_formatTable.size() > UINT16_MAX)
+        return std::nullopt;
+
+    // Appending keeps the indices clients already hold; every feedback carries
+    // the table again.
+    m_formatTable.push_back(entry);
+    ScopedFd table = createFormatTable(m_formatTable);
+    if (!table.isValid()) {
+        m_formatTable.pop_back();
+        return std::nullopt;
+    }
+    m_formatTableFd = std::move(table);
+    m_formatTableSize = m_formatTable.size() * sizeof(DmaBufFeedbackFormat);
+    return m_formatTable.size() - 1;
 }
 
 void DmaBufFeedbackManager::sendFeedback(const DmaBufFeedback* feedback,
@@ -482,12 +527,16 @@ void DmaBufFeedbackManager::sendFeedback(const DmaBufFeedback* feedback,
     if (!feedback)
         return;
 
-    wl_array mainDeviceBuf;
-    wl_array_init(&mainDeviceBuf);
-    auto* deviceIdPtr = static_cast<dev_t*>(wl_array_add(&mainDeviceBuf, sizeof(dev_t)));
-    *deviceIdPtr = feedback->mainDeviceId();
-    zwp_linux_dmabuf_feedback_v1_send_main_device(resource, &mainDeviceBuf);
-    wl_array_release(&mainDeviceBuf);
+    // Later versions read the sampling flag of the tranches instead.
+    if (wl_resource_get_version(resource)
+        < ZWP_LINUX_DMABUF_FEEDBACK_V1_TRANCHE_FLAGS_SAMPLING_SINCE_VERSION) {
+        wl_array mainDeviceBuf;
+        wl_array_init(&mainDeviceBuf);
+        auto* deviceIdPtr = static_cast<dev_t*>(wl_array_add(&mainDeviceBuf, sizeof(dev_t)));
+        *deviceIdPtr = feedback->mainDeviceId();
+        zwp_linux_dmabuf_feedback_v1_send_main_device(resource, &mainDeviceBuf);
+        wl_array_release(&mainDeviceBuf);
+    }
 
     zwp_linux_dmabuf_feedback_v1_send_format_table(resource, m_formatTableFd.get(),
                                                    m_formatTableSize);
@@ -509,7 +558,11 @@ void DmaBufFeedbackManager::sendTranche(const DmaBufFeedbackTranche* tranche,
     zwp_linux_dmabuf_feedback_v1_send_tranche_target_device(resource, &targetDeviceBuf);
     wl_array_release(&targetDeviceBuf);
 
-    zwp_linux_dmabuf_feedback_v1_send_tranche_flags(resource, tranche->flags());
+    auto flags = static_cast<uint32_t>(tranche->flags());
+    if (wl_resource_get_version(resource)
+        < ZWP_LINUX_DMABUF_FEEDBACK_V1_TRANCHE_FLAGS_SAMPLING_SINCE_VERSION)
+        flags &= ~static_cast<uint32_t>(TrancheFlags::kSampling);
+    zwp_linux_dmabuf_feedback_v1_send_tranche_flags(resource, flags);
 
     wl_array formatsArray;
     wl_array_init(&formatsArray);

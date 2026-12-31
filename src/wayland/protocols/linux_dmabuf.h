@@ -27,7 +27,7 @@ class DmaBufFeedbackManager;
 
 // zwp_linux_dmabuf_v1. Version 4 adds per-surface feedback; the global clamps
 // itself to what the platform can actually honour.
-constexpr uint32_t kLinuxDmabufVersion = 4;
+constexpr uint32_t kLinuxDmabufVersion = 6;
 
 class LinuxDmabufGlobal
 {

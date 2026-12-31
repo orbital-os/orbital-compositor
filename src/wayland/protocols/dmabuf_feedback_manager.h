@@ -15,11 +15,14 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <optional>
 #include <set>
+#include <utility>
 #include <vector>
 
 #include "compositor/surface_observer.h"
 #include "core/scoped_fd.h"
+#include "render/dmabuf.h"
 
 struct wl_client;
 struct wl_resource;
@@ -27,10 +30,6 @@ struct wl_resource;
 namespace orbital::compositor {
 class Compositor;
 class Surface;
-}
-
-namespace orbital::render {
-class DmaBufDevice;
 }
 
 namespace orbital::wayland {
@@ -44,10 +43,6 @@ class DmaBufSurfaceFeedbackRef;
 // tranches actually carry over the wire.
 using IndexedDrmFormatsAndModifiers = std::map<uint32_t, std::map<size_t, uint64_t>>;
 
-// DRM fourcc -> the modifiers the primary planes accept for it. An empty
-// modifier list means the plane only knows the implicit modifier.
-using ScanoutFormats = std::map<uint32_t, std::vector<uint64_t>>;
-
 class DmaBufFeedbackManager : public compositor::SurfaceObserver
 {
 public:
@@ -58,7 +53,7 @@ public:
 
     compositor::Compositor* compositor() const { return m_compositor; }
 
-    // The highest zwp_linux_dmabuf_v1 version this platform can honour: 4 when
+    // The highest zwp_linux_dmabuf_v1 version this platform can honour: 6 when
     // the main device is known and a format table could be built, 3 otherwise.
     uint32_t versionSupportedByPlatform() const { return m_version; }
 
@@ -76,15 +71,20 @@ public:
         return m_formatsAndModifiers;
     }
 
-    // What the outputs' primary planes can scan out. Absent, or returning
-    // nothing, no scanout tranche is ever sent.
-    void setScanoutFormats(std::function<ScanoutFormats()> provider);
+    // What the output under a surface can scan out; an empty modifier list means
+    // it only knows the implicit one. Absent, or without formats, no scanout
+    // tranche is sent.
+    using ScanoutTargetProvider =
+        std::function<render::DmaBufScanoutTarget(const compositor::Surface*)>;
+    void setScanoutTargets(ScanoutTargetProvider provider);
 
     // Every change is re-sent to the surface's feedback objects.
     void setScanoutCandidate(compositor::Surface* surface, bool candidate);
     bool isScanoutCandidate(const compositor::Surface* surface) const;
 
     void refreshScanoutTranches();
+    // The surface may have moved to another output.
+    void refreshScanoutTranche(compositor::Surface* surface);
 
     size_t surfaceFeedbackCount() const { return m_surfaceFeedbacks.size(); }
 
@@ -99,18 +99,22 @@ private:
     void sendTranche(const DmaBufFeedbackTranche* tranche, wl_resource* resource) const;
     void sendSurfaceFeedback(DmaBufSurfaceFeedback* surfaceFeedback) const;
     void removeSurfaceFeedback(compositor::Surface* surface);
-    // Null when none of the default tranche can be scanned out.
-    std::unique_ptr<DmaBufFeedbackTranche> makeScanoutTranche() const;
+    // Null when nothing the surface could use can be scanned out.
+    std::unique_ptr<DmaBufFeedbackTranche> makeScanoutTranche(const compositor::Surface* surface);
+    // Its place in the format table, which grows when it is new. Nothing when
+    // the table is full.
+    std::optional<size_t> tableIndex(uint32_t format, uint64_t modifier);
 
     compositor::Compositor* const m_compositor;
     uint32_t m_version = 0;
     IndexedDrmFormatsAndModifiers m_formatsAndModifiers;
+    std::vector<std::pair<uint32_t, uint64_t>> m_formatTable;
     ScopedFd m_formatTableFd;
     size_t m_formatTableSize = 0;
     std::unique_ptr<DmaBufFeedback> m_defaultFeedback;
     // The KMS device; the main device may be a separate render node.
     dev_t m_scanoutDevice = 0;
-    std::function<ScanoutFormats()> m_scanoutFormats;
+    ScanoutTargetProvider m_scanoutTargets;
     std::set<compositor::Surface*> m_scanoutCandidates;
     std::map<compositor::Surface*, std::unique_ptr<DmaBufSurfaceFeedback>> m_surfaceFeedbacks;
 };
