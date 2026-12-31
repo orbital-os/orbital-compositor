@@ -521,7 +521,10 @@ render::GlassParams DockWindow::glass() const
     // The glass blur kernel is 30 device pixels wide; a larger sigma truncates.
     glass.blurSigma = glassFixed(blend(0.6, 1.0, 8.0));
     glass.displacement = glassFixed(blend(36.0, 36.0, 0.0));
-    glass.chroma = 0;
+    // A trace of colour split and a glint on the bevel; the flat face takes
+    // neither.
+    glass.chroma = glassFixed(0.03);
+    glass.specularIntensity = glassFixed(0.5);
     glass.saturation = glassFixed(blend(1.4, 1.3, 1.0));
     glass.rim = glassFixed(1.0);
     const double alpha = dark ? blend(0.12, 0.29, 0.50) : blend(0.16, 0.25, 0.53);

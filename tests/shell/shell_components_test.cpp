@@ -413,7 +413,8 @@ TEST_F(ShellComponentsTest, TheDockSitsAlongTheBottomOnItsGlassAndReservesItsStr
     EXPECT_TRUE(glass.enabled);
     EXPECT_FLOAT_EQ(1.0f, glass.blurSigma);
     EXPECT_FLOAT_EQ(1.0f, glass.rim);
-    EXPECT_FLOAT_EQ(0.0f, glass.chroma);
+    EXPECT_FLOAT_EQ(shell::glassFixed(0.03), glass.chroma);
+    EXPECT_FLOAT_EQ(shell::glassFixed(0.5), glass.specularIntensity);
     EXPECT_FLOAT_EQ(shell::glassFixed(1.3), glass.saturation);
     EXPECT_NEAR(0.6, glass.tintRed, 1.0 / 256);
     EXPECT_NEAR(0.25, glass.tintAlpha, 1.0 / 256);
