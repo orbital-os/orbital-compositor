@@ -192,6 +192,14 @@ private:
     wl_resource* const m_resource;
 };
 
+// Wine draws a game into a subsurface that covers the window's own surface.
+static const compositor::Surface* rootOf(const compositor::Surface* surface)
+{
+    while (const compositor::Surface* parent = surface->parentSurface())
+        surface = parent;
+    return surface;
+}
+
 // A client may request one surface's feedback several times, so one surface feedback serves any number of resources.
 class DmaBufSurfaceFeedback : public compositor::SurfaceObserver
 {
@@ -219,6 +227,21 @@ public:
         m_manager->removeSurfaceFeedback(surface);
     }
 
+    void onSurfaceCommit(compositor::Surface*) override
+    {
+        // Feedback is often requested before the surface joins its window.
+        if (rootOf(m_surface) != m_root)
+            refresh();
+    }
+
+    // Tells the client when what its window can show has changed.
+    void refresh()
+    {
+        m_root = rootOf(m_surface);
+        if (m_feedback->setScanoutTranche(m_manager->makeScanoutTranche(m_surface)))
+            m_manager->sendSurfaceFeedback(this);
+    }
+
     void addRef(DmaBufSurfaceFeedbackRef* ref) { m_refs.insert(ref); }
 
     void removeRef(DmaBufSurfaceFeedbackRef* ref)
@@ -236,6 +259,8 @@ private:
     DmaBufFeedbackManager* const m_manager;
     compositor::Surface* const m_surface;
     const std::unique_ptr<DmaBufFeedback> m_feedback;
+    // Only compared; it may be gone.
+    const compositor::Surface* m_root = nullptr;
     std::set<DmaBufSurfaceFeedbackRef*> m_refs;
 };
 
@@ -359,13 +384,12 @@ void DmaBufFeedbackManager::getSurfaceFeedback(wl_client* client, wl_resource* d
             m_defaultFeedback->mainDeviceId(), TrancheFlags::kSampling, m_formatsAndModifiers);
         auto feedback = std::make_unique<DmaBufFeedback>(m_defaultFeedback->mainDeviceId(),
                                                          std::move(tranche));
-        if (m_scanoutCandidates.contains(surface))
-            feedback->setScanoutTranche(makeScanoutTranche(surface));
         it = m_surfaceFeedbacks.emplace_hint(
             it, surface,
             std::make_unique<DmaBufSurfaceFeedback>(this, surface, std::move(feedback)));
     }
     DmaBufSurfaceFeedback* surfaceFeedback = it->second.get();
+    surfaceFeedback->refresh();
 
     wl_resource* feedbackResource =
         wl_resource_create(client, &zwp_linux_dmabuf_feedback_v1_interface,
@@ -405,11 +429,7 @@ void DmaBufFeedbackManager::setScanoutCandidate(compositor::Surface* surface, bo
     else
         surface->removeSurfaceObserver(this);
 
-    const auto it = m_surfaceFeedbacks.find(surface);
-    if (it == m_surfaceFeedbacks.end())
-        return;
-    if (it->second->feedback()->setScanoutTranche(candidate ? makeScanoutTranche(surface) : nullptr))
-        sendSurfaceFeedback(it->second.get());
+    refreshScanoutTranche(surface);
 }
 
 bool DmaBufFeedbackManager::isScanoutCandidate(const compositor::Surface* surface) const
@@ -425,16 +445,15 @@ void DmaBufFeedbackManager::onSurfaceDestroying(compositor::Surface* surface)
 void DmaBufFeedbackManager::refreshScanoutTranches()
 {
     for (const auto& [surface, surfaceFeedback] : m_surfaceFeedbacks)
-        refreshScanoutTranche(surface);
+        surfaceFeedback->refresh();
 }
 
 void DmaBufFeedbackManager::refreshScanoutTranche(compositor::Surface* surface)
 {
-    const auto it = m_surfaceFeedbacks.find(surface);
-    if (it == m_surfaceFeedbacks.end() || !m_scanoutCandidates.contains(surface))
-        return;
-    if (it->second->feedback()->setScanoutTranche(makeScanoutTranche(surface)))
-        sendSurfaceFeedback(it->second.get());
+    for (const auto& [other, surfaceFeedback] : m_surfaceFeedbacks) {
+        if (rootOf(other) == surface)
+            surfaceFeedback->refresh();
+    }
 }
 
 void DmaBufFeedbackManager::removeSurfaceFeedback(compositor::Surface* surface)
@@ -451,10 +470,11 @@ void DmaBufFeedbackManager::sendSurfaceFeedback(DmaBufSurfaceFeedback* surfaceFe
 std::unique_ptr<DmaBufFeedbackTranche> DmaBufFeedbackManager::makeScanoutTranche(
     const compositor::Surface* surface)
 {
-    if (!m_defaultFeedback || !m_scanoutTargets)
+    const compositor::Surface* root = rootOf(surface);
+    if (!m_defaultFeedback || !m_scanoutTargets || !isScanoutCandidate(root))
         return nullptr;
 
-    const render::DmaBufScanoutTarget target = m_scanoutTargets(surface);
+    const render::DmaBufScanoutTarget target = m_scanoutTargets(root);
     const render::DmaBufFormats& scanoutFormats = target.formats;
     IndexedDrmFormatsAndModifiers scanout;
     for (const auto& [format, modifierEntries] : m_formatsAndModifiers) {

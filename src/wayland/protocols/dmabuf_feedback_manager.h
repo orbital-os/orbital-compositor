@@ -78,7 +78,8 @@ public:
         std::function<render::DmaBufScanoutTarget(const compositor::Surface*)>;
     void setScanoutTargets(ScanoutTargetProvider provider);
 
-    // Every change is re-sent to the surface's feedback objects.
+    // Takes a window's root surface and counts for its subsurfaces too. Every
+    // change is re-sent to their feedback objects.
     void setScanoutCandidate(compositor::Surface* surface, bool candidate);
     bool isScanoutCandidate(const compositor::Surface* surface) const;
 

@@ -33,6 +33,7 @@
 
 #include "compositor/compositor.h"
 #include "compositor/dmabuf_buffer.h"
+#include "compositor/sub_surface.h"
 #include "compositor/surface.h"
 #include "fake_renderer.h"
 #include "loop_test_util.h"
@@ -727,6 +728,77 @@ TEST_F(DmaBufTest, ASurfaceOnAnotherGpusOutputIsOfferedThatGpusLayouts)
             { DRM_FORMAT_XRGB8888, kModifierA }, { DRM_FORMAT_XRGB8888, kForeign }
         };
         EXPECT_EQ(offered, expected);
+        EXPECT_TRUE(waitFor([&] { return m_compositor->surfaces().empty(); }));
+    }
+}
+
+// The order Wine uses: feedback first, then the subsurface role.
+TEST_F(DmaBufTest, ASubsurfaceIsOfferedWhatItsWindowCanShow)
+{
+    for (const bool asksAgain : { false, true }) {
+        SCOPED_TRACE(asksAgain);
+        auto* manager = m_dmabufGlobal->feedbackManager();
+        std::vector<const compositor::Surface*> asked;
+        manager->setScanoutTargets([&](const compositor::Surface* surface) {
+            asked.push_back(surface);
+            return render::DmaBufScanoutTarget {
+                .formats = { { DRM_FORMAT_ARGB8888, { kModifierA } } }
+            };
+        });
+
+        TestClient client;
+        client.start(m_server->socketName(), [asksAgain](ClientContext& context) {
+            ClientProxy<wl_surface, wl_surface_destroy> window(
+                context.display, wl_compositor_create_surface(context.compositor));
+            ClientProxy<wl_surface, wl_surface_destroy> child(
+                context.display, wl_compositor_create_surface(context.compositor));
+            ClientProxy<zwp_linux_dmabuf_feedback_v1, zwp_linux_dmabuf_feedback_v1_destroy>
+                feedback(context.display,
+                         zwp_linux_dmabuf_v1_get_surface_feedback(context.dmabuf, child));
+            ASSERT_TRUE(window.get() && child.get() && feedback.get());
+            zwp_linux_dmabuf_feedback_v1_add_listener(feedback, &feedbackListener(),
+                                                      context.result);
+            wl_display_roundtrip(context.display);
+            context.result->reachedHold = true;
+            EXPECT_TRUE(context.result->waitForRelease());
+            if (asksAgain) {
+                // Its own events go unheard; the first object hears of the change.
+                ClientProxy<zwp_linux_dmabuf_feedback_v1, zwp_linux_dmabuf_feedback_v1_destroy>
+                    again(context.display,
+                          zwp_linux_dmabuf_v1_get_surface_feedback(context.dmabuf, child));
+                wl_display_roundtrip(context.display);
+            }
+            wl_display_roundtrip(context.display);
+        }, 4);
+        ASSERT_TRUE(waitFor([&client] { return client.result.reachedHold.load(); }));
+        ASSERT_EQ(m_compositor->surfaces().size(), 2u);
+        compositor::Surface* window = m_compositor->surfaces().front();
+        compositor::Surface* child = m_compositor->surfaces().back();
+
+        manager->setScanoutCandidate(window, true);
+        auto subsurface = compositor::SubSurface::create(child, window);
+        ASSERT_TRUE(subsurface);
+        EXPECT_TRUE(asked.empty());
+        if (!asksAgain) {
+            child->commit();
+            window->commit();
+            EXPECT_EQ(asked, std::vector<const compositor::Surface*> { window });
+            child->commit();
+            window->commit();
+            EXPECT_EQ(asked.size(), 1u);
+        }
+        client.result.release();
+        ASSERT_TRUE(waitFor([&client] { return client.result.finished.load(); }));
+        client.join();
+        ASSERT_FALSE(client.result.failed);
+
+        EXPECT_EQ(asked, std::vector<const compositor::Surface*> { window });
+        EXPECT_EQ(client.result.feedbackDone, 2);
+        std::lock_guard<std::mutex> lock(client.result.mutex);
+        ASSERT_EQ(client.result.tranches.size(), 3u);
+        EXPECT_EQ(client.result.tranches[1].flags,
+                  ZWP_LINUX_DMABUF_FEEDBACK_V1_TRANCHE_FLAGS_SCANOUT);
+        subsurface.reset();
         EXPECT_TRUE(waitFor([&] { return m_compositor->surfaces().empty(); }));
     }
 }
